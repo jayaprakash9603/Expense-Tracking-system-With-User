@@ -17,7 +17,7 @@ import { resolvePostLoginPath } from "../../utils/loginFlowNavigation";
 import { resendLoginOtp, sendPasswordResetOtp, verifyPasswordResetOtp } from "../../services/authRecoveryService";
 import { AuthFormHeader } from "../common/AuthFormHeader";
 import { OtpCodeInput } from "../common/OtpCodeInput";
-import { authAlertClassName, authPrimaryButtonClassName } from "./authFormClasses";
+import { authAlertClassName } from "./authFormClasses";
 
 const resendOtpRequest = (mode, email) =>
   mode === OTP_FLOW_MODE.RESET ? sendPasswordResetOtp(email) : resendLoginOtp(email);
@@ -125,28 +125,35 @@ export function OtpVerificationForm() {
         </Alert>
       ) : null}
 
-      <form className="space-y-5" onSubmit={handleVerify} noValidate>
+      <form className="space-y-6" onSubmit={handleVerify} noValidate>
         <OtpCodeInput value={code} onChange={setCode} disabled={isVerifying} autoFocus />
 
-        <AppButton type="submit" isLoading={isVerifying} disabled={!isCodeComplete} className={authPrimaryButtonClassName}>
-          {t("auth.otp.verifyButton")}
-        </AppButton>
+        <div className="flex gap-3">
+          <AppButton
+            type="submit"
+            isLoading={isVerifying}
+            disabled={!isCodeComplete}
+            className="h-11 flex-1 rounded-xl bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
+          >
+            {t("auth.otp.verifyButton")}
+          </AppButton>
 
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 w-full rounded-xl"
-          disabled={!isExpired || isResending}
-          onClick={handleResend}
-        >
-          {t("auth.otp.resend")}
-        </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            className="h-11 flex-1 rounded-xl bg-slate-200/70 font-semibold text-foreground hover:bg-slate-200"
+            disabled={!isExpired || isResending}
+            onClick={handleResend}
+          >
+            {t("auth.otp.resend")}
+          </Button>
+        </div>
       </form>
 
       <Button
         type="button"
         variant="link"
-        className="h-auto w-full p-0 text-sm font-normal text-primary"
+        className="h-auto w-full p-0 text-sm font-semibold text-primary"
         onClick={() => navigate("/login")}
       >
         {t("auth.otp.backToLogin")}

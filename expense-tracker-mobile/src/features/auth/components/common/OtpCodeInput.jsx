@@ -76,7 +76,7 @@ export function OtpCodeInput({
           autoComplete={index === 0 ? "one-time-code" : "off"}
           disabled={disabled}
           autoFocus={autoFocus && index === 0}
-          className="h-12 w-11 p-0 text-center text-lg font-bold tabular-nums sm:h-14 sm:w-12"
+          className="h-12 w-11 rounded-lg border-transparent bg-slate-200/70 p-0 text-center text-xl font-semibold tabular-nums shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 sm:h-14 sm:w-12"
         />
       ))}
     </div>
