@@ -1,5 +1,6 @@
 package com.jaya.service;
 
+import com.jaya.common.cache.KeyValueStorePort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -7,48 +8,31 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.SetOperations;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.time.LocalDateTime;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 class PresenceServiceTest {
 
     @Mock
-    private RedisTemplate<String, String> redisTemplate;
+    private KeyValueStorePort keyValueStore;
 
     @Mock
     private SimpMessagingTemplate messagingTemplate;
-
-    @Mock
-    private SetOperations<String, String> setOperations;
-
-    @Mock
-    private ValueOperations<String, String> valueOperations;
 
     private PresenceService presenceService;
 
     @BeforeEach
     void setUp() {
         presenceService = new PresenceService();
-        ReflectionTestUtils.setField(presenceService, "redisTemplate", redisTemplate);
+        ReflectionTestUtils.setField(presenceService, "keyValueStore", keyValueStore);
         ReflectionTestUtils.setField(presenceService, "messagingTemplate", messagingTemplate);
-        when(redisTemplate.opsForSet()).thenReturn(setOperations);
-        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
-        when(setOperations.members(anyString())).thenReturn(Set.of());
     }
 
     @Nested
@@ -142,8 +126,7 @@ class PresenceServiceTest {
         void shouldUpdateHeartbeat() {
             presenceService.heartbeat(1);
 
-            verify(redisTemplate).opsForSet();
-            verify(setOperations).add(eq("chat:online_users"), eq("1"));
+            verify(keyValueStore).addToSet(eq("chat:online_users"), eq("1"));
         }
     }
 }

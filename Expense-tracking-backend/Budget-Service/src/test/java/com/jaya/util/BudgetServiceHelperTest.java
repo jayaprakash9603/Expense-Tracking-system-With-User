@@ -14,7 +14,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.kafka.core.KafkaTemplate;
+import com.jaya.common.messaging.MessagingPort;
 
 import java.time.LocalDate;
 import java.util.Collections;
@@ -34,7 +34,7 @@ class BudgetServiceHelperTest {
     private IUserServiceClient userService;
 
     @Mock
-    private KafkaTemplate<String, Object> kafkaTemplate;
+    private MessagingPort messagingPort;
 
     @Mock
     private ExpenseClient expenseClient;
@@ -221,7 +221,7 @@ class BudgetServiceHelperTest {
         void shouldPublishKafkaEvents() {
             helper.addBudgetIdInExpenses(testBudget, expenseClient, BudgetTestDataFactory.TEST_USER_ID);
 
-            verify(kafkaTemplate, times(2)).send(anyString(), any());
+            verify(messagingPort, times(2)).send(anyString(), any());
         }
 
         @Test
@@ -231,7 +231,7 @@ class BudgetServiceHelperTest {
 
             helper.addBudgetIdInExpenses(testBudget, expenseClient, BudgetTestDataFactory.TEST_USER_ID);
 
-            verifyNoInteractions(kafkaTemplate);
+            verifyNoInteractions(messagingPort);
         }
 
         @Test
@@ -241,7 +241,7 @@ class BudgetServiceHelperTest {
 
             helper.addBudgetIdInExpenses(testBudget, expenseClient, BudgetTestDataFactory.TEST_USER_ID);
 
-            verifyNoInteractions(kafkaTemplate);
+            verifyNoInteractions(messagingPort);
         }
     }
 
@@ -255,7 +255,7 @@ class BudgetServiceHelperTest {
             helper.deleteBudgetIdInExpenses(testBudget, expenseClient,
                     BudgetTestDataFactory.TEST_USER_ID, testBudget.getId());
 
-            verify(kafkaTemplate, times(2)).send(anyString(), any());
+            verify(messagingPort, times(2)).send(anyString(), any());
         }
 
         @Test
@@ -266,7 +266,7 @@ class BudgetServiceHelperTest {
             helper.deleteBudgetIdInExpenses(testBudget, expenseClient,
                     BudgetTestDataFactory.TEST_USER_ID, testBudget.getId());
 
-            verifyNoInteractions(kafkaTemplate);
+            verifyNoInteractions(messagingPort);
         }
     }
 
@@ -283,7 +283,7 @@ class BudgetServiceHelperTest {
             helper.removeBudgetsIdsInAllExpenses(
                     List.of(testBudget, budget2), expenseClient, BudgetTestDataFactory.TEST_USER_ID);
 
-            verify(kafkaTemplate, times(4)).send(anyString(), any());
+            verify(messagingPort, times(4)).send(anyString(), any());
         }
     }
 }

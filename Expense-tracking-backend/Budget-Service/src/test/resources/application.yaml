@@ -30,6 +30,8 @@ spring:
   mail:
     host: localhost
     port: 25
+  kafka:
+    bootstrap-servers: localhost:9092
 
 eureka:
   client:

@@ -72,7 +72,7 @@ class BillControllerIntegrationTest {
     @MockBean
     private BulkProgressTracker progressTracker;
 
-    @MockBean
+    @MockBean(name = "billTaskExecutor")
     private TaskExecutor billTaskExecutor;
 
     @MockBean

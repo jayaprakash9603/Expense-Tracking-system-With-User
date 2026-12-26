@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -172,18 +173,27 @@ public class ShareController {
     public ResponseEntity<Map<String, Object>> validateShare(@PathVariable String token) {
         try {
             SharedDataResponse response = sharedResourceService.accessShare(token, null);
-
-            return ResponseEntity.ok(Map.of(
-                    "valid", Boolean.TRUE.equals(response.getIsValid()),
-                    "permission", response.getPermission() != null ? response.getPermission().name() : null,
-                    "expiresAt", response.getExpiresAt() != null ? response.getExpiresAt().toString() : null,
-                    "shareName", response.getShareName() != null ? response.getShareName() : "",
-                    "invalidReason", response.getInvalidReason() != null ? response.getInvalidReason() : ""));
+            return ResponseEntity.ok(validationBody(response));
         } catch (Exception e) {
-            return ResponseEntity.ok(Map.of(
-                    "valid", false,
-                    "invalidReason", e.getMessage()));
+            return ResponseEntity.ok(invalidBody(e.getMessage()));
         }
+    }
+
+    private Map<String, Object> validationBody(SharedDataResponse response) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("valid", Boolean.TRUE.equals(response.getIsValid()));
+        body.put("permission", response.getPermission() != null ? response.getPermission().name() : null);
+        body.put("expiresAt", response.getExpiresAt() != null ? response.getExpiresAt().toString() : null);
+        body.put("shareName", response.getShareName() != null ? response.getShareName() : "");
+        body.put("invalidReason", response.getInvalidReason() != null ? response.getInvalidReason() : "");
+        return body;
+    }
+
+    private Map<String, Object> invalidBody(String reason) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("valid", false);
+        body.put("invalidReason", reason != null ? reason : "");
+        return body;
     }
 
     @DeleteMapping("/{token}")

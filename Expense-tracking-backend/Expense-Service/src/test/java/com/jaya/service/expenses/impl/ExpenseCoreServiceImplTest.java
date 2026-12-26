@@ -1,6 +1,7 @@
 package com.jaya.service.expenses.impl;
 
 import com.jaya.common.dto.UserDTO;
+import com.jaya.common.messaging.MessagingPort;
 import com.jaya.dto.ExpenseDTO;
 import com.jaya.kafka.AuditEventProducer;
 import com.jaya.kafka.BudgetExpenseKafkaProducerService;
@@ -85,6 +86,8 @@ class ExpenseCoreServiceImplTest {
     private UserSettingsService userSettingsService;
     @Mock
     private MomentumService momentumService;
+    @Mock
+    private MessagingPort messagingPort;
 
     @InjectMocks
     private ExpenseCoreServiceImpl expenseCoreService;
@@ -97,6 +100,7 @@ class ExpenseCoreServiceImplTest {
         ReflectionTestUtils.setField(expenseCoreService, "entityManager", entityManager);
         ReflectionTestUtils.setField(expenseCoreService, "entityManagerFactory", entityManagerFactory);
         ReflectionTestUtils.setField(expenseCoreService, "budgetService", budgetService);
+        ReflectionTestUtils.setField(expenseCoreService, "messagingPort", messagingPort);
         ReflectionTestUtils.setField(expenseCoreService, "categoryExpenseKafkaProducer", categoryExpenseKafkaProducer);
         ReflectionTestUtils.setField(expenseCoreService, "paymentMethodKafkaProducer", paymentMethodKafkaProducer);
         ReflectionTestUtils.setField(expenseCoreService, "categoryService", categoryService);

@@ -17,7 +17,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.kafka.core.KafkaTemplate;
+import com.jaya.common.messaging.MessagingPort;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -43,7 +43,7 @@ class BudgetServiceImplTest {
     private BudgetNotificationService budgetNotificationService;
 
     @Mock
-    private KafkaTemplate<String, Object> kafkaTemplate;
+    private MessagingPort messagingPort;
 
     @InjectMocks
     private BudgetServiceImpl budgetService;
@@ -106,7 +106,7 @@ class BudgetServiceImplTest {
             Budget result = budgetService.createBudget(inputBudget, BudgetTestDataFactory.TEST_USER_ID);
 
             assertThat(result).isNotNull();
-            verify(kafkaTemplate, atLeastOnce()).send(anyString(), any());
+            verify(messagingPort, atLeastOnce()).send(anyString(), any());
         }
     }
 

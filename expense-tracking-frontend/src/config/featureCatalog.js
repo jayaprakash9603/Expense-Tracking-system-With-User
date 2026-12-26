@@ -338,19 +338,9 @@ export const getParentModule = (featureKey) => {
 };
 
 /** Matches backend dormant defaults so APIs do not fire before flags load. */
-const DEFAULT_DORMANT_MODULES = new Set([
-  FEATURE_KEYS.FRIENDS,
-  FEATURE_KEYS.GROUPS,
-  FEATURE_KEYS.SHARING,
-  FEATURE_KEYS.CHAT,
-  FEATURE_KEYS.STORIES,
-  FEATURE_KEYS.ADMIN,
-  FEATURE_KEYS.THEME_CUSTOMIZATION,
-]);
+const DEFAULT_DORMANT_MODULES = new Set();
 
-const DEFAULT_DORMANT_SUB_FEATURES = new Set([
-  SUB_FEATURE_KEYS.CALENDAR_SPENDING_MOMENTUM,
-]);
+const DEFAULT_DORMANT_SUB_FEATURES = new Set();
 
 export const buildDefaultModules = () =>
   ALL_FEATURE_KEYS.reduce((acc, key) => {
