@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
+import GlobalStyles from "@mui/material/GlobalStyles";
 import { useSelector } from "react-redux";
 import buildAppTheme from "./buildAppTheme";
 import { injectThemeFromBuilt } from "../../utils/theme/themeInjector";
@@ -30,6 +31,7 @@ const AppThemeProvider = ({ children }) => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline enableColorScheme />
+      <GlobalStyles styles={{ html: { fontSize: "clamp(12px, 0.12vw + 10.5px, 14px)" } }} />
       {children}
     </ThemeProvider>
   );
