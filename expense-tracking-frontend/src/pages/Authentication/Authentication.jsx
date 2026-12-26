@@ -10,6 +10,15 @@ import { Route, Routes, Navigate, useLocation, useSearchParams } from "react-rou
 import { isFeatureEnabledInState, SUB_FEATURE_KEYS } from "../../config/featureCatalog";
 import FeatureUnavailable from "../../features/errors/pages/FeatureUnavailablePage";
 
+const authDarkPalette = {
+  "--color-primary-bg": "#1a1a1a",
+  "--color-secondary-bg": "#121212",
+  "--color-border-color": "#2d2d2d",
+  "--color-primary-text": "#f5f5f5",
+  "--color-secondary-text": "#a0a0a0",
+  colorScheme: "dark",
+};
+
 const Authentication = () => {
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -49,6 +58,7 @@ const Authentication = () => {
   return (
     <Box
       className="min-h-screen flex"
+      style={authDarkPalette}
       sx={{ backgroundColor: "var(--color-secondary-bg)", minHeight: "100dvh" }}
     >
         {/* Left Side Branding (Hidden on mobile/tablet) */}
