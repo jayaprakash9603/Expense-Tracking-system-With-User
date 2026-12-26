@@ -9,10 +9,9 @@ import {
   AlertDescription,
   Button,
   Label,
-  RadioGroup,
-  RadioGroupItem,
   Separator,
 } from "@/shared/components/app-shadcn";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/motion-radio-group";
 import { AlertCircle } from "lucide-react";
 import { resolveRegisterBannerError } from "../../utils/registerBannerError";
 import { authAlertClassName, authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
@@ -118,11 +117,11 @@ export function RegisterFormFields({
           onValueChange={(v) => setFieldValue("gender", v)}
           className="flex flex-row flex-wrap gap-4"
         >
-          <label className="flex items-center gap-2 text-sm" htmlFor="reg-gender-female">
+          <label className="flex cursor-pointer items-center gap-2 text-sm" htmlFor="reg-gender-female">
             <RadioGroupItem value="female" id="reg-gender-female" />
             <span>{t("auth.register.genderFemale")}</span>
           </label>
-          <label className="flex items-center gap-2 text-sm" htmlFor="reg-gender-male">
+          <label className="flex cursor-pointer items-center gap-2 text-sm" htmlFor="reg-gender-male">
             <RadioGroupItem value="male" id="reg-gender-male" />
             <span>{t("auth.register.genderMale")}</span>
           </label>
