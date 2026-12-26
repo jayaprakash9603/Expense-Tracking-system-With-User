@@ -253,6 +253,7 @@ export const en = {
       newPasswordLabel: "New Password",
       newPasswordPlaceholder: "Enter a new password",
       confirmPasswordPlaceholder: "Re-enter your new password",
+      passwordsMatch: "Passwords match",
       resetButton: "Reset Password",
       createButton: "Create Password",
       resetSuccess: "Password reset successfully!",
