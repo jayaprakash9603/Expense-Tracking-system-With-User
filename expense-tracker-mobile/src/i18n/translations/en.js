@@ -266,7 +266,6 @@ export const en = {
       title: "OTP Verification",
       description: "Enter the 6-digit code sent to your email",
       timeRemaining: "Time remaining:",
-      resendAvailable: "Resend available",
       verifyButton: "Verify",
       resend: "Resend Code",
       backToLogin: "Back to Login",

@@ -106,17 +106,11 @@ export function OtpVerificationForm() {
     <div className="space-y-6">
       <AuthFormHeader icon={ShieldCheck} title={t("auth.otp.title")} description={t("auth.otp.description")} />
 
-      <p
-        className={
-          isExpired
-            ? "text-center text-sm font-semibold text-primary"
-            : "text-center text-sm font-semibold text-amber-500"
-        }
-      >
-        {isExpired
-          ? t("auth.otp.resendAvailable")
-          : `${t("auth.otp.timeRemaining")} ${formatCountdown(secondsLeft)}`}
-      </p>
+      {isExpired ? null : (
+        <p className="text-center text-sm font-semibold text-amber-500">
+          {`${t("auth.otp.timeRemaining")} ${formatCountdown(secondsLeft)}`}
+        </p>
+      )}
 
       {serverError ? (
         <Alert variant="destructive" className={authAlertClassName}>
