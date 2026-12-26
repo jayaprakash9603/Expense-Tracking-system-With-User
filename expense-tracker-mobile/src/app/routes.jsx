@@ -18,6 +18,7 @@ import MfaVerificationPage from "@/features/auth/pages/MfaVerificationPage";
 
 const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage"));
 const SettingsPage = lazy(() => import("@/features/settings/pages/SettingsPage"));
+const MfaSetupPage = lazy(() => import("@/features/settings/pages/MfaSetupPage"));
 const NewExpensePage = lazy(() => import("@/features/expenses/pages/NewExpense"));
 const EditExpensePage = lazy(() => import("@/features/expenses/pages/EditExpense"));
 const ExpenseDetailPage = lazy(() => import("@/features/expenses/pages/ExpenseDetailPage"));
@@ -64,6 +65,7 @@ const NotFoundPage = lazy(() => import("@/features/errors/pages/NotFoundPage"));
 const IMPLEMENTED_PAGES = {
   dashboard: DashboardPage,
   settings: SettingsPage,
+  "settings-mfa": MfaSetupPage,
   expenses: CashflowPage,
   "expenses-add": NewExpensePage,
   "expenses-edit": EditExpensePage,
