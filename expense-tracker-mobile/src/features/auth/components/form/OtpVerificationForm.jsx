@@ -22,6 +22,15 @@ import { authAlertClassName } from "./authFormClasses";
 const resendOtpRequest = (mode, email) =>
   mode === OTP_FLOW_MODE.RESET ? sendPasswordResetOtp(email) : resendLoginOtp(email);
 
+const TIMEOUT_ERROR_CODE = "ECONNABORTED";
+
+const resolveResendErrorMessage = (error, translate) => {
+  if (error.raw?.code === TIMEOUT_ERROR_CODE) {
+    return translate("auth.otp.resendTimedOut");
+  }
+  return resolveAuthMessage(error.message, translate, "auth.otp.resendFailed");
+};
+
 export function OtpVerificationForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -78,7 +87,7 @@ export function OtpVerificationForm() {
     setIsResending(false);
 
     if (error) {
-      toast.error(resolveAuthMessage(error.message, t, "auth.otp.resendFailed"));
+      toast.error(resolveResendErrorMessage(error, t));
       return;
     }
 
@@ -132,15 +141,16 @@ export function OtpVerificationForm() {
             {t("auth.otp.verifyButton")}
           </AppButton>
 
-          <Button
+          <AppButton
             type="button"
-            variant="secondary"
+            intent="secondary"
+            isLoading={isResending}
+            disabled={!isExpired}
             className="h-11 flex-1 rounded-xl bg-slate-200/70 font-semibold text-foreground hover:bg-slate-200"
-            disabled={!isExpired || isResending}
             onClick={handleResend}
           >
-            {t("auth.otp.resend")}
-          </Button>
+            {isResending ? t("auth.otp.sendingCode") : t("auth.otp.resend")}
+          </AppButton>
         </div>
       </form>
 

@@ -273,6 +273,8 @@ export const en = {
       invalidCode: "Invalid verification code. Please try again.",
       codeSent: "OTP code sent successfully!",
       resendFailed: "Failed to resend OTP",
+      resendTimedOut: "The code could not be sent in time. Please try again.",
+      sendingCode: "Sending...",
       loginSuccess: "Two-factor authentication verified. Login successful!",
     },
     mfa: {
