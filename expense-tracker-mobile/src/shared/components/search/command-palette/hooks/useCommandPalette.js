@@ -162,13 +162,12 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
   const flatActionIndex = useMemo(() => flattenActionTree(rootActions), [rootActions]);
   const actionMap = useMemo(() => buildActionMap(flatActionIndex), [flatActionIndex]);
 
-  const { groupedResults: searchedGrouped, loading: fuseLoading } = useFuseSearch({
+  const { groupedResults: searchedGrouped } = useFuseSearch({
     actions: currentActions,
     query,
     currentRoute,
     recentIds,
     frequencyMap,
-    debounceMs: 300,
   });
 
   const recentActions = useMemo(
@@ -308,7 +307,7 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
     history: recentIds,
     currentLevel,
     stackDepth: commandStack.length,
-    loading: remoteLoading || fuseLoading,
+    loading: remoteLoading,
     categoryCount,
     setQuery,
     setSelectedIndex,

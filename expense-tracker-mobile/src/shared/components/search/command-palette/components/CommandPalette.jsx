@@ -67,6 +67,7 @@ export function CommandPalette({
             groupedResults={results}
             flatResults={flatResults}
             query={query}
+            loading={loading}
             selectedIndex={selectedIndex}
             onHover={setSelectedIndex}
             onSelect={executeAction}

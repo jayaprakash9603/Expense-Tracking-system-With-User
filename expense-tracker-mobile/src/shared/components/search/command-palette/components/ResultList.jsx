@@ -7,6 +7,7 @@ export function ResultList({
   groupedResults,
   flatResults,
   query,
+  loading,
   selectedIndex,
   onHover,
   onSelect,
@@ -93,7 +94,7 @@ export function ResultList({
   if (!virtualItems.length) {
     return (
       <div className="flex h-[20rem] items-center justify-center text-sm text-muted-foreground">
-        No results found. Try another command.
+        {loading ? "Searching..." : "No results found. Try another command."}
       </div>
     );
   }
@@ -161,12 +162,13 @@ export function ResultList({
           return (
             <div
               key={virtualRow.key}
+              ref={rowVirtualizer.measureElement}
+              data-index={virtualRow.index}
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 width: '100%',
-                height: `${virtualRow.size}px`,
                 transform: `translateY(${virtualRow.start}px)`,
               }}
               className="px-2 pt-1"

@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Fuse from "fuse.js";
 import {
   buildFlattenedGroups,
   calculateSmartScore,
   groupAndLimit,
-  MAX_RESULTS_PER_CATEGORY,
 } from "../utils/ranking";
 
 const FUSE_OPTIONS = {
@@ -22,82 +21,61 @@ const FUSE_OPTIONS = {
   ],
 };
 
-export function useFuseSearch({
-  actions,
-  query,
-  currentRoute,
-  recentIds,
-  frequencyMap,
-  debounceMs = 200,
-}) {
-  const [groupedResults, setGroupedResults] = useState({});
-  const [flatResults, setFlatResults] = useState([]);
-  const [loading, setLoading] = useState(false);
+const SUBSTRING_MATCH_SCORE = 0.1;
 
+function matchesSubstring(action, lowerQuery) {
+  if (action.name?.toLowerCase().includes(lowerQuery)) return true;
+  if (action.subtitle?.toLowerCase().includes(lowerQuery)) return true;
+  return action.keywords?.some((keyword) => keyword?.toLowerCase().includes(lowerQuery)) ?? false;
+}
+
+function collectExtraMatches(actions, fuseMatchedIds, query) {
+  const lowerQuery = query.toLowerCase();
+  return actions
+    .filter((action) => {
+      if (fuseMatchedIds.has(action.id)) return false;
+      if (action.isRemote) return true;
+      return matchesSubstring(action, lowerQuery);
+    })
+    .map((item) => ({ item, score: SUBSTRING_MATCH_SCORE }));
+}
+
+function rankMatches(matches, { recentIds, frequencyMap, currentRoute, query }) {
+  return matches
+    .map((result) => ({
+      ...result.item,
+      _score: calculateSmartScore({
+        action: result.item,
+        fuseScore: result.score,
+        recentIds,
+        frequencyMap,
+        currentRoute,
+        query,
+      }),
+    }))
+    .sort((a, b) => b._score - a._score);
+}
+
+function searchActions(fuse, actions, query, rankingContext) {
+  const fuseMatches = fuse.search(query);
+  const fuseMatchedIds = new Set(fuseMatches.map((result) => result.item.id));
+  const extraMatches = collectExtraMatches(actions, fuseMatchedIds, query);
+  const ranked = rankMatches([...fuseMatches, ...extraMatches], { ...rankingContext, query });
+  const grouped = groupAndLimit(ranked);
+  return { groupedResults: grouped, flatResults: buildFlattenedGroups(grouped) };
+}
+
+const EMPTY_RESULTS = Object.freeze({ groupedResults: {}, flatResults: [] });
+
+export function useFuseSearch({ actions, query, currentRoute, recentIds, frequencyMap }) {
   const fuse = useMemo(() => new Fuse(actions, FUSE_OPTIONS), [actions]);
 
-  useEffect(() => {
-    if (!query.trim()) {
-      setGroupedResults({});
-      setFlatResults([]);
-      setLoading(false);
-      return;
-    }
+  const { groupedResults, flatResults } = useMemo(() => {
+    if (!query.trim()) return EMPTY_RESULTS;
+    return searchActions(fuse, actions, query, { currentRoute, recentIds, frequencyMap });
+  }, [query, fuse, actions, currentRoute, recentIds, frequencyMap]);
 
-    setLoading(true);
-    const timeoutId = window.setTimeout(() => {
-      const searched = fuse.search(query);
-      
-      // Also include any actions that are remote or exact substring matches but might have been missed by fuse
-      const searchedIds = new Set(searched.map(r => r.item.id));
-      const lowerQuery = query.toLowerCase();
-      
-      const extraMatches = actions.filter(action => {
-        if (searchedIds.has(action.id)) return false;
-        
-        // Always include remote actions as they are already filtered by backend
-        if (action.isRemote) return true;
-        
-        // Include exact substring matches
-        const nameMatch = action.name?.toLowerCase().includes(lowerQuery);
-        const subtitleMatch = action.subtitle?.toLowerCase().includes(lowerQuery);
-        const keywordMatch = action.keywords?.some(k => k?.toLowerCase().includes(lowerQuery));
-        return nameMatch || subtitleMatch || keywordMatch;
-      }).map(item => ({ item, score: 0.1 })); // Give them a good base score
-
-      const allMatches = [...searched, ...extraMatches];
-
-      const ranked = allMatches
-        .map((result) => {
-          const score = calculateSmartScore({
-            action: result.item,
-            fuseScore: result.score,
-            recentIds,
-            frequencyMap,
-            currentRoute,
-            query,
-          });
-          return {
-            ...result.item,
-            _score: score,
-          };
-        })
-        .sort((a, b) => b._score - a._score);
-
-      const grouped = groupAndLimit(ranked, MAX_RESULTS_PER_CATEGORY);
-      setGroupedResults(grouped);
-      setFlatResults(buildFlattenedGroups(grouped));
-      setLoading(false);
-    }, debounceMs);
-
-    return () => window.clearTimeout(timeoutId);
-  }, [query, fuse, currentRoute, recentIds, frequencyMap, debounceMs, actions]);
-
-  return {
-    groupedResults,
-    flatResults,
-    loading,
-  };
+  return { groupedResults, flatResults, loading: false };
 }
 
 export default useFuseSearch;
