@@ -30,6 +30,6 @@ export const BREAKPOINTS = {
 };
 
 export const SIDEBAR_WIDTH = {
-  EXPANDED: 260,
+  EXPANDED: "clamp(168px, 13vw, 220px)",
   COLLAPSED: 72,
 };
