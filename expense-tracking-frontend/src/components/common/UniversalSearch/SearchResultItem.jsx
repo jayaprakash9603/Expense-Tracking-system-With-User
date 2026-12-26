@@ -116,51 +116,6 @@ const getResultIconKey = (result) => {
 };
 
 /**
- * Get icon background color based on result type
- */
-const getIconBackground = (result, isDark) => {
-  const typeColors = {
-    [SEARCH_TYPES.EXPENSE]: isDark
-      ? "rgba(239, 68, 68, 0.2)"
-      : "rgba(239, 68, 68, 0.1)",
-    [SEARCH_TYPES.BUDGET]: isDark
-      ? "rgba(59, 130, 246, 0.2)"
-      : "rgba(59, 130, 246, 0.1)",
-    [SEARCH_TYPES.CATEGORY]: isDark
-      ? "rgba(168, 85, 247, 0.2)"
-      : "rgba(168, 85, 247, 0.1)",
-    [SEARCH_TYPES.BILL]: isDark
-      ? "rgba(249, 115, 22, 0.2)"
-      : "rgba(249, 115, 22, 0.1)",
-    [SEARCH_TYPES.PAYMENT_METHOD]: isDark
-      ? "rgba(34, 197, 94, 0.2)"
-      : "rgba(34, 197, 94, 0.1)",
-    [SEARCH_TYPES.FRIEND]: isDark
-      ? "rgba(236, 72, 153, 0.2)"
-      : "rgba(236, 72, 153, 0.1)",
-    [SEARCH_TYPES.ACTION]: isDark
-      ? "rgba(20, 184, 166, 0.2)"
-      : "rgba(20, 184, 166, 0.1)",
-    [SEARCH_TYPES.REPORT]: isDark
-      ? "rgba(99, 102, 241, 0.2)"
-      : "rgba(99, 102, 241, 0.1)",
-    [SEARCH_TYPES.SETTING]: isDark
-      ? "rgba(107, 114, 128, 0.2)"
-      : "rgba(107, 114, 128, 0.1)",
-  };
-
-  // Use custom color if provided
-  if (result.color) {
-    return result.color + (isDark ? "33" : "1a"); // Add opacity
-  }
-
-  return (
-    typeColors[result.type] ||
-    (isDark ? "rgba(107, 114, 128, 0.2)" : "rgba(107, 114, 128, 0.1)")
-  );
-};
-
-/**
  * SearchResultItem - Individual search result item
  * Performance optimized: Receives pre-formatted values as props instead of using useSelector
  * This prevents re-renders when global state changes
@@ -202,10 +157,6 @@ const SearchResultItem = memo(
         (isDark ? "#5eead4" : "#0d9488")
       );
     }, [result?.type, result?.color, isDark, colors?.primary_accent]);
-    const iconBg = useMemo(
-      () => getIconBackground(result, isDark),
-      [result, isDark],
-    );
 
     // Check if this is an expense or bill type that should show amount/date on right
     const showAmountDate =
@@ -252,10 +203,8 @@ const SearchResultItem = memo(
         {/* Icon */}
         <Box
           sx={{
-            width: "40px",
-            height: "40px",
-            borderRadius: "10px",
-            backgroundColor: iconBg,
+            width: "24px",
+            height: "24px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

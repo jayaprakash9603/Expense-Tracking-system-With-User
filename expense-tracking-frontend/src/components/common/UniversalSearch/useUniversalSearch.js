@@ -32,6 +32,16 @@ const DEBOUNCE_DELAY = 150;
 // Minimum query length for API search
 const MIN_QUERY_LENGTH = 2;
 
+const keepPreviousWhenLocalEmpty = (previousResults, localResults) => {
+  const merged = {};
+  Object.keys(localResults).forEach((section) => {
+    const localSection = localResults[section] || [];
+    merged[section] =
+      localSection.length > 0 ? localSection : previousResults[section] || [];
+  });
+  return merged;
+};
+
 // Maximum results per section
 const MAX_RESULTS_PER_SECTION = 20;
 
@@ -635,7 +645,11 @@ export const useUniversalSearch = () => {
 
       // Immediate local search for Redux data
       const localResults = performLocalSearch(newQuery);
-      setApiResults(localResults);
+      setApiResults((previousResults) =>
+        newQuery.length >= MIN_QUERY_LENGTH
+          ? keepPreviousWhenLocalEmpty(previousResults, localResults)
+          : localResults,
+      );
 
       // Debounced API search for comprehensive results
       if (newQuery && newQuery.length >= MIN_QUERY_LENGTH) {
