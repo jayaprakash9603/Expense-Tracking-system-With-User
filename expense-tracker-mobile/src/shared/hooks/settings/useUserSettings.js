@@ -8,7 +8,7 @@ const DEFAULT_SETTINGS = {
   currencySymbol: "₹",
   dateFormat: "DD/MM/YYYY",
   timeFormat: "12h",
-  profileVisibility: "private",
+  profileVisibility: "PRIVATE",
   maskSensitiveData: false,
   twoFactorEnabled: false,
   mfaEnabled: false,

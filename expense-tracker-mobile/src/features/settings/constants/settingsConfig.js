@@ -98,9 +98,9 @@ export const REPORT_SCHEDULE_OPTIONS = [
 ];
 
 export const PROFILE_VISIBILITY_OPTIONS = [
-  { value: "public", labelKey: "settings.options.public" },
-  { value: "friends", labelKey: "settings.options.friendsOnly" },
-  { value: "private", labelKey: "settings.options.private" },
+  { value: "PUBLIC", labelKey: "settings.options.public" },
+  { value: "FRIENDS", labelKey: "settings.options.friendsOnly" },
+  { value: "PRIVATE", labelKey: "settings.options.private" },
 ];
 
 export const APP_INFO = {
