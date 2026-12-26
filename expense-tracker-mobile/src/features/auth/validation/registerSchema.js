@@ -7,6 +7,14 @@ const SAFE_NAME_REGEX = /^[A-Za-z][A-Za-z'\- ]*$/;
 
 const PASSWORD_SYMBOL_REGEX = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/;
 
+export const passwordRulesSchema = Yup.string()
+  .transform((v) => (v == null ? v : String(v).trim()))
+  .required("auth.validation.passwordRequired")
+  .test("min-length", "auth.validation.passwordMinLength", (v) => !v || v.length >= 8)
+  .test("has-number", "auth.validation.passwordNeedNumber", (v) => !v || /\d/.test(v))
+  .test("has-letter", "auth.validation.passwordNeedLetter", (v) => !v || /[A-Za-z]/.test(v))
+  .test("has-symbol", "auth.validation.passwordNeedSymbol", (v) => !v || PASSWORD_SYMBOL_REGEX.test(v));
+
 export const registerSchema = Yup.object({
   firstName: Yup.string()
     .transform((v) => (v == null ? v : String(v).trim()))
@@ -25,13 +33,7 @@ export const registerSchema = Yup.object({
       if (!value) return false;
       return STRICT_EMAIL_REGEX.test(value);
     }),
-  password: Yup.string()
-    .transform((v) => (v == null ? v : String(v).trim()))
-    .required("auth.validation.passwordRequired")
-    .test("min-length", "auth.validation.passwordMinLength", (v) => !v || v.length >= 8)
-    .test("has-number", "auth.validation.passwordNeedNumber", (v) => !v || /\d/.test(v))
-    .test("has-letter", "auth.validation.passwordNeedLetter", (v) => !v || /[A-Za-z]/.test(v))
-    .test("has-symbol", "auth.validation.passwordNeedSymbol", (v) => !v || PASSWORD_SYMBOL_REGEX.test(v)),
+  password: passwordRulesSchema,
   confirmPassword: Yup.string()
     .transform((v) => (v == null ? v : String(v).trim()))
     .required("auth.validation.passwordRequired")

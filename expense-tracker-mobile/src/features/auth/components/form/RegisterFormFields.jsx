@@ -15,7 +15,7 @@ import {
 } from "@/shared/components/app-shadcn";
 import { AlertCircle } from "lucide-react";
 import { resolveRegisterBannerError } from "../../utils/registerBannerError";
-import { authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
+import { authAlertClassName, authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
 
 export function RegisterFormFields({
   t,
@@ -43,9 +43,9 @@ export function RegisterFormFields({
   return (
     <Form className="space-y-3" noValidate>
       {bannerError ? (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className={authAlertClassName}>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{bannerError}</AlertDescription>
+          <AlertDescription className="m-0">{bannerError}</AlertDescription>
         </Alert>
       ) : null}
 
@@ -139,7 +139,11 @@ export function RegisterFormFields({
         <Separator className="flex-1" />
       </div>
 
-      <GoogleLoginButton disabled={isSubmitting} />
+      <GoogleLoginButton
+        disabled={isSubmitting}
+        label={t("auth.register.googleSignup")}
+        onError={setServerError}
+      />
 
       <div className="flex items-center justify-center gap-1 pt-1">
         <span className="text-muted-foreground text-sm">{t("auth.register.hasAccount")}</span>

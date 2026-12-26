@@ -10,8 +10,11 @@ import { ROUTE_CATALOG } from "@/app/routing/routeCatalog";
 
 import LoginPage from "@/features/auth/pages/LoginPage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
+import OAuthCallbackPage from "@/features/auth/pages/OAuthCallbackPage";
 import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
 import OtpVerificationPage from "@/features/auth/pages/OtpVerificationPage";
+import CreatePasswordPage from "@/features/auth/pages/CreatePasswordPage";
+import MfaVerificationPage from "@/features/auth/pages/MfaVerificationPage";
 
 const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage"));
 const SettingsPage = lazy(() => import("@/features/settings/pages/SettingsPage"));
@@ -200,7 +203,9 @@ export function AppRoutes() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/create-password" element={<CreatePasswordPage />} />
           <Route path="/otp-verification" element={<OtpVerificationPage />} />
+          <Route path="/mfa" element={<MfaVerificationPage />} />
         </Route>
       </Route>
 
@@ -216,6 +221,8 @@ export function AppRoutes() {
           </Suspense>
         }
       />
+
+      <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/not-found" replace />} />

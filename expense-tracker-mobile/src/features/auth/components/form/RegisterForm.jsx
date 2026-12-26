@@ -48,10 +48,7 @@ export function RegisterForm() {
 
   return (
     <div className="space-y-3">
-      <div className="space-y-1 text-center">
-        <h2 className="text-2xl font-semibold">{t("auth.register.title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("auth.register.subtitle")}</p>
-      </div>
+      <h2 className="text-center text-2xl font-semibold">{t("auth.register.title")}</h2>
 
       <Formik
         initialValues={registerInitialValues}

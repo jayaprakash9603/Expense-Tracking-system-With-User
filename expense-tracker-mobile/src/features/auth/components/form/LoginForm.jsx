@@ -6,18 +6,17 @@ import { loginUserAction } from "@/redux/auth/auth.actions";
 import { loginSchema, loginInitialValues } from "../../validation/loginSchema";
 import { FormField } from "@/shared/components/form/FormField";
 import { AppButton } from "@/shared/components/form/AppButton";
-import { resolveGoogleSignInClientId } from "@/config/auth/googleOAuth";
 import { GoogleLoginButton } from "../common/GoogleLoginButton";
 import { Alert, AlertDescription, Button, Checkbox, Separator } from "@/shared/components/app-shadcn";
 import { AlertCircle } from "lucide-react";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
-import { authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
+import { authAlertClassName, authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
+import { resolveLoginContinuation, resolvePostLoginPath } from "../../utils/loginFlowNavigation";
 
 export function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const googleClientId = resolveGoogleSignInClientId();
   const [serverError, setServerError] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
 
@@ -26,37 +25,16 @@ export function LoginForm() {
     const result = await dispatch(loginUserAction({ data: values }));
 
     if (!result.success) {
-      const flow = result.data || {};
-      if (flow.mfaRequired) {
-        navigate("/mfa", {
-          state: { mfaToken: flow.mfaToken, email: flow.email || values.email },
-        });
-        setSubmitting(false);
-        return;
-      }
-
-      if (flow.twoFactorRequired) {
-        navigate(
-          `/otp-verification?mode=login&email=${encodeURIComponent(flow.email || values.email)}`,
-        );
-        setSubmitting(false);
-        return;
-      }
-
-      if (result.error === "OAUTH_NO_PASSWORD") {
+      const continuation = resolveLoginContinuation(result, values.email);
+      if (continuation) {
+        navigate(continuation.path, { state: continuation.state });
+      } else if (result.error === "OAUTH_NO_PASSWORD") {
         navigate(`/create-password?email=${encodeURIComponent(values.email)}`);
-        setSubmitting(false);
-        return;
+      } else {
+        setServerError(result.error);
       }
-
-      setServerError(result.error);
     } else {
-      const payload = result.data || {};
-      const isAdmin =
-        payload.currentMode === "ADMIN" ||
-        payload.role === "ADMIN" ||
-        payload.user?.role === "ADMIN";
-      navigate(isAdmin ? "/admin/dashboard" : "/dashboard");
+      navigate(resolvePostLoginPath(result.data));
     }
     setSubmitting(false);
   };
@@ -91,22 +69,18 @@ export function LoginForm() {
           return (
             <Form className="space-y-5" noValidate>
               {displayError ? (
-                <Alert variant="destructive">
+                <Alert variant="destructive" className={authAlertClassName}>
                   <AlertCircle className="h-4 w-4" />
-                  <AlertDescription>{displayError}</AlertDescription>
+                  <AlertDescription className="m-0">{displayError}</AlertDescription>
                 </Alert>
               ) : null}
 
-              {googleClientId ? (
-                <>
-                  <div className="flex items-center gap-2 py-1">
-                    <Separator className="flex-1" />
-                    <span className="text-muted-foreground text-sm">{t("common.or")}</span>
-                    <Separator className="flex-1" />
-                  </div>
-                  <GoogleLoginButton disabled={isSubmitting} />
-                </>
-              ) : null}
+              <div className="flex items-center gap-2 py-1">
+                <Separator className="flex-1" />
+                <span className="text-muted-foreground text-sm">{t("common.or")}</span>
+                <Separator className="flex-1" />
+              </div>
+              <GoogleLoginButton disabled={isSubmitting} onError={setServerError} />
 
               <FormField
                 name="email"

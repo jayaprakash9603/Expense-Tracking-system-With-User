@@ -130,11 +130,11 @@ export const getProfileAction = (jwt) => async (dispatch) => {
   return { success: true, data };
 };
 
-export const googleLoginAction = (googleData) => async (dispatch) => {
+export const googleLoginAction = (googlePayload) => async (dispatch) => {
   dispatch({ type: LOGIN_REQUEST });
 
   const { data, error } = await safeApiCall(() =>
-    api.post("/auth/oauth2/google", { credential: googleData.credential }, { skipAuth: true }),
+    api.post("/auth/oauth2/google", googlePayload, { skipAuth: true }),
   );
 
   if (error || !data?.jwt) {
@@ -155,6 +155,22 @@ export const verifyTwoFactorOtpAction = (payload) => async (dispatch) => {
 
   if (error || !data?.jwt) {
     const errorKey = error?.message || data?.message || "auth.errors.otpVerificationFailed";
+    dispatch({ type: LOGIN_FAILURE, payload: errorKey });
+    return { success: false, error: errorKey };
+  }
+
+  return await completeLoginWithJwt(dispatch, data.jwt);
+};
+
+export const verifyMfaAction = ({ mfaToken, otp, isBackupCode }) => async (dispatch) => {
+  dispatch({ type: LOGIN_REQUEST });
+
+  const { data, error } = await safeApiCall(() =>
+    api.post("/auth/mfa/verify", { mfaToken, otp, isBackupCode }, { skipAuth: true }),
+  );
+
+  if (error || !data?.jwt) {
+    const errorKey = error?.message || data?.message || "auth.errors.mfaVerificationFailed";
     dispatch({ type: LOGIN_FAILURE, payload: errorKey });
     return { success: false, error: errorKey };
   }
