@@ -380,12 +380,14 @@ jwt:
 # Logging
 logging:
   level:
-    root: INFO
-    com.jaya: INFO
+    root: WARN
+    com.jaya: WARN
     # Feign client HTTP request/response dumps are DEBUG-only; keep them off to avoid
     # leaking Authorization/X-Service-Token headers and flooding the console.
     com.jaya.common.service.client.feign: WARN
-    org.springframework.web: INFO
+    org.springframework.boot.StartupInfoLogger: INFO
+    org.springframework.beans.factory.support.DefaultListableBeanFactory: ERROR
+    org.springframework.web: WARN
     org.springframework.web.socket.config.WebSocketMessageBrokerStats: WARN
     org.hibernate.SQL: WARN
   pattern:

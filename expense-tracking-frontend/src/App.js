@@ -1,11 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Routes, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import "./App.css";
 import { useSelector } from "react-redux";
 import Loader from "./components/Loaders/Loader";
 import { useAppInitialization } from "./hooks/useAppInitialization";
-import { getPublicRoutes } from "./routes/PublicRoutes";
-import { AppSeo, isPublicMarketingPath } from "./seo";
 import { LanguageProvider } from "./i18n/LanguageContext";
 
 const GuestAuthApp = lazy(() => import("./routes/GuestAuthApp"));
@@ -28,10 +26,6 @@ function App() {
 
   const isDark = theme?.mode === "dark";
   const isOAuthCallback = location.pathname === "/oauth/callback";
-  const isLoggedIn = Boolean(jwt && auth.user);
-  const showPublicSite =
-    isPublicMarketingPath(location.pathname) &&
-    !(isLoggedIn && location.pathname === "/");
 
   if (isOAuthCallback) {
     return (
@@ -39,15 +33,6 @@ function App() {
         <Suspense fallback={<Loader />}>
           <OAuthCallback />
         </Suspense>
-      </LanguageProvider>
-    );
-  }
-
-  if (showPublicSite) {
-    return (
-      <LanguageProvider>
-        <AppSeo />
-        <Routes>{getPublicRoutes({ includeHome: true })}</Routes>
       </LanguageProvider>
     );
   }
@@ -62,7 +47,6 @@ function App() {
   if (!jwt || !auth.user) {
     return (
       <LanguageProvider>
-        <AppSeo />
         <Suspense fallback={<Loader />}>
           <GuestAuthApp />
         </Suspense>
@@ -72,7 +56,6 @@ function App() {
 
   return (
     <LanguageProvider>
-      <AppSeo />
       <Suspense fallback={<Loader />}>
         <AuthenticatedApp isDark={isDark} />
       </Suspense>
