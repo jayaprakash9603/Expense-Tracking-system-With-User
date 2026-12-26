@@ -8,9 +8,10 @@ import { FormField } from "@/shared/components/form/FormField";
 import { AppButton } from "@/shared/components/form/AppButton";
 import { resolveGoogleSignInClientId } from "@/config/auth/googleOAuth";
 import { GoogleLoginButton } from "../common/GoogleLoginButton";
-import { Alert, AlertDescription, Button, Separator } from "@/shared/components/app-shadcn";
+import { Alert, AlertDescription, Button, Checkbox, Separator } from "@/shared/components/app-shadcn";
 import { AlertCircle } from "lucide-react";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
+import { authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
 
 export function LoginForm() {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ export function LoginForm() {
   const { t } = useLanguage();
   const googleClientId = resolveGoogleSignInClientId();
   const [serverError, setServerError] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
 
   const handleSubmit = async (values, { setSubmitting }) => {
     setServerError("");
@@ -72,9 +74,11 @@ export function LoginForm() {
   };
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-2xl font-semibold text-center">{t("auth.login.title")}</h2>
-      <p className="text-center text-sm text-muted-foreground">{t("auth.login.subtitle")}</p>
+    <div className="space-y-6">
+      <div className="space-y-2 text-center">
+        <h2 className="text-2xl font-semibold">{t("auth.login.title")}</h2>
+        <p className="text-sm text-muted-foreground">{t("auth.login.subtitle")}</p>
+      </div>
 
       <Formik
         initialValues={loginInitialValues}
@@ -85,35 +89,13 @@ export function LoginForm() {
           const displayError = getDisplayError(errors, submitCount);
 
           return (
-            <Form className="space-y-4" noValidate>
+            <Form className="space-y-5" noValidate>
               {displayError ? (
                 <Alert variant="destructive">
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>{displayError}</AlertDescription>
                 </Alert>
               ) : null}
-
-              <FormField
-                name="email"
-                type="text"
-                placeholder={t("auth.login.emailPlaceholder")}
-                autoComplete="email"
-                onFocusExtra={() => serverError && setServerError("")}
-                onChangeExtra={() => serverError && setServerError("")}
-              />
-
-              <FormField
-                name="password"
-                type="password"
-                placeholder={t("auth.login.passwordPlaceholder")}
-                autoComplete="current-password"
-                onFocusExtra={() => serverError && setServerError("")}
-                onChangeExtra={() => serverError && setServerError("")}
-              />
-
-              <AppButton type="submit" isLoading={isSubmitting}>
-                {t("auth.login.loginButton")}
-              </AppButton>
 
               {googleClientId ? (
                 <>
@@ -126,28 +108,63 @@ export function LoginForm() {
                 </>
               ) : null}
 
-              <div className="flex flex-col items-center gap-3 pt-1">
+              <FormField
+                name="email"
+                type="text"
+                label={t("auth.login.emailLabel")}
+                placeholder={t("auth.login.emailPlaceholder")}
+                autoComplete="email"
+                inputClassName={authInputClassName}
+                onFocusExtra={() => serverError && setServerError("")}
+                onChangeExtra={() => serverError && setServerError("")}
+              />
+
+              <FormField
+                name="password"
+                type="password"
+                label={t("auth.login.passwordLabel")}
+                placeholder={t("auth.login.passwordPlaceholder")}
+                autoComplete="current-password"
+                inputClassName={authInputClassName}
+                onFocusExtra={() => serverError && setServerError("")}
+                onChangeExtra={() => serverError && setServerError("")}
+              />
+
+              <div className="flex items-center justify-between gap-3">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+                  <Checkbox
+                    checked={rememberMe}
+                    onCheckedChange={(checked) => setRememberMe(checked === true)}
+                    className="border-muted-foreground/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                  />
+                  <span>{t("auth.login.rememberMe")}</span>
+                </label>
                 <Button
                   type="button"
                   variant="link"
-                  className="h-auto p-0 text-sm font-normal text-primary"
+                  className="h-auto p-0 text-sm font-medium text-primary"
                   onClick={() => navigate("/forgot-password")}
                 >
                   {t("auth.login.forgotPassword")}
                 </Button>
-                <div className="flex items-center gap-1">
-                  <span className="text-muted-foreground text-sm">
-                    {t("auth.login.noAccount")}
-                  </span>
-                  <Button
-                    type="button"
-                    variant="link"
-                    className="h-auto p-0 text-sm font-medium text-primary"
-                    onClick={() => navigate("/register")}
-                  >
-                    {t("auth.login.register")}
-                  </Button>
-                </div>
+              </div>
+
+              <AppButton type="submit" isLoading={isSubmitting} className={authPrimaryButtonClassName}>
+                {t("auth.login.loginButton")}
+              </AppButton>
+
+              <div className="flex items-center justify-center gap-1 pt-1">
+                <span className="text-muted-foreground text-sm">
+                  {t("auth.login.noAccount")}
+                </span>
+                <Button
+                  type="button"
+                  variant="link"
+                  className="h-auto p-0 text-sm font-medium text-primary"
+                  onClick={() => navigate("/register")}
+                >
+                  {t("auth.login.register")}
+                </Button>
               </div>
             </Form>
           );

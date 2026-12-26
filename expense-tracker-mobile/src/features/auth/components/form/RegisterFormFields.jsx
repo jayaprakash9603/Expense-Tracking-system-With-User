@@ -15,6 +15,7 @@ import {
 } from "@/shared/components/app-shadcn";
 import { AlertCircle } from "lucide-react";
 import { resolveRegisterBannerError } from "../../utils/registerBannerError";
+import { authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
 
 export function RegisterFormFields({
   t,
@@ -40,7 +41,7 @@ export function RegisterFormFields({
   });
 
   return (
-    <Form className="space-y-4" noValidate>
+    <Form className="space-y-3" noValidate>
       {bannerError ? (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
@@ -51,6 +52,8 @@ export function RegisterFormFields({
       <div className="grid grid-cols-2 gap-3">
         <FormField
           name="firstName"
+          label={t("auth.register.firstNameLabel")}
+          inputClassName={authInputClassName}
           placeholder={t("auth.register.firstNamePlaceholder")}
           autoComplete="given-name"
           onFocusExtra={() => serverError && setServerError("")}
@@ -58,6 +61,8 @@ export function RegisterFormFields({
         />
         <FormField
           name="lastName"
+          label={t("auth.register.lastNameLabel")}
+          inputClassName={authInputClassName}
           placeholder={t("auth.register.lastNamePlaceholder")}
           autoComplete="family-name"
           onFocusExtra={() => serverError && setServerError("")}
@@ -68,6 +73,8 @@ export function RegisterFormFields({
       <FormField
         name="email"
         type="text"
+        label={t("auth.register.emailLabel")}
+        inputClassName={authInputClassName}
         placeholder={t("auth.register.emailPlaceholder")}
         autoComplete="email"
         inputMode="email"
@@ -79,10 +86,12 @@ export function RegisterFormFields({
         onFocusExtra={() => serverError && setServerError("")}
       />
 
-      <div className="space-y-2">
+      <div className="space-y-1">
         <FormField
           name="password"
           type="password"
+          label={t("auth.register.passwordLabel")}
+          inputClassName={authInputClassName}
           placeholder={t("auth.register.passwordPlaceholder")}
           autoComplete="new-password"
           onFocusExtra={() => serverError && setServerError("")}
@@ -94,13 +103,15 @@ export function RegisterFormFields({
       <FormField
         name="confirmPassword"
         type="password"
+        label={t("auth.register.confirmPasswordLabel")}
+        inputClassName={authInputClassName}
         placeholder={t("auth.register.confirmPasswordPlaceholder")}
         autoComplete="new-password"
         onFocusExtra={() => serverError && setServerError("")}
         onChangeExtra={() => serverError && setServerError("")}
       />
 
-      <div className="space-y-2">
+      <div className="space-y-1">
         <Label className="text-muted-foreground">{t("auth.register.genderOptional")}</Label>
         <RadioGroup
           value={values.gender || ""}
@@ -118,7 +129,7 @@ export function RegisterFormFields({
         </RadioGroup>
       </div>
 
-      <AppButton type="submit" isLoading={isSubmitting}>
+      <AppButton type="submit" isLoading={isSubmitting} className={authPrimaryButtonClassName}>
         {t("auth.register.registerButton")}
       </AppButton>
 
