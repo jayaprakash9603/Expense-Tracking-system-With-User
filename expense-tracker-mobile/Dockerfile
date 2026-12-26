@@ -8,7 +8,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ARG VITE_APP_RUNTIME_MODE=demo
+ARG VITE_APP_RUNTIME_MODE=live
 ARG VITE_API_BASE_URL=http://localhost:8080
 ARG VITE_FEATURE_FLAGS_JSON=
 ARG VITE_DEMO_EMAIL=admin@gmail.com

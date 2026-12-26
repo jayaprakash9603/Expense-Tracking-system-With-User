@@ -4,8 +4,8 @@ const RUNTIME_MODES = new Set(["live", "demo"]);
 const SEED_SCENARIOS = new Set(["empty", "sample"]);
 
 function normalizeMode(raw) {
-  const v = String(raw || "demo").toLowerCase();
-  return RUNTIME_MODES.has(v) ? v : "demo";
+  const v = String(raw || "live").toLowerCase();
+  return RUNTIME_MODES.has(v) ? v : "live";
 }
 
 function parseFeatureFlagsJson(raw) {
