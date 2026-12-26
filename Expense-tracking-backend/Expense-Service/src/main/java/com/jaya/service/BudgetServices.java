@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@FeignClient(name = "BudgetModel-SERVICE", url = "${BudgetModel.service.url:http://localhost:6005}", contextId = "expenseBudgetClient")
+@FeignClient(name = "BudgetModel-SERVICE", url = "${BudgetModel.service.url:http://localhost:6005}", contextId = "expenseBudgetClient", configuration = com.jaya.service.feign.InternalServiceFeignConfiguration.class)
 public interface BudgetServices {
 
 

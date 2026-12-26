@@ -6,7 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(name = "FRIENDSHIP-SERVICE", url = "${friendship.service.url:http://localhost:6009}", contextId = "expenseFriendshipClient")
+@FeignClient(name = "FRIENDSHIP-SERVICE", url = "${friendship.service.url:http://localhost:6009}", contextId = "expenseFriendshipClient", configuration = com.jaya.service.feign.InternalServiceFeignConfiguration.class)
 public interface FriendShipService {
 
 

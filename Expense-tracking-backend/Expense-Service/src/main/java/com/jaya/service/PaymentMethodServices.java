@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(name = "PAYMENT-SERVICE", url = "${payment.service.url:http://localhost:6006}", contextId = "expensePaymentClient")
+@FeignClient(name = "PAYMENT-SERVICE", url = "${payment.service.url:http://localhost:6006}", contextId = "expensePaymentClient", configuration = com.jaya.service.feign.InternalServiceFeignConfiguration.class)
 public interface PaymentMethodServices {
 
 
