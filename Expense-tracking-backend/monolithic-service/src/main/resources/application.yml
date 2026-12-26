@@ -382,6 +382,8 @@ logging:
   level:
     root: WARN
     com.jaya: WARN
+    com.jaya.monolith: INFO
+    org.springframework.boot.web.embedded.tomcat.TomcatWebServer: INFO
     # Feign client HTTP request/response dumps are DEBUG-only; keep them off to avoid
     # leaking Authorization/X-Service-Token headers and flooding the console.
     com.jaya.common.service.client.feign: WARN

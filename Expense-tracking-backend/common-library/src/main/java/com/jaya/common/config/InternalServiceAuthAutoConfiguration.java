@@ -40,6 +40,7 @@ public class InternalServiceAuthAutoConfiguration {
     public RequestInterceptor internalServiceTokenInterceptor(InternalServiceAuthProperties properties) {
         return template -> {
             String path = template.path();
+            System.out.println("[DEBUG-INTERNAL-TOKEN] interceptor ran, path=" + path + ", internal=" + com.jaya.common.security.InternalServiceAuthSupport.isInternalPath(path));
             if (path == null || !com.jaya.common.security.InternalServiceAuthSupport.isInternalPath(path)) {
                 return;
             }
