@@ -3,6 +3,7 @@ const ROUTE_IMPORT_MAP = {
   "/settings": () => import("@/features/settings/pages/SettingsPage"),
   "/expenses": () => import("@/features/expenses/pages/CashflowPage"),
   "/expenses/add": () => import("@/features/expenses/pages/NewExpense"),
+  "/expenses/reports": () => import("@/features/expenses/pages/ExpenseReportsPage"),
   "/budgets": () => import("@/features/budgets/pages/BudgetListPage"),
   "/budgets/add": () => import("@/features/budgets/pages/NewBudget"),
   "/categories": () => import("@/features/categories/pages/CategoryFlowPage"),

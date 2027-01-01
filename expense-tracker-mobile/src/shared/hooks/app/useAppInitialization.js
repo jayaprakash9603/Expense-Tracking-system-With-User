@@ -12,6 +12,11 @@ export const useAppInitialization = (jwt) => {
   const firstHydrationRef = useRef(true);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const navigateRef = useRef(navigate);
+
+  useEffect(() => {
+    navigateRef.current = navigate;
+  }, [navigate]);
 
   useEffect(() => {
     if (!jwt) {
@@ -45,7 +50,7 @@ export const useAppInitialization = (jwt) => {
           pathAtStart.startsWith("/login") ||
           pathAtStart.startsWith("/register");
         if (firstHydrationRef.current && isAuthRoute) {
-          navigate("/dashboard");
+          navigateRef.current("/dashboard");
         }
         firstHydrationRef.current = false;
       } catch {
@@ -59,7 +64,7 @@ export const useAppInitialization = (jwt) => {
     return () => {
       cancelled = true;
     };
-  }, [jwt, dispatch, navigate]);
+  }, [jwt, dispatch]);
 
   return { loading };
 };

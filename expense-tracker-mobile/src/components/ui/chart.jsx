@@ -2,6 +2,7 @@ import * as React from "react"
 import * as RechartsPrimitive from "recharts"
 
 import { cn } from "@/lib/utils"
+import { useDeferredMount } from "@/shared/hooks/layout/useDeferredMount"
 
 const THEMES = {
   light: "",
@@ -51,6 +52,7 @@ function useChart() {
 const ChartContainer = React.forwardRef(({ id, className, children, config, ...props }, ref) => {
   const uniqueId = React.useId()
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
+  const chartMounted = useDeferredMount()
 
   return (
     <ChartContext.Provider value={{ config }}>
@@ -63,9 +65,13 @@ const ChartContainer = React.forwardRef(({ id, className, children, config, ...p
         )}
         {...props}>
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
-          {children}
-        </RechartsPrimitive.ResponsiveContainer>
+        {chartMounted ? (
+          <RechartsPrimitive.ResponsiveContainer>
+            {children}
+          </RechartsPrimitive.ResponsiveContainer>
+        ) : (
+          <div className="h-full w-full rounded-lg bg-muted skeleton-shimmer" aria-busy="true" />
+        )}
       </div>
     </ChartContext.Provider>
   );

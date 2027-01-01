@@ -19,6 +19,7 @@ import { RecentTransactions } from "@/features/dashboard/components/sections/Rec
 import { BudgetOverviewSection } from "@/features/dashboard/components/sections/BudgetOverviewSection";
 import { MonthlyComparisonChart } from "@/shared/components/charts/dashboard/MonthlyComparisonChart";
 import { Button } from "@/shared/components/app-shadcn";
+import { DeferredMount } from "@/shared/components/layout/DeferredMount";
 import { cn } from "@/lib/utils";
 import {
   buildDashboardLayoutGroups,
@@ -84,6 +85,10 @@ function MonthlyTrendSection() {
   );
 }
 
+const SECTION_FALLBACK = (
+  <div className="h-40 w-full rounded-xl bg-muted skeleton-shimmer" aria-busy="true" />
+);
+
 export function DashboardPageContent() {
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -94,6 +99,16 @@ export function DashboardPageContent() {
   const layoutGroups = useMemo(
     () => buildDashboardLayoutGroups(layoutConfig.visibleSections),
     [layoutConfig.visibleSections],
+  );
+
+  const sectionFrames = useMemo(
+    () =>
+      new Map(
+        layoutGroups
+          .flatMap((group) => group.sections)
+          .map((section, index) => [section.id, index + 1]),
+      ),
+    [layoutGroups],
   );
 
   return (
@@ -113,7 +128,9 @@ export function DashboardPageContent() {
           if (!Component) return null;
           return (
             <ContentSection key={section.id}>
-              <Component />
+              <DeferredMount frames={sectionFrames.get(section.id)} fallback={SECTION_FALLBACK}>
+                <Component />
+              </DeferredMount>
             </ContentSection>
           );
         }
@@ -140,7 +157,9 @@ export function DashboardPageContent() {
                     )}
                   >
                     <div className={cn(stretchRow && "h-full min-h-0 [&>*]:h-full")}>
-                      <Component />
+                      <DeferredMount frames={sectionFrames.get(section.id)} fallback={SECTION_FALLBACK}>
+                        <Component />
+                      </DeferredMount>
                     </div>
                   </div>
                 );
