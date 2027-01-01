@@ -1,5 +1,7 @@
 export const CUSTOM_TIMEFRAME_PLACEHOLDER = "__custom_timeframe__";
 
+export const DEFAULT_REPORT_TIMEFRAME = "this_month";
+
 export const DEFAULT_REPORT_TIMEFRAMES = [
   { value: "this_month", labelKey: "reports.timeframe.thisMonth" },
   { value: "last_month", labelKey: "reports.timeframe.lastMonth" },

@@ -65,9 +65,11 @@ export function RegisterForm() {
       <Formik
         initialValues={registerInitialValues}
         validationSchema={registerSchema}
+        validateOnChange={false}
+        validateOnBlur={false}
         onSubmit={handleSubmit}
       >
-        {({ isSubmitting, values, errors, submitCount, setFieldValue }) => (
+        {({ isSubmitting, values, errors, submitCount, setFieldValue, setFieldError }) => (
           <RegisterFormFields
             t={t}
             navigate={navigate}
@@ -76,8 +78,8 @@ export function RegisterForm() {
             errors={errors}
             submitCount={submitCount}
             setFieldValue={setFieldValue}
+            setFieldError={setFieldError}
             emailAvailabilityMessage={emailAvailabilityMessage}
-            verifyEmailAvailable={verifyEmailAvailable}
             clearEmailAvailability={clearEmailAvailability}
             serverError={serverError}
             setServerError={setServerError}

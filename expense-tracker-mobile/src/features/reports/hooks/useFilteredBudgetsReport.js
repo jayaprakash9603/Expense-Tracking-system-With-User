@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { budgetApi } from "@/infrastructure/api";
 import { transformFilteredBudgetsReport, normalizeFlowTypeForBudgetApi } from "@/domain/budgets/budgetReportTransforms";
 import { getDateRangeForReportTimeframe } from "@/features/reports/utils/reportTimeframeRange";
+import { DEFAULT_REPORT_TIMEFRAME } from "@/shared/constants/reportFilters";
 
 function buildFilteredQuery({ timeframe, flowType, dateRange, targetId }) {
   const params = {
@@ -19,9 +20,9 @@ function buildFilteredQuery({ timeframe, flowType, dateRange, targetId }) {
 }
 
 export function useFilteredBudgetsReport({ targetId = "" } = {}) {
-  const [timeframe, setTimeframeState] = useState("this_month");
+  const [timeframe, setTimeframeState] = useState(DEFAULT_REPORT_TIMEFRAME);
   const [flowType, setFlowType] = useState("all");
-  const [dateRange, setDateRange] = useState(() => getDateRangeForReportTimeframe("this_month"));
+  const [dateRange, setDateRange] = useState(() => getDateRangeForReportTimeframe(DEFAULT_REPORT_TIMEFRAME));
   const [isCustomRange, setIsCustomRange] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

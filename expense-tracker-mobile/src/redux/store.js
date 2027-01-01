@@ -2,6 +2,7 @@ import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { authReducer } from "./auth/auth.reducer";
 import { themeReducer } from "./theme/theme.reducer";
 import { userSettingsReducer } from "./userSettings/userSettings.reducer";
+import { sessionReducer } from "./session/session.reducer";
 import { expensesReducer } from "./expenses/expenses.reducer";
 import { budgetsReducer } from "./budgets/budgets.reducer";
 import { categoriesReducer } from "./categories/categories.reducer";
@@ -18,6 +19,7 @@ const appReducer = combineReducers({
   auth: authReducer,
   theme: themeReducer,
   userSettings: userSettingsReducer,
+  session: sessionReducer,
   expenses: expensesReducer,
   budgets: budgetsReducer,
   categories: categoriesReducer,

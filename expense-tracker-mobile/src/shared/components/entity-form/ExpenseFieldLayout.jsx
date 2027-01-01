@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { EXPENSE_FORM_LAYOUT } from "@/shared/constants/expenseFormLayout";
+import { EXPENSE_FORM_FIELD_CONTENT_CLASS, EXPENSE_FORM_LAYOUT } from "@/shared/constants/expenseFormLayout";
 
 export function ExpenseFieldLayout({
   label,
@@ -46,7 +46,7 @@ export function ExpenseFieldLayout({
         ) : null}
         <div
           className={cn(
-            "w-full flex-1 max-w-full xl:max-w-[min(100%,18.75rem)]",
+            EXPENSE_FORM_FIELD_CONTENT_CLASS,
             contentClassName,
           )}
         >

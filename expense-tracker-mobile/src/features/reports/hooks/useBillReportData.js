@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { billApi } from "@/infrastructure/api";
 import { fromApiResponse } from "@/domain/bills/bill.transformers";
 import { getDateRangeForReportTimeframe } from "@/features/reports/utils/reportTimeframeRange";
+import { DEFAULT_REPORT_TIMEFRAME } from "@/shared/constants/reportFilters";
 import { assignChartColorVars } from "@/shared/utils/chart/chartColors";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
@@ -124,9 +125,9 @@ function aggregateBills(bills, timeframe, flowType, dateRange, isCustomRange, t)
 
 export function useBillReportData({ targetId = "" } = {}) {
   const { t } = useLanguage();
-  const [timeframe, setTimeframeState] = useState("this_month");
+  const [timeframe, setTimeframeState] = useState(DEFAULT_REPORT_TIMEFRAME);
   const [flowType, setFlowType] = useState("all");
-  const [dateRange, setDateRange] = useState(() => getDateRangeForReportTimeframe("this_month"));
+  const [dateRange, setDateRange] = useState(() => getDateRangeForReportTimeframe(DEFAULT_REPORT_TIMEFRAME));
   const [isCustomRange, setIsCustomRange] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

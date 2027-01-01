@@ -36,8 +36,8 @@ export function useExpenseUploadFlow({ targetId = "" }) {
     (file, onProgress) =>
       runTrackedParse({
         startJob: () => expenseApi.uploadV1(buildExcelFormData(file), targetId),
-        pollProgress: (jobId) => jobApi.get(jobId),
-        fetchResult: (jobId) => jobApi.results(jobId),
+        pollProgress: (jobId) => expenseApi.getImportStatus(jobId),
+        fetchResult: (jobId) => expenseApi.getImportResult(jobId),
         onProgress,
       }),
     [targetId],
@@ -93,7 +93,7 @@ export function useExpenseUploadFlow({ targetId = "" }) {
     }
     const payload = buildExpensePayload(entries);
     const result = await run({
-      startJob: () => expenseApi.createMultipleV1(payload, targetId),
+      startJob: () => expenseApi.createMany(payload, targetId),
       pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {

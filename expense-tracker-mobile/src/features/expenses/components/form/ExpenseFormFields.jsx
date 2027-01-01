@@ -1,7 +1,11 @@
 import React from "react";
 import { HighlightedText } from "@/shared/components/display/HighlightedText";
 import { cn } from "@/lib/utils";
-import { EXPENSE_FORM_LAYOUT } from "@/shared/constants/expenseFormLayout";
+import {
+  EXPENSE_FORM_AUTOFILL_COMMENT_POSITION_CLASS,
+  EXPENSE_FORM_LAYOUT,
+  EXPENSE_FORM_WIDE_CONTENT_CLASS,
+} from "@/shared/constants/expenseFormLayout";
 import { LinkedEntityTablePanel } from "@/shared/components/form/LinkedEntityTablePanel";
 import { BudgetSelectionTable } from "@/shared/components/entity-form/budget/BudgetSelectionTable";
 import { ExpenseFormRow } from "@/shared/components/entity-form/ExpenseFormRow";
@@ -198,13 +202,13 @@ export function ExpenseFormFields({
           label={t(labels.comments)}
           htmlFor="comments"
           layout="horizontal"
-          contentClassName="w-full max-w-full lg:max-w-[min(100%,47.5rem)]"
+          contentClassName={EXPENSE_FORM_WIDE_CONTENT_CLASS}
         >
           <div className="relative">
             <AutoFillBadge
               key={`exp-af-com-${autoFillNoticeToken}`}
               visible={isCreateMode && autoFilledFields.comments}
-              className="top-[-1.25rem] right-0 translate-x-0 lg:right-auto lg:left-[18.75rem]"
+              className={EXPENSE_FORM_AUTOFILL_COMMENT_POSITION_CLASS}
             />
             <ExpenseThemedCommentField
               id="comments"

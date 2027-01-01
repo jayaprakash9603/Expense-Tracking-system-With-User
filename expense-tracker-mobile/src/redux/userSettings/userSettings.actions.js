@@ -1,5 +1,9 @@
 import { api } from "@/config/api";
+import { getActiveJwt } from "@/shared/utils/authStorage";
+import { dedupeInFlight } from "@/shared/utils/network/dedupeInFlight";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
+import { setTheme } from "@/redux/theme/theme.actions";
+import { markSettingsLoaded } from "@/redux/session/session.actions";
 import * as types from "./userSettings.actionTypes";
 
 export const getUserSettings = () => async (dispatch) => {
@@ -96,15 +100,44 @@ export const checkSettingsExist = () => async (dispatch) => {
   return { success: true, data };
 };
 
+const applyLoadedPreferences = (dispatch, settings) => {
+  if (settings?.language) {
+    localStorage.setItem("language", settings.language);
+  }
+  if (settings?.themeMode) {
+    localStorage.setItem("theme", settings.themeMode);
+    dispatch(setTheme(settings.themeMode));
+  }
+};
+
+const completeSettingsLoad = (dispatch, result) => {
+  dispatch(markSettingsLoaded(getActiveJwt()));
+  applyLoadedPreferences(dispatch, result.data);
+  return result;
+};
+
 export const fetchOrCreateUserSettings = () => async (dispatch) => {
   const result = await dispatch(getUserSettings());
   if (result.success) {
-    return result;
+    return completeSettingsLoad(dispatch, result);
   }
   if (result.status === 404) {
-    return dispatch(createDefaultSettings());
+    const created = await dispatch(createDefaultSettings());
+    return created.success ? completeSettingsLoad(dispatch, created) : created;
   }
   return result;
+};
+
+export const ensureUserSettingsLoaded = () => (dispatch, getState) => {
+  const jwt = getActiveJwt();
+  if (!jwt) {
+    return Promise.resolve({ success: false });
+  }
+  const { session, userSettings } = getState();
+  if (session.settingsJwt === jwt && userSettings.settings) {
+    return Promise.resolve({ success: true, data: userSettings.settings });
+  }
+  return dedupeInFlight(`settings:${jwt}`, () => dispatch(fetchOrCreateUserSettings()));
 };
 
 export const clearUserSettings = () => ({ type: types.CLEAR_USER_SETTINGS });

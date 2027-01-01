@@ -10,7 +10,7 @@
 - @/infrastructure/* for API/websocket/storage adapters.
 
 ## Exposes
-- Page-level routes registered in src/app/routing/routeCatalog.js.
+- Page-level routes registered in src/app/routing/routeCatalog/index.js.
 - Dashboard UI under [`components/`](components/) (`header`, `quick-access`, `sections`, `charts`, `modals`) and hooks/context alongside.
 
 ## Migration Notes

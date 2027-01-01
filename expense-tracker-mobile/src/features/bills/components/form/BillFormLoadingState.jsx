@@ -1,12 +1,16 @@
 import { ExpenseFormShell, ExpenseFormRow } from "@/shared/components/entity-form";
 import { Skeleton } from "@/shared/components/app-shadcn";
+import {
+  EXPENSE_FORM_FIELD_CONTENT_CLASS,
+  EXPENSE_FORM_LABEL_LG_WIDTH_CLASS,
+} from "@/shared/constants/expenseFormLayout";
 
 function BillFormFieldSkeleton({ inputClassName }) {
   return (
     <div className="flex flex-col flex-1 w-full">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-0">
-        <Skeleton className="h-4 w-28 shrink-0 lg:w-[9.375rem]" />
-        <div className="w-full flex-1 max-w-full xl:max-w-[min(100%,18.75rem)]">
+        <Skeleton className={`h-4 w-28 shrink-0 ${EXPENSE_FORM_LABEL_LG_WIDTH_CLASS}`} />
+        <div className={EXPENSE_FORM_FIELD_CONTENT_CLASS}>
           <Skeleton className={inputClassName ?? "h-12 w-full rounded-lg"} />
         </div>
       </div>

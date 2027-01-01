@@ -4,53 +4,11 @@ import { getToday } from "@/shared/utils/format/dateUtils";
 import { BUDGET_DEFAULTS } from "@/domain/budgets/budget.model";
 import { validateBudget } from "@/domain/budgets/budget.validators";
 import { fromApiResponse, toApiPayload } from "@/domain/budgets/budget.transformers";
-import { extractExpenseDetails } from "@/domain/expenses/expense.utils";
-import { normalizeApiListOrObjectArrays } from "@/shared/utils/api/normalizeApiList";
 import { useFormFields, useEditLoader, useSyncedRef } from "@/shared/hooks/form/useFormState";
-
-function normalizeExpenseRows(data) {
-  const base = normalizeApiListOrObjectArrays(data, "content", "expenses");
-
-  return base
-    .map((row) => {
-      const details = extractExpenseDetails(row);
-      const id = details?.id ?? row?.id;
-      if (!id) return null;
-      return {
-        id,
-        expenseName: details?.expenseName || details?.name || row?.expenseName || row?.name || "",
-        date: details?.date || row?.date || "",
-        amount: details?.amount ?? row?.amount ?? 0,
-        type: details?.type || row?.type || "",
-        categoryName:
-          row?.categoryName || details?.categoryName || row?.category || details?.category || "",
-        paymentMethod:
-          details?.paymentMethod ||
-          row?.paymentMethod ||
-          row?.paymentMethodInfo?.name ||
-          details?.paymentMethodInfo?.name ||
-          "",
-        comments: details?.comments ?? row?.comments ?? "",
-        includeInBudget:
-          typeof row?.includeInBudget === "boolean"
-            ? row.includeInBudget
-            : typeof details?.includeInBudget === "boolean"
-              ? details.includeInBudget
-              : undefined,
-      };
-    })
-    .filter(Boolean);
-}
-
-function buildInitialErrors() {
-  return {
-    name: "",
-    description: "",
-    amount: "",
-    startDate: "",
-    endDate: "",
-  };
-}
+import {
+  buildInitialBudgetErrors,
+  normalizeExpenseRows,
+} from "@/features/budgets/utils/form/budgetFormState";
 
 export function useBudgetForm({
   mode = "create",
@@ -74,7 +32,7 @@ export function useBudgetForm({
       ...BUDGET_DEFAULTS,
       startDate: BUDGET_DEFAULTS.startDate || getToday(),
     }),
-    getInitialErrors: buildInitialErrors,
+    getInitialErrors: buildInitialBudgetErrors,
     trackDirty: true,
     clearErrorOnChange: true,
   });
@@ -97,10 +55,10 @@ export function useBudgetForm({
   const validate = useCallback(() => {
     const result = validateBudget(formData);
     if (!result.valid) {
-      setErrors((prev) => ({ ...prev, ...buildInitialErrors(), ...result.errors }));
+      setErrors((prev) => ({ ...prev, ...buildInitialBudgetErrors(), ...result.errors }));
       return false;
     }
-    setErrors(buildInitialErrors());
+    setErrors(buildInitialBudgetErrors());
     return true;
   }, [formData]);
 

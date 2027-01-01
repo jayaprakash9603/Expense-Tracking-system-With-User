@@ -20,7 +20,7 @@ alwaysApply: false
 
 - **Component**: `FeatureGate` from `src/shared/components/feedback/FeatureGate.jsx` — `flagKey` (optional); when set, children render only if `isFeatureEnabled(flagKey)`.
 - **Logic**: `useFeatureFlag('dotted.key')` from `src/shared/hooks/useFeatureFlag.js` (reads `useAppConfig().featureFlags`); `isFeatureEnabled` from `parseAppConfig` in non-React code.
-- **Navigation**: `src/app/routing/routeCatalog.js` — `SIDEBAR_ROUTE_FEATURE`, `BOTTOM_NAV_ROUTE_FEATURE`, `MORE_MENU_ROUTE_FEATURE` map `path` → flag key. Add new routes with `featureFlagKey` when gated.
+- **Navigation**: `src/app/routing/routeCatalog/index.js` — `SIDEBAR_ROUTE_FEATURE`, `BOTTOM_NAV_ROUTE_FEATURE`, `MORE_MENU_ROUTE_FEATURE` map `path` → flag key. Add new routes with `featureFlagKey` when gated.
 - **Settings**: `settingsConfig.js` items use `featureFlagKey` for sections that depend on flags.
 
 ## Adding a feature
@@ -37,5 +37,5 @@ alwaysApply: false
 ## References
 
 - `src/config/runtime/README.md`, `src/config/runtime/index.js`
-- `src/app/routes.jsx` (`ImplementedRoutes`, lazy maps), `src/app/routing/routeCatalog.js`
+- `src/app/routes.jsx` (`ImplementedRoutes`, lazy maps), `src/app/routing/routeCatalog/index.js`
 - `src/features/settings/constants/settingsConfig.js`

@@ -1,11 +1,7 @@
 import { PAYMENT_METHOD_DEFAULTS } from "@/domain/paymentMethods/paymentMethod.model";
+import { createRowIdFactory } from "./rowIdFactory";
 
-let rowSequence = 0;
-
-function nextRowId() {
-  rowSequence += 1;
-  return `upload-payment-${rowSequence}`;
-}
+const nextRowId = createRowIdFactory("upload-payment");
 
 const toText = (value) => (value === null || value === undefined ? "" : String(value));
 

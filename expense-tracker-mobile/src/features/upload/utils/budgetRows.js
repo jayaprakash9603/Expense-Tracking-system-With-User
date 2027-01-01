@@ -1,9 +1,6 @@
-let rowSequence = 0;
+import { createRowIdFactory } from "./rowIdFactory";
 
-function nextRowId() {
-  rowSequence += 1;
-  return `upload-budget-${rowSequence}`;
-}
+const nextRowId = createRowIdFactory("upload-budget");
 
 const toText = (value) => (value === null || value === undefined ? "" : String(value));
 

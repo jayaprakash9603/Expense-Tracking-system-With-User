@@ -1,3 +1,5 @@
+import { formatRegisterFieldErrors } from "./registerServerErrors";
+
 const REQUIRED_FIELD_NAMES = ["firstName", "lastName", "email", "password", "confirmPassword"];
 
 export function resolveRegisterBannerError({
@@ -17,15 +19,20 @@ export function resolveRegisterBannerError({
     }
     return serverError;
   }
-  if (submitCount === 0) return emailAvailabilityMessage || null;
+  if (submitCount === 0) return null;
 
-  const emptyWithErrors = REQUIRED_FIELD_NAMES.filter((name) => !values[name] && errors[name]);
-  if (emptyWithErrors.length >= 2) return t("auth.validation.allFieldsRequired");
-  if (errors.firstName) return t(errors.firstName);
-  if (errors.lastName) return t(errors.lastName);
-  if (errors.email) return t(errors.email);
-  if (emailAvailabilityMessage) return emailAvailabilityMessage;
-  if (errors.password) return t(errors.password);
-  if (errors.confirmPassword) return t(errors.confirmPassword);
-  return null;
+  const invalidNames = REQUIRED_FIELD_NAMES.filter((name) => errors[name]);
+  const missingNames = invalidNames.filter((name) => !values[name]);
+  const showAllRequired = missingNames.length >= 2;
+  const listedNames = showAllRequired ? invalidNames.filter((name) => values[name]) : invalidNames;
+
+  const fieldErrors = listedNames.map((name) => ({ field: name, message: t(errors[name]) }));
+
+  const lines = [
+    showAllRequired ? t("auth.validation.allFieldsRequired") : "",
+    formatRegisterFieldErrors(fieldErrors, t),
+    emailAvailabilityMessage || "",
+  ];
+
+  return lines.filter(Boolean).join("\n") || null;
 }

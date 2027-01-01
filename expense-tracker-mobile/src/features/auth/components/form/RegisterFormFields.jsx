@@ -24,8 +24,8 @@ export function RegisterFormFields({
   errors,
   submitCount,
   setFieldValue,
+  setFieldError,
   emailAvailabilityMessage,
-  verifyEmailAvailable,
   clearEmailAvailability,
   serverError,
   setServerError,
@@ -38,6 +38,11 @@ export function RegisterFormFields({
     serverError,
     t,
   });
+
+  const clearFieldFeedback = (name) => {
+    if (errors[name]) setFieldError(name, undefined);
+    if (serverError) setServerError("");
+  };
 
   return (
     <Form className="space-y-3" noValidate>
@@ -56,7 +61,7 @@ export function RegisterFormFields({
           placeholder={t("auth.register.firstNamePlaceholder")}
           autoComplete="given-name"
           onFocusExtra={() => serverError && setServerError("")}
-          onChangeExtra={() => serverError && setServerError("")}
+          onChangeExtra={() => clearFieldFeedback("firstName")}
         />
         <FormField
           name="lastName"
@@ -65,7 +70,7 @@ export function RegisterFormFields({
           placeholder={t("auth.register.lastNamePlaceholder")}
           autoComplete="family-name"
           onFocusExtra={() => serverError && setServerError("")}
-          onChangeExtra={() => serverError && setServerError("")}
+          onChangeExtra={() => clearFieldFeedback("lastName")}
         />
       </div>
 
@@ -77,10 +82,9 @@ export function RegisterFormFields({
         placeholder={t("auth.register.emailPlaceholder")}
         autoComplete="email"
         inputMode="email"
-        onBlurExtra={() => verifyEmailAvailable(values.email)}
         onChangeExtra={() => {
           clearEmailAvailability();
-          if (serverError) setServerError("");
+          clearFieldFeedback("email");
         }}
         onFocusExtra={() => serverError && setServerError("")}
       />
@@ -94,7 +98,7 @@ export function RegisterFormFields({
           placeholder={t("auth.register.passwordPlaceholder")}
           autoComplete="new-password"
           onFocusExtra={() => serverError && setServerError("")}
-          onChangeExtra={() => serverError && setServerError("")}
+          onChangeExtra={() => clearFieldFeedback("password")}
         />
         <PasswordStrengthMeter password={values.password} />
       </div>
@@ -107,7 +111,7 @@ export function RegisterFormFields({
         placeholder={t("auth.register.confirmPasswordPlaceholder")}
         autoComplete="new-password"
         onFocusExtra={() => serverError && setServerError("")}
-        onChangeExtra={() => serverError && setServerError("")}
+        onChangeExtra={() => clearFieldFeedback("confirmPassword")}
       />
 
       <div className="space-y-1">

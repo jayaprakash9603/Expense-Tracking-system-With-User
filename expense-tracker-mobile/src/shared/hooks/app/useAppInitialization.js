@@ -2,10 +2,8 @@ import { useEffect, useState, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { updateAuthHeader } from "@/config/api";
-import { getProfileAction } from "@/redux/auth/auth.actions";
-import { fetchOrCreateUserSettings } from "@/redux/userSettings/userSettings.actions";
-import { setTheme } from "@/redux/theme/theme.actions";
-import { preloadUserPreferences } from "@/app/services/userPreferencesService";
+import { ensureProfileLoaded } from "@/redux/auth/auth.actions";
+import { ensureUserSettingsLoaded } from "@/redux/userSettings/userSettings.actions";
 
 export const useAppInitialization = (jwt) => {
   const [loading, setLoading] = useState(() => Boolean(jwt));
@@ -34,17 +32,8 @@ export const useAppInitialization = (jwt) => {
 
     const run = async () => {
       try {
-        await Promise.all([
-          preloadUserPreferences(dispatch),
-          dispatch(getProfileAction(jwt)),
-        ]);
+        await Promise.all([dispatch(ensureProfileLoaded()), dispatch(ensureUserSettingsLoaded())]);
         if (cancelled) return;
-        const settingsOutcome = await dispatch(fetchOrCreateUserSettings());
-        if (cancelled) return;
-        const settings = settingsOutcome?.success ? settingsOutcome.data : null;
-        if (settings?.themeMode) {
-          dispatch(setTheme(settings.themeMode));
-        }
         const isAuthRoute =
           pathAtStart === "/" ||
           pathAtStart.startsWith("/login") ||

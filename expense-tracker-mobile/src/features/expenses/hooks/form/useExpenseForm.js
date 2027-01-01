@@ -1,18 +1,16 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { budgetApi, expenseApi } from "@/infrastructure/api";
 import { getToday } from "@/shared/utils/format/dateUtils";
-import { normalizePaymentMethod } from "@/domain/shared/paymentMethod.utils";
 import { usePreviousExpense } from "@/shared/hooks/usePreviousExpense";
 import { useExpenseAutoFill } from "./useExpenseAutoFill";
-import { EXPENSE_FORM_VALIDATION_MESSAGES } from "@/features/expenses/config/expenseConfig";
 import { normalizeApiList } from "@/shared/utils/api/normalizeApiList";
 import { useFormFields, useEditLoader, useSyncedRef } from "@/shared/hooks/form/useFormState";
+import { buildExpensePayload, validateExpenseForm } from "@/features/expenses/utils/form/expenseFormPayload";
 import {
   buildEmptyExpenseFormData,
   computeSalaryType,
   createEmptyExpenseFormErrors,
   mapExpenseToFormData,
-  normalizeExpenseTransactionType,
 } from "@/features/expenses/utils/expenseFormState";
 
 export function useExpenseForm({
@@ -187,21 +185,7 @@ export function useExpenseForm({
   );
 
   const validate = useCallback(() => {
-    const nextErrors = createEmptyExpenseFormErrors();
-    const msg = EXPENSE_FORM_VALIDATION_MESSAGES;
-    if (!String(formData.expenseName || "").trim()) {
-      nextErrors.expenseName = msg.expenseName;
-    }
-    const amount = Number(formData.amount);
-    if (!formData.amount || !Number.isFinite(amount) || amount <= 0) {
-      nextErrors.amount = msg.amount;
-    }
-    if (!formData.date) {
-      nextErrors.date = msg.date;
-    }
-    if (!formData.transactionType) {
-      nextErrors.transactionType = msg.transactionType;
-    }
+    const nextErrors = validateExpenseForm(formData);
     setErrors(nextErrors);
     return Object.values(nextErrors).every((value) => !value);
   }, [formData, setErrors]);
@@ -209,22 +193,7 @@ export function useExpenseForm({
   const handleSubmit = useCallback(async () => {
     if (!validate()) return { success: false };
     setIsSubmitting(true);
-    const amount = Number(formData.amount) || 0;
-    const normalizedPaymentMethod = normalizePaymentMethod(formData.paymentMethod);
-    const payload = {
-      date: formData.date,
-      budgetIds: selectedBudgetIds,
-      categoryId: formData.category || "",
-      expense: {
-        expenseName: String(formData.expenseName || "").trim(),
-        amount,
-        netAmount: amount,
-        paymentMethod: normalizedPaymentMethod,
-        type: normalizeExpenseTransactionType(formData.transactionType),
-        comments: formData.comments || "",
-        creditDue: normalizedPaymentMethod === "creditNeedToPaid" ? amount : 0,
-      },
-    };
+    const payload = buildExpensePayload(formData, selectedBudgetIds);
 
     const request = isEditMode
       ? expenseApi.update(entityId, payload, friendId)

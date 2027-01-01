@@ -12,7 +12,7 @@ import { ChangePasswordDialog } from "@/features/settings/components/dialogs/Cha
 import { DeleteAccountDialog } from "@/features/settings/components/dialogs/DeleteAccountDialog";
 import { useSettingsState } from "@/features/settings/hooks/useSettingsState";
 import { useSettingsActions } from "@/features/settings/hooks/useSettingsActions";
-import { fetchOrCreateUserSettings } from "@/redux/userSettings/userSettings.actions";
+import { ensureUserSettingsLoaded } from "@/redux/userSettings/userSettings.actions";
 import { applyUserSettingsEnhancements } from "@/shared/utils/theme/themeInjector";
 
 export function SettingsPage() {
@@ -33,7 +33,7 @@ export function SettingsPage() {
   const itemRefs = useRef({});
 
   useEffect(() => {
-    dispatch(fetchOrCreateUserSettings());
+    dispatch(ensureUserSettingsLoaded());
   }, [dispatch]);
 
   useEffect(() => {

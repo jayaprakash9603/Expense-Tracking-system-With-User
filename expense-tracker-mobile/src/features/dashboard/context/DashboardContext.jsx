@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
+import { DEFAULT_REPORT_TIMEFRAME } from "@/shared/constants/reportFilters";
 import { useDashboardFetch } from "@/features/dashboard/hooks/data/useDashboardFetch";
 import { useApplicationOverview } from "@/features/dashboard/hooks/data/useApplicationOverview";
 import { useExpenseSummary } from "@/features/dashboard/hooks/data/useExpenseSummary";
@@ -6,11 +7,11 @@ import { useExpenseSummary } from "@/features/dashboard/hooks/data/useExpenseSum
 const DashboardContext = createContext(null);
 
 export function DashboardProvider({ children }) {
-  const [categoryTimeframe, setCategoryTimeframe] = useState("this_month");
+  const [categoryTimeframe, setCategoryTimeframe] = useState(DEFAULT_REPORT_TIMEFRAME);
   const [categoryFlowType, setCategoryFlowType] = useState("loss");
   const [spendingTimeframe, setSpendingTimeframe] = useState("this_year");
   const [spendingType, setSpendingType] = useState("loss");
-  const [paymentMethodsTimeframe, setPaymentMethodsTimeframe] = useState("this_month");
+  const [paymentMethodsTimeframe, setPaymentMethodsTimeframe] = useState(DEFAULT_REPORT_TIMEFRAME);
   const [paymentMethodsFlowType, setPaymentMethodsFlowType] = useState("loss");
   const [refreshKey, setRefreshKey] = useState(0);
 

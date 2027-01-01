@@ -127,7 +127,7 @@ app, assets, components, config, domain, features, i18n, infrastructure, layouts
 
 ## 11. Route or Navigation Change
 
-**Trigger:** `src/app/routing/routeCatalog.js` or route-related files were modified.
+**Trigger:** `src/app/routing/routeCatalog/index.js` or route-related files were modified.
 
 **Actions:**
 - If a new route was added, verify it has a `featureFlagKey` mapping in the route feature maps (`SIDEBAR_ROUTE_FEATURE`, `BOTTOM_NAV_ROUTE_FEATURE`, `MORE_MENU_ROUTE_FEATURE`).

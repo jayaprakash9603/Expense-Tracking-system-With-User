@@ -1,6 +1,7 @@
 import React from "react";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { ENTITY_PICKER_TRIGGER_CLASS } from "@/shared/constants/layoutClasses";
 import { ENTITY_COLOR_OPTIONS, DEFAULT_ENTITY_COLOR } from "./entityVisualConfig";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ export function EntityColorPalettePicker({
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between px-3 font-normal h-[2.625rem]"
+            className={ENTITY_PICKER_TRIGGER_CLASS}
           >
             <div className="flex items-center gap-2">
               <div

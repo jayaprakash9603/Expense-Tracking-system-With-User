@@ -1,11 +1,7 @@
 import { CATEGORY_DEFAULTS } from "@/domain/categories/category.model";
+import { createRowIdFactory } from "./rowIdFactory";
 
-let rowSequence = 0;
-
-function nextRowId() {
-  rowSequence += 1;
-  return `upload-category-${rowSequence}`;
-}
+const nextRowId = createRowIdFactory("upload-category");
 
 export function prepareCategoryRows(list = []) {
   return list.map((item, index) => ({

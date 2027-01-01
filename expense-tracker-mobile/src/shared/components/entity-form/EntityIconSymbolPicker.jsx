@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { ENTITY_PICKER_TRIGGER_CLASS } from "@/shared/constants/layoutClasses";
 import {
   ENTITY_ICON_SYMBOL_CATEGORIES,
   DEFAULT_ENTITY_ICON_SYMBOL,
@@ -42,7 +43,7 @@ export function EntityIconSymbolPicker({
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between px-3 font-normal h-[2.625rem]"
+            className={ENTITY_PICKER_TRIGGER_CLASS}
           >
             <div className="flex items-center gap-2">
               <div

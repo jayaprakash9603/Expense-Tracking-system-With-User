@@ -1,9 +1,4 @@
-function formatLocalDate(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
+import { formatLocalDateKey } from "@/shared/utils/format/localDateKey";
 
 export function buildDetailedBudgetRequestParams(timeFrame, flowType, customRange, targetId) {
   const rangeType = String(timeFrame || "month").toLowerCase();
@@ -13,7 +8,7 @@ export function buildDetailedBudgetRequestParams(timeFrame, flowType, customRang
   const now = new Date();
 
   if (String(timeFrame).toLowerCase() !== "all") {
-    toDate = formatLocalDate(now);
+    toDate = formatLocalDateKey(now);
     switch (String(timeFrame).toLowerCase()) {
       case "day":
       case "today":
@@ -22,23 +17,23 @@ export function buildDetailedBudgetRequestParams(timeFrame, flowType, customRang
       case "week": {
         const startOfWeek = new Date(now);
         startOfWeek.setDate(now.getDate() - now.getDay());
-        fromDate = formatLocalDate(startOfWeek);
+        fromDate = formatLocalDateKey(startOfWeek);
         break;
       }
       case "month": {
         const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-        fromDate = formatLocalDate(startOfMonth);
+        fromDate = formatLocalDateKey(startOfMonth);
         break;
       }
       case "quarter": {
         const currentQuarter = Math.floor(now.getMonth() / 3);
         const startOfQuarter = new Date(now.getFullYear(), currentQuarter * 3, 1);
-        fromDate = formatLocalDate(startOfQuarter);
+        fromDate = formatLocalDateKey(startOfQuarter);
         break;
       }
       case "year": {
         const startOfYear = new Date(now.getFullYear(), 0, 1);
-        fromDate = formatLocalDate(startOfYear);
+        fromDate = formatLocalDateKey(startOfYear);
         break;
       }
       case "budget":

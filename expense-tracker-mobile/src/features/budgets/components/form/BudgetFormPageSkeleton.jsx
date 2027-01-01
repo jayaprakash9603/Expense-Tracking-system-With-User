@@ -1,10 +1,11 @@
 import { Skeleton } from "@/shared/components/app-shadcn";
 import { ExpenseFormRow } from "@/shared/components/entity-form";
+import { EXPENSE_FORM_LABEL_LG_WIDTH_CLASS } from "@/shared/constants/expenseFormLayout";
 
 function BudgetFieldSkeleton() {
   return (
     <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-0">
-      <Skeleton className="h-4 w-28 shrink-0 lg:w-[9.375rem]" />
+      <Skeleton className={`h-4 w-28 shrink-0 ${EXPENSE_FORM_LABEL_LG_WIDTH_CLASS}`} />
       <Skeleton className="h-12 w-full flex-1 rounded-md" />
     </div>
   );
@@ -13,7 +14,7 @@ function BudgetFieldSkeleton() {
 function BudgetDescriptionSkeleton() {
   return (
     <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-start lg:gap-0">
-      <Skeleton className="mt-0.5 h-4 w-28 shrink-0 lg:w-[9.375rem]" />
+      <Skeleton className={`mt-0.5 h-4 w-28 shrink-0 ${EXPENSE_FORM_LABEL_LG_WIDTH_CLASS}`} />
       <Skeleton className="min-h-[4.5rem] w-full max-w-full flex-1 rounded-lg lg:max-w-[47.5rem]" />
     </div>
   );

@@ -1,4 +1,4 @@
-﻿# notifications Feature Boundary
+# notifications Feature Boundary
 
 ## Scope
 - Own UI flows and user interactions for the 'notifications' feature.
@@ -10,7 +10,7 @@
 - @/infrastructure/* for API/websocket/storage adapters.
 
 ## Exposes
-- Page-level routes registered in src/app/routing/routeCatalog.js.
+- Page-level routes registered in src/app/routing/routeCatalog/index.js.
 - Reusable feature-level components/hooks through local index exports.
 
 ## Migration Notes

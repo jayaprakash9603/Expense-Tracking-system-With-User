@@ -9,7 +9,7 @@ alwaysApply: false
 ## Redux layout
 
 - `src/redux/store.js` — `configureStore`, middleware, listeners.
-- Feature folders: `expenses/`, `friends/`, `groups/`, `paymentMethods/`, `shares/`, etc.
+- Feature folders: `expenses/`, `friends/`, `groups/`, `paymentMethods/`, `session/`, `shares/`, etc.
 - Each slice typically has: `*.actionTypes.js`, `*.actions.js`, `*.reducer.js` (or `createEntitySlice` from `src/redux/utils/createEntitySlice.js`).
 
 ## Action naming

@@ -1,5 +1,7 @@
 export const LINKED_TABLE_RESERVE_MIN_HEIGHT_CLASS = "min-h-[min(45vh,17rem)]";
 
+export const LINKED_SCROLL_LIST_CLASS = "max-h-[min(45vh,17rem)] overflow-y-auto overscroll-y-contain";
+
 const SCROLL_TABLE_HEADER_HEIGHT_PX = 41;
 const SCROLL_BODY_MAX_ROWS = 5;
 const SCROLL_BODY_ROW_HEIGHT_PX = 42;

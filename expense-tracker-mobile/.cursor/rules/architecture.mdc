@@ -117,5 +117,5 @@ Do not add new roots under `src/` without an ADR and alignment with `docs/adr/` 
 ## References
 
 - Config entry: `src/config/index.js`
-- Route catalog: `src/app/routing/routeCatalog.js`
+- Route catalog: `src/app/routing/routeCatalog/index.js`
 - Redux store: `src/redux/store.js`

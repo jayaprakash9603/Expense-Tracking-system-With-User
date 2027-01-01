@@ -1,4 +1,5 @@
 import { BILL_FREQUENCIES, BILL_STATUSES } from "@/domain/bills/bill.model";
+import { LINKED_SCROLL_LIST_CLASS } from "@/shared/constants/linkedTableLayout";
 
 export const BILL_FORM_MODE_CONFIG = {
   create: {
@@ -46,8 +47,8 @@ export const BILL_FORM_FIELDS = [
 ];
 
 export const BILL_EXPENSE_SCROLL = {
-  summaryList: "max-h-[min(45vh,17rem)] overflow-y-auto overscroll-y-contain",
-  editorList: "max-h-[min(45vh,17rem)] overflow-y-auto overscroll-y-contain",
+  summaryList: LINKED_SCROLL_LIST_CLASS,
+  editorList: LINKED_SCROLL_LIST_CLASS,
 };
 
 export const BILL_SEARCH_FIELDS = ["name", "description"];

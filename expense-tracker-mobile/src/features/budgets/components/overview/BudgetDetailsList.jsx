@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Search, ArrowUpDown, TrendingUp, Plus } from "lucide-react";
+import { Search, TrendingUp, Plus } from "lucide-react";
 import { BudgetCard } from "@/features/budgets/components/list/BudgetCard";
 import { ConfirmDialog } from "@/shared/components/overlay/ConfirmDialog";
 import { deleteBudgetAction } from "@/redux/budgets/budgets.actions";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { AppInput } from "@/shared/components/form/AppInput";
 import { AppButton } from "@/shared/components/form/AppButton";
-import { AppIcon } from "@/shared/components/display/AppIcon";
-import { AppSelect } from "@/shared/components/form/AppSelect";
-import { DatePickerField } from "@/shared/components/form/DatePickerField";
 import { LoadingSpinner } from "@/shared/components/feedback/LoadingSpinner";
 import { ResponsiveGrid } from "@/shared/components/layout/ResponsiveGrid";
 import { BUDGET_SCROLL_CHUNK_SIZE } from "@/features/budgets/config/budgetConfig";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import dayjs from "dayjs";
+import { countBudgetsByStatus, filterBudgetItems } from "@/features/budgets/utils/budgetDetailsFilters";
+import { BudgetDetailsTabs } from "@/features/budgets/components/overview/BudgetDetailsTabs";
+import { BudgetDetailsToolbar } from "@/features/budgets/components/overview/BudgetDetailsToolbar";
+
+const SCROLL_THRESHOLD_PX = 96;
 
 export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAfterDelete }) {
   const { t } = useLanguage();
@@ -22,48 +22,20 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
   const [filterDate, setFilterDate] = useState("");
+  const [visibleCount, setVisibleCount] = useState(BUDGET_SCROLL_CHUNK_SIZE);
 
   const { items, loading, search, setSearch, sort, setSort, toggleSort } = budgetList;
-
-  const [visibleCount, setVisibleCount] = useState(BUDGET_SCROLL_CHUNK_SIZE);
 
   useEffect(() => {
     setVisibleCount(BUDGET_SCROLL_CHUNK_SIZE);
   }, [items.length, search, sort.field, sort.order, activeTab, filterDate]);
 
-  const { activeItemsCount, expiredItemsCount } = useMemo(() => {
-    const now = new Date();
-    let active = 0;
-    items.forEach((b) => {
-      if (new Date(b.endDate) >= now) active += 1;
-    });
-    return { activeItemsCount: active, expiredItemsCount: items.length - active };
-  }, [items]);
+  const { activeItemsCount, expiredItemsCount } = useMemo(() => countBudgetsByStatus(items), [items]);
 
-  const filteredItems = useMemo(() => {
-    let result = items;
-    const now = new Date();
-
-    if (activeTab === "active") {
-      result = result.filter((b) => new Date(b.endDate) >= now);
-    } else if (activeTab === "expired") {
-      result = result.filter((b) => new Date(b.endDate) < now);
-    }
-
-    if (filterDate) {
-      const fDate = dayjs(filterDate);
-      result = result.filter((b) => {
-        const start = dayjs(b.startDate);
-        const end = dayjs(b.endDate);
-        return (
-          (start.isBefore(fDate, "day") || start.isSame(fDate, "day")) &&
-          (end.isAfter(fDate, "day") || end.isSame(fDate, "day"))
-        );
-      });
-    }
-
-    return result;
-  }, [items, activeTab, filterDate]);
+  const filteredItems = useMemo(
+    () => filterBudgetItems(items, { activeTab, filterDate }),
+    [items, activeTab, filterDate],
+  );
 
   const displayedItems = useMemo(
     () => filteredItems.slice(0, Math.min(visibleCount, filteredItems.length)),
@@ -77,8 +49,7 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
   const handleBudgetScroll = useCallback(
     (e) => {
       const el = e.currentTarget;
-      const thresholdPx = 96;
-      const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < thresholdPx;
+      const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < SCROLL_THRESHOLD_PX;
       if (!nearBottom) return;
       setVisibleCount((c) => {
         if (c >= filteredItems.length) return c;
@@ -102,75 +73,23 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
   return (
     <>
       <div className="flex min-h-0 flex-1 flex-col">
+        <BudgetDetailsTabs
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          totalCount={items.length}
+          activeCount={activeItemsCount}
+          expiredCount={expiredItemsCount}
+        />
 
-        <div className="mb-4 bg-card border border-border rounded-xl p-1 shadow-sm">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 h-12 bg-transparent">
-              <TabsTrigger
-                value="all"
-                className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
-              >
-                All ({items.length})
-              </TabsTrigger>
-              <TabsTrigger
-                value="active"
-                className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
-              >
-                Active ({activeItemsCount})
-              </TabsTrigger>
-              <TabsTrigger
-                value="expired"
-                className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
-              >
-                Expired ({expiredItemsCount})
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-        </div>
-
-        <div className="mb-4 bg-card border border-border rounded-xl p-3 shadow-sm flex flex-col md:flex-row gap-3">
-          <div className="relative flex-1">
-            <AppIcon icon={Search} color="muted" size="sm" className="absolute left-3 top-1/2 -translate-y-1/2" />
-            <AppInput
-              placeholder="Search by name or description..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 h-10 w-full"
-            />
-          </div>
-          <div className="flex flex-1 gap-2">
-            <div className="flex-1">
-              <DatePickerField
-                value={filterDate}
-                onChange={setFilterDate}
-                placeholder="Filter by Date"
-                className="space-y-0"
-              />
-            </div>
-            <div className="w-[140px]">
-              <AppSelect
-                value={sort.field}
-                onChange={(val) => setSort((prev) => ({ ...prev, field: val }))}
-                options={[
-                  { value: "name", label: "Name" },
-                  { value: "amount", label: "Amount" },
-                  { value: "spent", label: "Spent" },
-                  { value: "startDate", label: "Date" },
-                ]}
-                placeholder="Sort By"
-                triggerClassName="h-10 bg-muted/50"
-              />
-            </div>
-            <AppButton
-              variant="outline"
-              size="icon"
-              onClick={() => toggleSort(sort.field)}
-              className="h-10 w-10 shrink-0 bg-[#3ab5a4] text-white hover:bg-[#2d9a8a] hover:text-white border-0"
-            >
-              <AppIcon icon={ArrowUpDown} color="inherit" size="sm" />
-            </AppButton>
-          </div>
-        </div>
+        <BudgetDetailsToolbar
+          search={search}
+          onSearchChange={setSearch}
+          filterDate={filterDate}
+          onFilterDateChange={setFilterDate}
+          sort={sort}
+          setSort={setSort}
+          toggleSort={toggleSort}
+        />
 
         {isEmpty ? (
           <div className="flex flex-col items-center justify-center py-16 gap-4">

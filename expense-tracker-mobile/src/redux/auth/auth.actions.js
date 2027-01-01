@@ -1,8 +1,11 @@
 import { api, updateAuthHeader } from "@/config/api";
 import { getAppConfig } from "@/config/runtime/parseAppConfig";
 import { clearDemoStore } from "@/infrastructure/demo/store/demoStore";
-import { setActiveJwt, clearActiveJwt } from "@/shared/utils/authStorage";
+import { setActiveJwt, clearActiveJwt, getActiveJwt } from "@/shared/utils/authStorage";
+import { dedupeInFlight } from "@/shared/utils/network/dedupeInFlight";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
+import { ensureUserSettingsLoaded } from "@/redux/userSettings/userSettings.actions";
+import { markProfileLoaded } from "@/redux/session/session.actions";
 import {
   LOGIN_REQUEST,
   LOGIN_SUCCESS,
@@ -22,7 +25,10 @@ const completeLoginWithJwt = async (dispatch, jwt) => {
   dispatch({ type: LOGIN_SUCCESS, payload: jwt });
   setActiveJwt(jwt);
 
-  const profileResult = await dispatch(getProfileAction(jwt));
+  const [profileResult] = await Promise.all([
+    dispatch(ensureProfileLoaded()),
+    dispatch(ensureUserSettingsLoaded()),
+  ]);
   updateAuthHeader();
 
   if (!profileResult?.success) {
@@ -134,7 +140,20 @@ export const getProfileAction = (jwt) => async (dispatch) => {
   }
 
   dispatch({ type: GET_PROFILE_SUCCESS, payload: data });
+  dispatch(markProfileLoaded(jwt ?? getActiveJwt()));
   return { success: true, data };
+};
+
+export const ensureProfileLoaded = () => (dispatch, getState) => {
+  const jwt = getActiveJwt();
+  if (!jwt) {
+    return Promise.resolve({ success: false, error: "auth.errors.profileLoadFailed" });
+  }
+  const { session, auth } = getState();
+  if (session.profileJwt === jwt && auth.user) {
+    return Promise.resolve({ success: true, data: auth.user });
+  }
+  return dedupeInFlight(`profile:${jwt}`, () => dispatch(getProfileAction(jwt)));
 };
 
 export const googleLoginAction = (googlePayload) => async (dispatch) => {

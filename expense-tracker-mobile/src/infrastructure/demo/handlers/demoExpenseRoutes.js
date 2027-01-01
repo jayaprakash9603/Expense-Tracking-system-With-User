@@ -70,7 +70,7 @@ function extractExpensePayload(body, prev = null) {
   };
 }
 
-function createExpenseFromBody(store, body, id) {
+export function createExpenseFromBody(store, body, id) {
   const p = extractExpensePayload(body);
   const cat = store.categories.find((c) => String(c.id) === String(p.categoryId));
   return {

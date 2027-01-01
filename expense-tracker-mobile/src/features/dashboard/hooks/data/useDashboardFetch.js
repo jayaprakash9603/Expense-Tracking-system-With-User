@@ -7,13 +7,14 @@ import { fetchFriendsAction } from "@/redux/friends/friends.actions";
 import { fetchCategoriesAction } from "@/redux/categories/categories.actions";
 import { resolveTimeframeParams, mapFlowType } from "@/shared/utils/chart/timeframeResolver";
 import { buildDateRangeParams } from "@/shared/utils/chart/dataTransformers";
+import { DEFAULT_REPORT_TIMEFRAME } from "@/shared/constants/reportFilters";
 
 export function useDashboardFetch(refreshKey = 0, {
-  spendingTimeframe = "this_month",
+  spendingTimeframe = DEFAULT_REPORT_TIMEFRAME,
   spendingType = "loss",
-  categoryTimeframe = "this_month",
+  categoryTimeframe = DEFAULT_REPORT_TIMEFRAME,
   categoryFlowType = "loss",
-  paymentMethodsTimeframe = "this_month",
+  paymentMethodsTimeframe = DEFAULT_REPORT_TIMEFRAME,
   paymentMethodsFlowType = "loss",
 } = {}) {
   const dispatch = useDispatch();

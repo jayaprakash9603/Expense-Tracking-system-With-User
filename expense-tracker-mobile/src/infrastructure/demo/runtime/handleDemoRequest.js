@@ -11,6 +11,8 @@ import { tryDemoAuthRoutes } from "@/infrastructure/demo/handlers/demoAuthRoutes
 import { tryDemoUserProfileRoutes } from "@/infrastructure/demo/handlers/demoUserProfileRoutes";
 import { tryDemoSettingsAnalyticsRoutes } from "@/infrastructure/demo/handlers/demoSettingsAnalyticsRoutes";
 import { tryDemoExpenseRoutes } from "@/infrastructure/demo/handlers/demoExpenseRoutes";
+import { tryDemoExpenseV1Routes } from "@/infrastructure/demo/handlers/demoExpenseV1Routes";
+import { tryDemoExpenseReadRoutes } from "@/infrastructure/demo/handlers/demoExpenseReadRoutes";
 import { tryDemoBudgetRoutes } from "@/infrastructure/demo/handlers/demoBudgetRoutes";
 import { tryDemoBillRoutes } from "@/infrastructure/demo/handlers/demoBillRoutes";
 import { tryDemoCategoryRoutes } from "@/infrastructure/demo/handlers/demoCategoryRoutes";
@@ -48,6 +50,8 @@ export async function handleDemoRequest(config) {
       tryDemoUserProfileRoutes,
       tryDemoSettingsAnalyticsRoutes,
       tryDemoExpenseRoutes,
+      tryDemoExpenseV1Routes,
+      tryDemoExpenseReadRoutes,
       tryDemoBudgetRoutes,
       tryDemoBillRoutes,
       tryDemoCategoryRoutes,

@@ -4,10 +4,11 @@ import { useExpenseReportsPageDateState } from "@/features/expenses/hooks/report
 import { useExpenseReportsHeaderActions } from "@/features/expenses/hooks/reports/useExpenseReportsHeaderActions";
 import { useExpenseReportChartModels } from "@/features/expenses/hooks/reports/useExpenseReportChartModels";
 import { DEFAULT_EXPENSE_REPORT_VIEW_FILTERS } from "@/features/expenses/constants/expenseReportViewFilterDefaults";
+import { DEFAULT_REPORT_TIMEFRAME } from "@/shared/constants/reportFilters";
 
 export function useExpenseStyleReportPage() {
   const dates = useExpenseReportsPageDateState();
-  const [timeframe, setTimeframe] = useState("this_month");
+  const [timeframe, setTimeframe] = useState(DEFAULT_REPORT_TIMEFRAME);
   const [flowType, setFlowType] = useState("all");
   const [refreshSignal, setRefreshSignal] = useState(0);
 

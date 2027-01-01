@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
-import { Link2, ListPlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import {
@@ -8,8 +7,6 @@ import {
   ExpenseSubmitArea,
   PreviousExpenseIndicator,
 } from "@/shared/components/entity-form";
-import { BudgetSelectionTable } from "@/shared/components/entity-form/budget/BudgetSelectionTable";
-import { Button } from "@/shared/components/app-shadcn";
 import {
   computeBillExpensesTotal,
   filterValidBillExpenses,
@@ -19,8 +16,9 @@ import { useBillForm } from "../hooks/form/useBillForm";
 import { useBillExpenseItems } from "../hooks/form/useBillExpenseItems";
 import { BillFormFields } from "../components/form/BillFormFields";
 import { BillFormLoadingState } from "../components/form/BillFormLoadingState";
-import { BillExpenseItemsTable } from "../components/table/BillExpenseItemsTable";
-import { BillExpenseItemsSummary } from "../components/table/BillExpenseItemsSummary";
+import { BillFormPanelToggles } from "../components/form/BillFormPanelToggles";
+import { BillBudgetPanel } from "../components/form/BillBudgetPanel";
+import { BillExpenseSection } from "../components/form/BillExpenseSection";
 
 export function BillFormPage({ mode: modeProp }) {
   const { t } = useLanguage();
@@ -159,8 +157,14 @@ export function BillFormPage({ mode: modeProp }) {
       formData.date,
   );
 
-  const noExpenseNamesLabel = t("expenseForm.actions.noExpenseNames");
-  const noOptionsLabel = t("expenseForm.actions.noOptions");
+  const expenseItemsActions = {
+    onChange: handleTempChange,
+    onAddRow: addRow,
+    onRemoveRow: removeRow,
+    onSave: handleSave,
+    onClose: closeTable,
+    lastRowRef,
+  };
 
   if (isLoading && mode === "edit") {
     return (
@@ -206,80 +210,39 @@ export function BillFormPage({ mode: modeProp }) {
         markUserModified={markUserModified}
         autoFillNoticeToken={autoFillNoticeToken}
         isCreateMode={isCreateMode}
-        noExpenseNamesLabel={noExpenseNamesLabel}
-        noOptionsLabel={noOptionsLabel}
+        noExpenseNamesLabel={t("expenseForm.actions.noExpenseNames")}
+        noOptionsLabel={t("expenseForm.actions.noOptions")}
       />
 
-      <div className="mt-4 flex flex-row gap-2 sm:justify-between">
-        <Button
-          type="button"
-          variant={showBudgetPanel ? "secondary" : "outline"}
-          className="h-11 sm:h-9 flex-1 sm:flex-none justify-center gap-2 sm:px-4"
-          onClick={toggleBudgetPanel}
-        >
-          <Link2 className="h-4 w-4 shrink-0" aria-hidden />
-          <span className="truncate">{budgetButtonLabel}</span>
-        </Button>
-        <Button
-          type="button"
-          variant={showExpenseTable ? "secondary" : "outline"}
-          className="h-11 sm:h-9 flex-1 sm:flex-none justify-center gap-2 sm:px-4"
-          onClick={toggleExpensePanel}
-        >
-          <ListPlus className="h-4 w-4 shrink-0" aria-hidden />
-          <span className="truncate">{expenseButtonLabel}</span>
-        </Button>
-      </div>
+      <BillFormPanelToggles
+        showBudgetPanel={showBudgetPanel}
+        showExpenseTable={showExpenseTable}
+        budgetButtonLabel={budgetButtonLabel}
+        expenseButtonLabel={expenseButtonLabel}
+        onToggleBudget={toggleBudgetPanel}
+        onToggleExpense={toggleExpensePanel}
+      />
 
       {showBudgetPanel && (
-        <div className="mt-4 w-full min-w-0">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="text-base font-semibold">{t("billForm.budgetPanel.title")}</h3>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={closeBudgetPanel}
-              aria-label={t("common.close")}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="w-full overflow-hidden rounded-lg border border-border/60 bg-card/50">
-            <div className="w-full min-w-0 p-1 sm:p-2">
-              <BudgetSelectionTable
-                budgets={budgets}
-                selectedBudgetIds={formData.budgetIds || []}
-                onSelectionChange={handleBudgetSelectionChange}
-                loading={budgetsLoading}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showExpenseTable && (
-        <BillExpenseItemsTable
-          tempExpenses={tempExpenses}
-          onChange={handleTempChange}
-          onAddRow={addRow}
-          onRemoveRow={removeRow}
-          onSave={handleSave}
-          onClose={closeTable}
-          lastRowRef={lastRowRef}
+        <BillBudgetPanel
           t={t}
+          budgets={budgets}
+          selectedBudgetIds={formData.budgetIds || []}
+          onSelectionChange={handleBudgetSelectionChange}
+          loading={budgetsLoading}
+          onClose={closeBudgetPanel}
         />
       )}
 
-      {!showBudgetPanel && !showExpenseTable && (
-        <div className="mt-4">
-          <BillExpenseItemsSummary
-            expenses={validCommittedLines}
-            t={t}
-            errorMessage={errors.amount ? t(errors.amount) : undefined}
-          />
-        </div>
-      )}
+      <BillExpenseSection
+        t={t}
+        showExpenseTable={showExpenseTable}
+        showBudgetPanel={showBudgetPanel}
+        tempExpenses={tempExpenses}
+        validCommittedLines={validCommittedLines}
+        errorMessage={errors.amount ? t(errors.amount) : undefined}
+        expenseItemsActions={expenseItemsActions}
+      />
 
       <ExpenseSubmitArea
         isSubmitting={isSubmitting}

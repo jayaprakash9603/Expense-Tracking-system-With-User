@@ -1,112 +1,4 @@
-import {
-  Baby,
-  Banknote,
-  Book,
-  Briefcase,
-  Building2,
-  Bus,
-  Car,
-  CircleDollarSign,
-  Coffee,
-  CreditCard,
-  Dog,
-  Droplets,
-  Dumbbell,
-  Film,
-  Fuel,
-  Gamepad2,
-  Gift,
-  GraduationCap,
-  Heart,
-  Home,
-  Landmark,
-  Music,
-  Package,
-  Phone,
-  PiggyBank,
-  Plane,
-  ReceiptText,
-  Send,
-  Shield,
-  Shirt,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
-  Stethoscope,
-  Train,
-  TrendingDown,
-  TrendingUp,
-  Utensils,
-  Wallet,
-  Wifi,
-  Wrench,
-  Zap,
-} from "lucide-react";
-
-export function normalizeIconKey(value) {
-  return String(value || "")
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "and")
-    .replace(/\+/g, "plus")
-    .replace(/[_\-\s]+/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-const LUCIDE_ICON_COMPONENTS = {
-  Baby,
-  Banknote,
-  Book,
-  Briefcase,
-  Building2,
-  Bus,
-  Car,
-  CircleDollarSign,
-  Coffee,
-  CreditCard,
-  Dog,
-  Droplets,
-  Dumbbell,
-  Film,
-  Fuel,
-  Gamepad2,
-  Gift,
-  GraduationCap,
-  Heart,
-  Home,
-  Landmark,
-  Music,
-  Package,
-  Phone,
-  PiggyBank,
-  Plane,
-  ReceiptText,
-  Send,
-  Shield,
-  Shirt,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
-  Stethoscope,
-  Train,
-  TrendingDown,
-  TrendingUp,
-  Utensils,
-  Wallet,
-  Wifi,
-  Wrench,
-  Zap,
-};
-
-const LUCIDE_ICON_BY_KEY = Object.entries(LUCIDE_ICON_COMPONENTS).reduce(
-  (acc, [name, Icon]) => {
-    acc[normalizeIconKey(name)] = Icon;
-    return acc;
-  },
-  {},
-);
-
-const CATEGORY_LEGACY_ALIASES = {
+export const CATEGORY_LEGACY_ALIASES = {
   shopping: ShoppingBag,
   retail: ShoppingBag,
   bag: ShoppingBag,
@@ -193,7 +85,7 @@ const CATEGORY_LEGACY_ALIASES = {
   "✨": Sparkles,
 };
 
-const PAYMENT_METHOD_LEGACY_ALIASES = {
+export const PAYMENT_METHOD_LEGACY_ALIASES = {
   cash: Banknote,
   card: CreditCard,
   credit: CreditCard,
@@ -241,44 +133,3 @@ const PAYMENT_METHOD_LEGACY_ALIASES = {
   "💸": Send,
   "🪙": PiggyBank,
 };
-
-function resolveAlias(map, iconKey) {
-  if (!iconKey) return null;
-  const normalized = normalizeIconKey(iconKey);
-  return map[iconKey] || map[normalized] || null;
-}
-
-function resolveLucideByName(iconKey) {
-  if (!iconKey) return null;
-  const normalized = normalizeIconKey(iconKey);
-  return LUCIDE_ICON_BY_KEY[normalized] || null;
-}
-
-export function getCategoryIconComponent(iconKey) {
-  return (
-    resolveLucideByName(iconKey) ||
-    resolveAlias(CATEGORY_LEGACY_ALIASES, iconKey) ||
-    Package
-  );
-}
-
-export function getPaymentMethodIconComponent(iconKey) {
-  return (
-    resolveLucideByName(iconKey) ||
-    resolveAlias(PAYMENT_METHOD_LEGACY_ALIASES, iconKey) ||
-    CircleDollarSign
-  );
-}
-
-export function getEntityIconComponent(entityType, iconKey) {
-  if (String(entityType || "").toLowerCase() === "paymentmethod") {
-    return getPaymentMethodIconComponent(iconKey);
-  }
-  return getCategoryIconComponent(iconKey);
-}
-
-export const CATEGORY_ICON_MAP = CATEGORY_LEGACY_ALIASES;
-export const PAYMENT_METHOD_ICON_MAP = PAYMENT_METHOD_LEGACY_ALIASES;
-export const ENTITY_ICON_NAME_MAP = LUCIDE_ICON_BY_KEY;
-export const DEFAULT_CATEGORY_ICON = Package;
-export const DEFAULT_PAYMENT_METHOD_ICON = CircleDollarSign;

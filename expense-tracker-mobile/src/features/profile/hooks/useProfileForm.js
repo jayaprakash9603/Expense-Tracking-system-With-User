@@ -5,6 +5,7 @@ import { getProfileAction } from "@/redux/auth/auth.actions";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
 import { getActiveJwt } from "@/shared/utils/authStorage";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
+import { uploadImageToCloudinary } from "@/shared/utils/media/uploadImageToCloudinary";
 
 const EMPTY_FORM = {
   id: "",
@@ -124,16 +125,15 @@ export function useProfileForm() {
     }
 
     setImageUploading(true);
-    const reader = new FileReader();
-    reader.onload = () => {
-      setFormData((prev) => ({ ...prev, profileImage: reader.result }));
+    setSaveError(null);
+    try {
+      const imageUrl = await uploadImageToCloudinary(file);
+      setFormData((prev) => ({ ...prev, profileImage: imageUrl }));
+    } catch (uploadError) {
+      setSaveError(uploadError.message || "Failed to upload image");
+    } finally {
       setImageUploading(false);
-    };
-    reader.onerror = () => {
-      setSaveError("Failed to read image");
-      setImageUploading(false);
-    };
-    reader.readAsDataURL(file);
+    }
   }, []);
 
   return {

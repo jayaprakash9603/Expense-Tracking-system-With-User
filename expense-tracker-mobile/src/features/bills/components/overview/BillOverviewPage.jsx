@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
+import { cn } from "@/lib/utils";
+import { FLOW_TOOLBAR_ROW_MIN_HEIGHT_CLASS } from "@/shared/constants/layoutClasses";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { ContentSection } from "@/shared/components/layout/ContentSection";
 import {
@@ -87,7 +89,7 @@ export function BillOverviewPage({
                 </div>
               </div>
             </div>
-            <div className="relative hidden min-h-[2.75rem] w-full flex-col gap-3 sm:min-h-[2.5rem] lg:block lg:min-h-[2.75rem]">
+            <div className={cn("relative hidden w-full flex-col gap-3 lg:block", FLOW_TOOLBAR_ROW_MIN_HEIGHT_CLASS)}>
               <div className="flex w-full items-center justify-between gap-2 lg:pointer-events-none lg:absolute lg:left-0 lg:right-0 lg:top-1/2 lg:z-[1] lg:-translate-y-1/2">
                 <div className="lg:pointer-events-auto">
                   <FlowRangeGranularityTabs

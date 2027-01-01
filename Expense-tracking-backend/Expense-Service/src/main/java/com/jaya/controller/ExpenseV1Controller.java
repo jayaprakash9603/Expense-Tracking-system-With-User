@@ -8,6 +8,8 @@ import com.jaya.common.processing.ProcessingMode;
 import com.jaya.common.job.DurableJobClient;
 import com.jaya.common.job.JobStatus;
 import com.jaya.dto.ExpenseDTO;
+import com.jaya.dto.ProgressStatus;
+import com.jaya.kafka.service.UnifiedActivityService;
 import com.jaya.models.Expense;
 import com.jaya.service.ExpenseService;
 import com.jaya.service.ExcelService;
@@ -26,9 +28,11 @@ import org.springframework.core.io.InputStreamResource;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @RestController
@@ -38,8 +42,12 @@ public class ExpenseV1Controller extends BaseExpenseController {
     private final TaskExecutor taskExecutor;
     private final int asyncThreshold;
     private final DurableJobClient durableJobs;
+
     @Autowired
     private ExcelService excelService;
+
+    @Autowired
+    private UnifiedActivityService unifiedActivityService;
 
     @Autowired
     public ExpenseV1Controller(BulkProgressTracker progressTracker,
@@ -56,8 +64,10 @@ public class ExpenseV1Controller extends BaseExpenseController {
     public ResponseEntity<ApiEnvelope<?>> create(
             @RequestHeader(value = "Authorization", required = false) String jwt,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
+            @RequestParam(required = false) Integer targetId,
             @Valid @RequestBody CreateItemsRequest<ExpenseDTO> request) throws Exception {
-        var target = getAuthenticatedUser(jwt);
+        var actor = getAuthenticatedUser(jwt);
+        var target = getTargetUserWithPermission(jwt, targetId, true);
         ProcessingMode mode = request.getProcessingMode() == ProcessingMode.AUTO
                 ? (request.getItems().size() >= asyncThreshold ? ProcessingMode.ASYNC : ProcessingMode.SYNC)
                 : request.getProcessingMode();
@@ -66,6 +76,7 @@ public class ExpenseV1Controller extends BaseExpenseController {
             for (ExpenseDTO item : request.getItems()) {
                 created.add(expenseService.addExpense(item, target.getId()));
             }
+            unifiedActivityService.sendBulkExpensesCreatedEvent(toEntities(created), actor, target);
             return ResponseEntity.status(HttpStatus.CREATED).body(success(created));
         }
 
@@ -75,15 +86,19 @@ public class ExpenseV1Controller extends BaseExpenseController {
         taskExecutor.execute(() -> {
             int processed = 0;
             int failed = 0;
+            List<ExpenseDTO> saved = new ArrayList<>();
             try {
                 for (ExpenseDTO item : request.getItems()) {
                     try {
-                        expenseService.addExpense(item, target.getId());
+                        saved.add(expenseService.addExpense(item, target.getId()));
                     } catch (Exception ignored) {
                         failed++;
                     }
                     processed++;
                     durableJobs.progress(jwt, jobId, processed, processed - failed, failed);
+                }
+                if (!saved.isEmpty()) {
+                    unifiedActivityService.sendBulkExpensesCreatedEvent(toEntities(saved), actor, target);
                 }
                 if (failed == 0) {
                     durableJobs.status(jwt, jobId, JobStatus.COMPLETED);
@@ -136,36 +151,63 @@ public class ExpenseV1Controller extends BaseExpenseController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiEnvelope<Void>> delete(@RequestHeader("Authorization") String jwt,
-                                                     @PathVariable Integer id) throws Exception {
-        var user = getAuthenticatedUser(jwt);
-        expenseService.deleteExpense(id, user.getId());
+                                                     @PathVariable Integer id,
+                                                     @RequestParam(required = false) Integer targetId) throws Exception {
+        var actor = getAuthenticatedUser(jwt);
+        var target = getTargetUserWithPermission(jwt, targetId, true);
+        Expense existing = expenseService.getExpenseById(id, target.getId());
+        String name = existing != null && existing.getExpense() != null ? existing.getExpense().getExpenseName() : "Expense";
+        Double amount = existing != null && existing.getExpense() != null ? existing.getExpense().getAmount() : null;
+        expenseService.deleteExpense(id, target.getId());
+        unifiedActivityService.sendExpenseDeletedEvent(id, name, amount, actor, target);
         return ResponseEntity.ok(success(null));
     }
 
     @PostMapping(value = "/imports", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiEnvelope<?>> importExcel(
             @RequestHeader("Authorization") String jwt,
-            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
             @RequestPart("file") MultipartFile file) throws Exception {
         var user = getAuthenticatedUser(jwt);
         if (file == null || file.isEmpty()) {
             return ResponseEntity.badRequest().body(success(Map.of("message", "File is required")));
         }
-        String jobId = durableJobs.create(jwt, "EXCEL_IMPORT", 0, idempotencyKey,
-                "{\"resource\":\"expenses\",\"format\":\"xlsx\"}");
-        durableJobs.status(jwt, jobId, JobStatus.PROCESSING);
+        byte[] content = file.getBytes();
+        String jobId = progressTracker.start(user.getId(), 0, "Reading file");
         taskExecutor.execute(() -> {
             try {
-                List<Integer> ids = excelService.saveAndReturnIds(file, user.getId());
-                durableJobs.progress(jwt, jobId, ids.size(), ids.size(), 0);
-                durableJobs.status(jwt, jobId, JobStatus.COMPLETED);
+                List<Expense> parsed = excelService.parseExcelFile(new ByteArrayInputStream(content),
+                        (processed, total) -> progressTracker.updateParseProgress(jobId, processed, total));
+                progressTracker.storeResult(jobId, assignImportIds(parsed));
+                progressTracker.complete(jobId, "Parsed " + parsed.size() + " rows");
             } catch (Exception ex) {
-                try { durableJobs.status(jwt, jobId, JobStatus.FAILED); }
-                catch (RuntimeException ignored) { }
+                progressTracker.fail(jobId, ex.getMessage());
             }
         });
         return ResponseEntity.accepted().body(success(Map.of(
                 "jobId", jobId, "status", "QUEUED", "jobType", "EXCEL_IMPORT")));
+    }
+
+    @GetMapping("/imports/{jobId}")
+    public ResponseEntity<ApiEnvelope<ProgressStatus>> importStatus(
+            @RequestHeader("Authorization") String jwt,
+            @PathVariable String jobId) throws Exception {
+        ProgressStatus status = ownedImportJob(jobId, jwt);
+        return status == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(success(status));
+    }
+
+    @GetMapping("/imports/{jobId}/result")
+    public ResponseEntity<ApiEnvelope<List<Expense>>> importResult(
+            @RequestHeader("Authorization") String jwt,
+            @PathVariable String jobId) throws Exception {
+        ProgressStatus status = ownedImportJob(jobId, jwt);
+        if (status == null) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!"COMPLETED".equals(status.getStatus())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        List<Expense> rows = progressTracker.getResult(jobId);
+        return rows == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(success(rows));
     }
 
     @PostMapping("/exports")
@@ -178,6 +220,27 @@ public class ExpenseV1Controller extends BaseExpenseController {
                 .header("Content-Disposition", "attachment; filename=expenses.xlsx")
                 .body(new InputStreamResource(excelService.generateExcel(
                         expenseService.getAllExpenses(user.getId()))));
+    }
+
+    private ProgressStatus ownedImportJob(String jobId, String jwt) throws Exception {
+        var user = getAuthenticatedUser(jwt);
+        ProgressStatus status = progressTracker.get(jobId);
+        return status != null && Objects.equals(user.getId(), status.getUserId()) ? status : null;
+    }
+
+    private List<Expense> assignImportIds(List<Expense> expenses) {
+        for (int i = 0; i < expenses.size(); i++) {
+            Expense expense = expenses.get(i);
+            expense.setId(i);
+            if (expense.getExpense() != null) {
+                expense.getExpense().setId(i);
+            }
+        }
+        return expenses;
+    }
+
+    private List<Expense> toEntities(List<ExpenseDTO> dtos) {
+        return dtos.stream().map(expenseMapper::toEntity).toList();
     }
 
     private <T> ApiEnvelope<T> success(T data) {

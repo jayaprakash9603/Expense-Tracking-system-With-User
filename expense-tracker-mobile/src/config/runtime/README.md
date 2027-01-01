@@ -67,4 +67,4 @@ Routes not listed above are not filtered by these maps.
 
 1. Add the key under `defaults` in `feature-matrix.yaml` (and adjust `profiles.demo` / `profiles.live` if needed).
 2. Use `isFeatureEnabled("your.key")`, `useFeatureFlag("your.key")`, or `<FeatureGate flagKey="your.key">` in UI.
-3. Document new route mappings here if you extend `SIDEBAR_ROUTE_FEATURE`, `BOTTOM_NAV_ROUTE_FEATURE`, or `MORE_MENU_ROUTE_FEATURE` in `src/app/routing/routeCatalog.js`.
+3. Document new route mappings here if you extend `SIDEBAR_ROUTE_FEATURE`, `BOTTOM_NAV_ROUTE_FEATURE`, or `MORE_MENU_ROUTE_FEATURE` in `src/app/routing/routeCatalog/index.js`.

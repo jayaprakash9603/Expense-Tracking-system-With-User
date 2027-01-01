@@ -12,10 +12,8 @@ import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   arrayMove,
   SortableContext,
-  useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
 import {
   flexRender,
   getCoreRowModel,
@@ -26,16 +24,8 @@ import {
   getFacetedUniqueValues,
   useReactTable,
 } from "@tanstack/react-table";
-import {
-  GripVertical,
-  ArrowDown,
-  ArrowUp,
-  ChevronsUpDown,
-  Columns3,
-  ChevronDown,
-} from "lucide-react";
+import { Columns3, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -50,193 +40,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Skeleton } from "@/components/ui/skeleton";
 import { NoDataPlaceholder } from "@/shared/components/feedback/NoDataPlaceholder";
 import { SearchToolbar } from "@/shared/components/search/SearchToolbar";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useIsDesktop } from "@/shared/hooks/theme/useMediaQuery";
-import { DataTableFilterPopover } from "@/shared/components/data/DataTableFilterPopover";
 import { DataTablePagination } from "@/shared/components/data/DataTablePagination";
 import { cn } from "@/lib/utils";
 import { pxToRem } from "@/shared/constants/expenseFormLayout";
-
-function DragHandle({ id }) {
-  const { attributes, listeners } = useSortable({ id });
-  return (
-    <Button
-      {...attributes}
-      {...listeners}
-      variant="ghost"
-      size="icon"
-      className="size-7 text-muted-foreground hover:bg-transparent cursor-grab active:cursor-grabbing"
-    >
-      <GripVertical className="size-3 text-muted-foreground" />
-    </Button>
-  );
-}
-
-function DraggableRow({ row, children, fixedRowStyle, fixedRowClassName }) {
-  const { transform, transition, setNodeRef, isDragging } = useSortable({
-    id: row.original.id ?? row.id,
-  });
-
-  return (
-    <TableRow
-      data-state={row.getIsSelected() && "selected"}
-      data-dragging={isDragging}
-      ref={setNodeRef}
-      className={cn(
-        "relative z-0",
-        isDragging && "z-10 opacity-80 bg-muted/50",
-        fixedRowClassName,
-      )}
-      style={{
-        transform: CSS.Transform.toString(transform),
-        transition,
-        ...fixedRowStyle,
-      }}
-    >
-      {children}
-    </TableRow>
-  );
-}
-
-function TableSkeleton({ colCount, rows = 5, rowHeightPx = null }) {
-  const fixedStyle =
-    rowHeightPx == null
-      ? undefined
-      : { height: pxToRem(rowHeightPx), maxHeight: pxToRem(rowHeightPx) };
-  const fixedClass =
-    rowHeightPx == null
-      ? undefined
-      : "overflow-hidden [&>td]:overflow-hidden [&>td]:align-middle [&>td]:py-2";
-  return Array.from({ length: rows }).map((_, i) => (
-    <TableRow key={i} className={fixedClass} style={fixedStyle}>
-      {Array.from({ length: colCount }).map((_, j) => (
-        <TableCell key={j}>
-          <Skeleton className="h-4 w-full max-w-full" />
-        </TableCell>
-      ))}
-    </TableRow>
-  ));
-}
-
-function normalizeText(value) {
-  return String(value ?? "").trim().toLowerCase();
-}
-
-function parseNumber(value) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-function parseDate(value) {
-  if (!value) return null;
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return date;
-}
-
-function matchesText(value, filter) {
-  const operator = filter?.operator || "contains";
-  const left = normalizeText(value);
-  const right = normalizeText(filter?.value);
-  if (!right) return true;
-  if (operator === "contains") return left.includes(right);
-  if (operator === "notContains") return !left.includes(right);
-  if (operator === "equals") return left === right;
-  if (operator === "startsWith") return left.startsWith(right);
-  if (operator === "endsWith") return left.endsWith(right);
-  if (operator === "neq") return left !== right;
-  return true;
-}
-
-function matchesNumber(value, filter) {
-  const operator = filter?.operator || "equals";
-  const left = parseNumber(value);
-  const right = parseNumber(filter?.value);
-  if (left == null || right == null) return false;
-  if (operator === "equals") return left === right;
-  if (operator === "gt") return left > right;
-  if (operator === "lt") return left < right;
-  if (operator === "gte") return left >= right;
-  if (operator === "lte") return left <= right;
-  if (operator === "neq") return left !== right;
-  return true;
-}
-
-function toDateOnlyKey(date) {
-  return date.toISOString().split("T")[0];
-}
-
-function matchesDate(value, filter) {
-  const operator = filter?.operator || "equals";
-  const left = parseDate(value);
-  if (!left) return false;
-
-  if (operator === "range") {
-    const from = parseDate(filter?.value?.from);
-    const to = parseDate(filter?.value?.to);
-    if (from && left < from) return false;
-    if (to && left > to) return false;
-    return true;
-  }
-
-  const right = parseDate(filter?.value);
-  if (!right) return false;
-  if (operator === "equals") return toDateOnlyKey(left) === toDateOnlyKey(right);
-  if (operator === "before") return left < right;
-  if (operator === "after") return left > right;
-  if (operator === "neq") return toDateOnlyKey(left) !== toDateOnlyKey(right);
-  return true;
-}
-
-function advancedColumnFilterFn(row, columnId, filter) {
-  if (!filter) return true;
-  const filterType = filter?.type || "text";
-  const value = row.getValue(columnId);
-  if (filterType === "number") return matchesNumber(value, filter);
-  if (filterType === "date") return matchesDate(value, filter);
-  return matchesText(value, filter);
-}
-
-function getSortIndicator(direction) {
-  if (!direction) return <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />;
-  if (direction === "asc") return <ArrowUp className="h-3.5 w-3.5 text-primary" />;
-  return <ArrowDown className="h-3.5 w-3.5 text-primary" />;
-}
-
-function isSimpleHeader(headerDef) {
-  return typeof headerDef === "string" || typeof headerDef === "number";
-}
-
-function toHeaderLabel(column) {
-  const headerDef = column?.columnDef?.header;
-  if (typeof headerDef === "string" || typeof headerDef === "number") {
-    return String(headerDef);
-  }
-  return String(column?.id || "");
-}
-
-const DEFAULT_SCROLL_BODY_MAX_ROWS = 5;
-const DEFAULT_SCROLL_BODY_ROW_HEIGHT_PX = 42;
-const DEFAULT_SCROLL_TABLE_HEADER_HEIGHT_PX = 41;
-const SCROLL_VIEWPORT_SLACK_PX = 10;
-const TABLE_BODY_ROW_SEPARATOR_PX = 1;
-const LAST_PAGE_PADDED_ROW_TOTAL = 5;
-
-function computeSizedBodyViewportHeightPx(
-  scrollBodyMaxRows,
-  scrollBodyRowHeightPx,
-  scrollBodyHeightExtraPx,
-) {
-  return (
-    scrollBodyMaxRows * scrollBodyRowHeightPx +
-    scrollBodyHeightExtraPx +
-    SCROLL_VIEWPORT_SLACK_PX +
-    Math.max(0, scrollBodyMaxRows - 1) * TABLE_BODY_ROW_SEPARATOR_PX
-  );
-}
+import { DraggableRow, TableSkeleton } from "./table/TableRowParts";
+import { TableHeaderCell } from "./table/TableHeaderCell";
+import { buildEnhancedColumns } from "./table/tableColumns";
+import {
+  computeSizedBodyViewportHeightPx,
+  DEFAULT_SCROLL_BODY_MAX_ROWS,
+  DEFAULT_SCROLL_BODY_ROW_HEIGHT_PX,
+  DEFAULT_SCROLL_TABLE_HEADER_HEIGHT_PX,
+  LAST_PAGE_PADDED_ROW_TOTAL,
+} from "./table/tableSizing";
 
 export function EnhancedDataTable({
   columns,
@@ -345,81 +165,24 @@ export function EnhancedDataTable({
   const lockColumnWidths =
     lockColumnWidthsProp ?? (scrollBodyMaxRows != null && isDesktop);
 
-  const enhancedColumns = useMemo(() => {
-    const cols = [];
-
-    if (draggable) {
-      cols.push({
-        id: "drag",
-        header: () => null,
-        cell: ({ row }) => <DragHandle id={row.original.id ?? row.id} />,
-        enableSorting: false,
-        enableHiding: false,
-        size: 40,
-      });
-    }
-
-    if (selectable) {
-      cols.push({
-        id: "select",
-        header: ({ table }) => (
-          <div className="flex items-center justify-center">
-            <Checkbox
-              className={selectionCheckboxClassName}
-              checked={
-                table.getIsAllRowsSelected()
-                  ? true
-                  : table.getIsSomeRowsSelected()
-                    ? "indeterminate"
-                    : false
-              }
-              onCheckedChange={(value) => table.toggleAllRowsSelected(!!value)}
-            />
-          </div>
-        ),
-        cell: ({ row }) => (
-          <div className="flex items-center justify-center">
-            <Checkbox
-              className={selectionCheckboxClassName}
-              checked={row.getIsSelected()}
-              onCheckedChange={(value) => row.toggleSelected(!!value)}
-            />
-          </div>
-        ),
-        enableSorting: false,
-        enableHiding: false,
-        size: 40,
-      });
-    }
-
-    const nextColumns = columns.map((column) => {
-      const filterType = column?.meta?.filterType;
-      if (!enableColumnFilters || !filterType || column.filterFn) {
-        return column;
-      }
-      return {
-        ...column,
-        filterFn: advancedColumnFilterFn,
-      };
-    });
-
-    const merged = [...cols, ...nextColumns];
-    if (!lockColumnWidths) return merged;
-    return merged.map((col) => {
-      const w = col.size;
-      if (w == null) return col;
-      const n = Number(w);
-      if (Number.isNaN(n)) return col;
-      return { ...col, minSize: n, maxSize: n };
-    });
-  }, [
-    columns,
-    draggable,
-    selectable,
-    enableColumnFilters,
-    selectionCheckboxClassName,
-    lockColumnWidths,
-  ]);
+  const enhancedColumns = useMemo(
+    () => buildEnhancedColumns({
+      columns,
+      draggable,
+      selectable,
+      enableColumnFilters,
+      selectionCheckboxClassName,
+      lockColumnWidths,
+    }),
+    [
+      columns,
+      draggable,
+      selectable,
+      enableColumnFilters,
+      selectionCheckboxClassName,
+      lockColumnWidths,
+    ],
+  );
 
   const table = useReactTable({
     data,
@@ -498,13 +261,10 @@ export function EnhancedDataTable({
   });
   const rowsPerPageLabel = t("common.rowsPerPage") || "Rows per page";
 
-  const pageBodyRowCount = loading
-    ? (scrollBodyMaxRows ?? DEFAULT_SCROLL_BODY_MAX_ROWS)
-    : table.getRowModel().rows.length;
   const shouldApplyBodyScrollCap =
     isDesktop &&
     scrollBodyMaxRows != null &&
-    (scrollBodyAlwaysSized || pageBodyRowCount > scrollBodyMaxRows);
+    (scrollBodyAlwaysSized || (loading ? scrollBodyMaxRows : table.getRowModel().rows.length) > scrollBodyMaxRows);
 
   const sizedBodyViewportHeightPx =
     shouldApplyBodyScrollCap && scrollBodyMaxRows != null
@@ -542,60 +302,6 @@ export function EnhancedDataTable({
   const fixedDataRowClassName = useFixedBodyRowMetrics
     ? "overflow-hidden [&>td]:overflow-hidden [&>td]:align-middle [&>td]:py-1.5"
     : undefined;
-
-  const renderHeaderCell = useCallback(
-    (header) => {
-      if (header.isPlaceholder) return null;
-      const headerContent = flexRender(
-        header.column.columnDef.header,
-        header.getContext(),
-      );
-      const canSort =
-        header.column.getCanSort() &&
-        isSimpleHeader(header.column.columnDef.header);
-      const sortDirection = header.column.getIsSorted();
-      const filterType = header.column.columnDef.meta?.filterType;
-      const canFilter = Boolean(
-        enableColumnFilters &&
-          filterType &&
-          header.column.getCanFilter(),
-      );
-      const headerLabel =
-        header.column.columnDef.meta?.filterLabel ||
-        toHeaderLabel(header.column);
-
-      const content = canSort ? (
-        <button
-          type="button"
-          className="inline-flex w-full items-center gap-1 text-left text-xs font-semibold text-muted-foreground hover:text-foreground"
-          onClick={header.column.getToggleSortingHandler()}
-        >
-          <span className="truncate">{headerContent}</span>
-          {getSortIndicator(sortDirection)}
-        </button>
-      ) : isSimpleHeader(header.column.columnDef.header) ? (
-        <div className="truncate text-xs font-semibold text-muted-foreground">
-          {headerContent}
-        </div>
-      ) : (
-        headerContent
-      );
-
-      if (!canFilter) return content;
-
-      return (
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0 flex-1">{content}</div>
-          <DataTableFilterPopover
-            column={header.column}
-            filterType={filterType}
-            filterLabel={headerLabel}
-          />
-        </div>
-      );
-    },
-    [enableColumnFilters],
-  );
 
   const paginationState = table.getState().pagination;
   const currentPageRows = loading ? [] : table.getRowModel().rows;
@@ -650,7 +356,7 @@ export function EnhancedDataTable({
                 style={resolveColumnWidthStyle(header.getSize())}
                 className="sticky top-0 z-20 min-w-0 border-b border-border bg-muted h-9 py-1"
               >
-                {renderHeaderCell(header)}
+                <TableHeaderCell header={header} enableColumnFilters={enableColumnFilters} />
               </TableHead>
             ))}
           </TableRow>
