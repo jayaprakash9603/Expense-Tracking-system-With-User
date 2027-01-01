@@ -1,6 +1,11 @@
 export default {
   expenses: {
     detail: {
+      tabs: {
+        overview: "Overview",
+        breakdown: "Breakdown",
+        budgets: "Budgets",
+      },
       category: "Category",
       paymentMethod: "Payment Method",
       recurring: "Recurring",

@@ -74,7 +74,7 @@ export function LinkedBudgetsCard({ budgets }) {
   };
 
   return (
-    <AppCard className="flex min-h-0 flex-col gap-4 p-4 md:p-5 lg:flex-1">
+    <AppCard className="flex min-h-0 flex-1 flex-col gap-4 p-4 md:p-5">
       <SectionHeader icon={Wallet} title={t("expenses.detail.budgets.title")} className="mb-0 shrink-0">
         {budgets.length > 0 && <StatusChip status="info" label={String(budgets.length)} />}
       </SectionHeader>

@@ -1,6 +1,11 @@
 export default {
   expenses: {
     detail: {
+      tabs: {
+        overview: "सारांश",
+        breakdown: "विश्लेषण",
+        budgets: "बजट",
+      },
       category: "श्रेणी",
       paymentMethod: "भुगतान विधि",
       recurring: "आवर्ती",

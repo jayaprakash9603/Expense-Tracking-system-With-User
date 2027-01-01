@@ -1,6 +1,11 @@
 export default {
   expenses: {
     detail: {
+      tabs: {
+        overview: "సారాంశం",
+        breakdown: "విశ్లేషణ",
+        budgets: "బడ్జెట్లు",
+      },
       category: "వర్గం",
       paymentMethod: "చెల్లింపు పద్ధతి",
       recurring: "పునరావృతం",
