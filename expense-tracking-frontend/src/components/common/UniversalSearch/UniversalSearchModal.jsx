@@ -17,6 +17,8 @@ import {
 import UserSettingsHelper from "../../../utils/settings/UserSettingsHelper";
 import { formatDate } from "../../../utils/formatting/dateFormatter";
 
+const SCROLL_LOAD_THRESHOLD_PX = 120;
+
 const UniversalSearchModal = () => {
   const { colors, mode } = useTheme();
   const { t } = useTranslation();
@@ -37,6 +39,9 @@ const UniversalSearchModal = () => {
     isOpen,
     query,
     loading,
+    loadingMore,
+    hasMore,
+    loadMore,
     error,
     selectedIndex,
     groupedResults,
@@ -99,6 +104,29 @@ const UniversalSearchModal = () => {
       }
     }
   }, [selectedIndex]);
+
+  const handleResultsScroll = useCallback(
+    (event) => {
+      const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+      if (scrollHeight - scrollTop - clientHeight < SCROLL_LOAD_THRESHOLD_PX) {
+        loadMore();
+      }
+    },
+    [loadMore],
+  );
+
+  useEffect(() => {
+    const container = resultsContainerRef.current;
+    if (
+      container &&
+      hasMore &&
+      !loading &&
+      !loadingMore &&
+      container.scrollHeight <= container.clientHeight + SCROLL_LOAD_THRESHOLD_PX
+    ) {
+      loadMore();
+    }
+  }, [hasMore, loading, loadingMore, groupedResults, loadMore]);
 
   const flatIndexMap = useMemo(() => {
     const map = new Map();
@@ -253,6 +281,7 @@ const UniversalSearchModal = () => {
 
           <Box
             ref={resultsContainerRef}
+            onScroll={handleResultsScroll}
             sx={{
               flex: 1,
               overflowY: "auto",
@@ -409,6 +438,15 @@ const UniversalSearchModal = () => {
                 </Box>
               </Box>
             ))}
+
+            {loadingMore && (
+              <Box sx={{ display: "flex", justifyContent: "center", padding: "12px 0" }}>
+                <CircularProgress
+                  size={20}
+                  sx={{ color: "var(--color-primary-accent)" }}
+                />
+              </Box>
+            )}
 
             {!query && !hasResults && (
               <Box sx={{ padding: "16px 20px" }}>

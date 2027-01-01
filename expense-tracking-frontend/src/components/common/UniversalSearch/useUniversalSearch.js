@@ -42,6 +42,34 @@ const keepPreviousWhenLocalEmpty = (previousResults, localResults) => {
 
 const MAX_RESULTS_PER_SECTION = 20;
 
+const PAGE_SIZE = 20;
+
+const mergeSectionItems = (existingItems, incomingItems) => {
+  const seenKeys = new Set(
+    existingItems.map((item) => `${item.type}-${item.id}`),
+  );
+  const uniqueIncoming = incomingItems.filter(
+    (item) => !seenKeys.has(`${item.type}-${item.id}`),
+  );
+  return [...existingItems, ...uniqueIncoming];
+};
+
+const mergeSearchResults = (previousResults, nextResults) => {
+  const merged = {};
+  Object.keys(nextResults).forEach((section) => {
+    merged[section] = mergeSectionItems(
+      previousResults[section] || [],
+      nextResults[section] || [],
+    );
+  });
+  return merged;
+};
+
+const hasMoreSections = (responseData) =>
+  Object.values(responseData).some(
+    (value) => Array.isArray(value) && value.length >= PAGE_SIZE,
+  );
+
 const SEARCH_API_ENDPOINT = "/api/search";
 
 const getExpenseName = (expense) =>
@@ -106,6 +134,8 @@ export const useUniversalSearch = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [apiLoading, setApiLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -117,6 +147,7 @@ export const useUniversalSearch = () => {
     bills: [],
     paymentMethods: [],
     friends: [],
+    groups: [],
     users: [],
     help: [],
   });
@@ -124,6 +155,9 @@ export const useUniversalSearch = () => {
   const debounceTimerRef = useRef(null);
   const abortControllerRef = useRef(null);
   const lastQueryRef = useRef("");
+  const nextOffsetRef = useRef(0);
+  const requestIdRef = useRef(0);
+  const isLoadingMoreRef = useRef(false);
   const debouncerRef = useRef(createDebouncer(DEBOUNCE_DELAY));
 
   const expenses = useSelector((state) =>
@@ -185,6 +219,14 @@ export const useUniversalSearch = () => {
     setQuickActionResults(memoizedSearchQuickActions("", currentMode, featureFlags));
   }, [currentMode, featureFlags]);
 
+  const resetPagination = useCallback(() => {
+    requestIdRef.current += 1;
+    nextOffsetRef.current = 0;
+    isLoadingMoreRef.current = false;
+    setHasMore(false);
+    setLoadingMore(false);
+  }, []);
+
   const closeSearch = useCallback(() => {
     setIsOpen(false);
     setQuery("");
@@ -199,6 +241,7 @@ export const useUniversalSearch = () => {
       bills: [],
       paymentMethods: [],
       friends: [],
+      groups: [],
       users: [],
       help: [],
     });
@@ -207,7 +250,8 @@ export const useUniversalSearch = () => {
       abortControllerRef.current.abort();
     }
     debouncerRef.current.cancel();
-  }, []);
+    resetPagination();
+  }, [resetPagination]);
 
   const performLocalSearch = useCallback(
     (searchQuery) => {
@@ -218,6 +262,7 @@ export const useUniversalSearch = () => {
         bills: [],
         paymentMethods: [],
         friends: [],
+        groups: [],
         users: [],
         help: [],
       };
@@ -413,6 +458,7 @@ export const useUniversalSearch = () => {
         bills: matchedBills,
         paymentMethods: matchedPaymentMethods,
         friends: matchedFriends,
+        groups: [],
         users: [],
         help: matchedHelp.slice(0, MAX_RESULTS_PER_SECTION),
       };
@@ -431,7 +477,7 @@ export const useUniversalSearch = () => {
   );
 
   const performApiSearch = useCallback(
-    async (searchQuery) => {
+    async (searchQuery, offset = 0) => {
       if (!searchQuery || searchQuery.length < 2 || !searchEnabled) {
         return;
       }
@@ -440,16 +486,25 @@ export const useUniversalSearch = () => {
         abortControllerRef.current.abort();
       }
 
+      const requestId =
+        offset === 0 ? requestIdRef.current + 1 : requestIdRef.current;
+      requestIdRef.current = requestId;
       abortControllerRef.current = new AbortController();
 
       try {
-        setApiLoading(true);
-        setError(null);
+        if (offset === 0) {
+          setApiLoading(true);
+          setError(null);
+        } else {
+          isLoadingMoreRef.current = true;
+          setLoadingMore(true);
+        }
 
         const response = await api.get(SEARCH_API_ENDPOINT, {
           params: {
             q: searchQuery,
-            limit: 20,
+            limit: PAGE_SIZE,
+            offset,
             mode: currentMode,
           },
           signal: abortControllerRef.current.signal,
@@ -538,6 +593,14 @@ export const useUniversalSearch = () => {
               metadata: friend.metadata || {},
               route: getRouteForResult(SEARCH_TYPES.FRIEND, friend.id),
             })),
+            groups: (response.data.groups || []).map((group) => ({
+              id: group.id,
+              type: SEARCH_TYPES.GROUP,
+              title: group.title || group.name,
+              subtitle: group.subtitle || "",
+              metadata: group.metadata || {},
+              route: getRouteForResult(SEARCH_TYPES.GROUP, group.id),
+            })),
             users: (response.data.users || []).map((user) => ({
               id: user.id,
               type: SEARCH_TYPES.USER,
@@ -550,7 +613,17 @@ export const useUniversalSearch = () => {
             help: [],
           };
 
-          setApiResults(transformedResults);
+          if (requestId !== requestIdRef.current) {
+            return;
+          }
+
+          nextOffsetRef.current = offset + PAGE_SIZE;
+          setHasMore(hasMoreSections(response.data));
+          setApiResults((previousResults) =>
+            offset === 0
+              ? transformedResults
+              : mergeSearchResults(previousResults, transformedResults),
+          );
         }
       } catch (err) {
         if (err.name !== "CanceledError" && err.code !== "ERR_CANCELED") {
@@ -558,7 +631,14 @@ export const useUniversalSearch = () => {
 
         }
       } finally {
-        setApiLoading(false);
+        if (offset === 0) {
+          if (requestId === requestIdRef.current) {
+            setApiLoading(false);
+          }
+        } else {
+          isLoadingMoreRef.current = false;
+          setLoadingMore(false);
+        }
       }
     },
     [formatAmount, formatDateForSearch, currentMode, searchEnabled],
@@ -574,6 +654,7 @@ export const useUniversalSearch = () => {
 
       if (newQuery === lastQueryRef.current) return;
       lastQueryRef.current = newQuery;
+      resetPagination();
 
       setQuery(newQuery);
       setSelectedIndex(0);
@@ -599,8 +680,21 @@ export const useUniversalSearch = () => {
         debouncerRef.current.cancel();
       }
     },
-    [performLocalSearch, performApiSearch, currentMode, featureFlags],
+    [performLocalSearch, performApiSearch, resetPagination, currentMode, featureFlags],
   );
+
+  const loadMore = useCallback(() => {
+    if (
+      !hasMore ||
+      apiLoading ||
+      isLoadingMoreRef.current ||
+      !query ||
+      query.length < MIN_QUERY_LENGTH
+    ) {
+      return;
+    }
+    performApiSearch(query, nextOffsetRef.current);
+  }, [hasMore, apiLoading, query, performApiSearch]);
 
   const allResults = useMemo(() => {
     const results = [];
@@ -629,6 +723,7 @@ export const useUniversalSearch = () => {
     addSortedResults(apiResults.bills, "bills");
     addSortedResults(apiResults.paymentMethods, "payment_methods");
     addSortedResults(apiResults.friends, "friends");
+    addSortedResults(apiResults.groups, "groups");
     addSortedResults(apiResults.help, "help");
 
     return results;
@@ -757,6 +852,9 @@ export const useUniversalSearch = () => {
     isOpen,
     query,
     loading: apiLoading,
+    loadingMore,
+    hasMore,
+    loadMore,
     error,
     selectedIndex,
 
