@@ -48,12 +48,12 @@ export function ExpenseThemedAmountField({
       placeholder={placeholder}
       inputMode="decimal"
       className={cn(
-        "h-12 rounded-lg border-2 bg-card px-3 py-2 text-sm font-medium shadow-sm transition-[border-color,box-shadow]",
+        "h-12 rounded-lg border bg-card px-3 py-2 text-sm font-medium shadow-sm transition-[border-color,box-shadow]",
         "placeholder:text-muted-foreground",
         NUMBER_SPINNER_HIDE,
         error
           ? "border-destructive focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive/30"
-          : "border-primary/55 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25",
+          : "border-input focus-visible:ring-2 focus-visible:ring-primary/25",
         "focus-visible:outline-none",
         className,
       )}

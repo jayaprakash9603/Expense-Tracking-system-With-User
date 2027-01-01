@@ -1,6 +1,6 @@
 import React from "react";
-import { HighlightedText } from "@/shared/components/display/HighlightedText";
 import { cn } from "@/lib/utils";
+import { AppSelect } from "@/shared/components/form/AppSelect";
 import {
   EXPENSE_FORM_AUTOFILL_COMMENT_POSITION_CLASS,
   EXPENSE_FORM_LAYOUT,
@@ -13,7 +13,6 @@ import { ExpenseFieldLayout } from "@/shared/components/entity-form/ExpenseField
 import { ExpenseThemedAmountField } from "./ExpenseThemedAmountField";
 import { ExpenseThemedDatePicker } from "@/shared/components/entity-form/ExpenseThemedDatePicker";
 import { ExpenseThemedCommentField } from "./ExpenseThemedCommentField";
-import { ExpenseThemedAutocomplete } from "@/shared/components/form/ExpenseThemedAutocomplete";
 import { ExpenseNameAutocomplete } from "@/shared/components/entity-form/ExpenseNameAutocomplete";
 import { CategoryAutocomplete } from "./CategoryAutocomplete";
 import { PaymentMethodAutocomplete } from "./PaymentMethodAutocomplete";
@@ -116,36 +115,19 @@ export function ExpenseFormFields({
           error={errors.transactionType}
         >
           <div className="relative">
-            <ExpenseThemedAutocomplete
-              options={expenseTypeOptions}
-              value={formData.transactionType}
-              onChange={(_, value) => {
-                const nextValue = String(value || "").toLowerCase();
-                setFieldValue("transactionType", nextValue);
+            <AppSelect
+              value={formData.transactionType || ""}
+              onChange={(nextValue) => {
+                setFieldValue("transactionType", String(nextValue || "").toLowerCase());
                 clearFieldError("transactionType");
                 markUserModified("transactionType");
               }}
-              onInputChange={(_, nextValue, reason) => {
-                if (reason === "clear") {
-                  setFieldValue("transactionType", "");
-                  clearFieldError("transactionType");
-                }
-              }}
-              getOptionLabel={formatTransactionTypeLabel}
-              isOptionEqualToValue={(option, value) =>
-                String(option || "").toLowerCase() === String(value || "").toLowerCase()
-              }
-              filterOptions={transactionTypeFilterOptions}
+              options={expenseTypeOptions.map((option) => ({
+                value: option,
+                label: formatTransactionTypeLabel(option),
+              }))}
               placeholder={t(placeholders.transactionType)}
-              noOptionsText={noOptionsLabel}
-              error={Boolean(errors.transactionType)}
-              renderOption={(option, state) => (
-                <HighlightedText
-                  text={formatTransactionTypeLabel(option)}
-                  query={state.inputValue}
-                  title={formatTransactionTypeLabel(option)}
-                />
-              )}
+              triggerClassName={errors.transactionType ? "border-destructive" : undefined}
             />
             <AutoFillBadge
               key={`exp-af-tt-${autoFillNoticeToken}`}

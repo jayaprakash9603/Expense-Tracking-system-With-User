@@ -1,9 +1,7 @@
 import { useMemo, useCallback } from "react";
 import { EnhancedDataTable } from "@/shared/components/data/EnhancedDataTable";
 import { cn } from "@/lib/utils";
-
-const SELECTION_CHECKBOX_CLASS =
-  "h-4 w-4 rounded-[6px] border-border bg-background data-[state=checked]:border-primary data-[state=checked]:bg-background data-[state=checked]:text-primary";
+import { ACCORDION_SELECTION_CHECKBOX_CLASS as SELECTION_CHECKBOX_CLASS } from "@/shared/components/data/accordionSelectionCheckboxClass";
 
 export function SelectableDataTable({
   columns,

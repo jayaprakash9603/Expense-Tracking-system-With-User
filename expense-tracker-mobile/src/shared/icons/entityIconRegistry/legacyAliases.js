@@ -1,3 +1,5 @@
+import { Banknote, Book, Briefcase, Building2, Bus, Car, CircleDollarSign, Coffee, CreditCard, Dog, Droplets, Dumbbell, Film, Fuel, Gamepad2, Gift, GraduationCap, Heart, Home, Landmark, Music, Package, Phone, PiggyBank, Plane, ReceiptText, Send, Shield, Shirt, ShoppingBag, Smartphone, Sparkles, Stethoscope, Train, TrendingDown, TrendingUp, Utensils, Wallet, Wifi, Wrench, Zap } from "lucide-react";
+
 export const CATEGORY_LEGACY_ALIASES = {
   shopping: ShoppingBag,
   retail: ShoppingBag,

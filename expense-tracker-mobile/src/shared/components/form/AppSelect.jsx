@@ -14,6 +14,7 @@ export function AppSelect({
   label,
   value,
   onChange,
+  onOpenChange,
   options = [],
   placeholder,
   placeholderOption,
@@ -34,7 +35,7 @@ export function AppSelect({
           {required && <span className="text-destructive ml-0.5">*</span>}
         </Label>
       )}
-      <Select value={value} onValueChange={onChange} disabled={disabled}>
+      <Select value={value} onValueChange={onChange} onOpenChange={onOpenChange} disabled={disabled}>
         <SelectTrigger
           id={name}
           className={cn(

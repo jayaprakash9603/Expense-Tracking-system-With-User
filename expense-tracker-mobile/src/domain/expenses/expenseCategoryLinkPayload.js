@@ -34,8 +34,6 @@ function mapDetailedExpenseToFormFields(rawExpense, fallbackDate) {
     transactionType: normalizeExpenseTransactionType(details.type || rawExpense.type || "loss"),
     comments: details.comments || rawExpense.comments || "",
     date: resolvedDate,
-    category,
-    categoryName,
     creditDue:
       details.creditDue != null
         ? String(details.creditDue)

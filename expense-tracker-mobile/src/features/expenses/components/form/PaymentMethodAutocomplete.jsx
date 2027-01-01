@@ -1,13 +1,9 @@
 import React, { useMemo, useCallback } from "react";
-import { HighlightedText } from "@/shared/components/display/HighlightedText";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
-import { ExpenseThemedAutocomplete } from "@/shared/components/form/ExpenseThemedAutocomplete";
-import { MappedEntityIcon } from "@/shared/components/icons";
+import { AppSelect } from "@/shared/components/form/AppSelect";
 import { useExpensePaymentMethods } from "../../hooks/list/useExpensePaymentMethods";
-import { createFuzzyFilterOptions } from "@/shared/utils/fuzzy/expenseFuzzyUtils";
 import {
   findPaymentMethodByValue,
-  arePaymentMethodsEqual,
   getPaymentMethodDisplayLabel,
 } from "@/domain/shared/paymentMethod.utils";
 
@@ -19,17 +15,14 @@ export function PaymentMethodAutocomplete({
   transactionType = "loss",
   autofetch = true,
   placeholder,
-  noDataText,
   error = false,
 }) {
   const { t } = useLanguage();
   const resolvedPlaceholder = placeholder ?? t("expenseForm.placeholders.paymentMethod");
-  const resolvedNoDataText = noDataText ?? t("expenseForm.actions.noPaymentMethods");
   const hasExternalOptions = Array.isArray(options);
   const {
     processedPaymentMethods,
     loading,
-    error: paymentMethodsError,
     refetch,
   } = useExpensePaymentMethods(
     friendId,
@@ -47,70 +40,40 @@ export function PaymentMethodAutocomplete({
     [resolvedOptions, value],
   );
 
-  const filterOptions = useMemo(
+  const selectOptions = useMemo(
     () =>
-      createFuzzyFilterOptions({
-        getOptionLabel: getPaymentMethodDisplayLabel,
-      }),
-    [],
+      (resolvedOptions || []).map((option) => ({
+        value: String(option?.value ?? ""),
+        label: getPaymentMethodDisplayLabel(option),
+      })),
+    [resolvedOptions],
   );
 
   const handleChange = useCallback(
-    (_, nextValue) => {
-      if (!nextValue) {
-        onChange?.("");
-        return;
-      }
-      if (typeof nextValue === "string") {
-        onChange?.(nextValue);
-        return;
-      }
-      onChange?.(nextValue?.value || "");
+    (nextValue) => {
+      onChange?.(nextValue || "");
     },
     [onChange],
   );
 
-  const noOptionsText = loading
-    ? t("expenseForm.actions.loadingPaymentMethods")
-    : paymentMethodsError
-      ? t("expenseForm.actions.paymentMethodsLoadError")
-      : resolvedNoDataText;
+  const handleOpenChange = useCallback(
+    (open) => {
+      if (open && !hasExternalOptions) {
+        refetch?.();
+      }
+    },
+    [hasExternalOptions, refetch],
+  );
 
   return (
-    <ExpenseThemedAutocomplete
-      options={resolvedOptions}
-      value={selectedOption}
+    <AppSelect
+      value={selectedOption ? String(selectedOption.value ?? "") : ""}
       onChange={handleChange}
-      onOpen={hasExternalOptions ? undefined : refetch}
-      getOptionLabel={getPaymentMethodDisplayLabel}
-      isOptionEqualToValue={arePaymentMethodsEqual}
-      filterOptions={filterOptions}
+      onOpenChange={handleOpenChange}
+      options={selectOptions}
       placeholder={resolvedPlaceholder}
-      noOptionsText={hasExternalOptions ? resolvedNoDataText : noOptionsText}
-      error={error}
-      loading={hasExternalOptions ? false : loading}
-      maxWidth="100%"
-      startAdornment={
-        selectedOption ? (
-          <MappedEntityIcon
-            variant="paymentMethod"
-            value={selectedOption?.value || selectedOption?.label || selectedOption?.name}
-          />
-        ) : null
-      }
-      renderOption={(option, state) => (
-        <span className="inline-flex w-full items-center gap-2">
-          <MappedEntityIcon
-            variant="paymentMethod"
-            value={option?.value || option?.label || option?.name}
-          />
-          <HighlightedText
-            text={getPaymentMethodDisplayLabel(option)}
-            query={state.inputValue}
-            title={getPaymentMethodDisplayLabel(option)}
-          />
-        </span>
-      )}
+      disabled={!hasExternalOptions && loading}
+      triggerClassName={error ? "border-destructive" : undefined}
     />
   );
 }

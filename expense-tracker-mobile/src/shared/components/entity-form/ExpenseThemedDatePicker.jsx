@@ -53,11 +53,11 @@ export function ExpenseThemedDatePicker({
           type="button"
           variant="outline"
           className={cn(
-            "inline-flex h-auto w-full items-center justify-start rounded-lg border-2 bg-card px-3 text-left text-sm font-medium shadow-sm",
+            "inline-flex h-auto w-full items-center justify-start rounded-lg border bg-card px-3 text-left text-sm font-medium shadow-sm",
             "transition-[border-color,box-shadow] focus-visible:outline-none",
             error
               ? "border-destructive focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive/30"
-              : "border-primary/55 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25",
+              : "border-input focus-visible:ring-2 focus-visible:ring-primary/25",
             className,
           )}
           style={{
@@ -66,7 +66,7 @@ export function ExpenseThemedDatePicker({
           }}
           aria-label={t("common.aria.selectDate")}
         >
-          <CalendarDays className="mr-2 h-4 w-4 text-primary" />
+          <CalendarDays className="mr-2 h-4 w-4 text-muted-foreground opacity-50" />
           <span className={cn("truncate", !displayValue && "text-muted-foreground")}>
             {displayValue || placeholder}
           </span>
