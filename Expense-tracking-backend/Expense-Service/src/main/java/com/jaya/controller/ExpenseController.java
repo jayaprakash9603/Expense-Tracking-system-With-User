@@ -197,6 +197,75 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(status);
     }
 
+    // Parsing an uploaded sheet runs as a background job so the client can show real progress.
+    @PostMapping("/upload/tracked")
+    public ResponseEntity<Map<String, String>> uploadExpensesTracked(
+            @RequestParam("file") MultipartFile file,
+            @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) throws Exception {
+        UserDTO reqUser = getAuthenticatedUser(jwt);
+        // Copy the bytes now: the multipart temp file is removed once this request returns.
+        byte[] content = file.getBytes();
+
+        String jobId = progressTracker.start(reqUser.getId(), 0, "Reading file");
+        taskExecutor.execute(() -> {
+            try {
+                List<Expense> parsed = excelService.parseExcelFile(new ByteArrayInputStream(content),
+                        (processed, total) -> progressTracker.updateParseProgress(jobId, processed, total));
+                progressTracker.storeResult(jobId, assignUploadIds(parsed));
+                progressTracker.complete(jobId, "Parsed " + parsed.size() + " rows");
+            } catch (Exception ex) {
+                progressTracker.fail(jobId, ex.getMessage());
+            }
+        });
+
+        Map<String, String> response = new HashMap<>();
+        response.put("jobId", jobId);
+        return ResponseEntity.accepted().body(response);
+    }
+
+    @GetMapping("/upload/tracked/progress/{jobId}")
+    public ResponseEntity<ProgressStatus> getUploadProgress(@PathVariable String jobId,
+            @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) throws Exception {
+        ProgressStatus status = ownedUploadJob(jobId, jwt);
+        return status == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(status);
+    }
+
+    @GetMapping("/upload/tracked/result/{jobId}")
+    public ResponseEntity<List<Expense>> getUploadResult(@PathVariable String jobId,
+            @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) throws Exception {
+        ProgressStatus status = ownedUploadJob(jobId, jwt);
+        if (status == null) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!"COMPLETED".equals(status.getStatus())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        List<Expense> expenses = progressTracker.getResult(jobId);
+        return expenses == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(expenses);
+    }
+
+    // Returns the job only when the caller started it, so job ids cannot be read across accounts.
+    private ProgressStatus ownedUploadJob(String jobId, String jwt) throws Exception {
+        UserDTO reqUser = getAuthenticatedUser(jwt);
+        ProgressStatus status = progressTracker.get(jobId);
+        return status != null && Objects.equals(reqUser.getId(), status.getUserId()) ? status : null;
+    }
+
+    private List<Expense> assignUploadIds(List<Expense> expenses) {
+        int i = 0;
+        for (Expense expense : expenses) {
+            expense.setId(i++);
+            expense.setCategoryId(expense.getCategoryId());
+            expense.setBudgetIds(expense.getBudgetIds());
+            expense.setIncludeInBudget(expense.isIncludeInBudget());
+            expense.setDate(expense.getDate());
+            if (expense.getExpense() != null) {
+                expense.getExpense().setId(i);
+            }
+        }
+        return expenses;
+    }
+
     @DeleteMapping("/delete-all")
     public ResponseEntity<String> deleteAllExpenses(
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,

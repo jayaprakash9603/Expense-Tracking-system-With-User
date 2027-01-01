@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +23,24 @@ import java.util.List;
 public class ExpenseExcelParser {
 
     private static final int MAX_DATA_ROWS = 10000;
+    private static final int PROGRESS_EVERY_ROWS = 50;
+
+    /** Receives (rowsProcessed, totalRows) while a file is parsed, so callers can report progress. */
+    @FunctionalInterface
+    public interface ParseProgressListener {
+        void onProgress(int processedRows, int totalRows);
+    }
 
     public List<Expense> parseExpenses(MultipartFile file) throws IOException {
+        try (InputStream input = file.getInputStream()) {
+            return parseExpenses(input, null);
+        }
+    }
+
+    public List<Expense> parseExpenses(InputStream input, ParseProgressListener listener) throws IOException {
         List<Expense> expenses = new ArrayList<>();
 
-        try (Workbook workbook = WorkbookFactory.create(file.getInputStream())) {
+        try (Workbook workbook = WorkbookFactory.create(input)) {
             Sheet sheet = workbook.getSheetAt(0);
             FormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
 
@@ -39,14 +53,19 @@ public class ExpenseExcelParser {
             ExcelColumnMapper columnMapper = new ExcelColumnMapper(headerRow, evaluator);
 
             int lastRow = Math.min(sheet.getLastRowNum(), MAX_DATA_ROWS + 1);
+            if (listener != null) {
+                listener.onProgress(0, lastRow);
+            }
             for (int r = 1; r <= lastRow && expenses.size() < MAX_DATA_ROWS; r++) {
                 Row row = sheet.getRow(r);
-                if (row == null) {
-                    continue;
+                if (row != null) {
+                    Expense expense = parseExpenseRow(row, columnMapper, evaluator);
+                    if (expense != null) {
+                        expenses.add(expense);
+                    }
                 }
-                Expense expense = parseExpenseRow(row, columnMapper, evaluator);
-                if (expense != null) {
-                    expenses.add(expense);
+                if (listener != null && (r % PROGRESS_EVERY_ROWS == 0 || r == lastRow)) {
+                    listener.onProgress(r, lastRow);
                 }
             }
         }

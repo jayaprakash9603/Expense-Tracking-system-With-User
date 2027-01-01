@@ -3,6 +3,8 @@ package com.jaya.util;
 import com.jaya.dto.ProgressStatus;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
@@ -10,7 +12,28 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 public class BulkProgressTracker {
+    private static final Duration RESULT_TTL = Duration.ofMinutes(30);
+
     private final Map<String, ProgressStatus> jobs = new ConcurrentHashMap<>();
+    private final Map<String, StoredResult> results = new ConcurrentHashMap<>();
+
+    private static final class StoredResult {
+        private final Object value;
+        private final Instant storedAt;
+
+        private StoredResult(Object value, Instant storedAt) {
+            this.value = value;
+            this.storedAt = storedAt;
+        }
+
+        private Object value() {
+            return value;
+        }
+
+        private Instant storedAt() {
+            return storedAt;
+        }
+    }
 
     public String start(Integer userId, int total, String message) {
         String jobId = UUID.randomUUID().toString();
@@ -104,6 +127,37 @@ public class BulkProgressTracker {
             status.updateMetrics();
         }
         return status;
+    }
+
+    /** Updates the parse stage of an upload job (rows read out of the total rows in the sheet). */
+    public void updateParseProgress(String jobId, int processed, int total) {
+        ProgressStatus status = jobs.get(jobId);
+        if (status == null)
+            return;
+        synchronized (status) {
+            status.setTotal(total);
+            status.setProcessed(Math.min(processed, total));
+            status.setPercent(total == 0 ? 100 : (int) Math.floor((status.getProcessed() * 100.0) / total));
+            status.setUpdatedAt(LocalDateTime.now());
+            status.updateMetrics();
+        }
+    }
+
+    /** Keeps a finished job's output (for example parsed rows) until it is fetched or expires. */
+    public void storeResult(String jobId, Object value) {
+        evictExpiredResults();
+        results.put(jobId, new StoredResult(value, Instant.now()));
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T getResult(String jobId) {
+        StoredResult stored = results.get(jobId);
+        return stored == null ? null : (T) stored.value();
+    }
+
+    private void evictExpiredResults() {
+        Instant cutoff = Instant.now().minus(RESULT_TTL);
+        results.values().removeIf(stored -> stored.storedAt().isBefore(cutoff));
     }
 
     public void remove(String jobId) {

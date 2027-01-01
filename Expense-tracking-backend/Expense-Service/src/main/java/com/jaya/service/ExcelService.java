@@ -296,6 +296,11 @@ public class ExcelService {
 
 
 
+    public List<Expense> parseExcelFile(java.io.InputStream input,
+            ExpenseExcelParser.ParseProgressListener listener) throws IOException {
+        return expenseParser.parseExpenses(input, listener);
+    }
+
     public List<ExpenseCategory> parseCategorySummarySheet(MultipartFile file) throws IOException {
         return categoryParser.parseCategories(file);
     }
