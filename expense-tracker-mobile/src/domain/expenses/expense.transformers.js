@@ -135,6 +135,8 @@ export function toListItem(expense) {
     date: expense.date,
     type: expense.type,
     paymentMethod: expense.paymentMethod,
+    comments: expense.comments || expense.description || "",
+    categoryId: expense.categoryId ?? null,
   };
 }
 

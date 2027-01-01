@@ -4,6 +4,7 @@ import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
 import { MaskedChartTooltipContent } from "./MaskedChartTooltip";
 import { ChartEmptyState } from "./ChartEmptyState";
 import { CHART_HEIGHTS, CHART_ANIMATION } from "@/config/chart/chartConfig";
+import { useResponsiveChartHeight } from "@/shared/hooks/layout/useResponsiveChartHeight";
 import { cn } from "@/lib/utils";
 
 export function AppRadialChart({
@@ -20,10 +21,11 @@ export function AppRadialChart({
   showLabel = true,
   children,
 }) {
-  if (!data?.length) return <ChartEmptyState height={height} className={className} />;
+  const chartHeight = useResponsiveChartHeight(height);
+  if (!data?.length) return <ChartEmptyState height={chartHeight} className={className} />;
 
   return (
-    <ChartContainer config={config} className={cn("w-full", className)} style={{ height }}>
+    <ChartContainer config={config} className={cn("w-full", className)} style={{ height: chartHeight }}>
       <RadialBarChart
         data={data}
         innerRadius={innerRadius}

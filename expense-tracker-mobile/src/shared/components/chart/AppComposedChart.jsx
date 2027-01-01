@@ -4,6 +4,7 @@ import { ChartContainer, ChartTooltip, ChartLegend, ChartLegendContent } from "@
 import { MaskedChartTooltipContent } from "./MaskedChartTooltip";
 import { ChartEmptyState } from "./ChartEmptyState";
 import { CHART_HEIGHTS, AXIS_CONFIG, CHART_ANIMATION } from "@/config/chart/chartConfig";
+import { useResponsiveChartHeight } from "@/shared/hooks/layout/useResponsiveChartHeight";
 import { cn } from "@/lib/utils";
 
 export function AppComposedChart({
@@ -19,10 +20,11 @@ export function AppComposedChart({
   showLegend = false,
   children,
 }) {
-  if (!data?.length) return <ChartEmptyState height={height} className={className} />;
+  const chartHeight = useResponsiveChartHeight(height);
+  if (!data?.length) return <ChartEmptyState height={chartHeight} className={className} />;
 
   return (
-    <ChartContainer config={config} className={cn("w-full !aspect-auto", className)} style={{ height }}>
+    <ChartContainer config={config} className={cn("w-full !aspect-auto", className)} style={{ height: chartHeight }}>
       <ComposedChart data={data} accessibilityLayer>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         <XAxis dataKey={xAxisKey} {...AXIS_CONFIG} />

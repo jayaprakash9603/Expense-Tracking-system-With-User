@@ -568,6 +568,22 @@ export const hi = {
     },
   },
   expenses: {
+    card: {
+      noComments: "कोई टिप्पणी नहीं",
+      typeExpense: "खर्च",
+      typeIncome: "आय",
+    },
+    deleteDialog: {
+      title: "हटाने की पुष्टि",
+      approve: "हां, हटाएं",
+      decline: "नहीं, रद्द करें",
+      name: "खर्च का नाम",
+      amount: "राशि",
+      type: "प्रकार",
+      paymentMethod: "भुगतान विधि",
+      netAmount: "शुद्ध राशि",
+      date: "तिथि",
+    },
     title: "खर्च",
     addExpense: "खर्च जोड़ें",
     editExpense: "खर्च संपादित करें",

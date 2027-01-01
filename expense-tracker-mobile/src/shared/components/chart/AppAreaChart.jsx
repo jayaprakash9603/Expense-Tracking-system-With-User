@@ -4,6 +4,7 @@ import { ChartContainer, ChartTooltip, ChartLegend, ChartLegendContent } from "@
 import { MaskedChartTooltipContent } from "./MaskedChartTooltip";
 import { ChartEmptyState } from "./ChartEmptyState";
 import { CHART_HEIGHTS, AXIS_CONFIG, CHART_ANIMATION } from "@/config/chart/chartConfig";
+import { useResponsiveChartHeight } from "@/shared/hooks/layout/useResponsiveChartHeight";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_INNER_MARGIN = { top: 20, right: 4, left: 0, bottom: 20 };
@@ -26,13 +27,14 @@ export function AppAreaChart({
   margin = DEFAULT_INNER_MARGIN,
   children,
 }) {
-  if (!data?.length) return <ChartEmptyState height={height} className={className} />;
+  const chartHeight = useResponsiveChartHeight(height);
+  if (!data?.length) return <ChartEmptyState height={chartHeight} className={className} />;
 
   return (
     <ChartContainer
       config={config}
       className={cn("w-full !aspect-auto justify-start [&_.recharts-responsive-container]:!w-full", className)}
-      style={{ height }}
+      style={{ height: chartHeight }}
     >
       <AreaChart data={data} accessibilityLayer margin={margin}>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />

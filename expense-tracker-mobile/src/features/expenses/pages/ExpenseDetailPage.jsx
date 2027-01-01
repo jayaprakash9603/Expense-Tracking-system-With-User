@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ExpenseDeleteDialog } from "../components/dialogs/ExpenseDeleteDialog";
 import { useDispatch, useSelector } from "react-redux";
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
@@ -26,6 +27,8 @@ export function ExpenseDetailPageView() {
     if (id) dispatch(fetchExpenseByIdAction(id));
   }, [id, dispatch]);
 
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
   const handleDelete = async () => {
     const result = await dispatch(deleteExpenseAction(id));
     if (result?.success) navigate("/expenses");
@@ -45,7 +48,7 @@ export function ExpenseDetailPageView() {
         <AppButton variant="outline" size="icon" onClick={() => navigate(`/expenses/edit/${id}`)}>
           <AppIcon icon={Pencil} color="soft" size="sm" />
         </AppButton>
-        <AppButton variant="outline" size="icon" onClick={handleDelete}>
+        <AppButton variant="outline" size="icon" onClick={() => setConfirmOpen(true)}>
           <AppIcon icon={Trash2} color="error" size="sm" />
         </AppButton>
       </div>
@@ -80,6 +83,12 @@ export function ExpenseDetailPageView() {
           </div>
         )}
       </AppCard>
+      <ExpenseDeleteDialog
+        open={confirmOpen}
+        expense={expense}
+        onOpenChange={setConfirmOpen}
+        onConfirm={handleDelete}
+      />
     </PageContainer>
   );
 }

@@ -4,6 +4,7 @@ import { ChartContainer, ChartTooltip, ChartLegend, ChartLegendContent } from "@
 import { MaskedChartTooltipContent } from "./MaskedChartTooltip";
 import { ChartEmptyState } from "./ChartEmptyState";
 import { CHART_HEIGHTS, AXIS_CONFIG, CHART_ANIMATION } from "@/config/chart/chartConfig";
+import { useResponsiveChartHeight } from "@/shared/hooks/layout/useResponsiveChartHeight";
 import { cn } from "@/lib/utils";
 
 export function AppBarChart({
@@ -25,12 +26,13 @@ export function AppBarChart({
   onBarSeriesClick,
   children,
 }) {
-  if (!data?.length) return <ChartEmptyState height={height} className={className} />;
+  const chartHeight = useResponsiveChartHeight(height);
+  if (!data?.length) return <ChartEmptyState height={chartHeight} className={className} />;
 
   const layout = horizontal ? "vertical" : "horizontal";
 
   return (
-    <ChartContainer config={config} className={cn("w-full !aspect-auto", className)} style={{ height }}>
+    <ChartContainer config={config} className={cn("w-full !aspect-auto", className)} style={{ height: chartHeight }}>
       <BarChart data={data} layout={layout} margin={chartMargin} accessibilityLayer>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         {horizontal ? (

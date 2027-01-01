@@ -4,6 +4,7 @@ import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
 import { MaskedChartTooltipContent } from "./MaskedChartTooltip";
 import { ChartEmptyState } from "./ChartEmptyState";
 import { CHART_HEIGHTS, CHART_ANIMATION } from "@/config/chart/chartConfig";
+import { useResponsiveChartHeight } from "@/shared/hooks/layout/useResponsiveChartHeight";
 import { cn } from "@/lib/utils";
 
 function PieLegend({ payload }) {
@@ -38,7 +39,8 @@ export function AppPieChart({
   label = false,
   children,
 }) {
-  if (!data?.length) return <ChartEmptyState height={height} className={className} />;
+  const chartHeight = useResponsiveChartHeight(height);
+  if (!data?.length) return <ChartEmptyState height={chartHeight} className={className} />;
 
   const computedInner = donut ? (innerRadius || 60) : (innerRadius || 0);
   const computedOuter = outerRadius || 100;
@@ -47,7 +49,7 @@ export function AppPieChart({
     <ChartContainer
       config={config}
       className={cn("w-full !aspect-auto", className)}
-      style={{ height }}
+      style={{ height: chartHeight }}
     >
       <PieChart>
         {showTooltip && (

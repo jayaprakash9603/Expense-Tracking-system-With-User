@@ -47,7 +47,7 @@ export function ChartCard({
       )}
       <AppCard.Content
         className={cn(
-          hasHeader ? "pt-0" : "",
+          hasHeader ? "pt-3 md:pt-4" : "",
           fillHeight && "flex min-h-0 flex-1 flex-col",
           contentClassName,
         )}

@@ -567,6 +567,22 @@ export const te = {
     },
   },
   expenses: {
+    card: {
+      noComments: "వ్యాఖ్యలు లేవు",
+      typeExpense: "ఖర్చు",
+      typeIncome: "ఆదాయం",
+    },
+    deleteDialog: {
+      title: "తొలగింపు నిర్ధారణ",
+      approve: "అవును, తొలగించు",
+      decline: "లేదు, రద్దు చేయి",
+      name: "ఖర్చు పేరు",
+      amount: "మొత్తం",
+      type: "రకం",
+      paymentMethod: "చెల్లింపు పద్ధతి",
+      netAmount: "నికర మొత్తం",
+      date: "తేదీ",
+    },
     title: "ఖర్చులు",
     addExpense: "ఖర్చు జోడించండి",
     editExpense: "ఖర్చు సవరించండి",

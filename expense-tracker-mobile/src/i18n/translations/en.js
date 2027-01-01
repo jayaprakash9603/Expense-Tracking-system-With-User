@@ -734,6 +734,22 @@ export const en = {
     },
   },
   expenses: {
+    card: {
+      noComments: "No comments",
+      typeExpense: "Expense",
+      typeIncome: "Income",
+    },
+    deleteDialog: {
+      title: "Deletion Confirmation",
+      approve: "Yes, Delete",
+      decline: "No, Cancel",
+      name: "Expense Name",
+      amount: "Amount",
+      type: "Type",
+      paymentMethod: "Payment Method",
+      netAmount: "Net Amount",
+      date: "Date",
+    },
     title: "Expenses",
     addExpense: "Add Expense",
     editExpense: "Edit Expense",
