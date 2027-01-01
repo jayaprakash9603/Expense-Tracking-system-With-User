@@ -1,5 +1,7 @@
 package com.jaya.service;
 
+import com.jaya.common.error.ErrorCode;
+import com.jaya.common.exception.BusinessException;
 import com.jaya.dto.BatchShareRequestItem;
 import com.jaya.dto.FriendshipReportDTO;
 import com.jaya.kafka.service.UnifiedActivityService;
@@ -40,6 +42,19 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Autowired
     private UnifiedActivityService unifiedActivityService;
 
+    @Autowired
+    private ProfileVisibilityService profileVisibilityService;
+
+    private void requireNotOnHold(Integer firstUserId, Integer secondUserId) {
+        if (isOnHold(firstUserId, secondUserId)) {
+            throw new BusinessException(ErrorCode.PROFILE_ON_HOLD);
+        }
+    }
+
+    private boolean isOnHold(Integer firstUserId, Integer secondUserId) {
+        return profileVisibilityService.isOnHold(firstUserId) || profileVisibilityService.isOnHold(secondUserId);
+    }
+
     @Override
     public Friendship sendFriendRequest(Integer requesterId, Integer recipientId) throws Exception {
         if (requesterId.equals(recipientId)) {
@@ -48,6 +63,7 @@ public class FriendshipServiceImpl implements FriendshipService {
 
         UserDTO requester = helper.validateUser(requesterId);
         UserDTO recipient = helper.validateUser(recipientId);
+        requireNotOnHold(requesterId, recipientId);
 
         if (friendshipRepository.findByRequesterIdAndRecipientId(requester.getId(), recipient.getId()).isPresent() ||
                 friendshipRepository.findByRequesterIdAndRecipientId(recipient.getId(), requester.getId())
@@ -80,6 +96,7 @@ public class FriendshipServiceImpl implements FriendshipService {
     public Friendship respondToRequest(Integer friendshipId, Integer responderId, boolean accept) {
         Friendship friendship = friendshipRepository.findById(friendshipId)
                 .orElseThrow(() -> new RuntimeException("Friendship request not found with ID: " + friendshipId));
+        requireNotOnHold(friendship.getRequesterId(), friendship.getRecipientId());
 
         if (friendship.getStatus() != FriendshipStatus.PENDING) {
             throw new RuntimeException("This request has already been processed");
@@ -125,6 +142,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         if (friendship.getStatus() != FriendshipStatus.ACCEPTED) {
             throw new RuntimeException("Cannot set access level for non-accepted friendship");
         }
+        requireNotOnHold(friendship.getRequesterId(), friendship.getRecipientId());
 
         AccessLevel oldAccess = null;
         Integer otherUserId = null;
@@ -201,6 +219,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         if (!friendship.getRequesterId().equals(userId)) {
             throw new RuntimeException("Only the requester can cancel a friend request");
         }
+        requireNotOnHold(friendship.getRequesterId(), friendship.getRecipientId());
 
         if (friendship.getStatus() != FriendshipStatus.PENDING) {
             throw new RuntimeException("Only pending requests can be cancelled");
@@ -233,6 +252,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         if (friendship.getStatus() != FriendshipStatus.ACCEPTED) {
             throw new RuntimeException("Only accepted friendships can be removed");
         }
+        requireNotOnHold(friendship.getRequesterId(), friendship.getRecipientId());
 
         Integer otherUserId = friendship.getRequesterId().equals(userId)
                 ? friendship.getRecipientId()
@@ -433,6 +453,9 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Override
     public List<UserDTO> getFriendSuggestions(Integer userId, int limit) throws Exception {
         helper.validateUser(userId);
+        if (profileVisibilityService.isOnHold(userId)) {
+            return List.of();
+        }
 
         List<Friendship> allRelationships = friendshipRepository.findByRequesterIdOrRecipientId(userId);
 
@@ -465,7 +488,8 @@ public class FriendshipServiceImpl implements FriendshipService {
                                 ? friendFriendship.getRecipientId()
                                 : friendFriendship.getRequesterId();
 
-                        if (!excludedUserIds.contains(friendFriendId)) {
+                        if (!excludedUserIds.contains(friendFriendId)
+                                && !profileVisibilityService.isHiddenFromStrangers(friendFriendId)) {
                             UserDTO friendOfFriend = helper.validateUser(friendFriendId);
                             friendsOfFriends.add(friendOfFriend);
                             excludedUserIds.add(friendFriendId);
@@ -504,10 +528,13 @@ public class FriendshipServiceImpl implements FriendshipService {
 
             Collections.shuffle(availableUsers);
 
-            int usersToGet = Math.min(count, availableUsers.size());
-
-            for (int i = 0; i < usersToGet; i++) {
-                randomUsers.add(availableUsers.get(i));
+            for (UserDTO candidate : availableUsers) {
+                if (randomUsers.size() >= count) {
+                    break;
+                }
+                if (!profileVisibilityService.isHiddenFromStrangers(candidate.getId())) {
+                    randomUsers.add(candidate);
+                }
             }
 
         } catch (Exception e) {
@@ -593,8 +620,13 @@ public class FriendshipServiceImpl implements FriendshipService {
             return List.of();
         }
 
+        if (profileVisibilityService.isOnHold(userId)) {
+            return List.of();
+        }
+
         List<Integer> friends = getUserFriendships(userId).stream()
                 .map(f -> f.getRequesterId().equals(userId) ? f.getRecipientId() : f.getRequesterId())
+                .filter(friendId -> !profileVisibilityService.isOnHold(friendId))
                 .collect(Collectors.toList());
 
         List<UserDTO> users = friends.stream().map(e -> {
@@ -618,6 +650,9 @@ public class FriendshipServiceImpl implements FriendshipService {
     public boolean canUserAccessExpenses(Integer ownerId, Integer viewerId) throws Exception {
         if (ownerId.equals(viewerId)) {
             return true;
+        }
+        if (isOnHold(ownerId, viewerId)) {
+            return false;
         }
 
         Optional<Friendship> friendshipOpt = friendshipRepository.findBidirectionalByStatus(
@@ -648,6 +683,9 @@ public class FriendshipServiceImpl implements FriendshipService {
         if (ownerId.equals(viewerId)) {
             return true;
         }
+        if (isOnHold(ownerId, viewerId)) {
+            return false;
+        }
 
         Optional<Friendship> friendshipOpt = friendshipRepository.findBidirectionalByStatus(
                 ownerId, viewerId, FriendshipStatus.ACCEPTED);
@@ -672,6 +710,9 @@ public class FriendshipServiceImpl implements FriendshipService {
     public AccessLevel getUserAccessLevel(Integer ownerId, Integer viewerId) throws Exception {
         if (ownerId.equals(viewerId)) {
             return AccessLevel.FULL;
+        }
+        if (isOnHold(ownerId, viewerId)) {
+            return AccessLevel.NONE;
         }
 
         Optional<Friendship> friendshipOpt = friendshipRepository.findBidirectionalByStatus(
@@ -717,6 +758,10 @@ public class FriendshipServiceImpl implements FriendshipService {
                 AccessLevel accessLevel = AccessLevel.valueOf(item.getAccessLevel());
 
                 Friendship friendship = getFriendship(userId, targetUserId);
+                if (isOnHold(userId, targetUserId)) {
+                    results.add("User ID " + targetUserId + ": Friend actions are on hold while a profile is Private");
+                    continue;
+                }
                 if (friendship != null && friendship.getStatus() == FriendshipStatus.ACCEPTED) {
                     if (friendship.getRequesterId().equals(userId)) {
                         friendship.setRecipientAccess(accessLevel);
@@ -831,6 +876,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         if (friendship.getStatus() != FriendshipStatus.ACCEPTED) {
             throw new RuntimeException("Cannot share with a user who is not an accepted friend");
         }
+        requireNotOnHold(currentUserId, targetUserId);
 
         if (friendship.getRequesterId().equals(currentUserId)) {
             friendship.setRecipientAccess(accessLevel);

@@ -1,5 +1,6 @@
 package com.jaya.controller;
 
+import com.jaya.common.dto.ProfileVisibilityDTO;
 import com.jaya.common.dto.UserDTO;
 import com.jaya.dto.UserSettingsDTO;
 import com.jaya.request.UpdateUserSettingsRequest;
@@ -233,5 +234,12 @@ public class UserSettingsController {
 
         log.info("Successfully created default settings for UserDTO ID: {}", UserDTO.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(settings);
+    }
+
+    @GetMapping("/internal/profile-visibility")
+    public ResponseEntity<ProfileVisibilityDTO> getProfileVisibilityForService(
+            @RequestParam("userId") Integer userId) {
+        UserSettingsDTO settings = settingsService.getUserSettings(userId);
+        return ResponseEntity.ok(new ProfileVisibilityDTO(userId, settings.getProfileVisibility()));
     }
 }

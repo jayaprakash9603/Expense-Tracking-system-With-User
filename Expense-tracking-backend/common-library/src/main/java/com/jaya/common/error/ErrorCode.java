@@ -55,6 +55,7 @@ public enum ErrorCode {
     USER_ALREADY_EXISTS("USER_ALREADY_EXISTS", "User already exists with this email.", HttpStatus.CONFLICT),
     USER_EMAIL_TAKEN("USER_EMAIL_TAKEN", "Email is already registered.", HttpStatus.CONFLICT),
     USER_USERNAME_TAKEN("USER_USERNAME_TAKEN", "Username is already taken.", HttpStatus.CONFLICT),
+    PROFILE_ON_HOLD("PROFILE_ON_HOLD", "Friend actions are on hold while a profile is set to Private. Switch it to Friends Only or Public to continue.", HttpStatus.CONFLICT),
     USER_INVALID_PASSWORD("USER_INVALID_PASSWORD", "Password does not meet requirements.", HttpStatus.BAD_REQUEST),
     USER_PROFILE_UPDATE_FAILED("USER_UPDATE_FAILED", "Failed to update user profile.",
             HttpStatus.INTERNAL_SERVER_ERROR),

@@ -1,6 +1,8 @@
 package com.jaya.service;
 
 import com.jaya.common.dto.UserDTO;
+import com.jaya.common.error.ErrorCode;
+import com.jaya.common.exception.BusinessException;
 import com.jaya.kafka.service.UnifiedActivityService;
 import com.jaya.models.AccessLevel;
 import com.jaya.models.Friendship;
@@ -41,8 +43,45 @@ class FriendshipServiceImplTest {
     @Mock
     private UnifiedActivityService unifiedActivityService;
 
+    @Mock
+    private ProfileVisibilityService profileVisibilityService;
+
     @InjectMocks
     private FriendshipServiceImpl service;
+
+    @Test
+    void sendFriendRequest_shouldBeBlockedWhenRecipientProfileIsPrivate() throws Exception {
+        UserDTO requester = FriendShipTestDataFactory.buildRequesterUser();
+        UserDTO recipient = FriendShipTestDataFactory.buildRecipientUser();
+        when(helper.validateUser(requester.getId())).thenReturn(requester);
+        when(helper.validateUser(recipient.getId())).thenReturn(recipient);
+        when(profileVisibilityService.isOnHold(requester.getId())).thenReturn(false);
+        when(profileVisibilityService.isOnHold(recipient.getId())).thenReturn(true);
+
+        assertThatThrownBy(() -> service.sendFriendRequest(requester.getId(), recipient.getId()))
+                .isInstanceOfSatisfying(BusinessException.class,
+                        ex -> assertThat(ex.getErrorCodeString()).isEqualTo(ErrorCode.PROFILE_ON_HOLD.getCode()));
+
+        verify(friendshipRepository, never()).save(any());
+    }
+
+    @Test
+    void canUserAccessExpenses_shouldBeDeniedWhenOwnerProfileIsPrivate() throws Exception {
+        when(profileVisibilityService.isOnHold(FriendShipTestDataFactory.TEST_USER_ID)).thenReturn(true);
+
+        assertThat(service.canUserAccessExpenses(FriendShipTestDataFactory.TEST_USER_ID, 2)).isFalse();
+
+        verify(friendshipRepository, never()).findBidirectionalByStatus(anyInt(), anyInt(), any());
+    }
+
+    @Test
+    void searchFriends_shouldReturnNothingWhileViewerProfileIsPrivate() throws Exception {
+        when(profileVisibilityService.isOnHold(FriendShipTestDataFactory.TEST_USER_ID)).thenReturn(true);
+
+        assertThat(service.searchFriends(FriendShipTestDataFactory.TEST_USER_ID, "a")).isEmpty();
+
+        verify(friendshipRepository, never()).findByRequesterIdOrRecipientId(anyInt());
+    }
 
     @Test
     void sendFriendRequest_shouldThrowWhenRequesterAndRecipientSame() throws Exception {

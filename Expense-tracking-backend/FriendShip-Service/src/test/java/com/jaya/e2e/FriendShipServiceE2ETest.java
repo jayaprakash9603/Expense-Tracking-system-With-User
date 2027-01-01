@@ -14,6 +14,7 @@ import com.jaya.models.FriendshipStatus;
 import com.jaya.repository.FriendshipRepository;
 import com.jaya.repository.SharedResourceRepository;
 import com.jaya.service.ExpenseClient;
+import com.jaya.service.ProfileVisibilityService;
 import com.jaya.service.FriendshipNotificationService;
 import com.jaya.service.UserAddedItemsService;
 import com.jaya.testutil.FriendShipTestDataFactory;
@@ -89,6 +90,9 @@ class FriendShipServiceE2ETest {
 
     @MockBean
     private UserAddedItemsService userAddedItemsService;
+
+    @MockBean
+    private ProfileVisibilityService profileVisibilityService;
 
     @BeforeEach
     void setUp() {
