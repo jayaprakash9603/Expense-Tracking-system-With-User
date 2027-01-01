@@ -1,5 +1,6 @@
 import { AppPieChart } from "@/shared/components/chart/AppPieChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
+import { ChartSkeleton } from "@/shared/components/chart/ChartSkeleton";
 import { TimeframeSelector, ChartTypeToggle } from "@/shared/components/chart/ChartControls";
 import { SPENDING_FLOW_OPTIONS } from "@/config/chart/chartConfig";
 import {
@@ -12,6 +13,8 @@ import { cn } from "@/lib/utils";
 import { CONTROL_TF_CLASS, reportFlowToLossGain } from "../reports/expenseReportContentConstants";
 
 export function ExpenseReportCategoryPaymentCharts({
+  categoryReady = true,
+  paymentReady = true,
   displayCategory,
   displayPayment,
   tagline,
@@ -51,15 +54,19 @@ export function ExpenseReportCategoryPaymentCharts({
           </>
         }
       >
-        <AppPieChart
-          data={displayCategory.data}
-          config={displayCategory.config}
-          donut
-          innerRadius={DASHBOARD_PIE_INNER_RADIUS}
-          outerRadius={DASHBOARD_PIE_OUTER_RADIUS}
-          height={DASHBOARD_PIE_HEIGHT}
-          className="w-full"
-        />
+        {categoryReady ? (
+          <AppPieChart
+            data={displayCategory.data}
+            config={displayCategory.config}
+            donut
+            innerRadius={DASHBOARD_PIE_INNER_RADIUS}
+            outerRadius={DASHBOARD_PIE_OUTER_RADIUS}
+            height={DASHBOARD_PIE_HEIGHT}
+            className="w-full"
+          />
+        ) : (
+          <ChartSkeleton height={DASHBOARD_PIE_HEIGHT} />
+        )}
       </ChartCard>
       <ChartCard
         fillHeight
@@ -82,15 +89,19 @@ export function ExpenseReportCategoryPaymentCharts({
           </>
         }
       >
-        <AppPieChart
-          data={displayPayment.data}
-          config={displayPayment.config}
-          donut
-          innerRadius={DASHBOARD_PIE_INNER_RADIUS}
-          outerRadius={DASHBOARD_PIE_OUTER_RADIUS}
-          height={DASHBOARD_PIE_HEIGHT}
-          className="w-full"
-        />
+        {paymentReady ? (
+          <AppPieChart
+            data={displayPayment.data}
+            config={displayPayment.config}
+            donut
+            innerRadius={DASHBOARD_PIE_INNER_RADIUS}
+            outerRadius={DASHBOARD_PIE_OUTER_RADIUS}
+            height={DASHBOARD_PIE_HEIGHT}
+            className="w-full"
+          />
+        ) : (
+          <ChartSkeleton height={DASHBOARD_PIE_HEIGHT} />
+        )}
       </ChartCard>
     </div>
   );

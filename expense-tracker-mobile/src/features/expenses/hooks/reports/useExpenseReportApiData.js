@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { expenseApi } from "@/infrastructure/api";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import {
@@ -10,6 +10,9 @@ import { applyExpenseReportDailyView } from "@/features/expenses/utils/expenseRe
 import { deriveExpenseReportCardMetrics } from "@/features/expenses/utils/expenseReportCardMetrics";
 import { resolveTimeframeParams, mapFlowType } from "@/shared/utils/chart/timeframeResolver";
 import { buildDateRangeParams } from "@/shared/utils/chart/dataTransformers";
+import { createRequestCache, buildRequestCacheKey } from "@/shared/utils/cache/requestCache";
+
+const expenseReportCache = createRequestCache();
 
 function mapReportFlowToApiKind(reportFlow) {
   if (reportFlow === "inflow") return "inflow";
@@ -64,6 +67,40 @@ function buildFilteredParamsForCustom(from, to, reportFlow) {
   return p;
 }
 
+function readCachedSection(cacheKey) {
+  if (expenseReportCache.has(cacheKey)) {
+    return { data: expenseReportCache.get(cacheKey), ready: true, loading: false, error: null };
+  }
+  return { data: null, ready: false, loading: true, error: null };
+}
+
+function useExpenseReportSection({ scope, params, refreshSignal, fetchSection }) {
+  const cacheKey = buildRequestCacheKey(scope, params);
+  const [section, setSection] = useState(() => readCachedSection(cacheKey));
+
+  useEffect(() => {
+    let cancelled = false;
+    setSection((prev) => ({ ...prev, loading: true }));
+
+    fetchSection(params).then((res) => {
+      if (cancelled) return;
+      if (res.error) {
+        setSection({ data: null, ready: true, loading: false, error: res.error });
+        return;
+      }
+      const data = res.data ?? null;
+      expenseReportCache.set(cacheKey, data);
+      setSection({ data, ready: true, loading: false, error: null });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cacheKey, refreshSignal]);
+
+  return section;
+}
+
 export function useExpenseReportApiData({
   useCustomRange,
   customFrom,
@@ -77,19 +114,6 @@ export function useExpenseReportApiData({
   refreshSignal = 0,
 }) {
   const { t } = useLanguage();
-  const [error, setError] = useState(null);
-  const [categoryRaw, setCategoryRaw] = useState(null);
-  const [paymentRaw, setPaymentRaw] = useState(null);
-  const [cashflowRaw, setCashflowRaw] = useState(null);
-  const [groupedCashflowRaw, setGroupedCashflowRaw] = useState(null);
-
-  const [loadingDaily, setLoadingDaily] = useState(true);
-  const [loadingCategory, setLoadingCategory] = useState(true);
-  const [loadingPayment, setLoadingPayment] = useState(true);
-  const [loadingGrouped, setLoadingGrouped] = useState(true);
-
-  const [initialLoadDone, setInitialLoadDone] = useState(false);
-  const initialGates = useRef({ daily: false, category: false, payment: false, grouped: false });
 
   const dailyApiKind = mapReportFlowToApiKind(dailyFlowType);
 
@@ -110,6 +134,8 @@ export function useExpenseReportApiData({
       ),
     [dailyTimeframe, dailyFlowType, effectiveCustom],
   );
+
+  const groupedParams = useMemo(() => ({ ...cfParams, groupBy: true, offset: 0 }), [cfParams]);
 
   const catParams = useMemo(() => {
     if (effectiveCustom) {
@@ -133,115 +159,56 @@ export function useExpenseReportApiData({
     return buildDateRangeParams(paymentTimeframe, mapReportFlowToPieFlow(paymentFlowType));
   }, [effectiveCustom, paymentTimeframe, paymentFlowType]);
 
-  const markInitialGate = (key) => {
-    if (initialGates.current[key]) return;
-    initialGates.current[key] = true;
-    if (
-      initialGates.current.daily &&
-      initialGates.current.category &&
-      initialGates.current.payment &&
-      initialGates.current.grouped
-    ) {
-      setInitialLoadDone(true);
-    }
+  const dailySection = useExpenseReportSection({
+    scope: "daily",
+    params: cfParams,
+    refreshSignal,
+    fetchSection: (params) => expenseApi.getDailySpending(params),
+  });
+
+  const groupedSection = useExpenseReportSection({
+    scope: "grouped",
+    params: groupedParams,
+    refreshSignal,
+    fetchSection: (params) => expenseApi.getDailySpending(params),
+  });
+
+  const categorySection = useExpenseReportSection({
+    scope: "category",
+    params: catParams,
+    refreshSignal,
+    fetchSection: (params) => expenseApi.getCategoriesDetailed(params),
+  });
+
+  const paymentSection = useExpenseReportSection({
+    scope: "payment",
+    params: payParams,
+    refreshSignal,
+    fetchSection: (params) => expenseApi.getByPaymentMethod(params),
+  });
+
+  const cashflowRaw = dailySection.data;
+  const groupedCashflowRaw = groupedSection.data;
+  const categoryRaw = categorySection.data;
+  const paymentRaw = paymentSection.data;
+
+  const sectionReady = {
+    daily: dailySection.ready,
+    grouped: groupedSection.ready,
+    category: categorySection.ready,
+    payment: paymentSection.ready,
   };
 
-  useEffect(() => {
-    let cancelled = false;
+  const initialLoading = !(
+    sectionReady.daily &&
+    sectionReady.grouped &&
+    sectionReady.category &&
+    sectionReady.payment
+  );
 
-    async function run() {
-      setLoadingDaily(true);
-      const cfRes = await expenseApi.getDailySpending(cfParams);
-      if (cancelled) return;
-      if (cfRes.error) {
-        setError(cfRes.error);
-        setCashflowRaw(null);
-      } else {
-        setCashflowRaw(cfRes.data ?? null);
-        setError(null);
-      }
-      setLoadingDaily(false);
-      markInitialGate("daily");
-    }
-
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [cfParams, refreshSignal]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function run() {
-      setLoadingGrouped(true);
-      const groupedParams = { ...cfParams, groupBy: true, offset: 0 };
-      const groupedRes = await expenseApi.getDailySpending(groupedParams);
-      if (cancelled) return;
-      if (groupedRes.error) {
-        setError(groupedRes.error);
-        setGroupedCashflowRaw(null);
-      } else {
-        setGroupedCashflowRaw(groupedRes.data ?? null);
-        setError(null);
-      }
-      setLoadingGrouped(false);
-      markInitialGate("grouped");
-    }
-
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [cfParams, refreshSignal]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function run() {
-      setLoadingCategory(true);
-      const catRes = await expenseApi.getCategoriesDetailed(catParams);
-      if (cancelled) return;
-      if (catRes.error) {
-        setError(catRes.error);
-        setCategoryRaw(null);
-      } else {
-        setCategoryRaw(catRes.data ?? null);
-        setError(null);
-      }
-      setLoadingCategory(false);
-      markInitialGate("category");
-    }
-
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [catParams, refreshSignal]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function run() {
-      setLoadingPayment(true);
-      const payRes = await expenseApi.getByPaymentMethod(payParams);
-      if (cancelled) return;
-      if (payRes.error) {
-        setError(payRes.error);
-        setPaymentRaw(null);
-      } else {
-        setPaymentRaw(payRes.data ?? null);
-        setError(null);
-      }
-      setLoadingPayment(false);
-      markInitialGate("payment");
-    }
-
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [payParams, refreshSignal]);
+  const error =
+    [dailySection, groupedSection, categorySection, paymentSection].find((section) => section.error)
+      ?.error ?? null;
 
   const areaModelBase = useMemo(
     () => buildAreaChartModelFromCashflowApi(cashflowRaw, dailyApiKind, t),
@@ -271,11 +238,12 @@ export function useExpenseReportApiData({
   );
 
   return {
-    initialLoading: !initialLoadDone,
-    dailyRefreshing: loadingDaily && initialLoadDone,
-    categoryRefreshing: loadingCategory && initialLoadDone,
-    paymentRefreshing: loadingPayment && initialLoadDone,
-    groupedRefreshing: loadingGrouped && initialLoadDone,
+    initialLoading,
+    sectionReady,
+    dailyRefreshing: dailySection.loading && dailySection.ready,
+    categoryRefreshing: categorySection.loading && categorySection.ready,
+    paymentRefreshing: paymentSection.loading && paymentSection.ready,
+    groupedRefreshing: groupedSection.loading && groupedSection.ready,
     error,
     reportCards,
     dailySpending,

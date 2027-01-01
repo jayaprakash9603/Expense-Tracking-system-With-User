@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useFlowData } from "@/shared/hooks/flow/useFlowData";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
@@ -109,6 +109,18 @@ export function useCashflowData() {
   });
 
   const apiData = useSelector((s) => s.expenses?.cashflow);
+  const [fetchSettled, setFetchSettled] = useState(false);
+  const sawLoadingRef = useRef(false);
+
+  useEffect(() => {
+    if (flow.loading) {
+      sawLoadingRef.current = true;
+    } else if (sawLoadingRef.current) {
+      setFetchSettled(true);
+    }
+  }, [flow.loading]);
+
+  const showSkeleton = fetchSettled ? flow.loading : !apiData;
   const chartData = useMemo(() => normalizeChartData(apiData, flow.flowTab), [apiData, flow.flowTab]);
   const totals = useMemo(() => computeTotals(chartData), [chartData]);
   const cardData = useMemo(() => {
@@ -140,6 +152,7 @@ export function useCashflowData() {
 
   return {
     ...flow,
+    loading: showSkeleton,
     chartData,
     cardData,
     totals,

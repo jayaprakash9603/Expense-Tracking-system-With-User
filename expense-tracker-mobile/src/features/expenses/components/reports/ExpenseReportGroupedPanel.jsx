@@ -1,11 +1,14 @@
 import React from "react";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
+import { useDeferredMount } from "@/shared/hooks/layout/useDeferredMount";
 import {
   GroupedReportAccordion,
+  GroupedReportAccordionSkeleton,
   GroupedReportAccordionViewToolbar,
 } from "@/shared/components/report/grouped-report-accordion";
 
 export function ExpenseReportGroupedPanel({
+  ready = true,
   groupedReportViewMode,
   onGroupedReportViewModeChange,
   accordionSectionTitleKey,
@@ -15,6 +18,7 @@ export function ExpenseReportGroupedPanel({
   onSelectedGlobalIdsChange,
 }) {
   const { t } = useLanguage();
+  const listMounted = useDeferredMount();
 
   return (
     <div className="mt-2 w-full space-y-4">
@@ -24,13 +28,17 @@ export function ExpenseReportGroupedPanel({
           value={groupedReportViewMode}
           onValueChange={onGroupedReportViewModeChange}
         />
-        <GroupedReportAccordion
-          groups={accordionGroups}
-          columns={columns}
-          enableSelection={true}
-          selectedGlobalIds={selectedGlobalIds}
-          onSelectionChange={onSelectedGlobalIdsChange}
-        />
+        {ready && listMounted ? (
+          <GroupedReportAccordion
+            groups={accordionGroups}
+            columns={columns}
+            enableSelection={true}
+            selectedGlobalIds={selectedGlobalIds}
+            onSelectionChange={onSelectedGlobalIdsChange}
+          />
+        ) : (
+          <GroupedReportAccordionSkeleton />
+        )}
       </div>
     </div>
   );

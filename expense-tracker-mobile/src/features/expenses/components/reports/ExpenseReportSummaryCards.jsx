@@ -1,10 +1,21 @@
 import { Wallet, Trophy, BarChart3, Hash } from "lucide-react";
-import { SummaryCard, SummaryCardGrid } from "@/shared/components/display/SummaryCard";
+import { SummaryCard, SummaryCardGrid, SummaryCardSkeleton } from "@/shared/components/display/SummaryCard";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
+import { SKELETON_VARIANTS } from "./expenseReportContentConstants";
 
-export function ExpenseReportSummaryCards({ reportCards }) {
+export function ExpenseReportSummaryCards({ reportCards, ready = true }) {
   const { t } = useLanguage();
   const c = reportCards;
+
+  if (!ready) {
+    return (
+      <SummaryCardGrid>
+        {SKELETON_VARIANTS.map((variant) => (
+          <SummaryCardSkeleton key={variant} variant={variant} />
+        ))}
+      </SummaryCardGrid>
+    );
+  }
 
   return (
     <SummaryCardGrid>

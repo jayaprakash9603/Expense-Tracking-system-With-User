@@ -5,6 +5,10 @@ import { ExpenseReportCategoryPaymentCharts } from "../charts/ExpenseReportCateg
 
 export function ExpenseReportSummaryAndCharts({
   reportCards,
+  summaryReady,
+  dailyReady,
+  categoryReady,
+  paymentReady,
   displayDaily,
   displayCategory,
   displayPayment,
@@ -29,8 +33,9 @@ export function ExpenseReportSummaryAndCharts({
 }) {
   return (
     <>
-      <ExpenseReportSummaryCards reportCards={reportCards} />
+      <ExpenseReportSummaryCards reportCards={reportCards} ready={summaryReady} />
       <ExpenseReportDailyTrendCard
+        ready={dailyReady}
         displayDaily={displayDaily}
         areaKeys={areaKeys}
         tooltipSelectedType={tooltipSelectedType}
@@ -42,6 +47,8 @@ export function ExpenseReportSummaryAndCharts({
         onDailyTimeframeChange={onDailyTimeframeChange}
       />
       <ExpenseReportCategoryPaymentCharts
+        categoryReady={categoryReady}
+        paymentReady={paymentReady}
         displayCategory={displayCategory}
         displayPayment={displayPayment}
         tagline={tagline}

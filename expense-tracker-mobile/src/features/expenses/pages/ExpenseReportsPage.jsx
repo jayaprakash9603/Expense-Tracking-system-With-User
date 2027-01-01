@@ -29,7 +29,7 @@ export function ExpenseReportsPage() {
   } = useExpenseReportsPageController();
 
   const {
-    initialLoading,
+    sectionReady,
     dailyRefreshing,
     categoryRefreshing,
     paymentRefreshing,
@@ -58,7 +58,7 @@ export function ExpenseReportsPage() {
       />
       <ExpenseReportErrorBanner error={error} />
       <ExpenseReportContent
-        initialLoading={initialLoading}
+        sectionReady={sectionReady}
         dailyRefreshing={dailyRefreshing}
         categoryRefreshing={categoryRefreshing}
         paymentRefreshing={paymentRefreshing}

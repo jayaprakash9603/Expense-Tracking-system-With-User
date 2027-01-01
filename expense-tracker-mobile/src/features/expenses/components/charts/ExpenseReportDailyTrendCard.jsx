@@ -1,5 +1,6 @@
 import { AppAreaChart } from "@/shared/components/chart/AppAreaChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
+import { ChartSkeleton } from "@/shared/components/chart/ChartSkeleton";
 import { TimeframeSelector, ChartTypeToggle } from "@/shared/components/chart/ChartControls";
 import { SPENDING_FLOW_OPTIONS } from "@/config/chart/chartConfig";
 import {
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { CONTROL_TF_CLASS, reportFlowToLossGain } from "../reports/expenseReportContentConstants";
 
 export function ExpenseReportDailyTrendCard({
+  ready = true,
   displayDaily,
   areaKeys,
   tooltipSelectedType,
@@ -47,16 +49,20 @@ export function ExpenseReportDailyTrendCard({
       }
     >
       <div className="pt-2 pb-0 pl-0 pr-1 sm:px-0.5">
-        <AppAreaChart
-          data={displayDaily.data}
-          config={displayDaily.config}
-          dataKeys={areaKeys}
-          xAxisKey="date"
-          height={SPENDING_TREND_CHART_HEIGHT}
-          showLegend={false}
-          margin={SPENDING_TREND_CHART_MARGIN}
-          customTooltip={<SpendingChartTooltip selectedType={tooltipSelectedType} />}
-        />
+        {ready ? (
+          <AppAreaChart
+            data={displayDaily.data}
+            config={displayDaily.config}
+            dataKeys={areaKeys}
+            xAxisKey="date"
+            height={SPENDING_TREND_CHART_HEIGHT}
+            showLegend={false}
+            margin={SPENDING_TREND_CHART_MARGIN}
+            customTooltip={<SpendingChartTooltip selectedType={tooltipSelectedType} />}
+          />
+        ) : (
+          <ChartSkeleton height={SPENDING_TREND_CHART_HEIGHT} />
+        )}
       </div>
     </ChartCard>
   );

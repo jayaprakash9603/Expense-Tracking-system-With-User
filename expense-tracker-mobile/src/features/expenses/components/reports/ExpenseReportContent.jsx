@@ -2,13 +2,12 @@ import React from "react";
 import { DEFAULT_EXPENSE_REPORT_VIEW_FILTERS } from "@/features/expenses/constants/expenseReportViewFilterDefaults";
 import { useStandardExpenseColumns } from "@/features/expenses/hooks/list/useStandardExpenseColumns";
 import { useExpenseReportContentModels } from "@/features/expenses/hooks/reports/useExpenseReportContentModels";
-import { ExpenseReportContentLoading } from "./ExpenseReportContentLoading";
 import { ExpenseReportSummaryAndCharts } from "./ExpenseReportSummaryAndCharts";
 import { ExpenseReportGroupedPanel } from "./ExpenseReportGroupedPanel";
 import { ExpenseReportSubtitle } from "./ExpenseReportSubtitle";
 
 export function ExpenseReportContent({
-  initialLoading,
+  sectionReady,
   dailyRefreshing,
   categoryRefreshing,
   paymentRefreshing,
@@ -60,14 +59,14 @@ export function ExpenseReportContent({
 
   const columns = useStandardExpenseColumns({ includeNet: false, includeCredit: true });
 
-  if (initialLoading) {
-    return <ExpenseReportContentLoading />;
-  }
-
   return (
     <div className="w-full max-w-full space-y-6">
       <ExpenseReportSummaryAndCharts
         reportCards={c}
+        summaryReady={sectionReady.daily && sectionReady.category}
+        dailyReady={sectionReady.daily}
+        categoryReady={sectionReady.category}
+        paymentReady={sectionReady.payment}
         displayDaily={displayDaily}
         displayCategory={displayCategory}
         displayPayment={displayPayment}
@@ -91,6 +90,7 @@ export function ExpenseReportContent({
         onPaymentTimeframeChange={onPaymentTimeframeChange}
       />
       <ExpenseReportGroupedPanel
+        ready={sectionReady.grouped}
         groupedReportViewMode={groupedReportViewMode}
         onGroupedReportViewModeChange={setGroupedReportViewMode}
         accordionSectionTitleKey={accordionSectionTitleKey}
