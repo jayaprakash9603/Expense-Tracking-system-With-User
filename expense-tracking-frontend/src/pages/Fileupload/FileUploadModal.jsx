@@ -21,6 +21,9 @@ import Loader from "../../components/Loaders/Loader";
 import Modal from "../../shared/ui/overlays/Modal";
 import { useParams } from "react-router";
 
+// Budget and payment-method imports have no server endpoint yet. They must never be sent to the expense upload.
+const COMING_SOON_MODES = ["budgets", "payment-methods"];
+
 const FileUploadModal = ({
   isOpen,
   onClose,
@@ -84,6 +87,10 @@ const FileUploadModal = ({
   };
 
   const handleUploadClick = async () => {
+    if (COMING_SOON_MODES.includes(mode)) {
+      alert("Coming soon: budget and payment method uploads are not available yet.");
+      return;
+    }
     if (!files.length) {
       alert("Please select a file.");
       return;

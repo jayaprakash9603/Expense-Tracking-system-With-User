@@ -612,9 +612,9 @@ const Upload = () => {
                               onMouseLeave={(e) =>
                                 (e.target.style.backgroundColor = "#4f46e5")
                               }
-                              onClick={() => openModal("payment-methods")}
+                              disabled title="Coming soon"
                             >
-                              Upload Payment Methods
+                              Upload Payment Methods (Coming soon)
                             </button>
                             <button
                               style={{
@@ -632,9 +632,9 @@ const Upload = () => {
                               onMouseLeave={(e) =>
                                 (e.target.style.backgroundColor = "#c026d3")
                               }
-                              onClick={() => openModal("budgets")}
+                              disabled title="Coming soon"
                             >
-                              Upload Budgets
+                              Upload Budgets (Coming soon)
                             </button>
                           </>
                         )}
@@ -702,9 +702,9 @@ const Upload = () => {
                             onMouseLeave={(e) =>
                               (e.target.style.backgroundColor = "#4f46e5")
                             }
-                            onClick={() => openModal("payment-methods")}
+                            disabled title="Coming soon"
                           >
-                            Upload Payment Methods
+                            Upload Payment Methods (Coming soon)
                           </button>
                         )}
                       {showBudgetsUploadBtn &&
@@ -727,9 +727,9 @@ const Upload = () => {
                             onMouseLeave={(e) =>
                               (e.target.style.backgroundColor = "#c026d3")
                             }
-                            onClick={() => openModal("budgets")}
+                            disabled title="Coming soon"
                           >
-                            Upload Budgets
+                            Upload Budgets (Coming soon)
                           </button>
                         )}
                     </div>
