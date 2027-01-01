@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useFlowData } from "@/shared/hooks/flow/useFlowData";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
-import { fetchDailySpendingAction } from "@/redux/expenses/expenses.actions";
+import { fetchCashflowAction } from "@/redux/expenses/expenses.actions";
 import { normalizeApiList } from "@/shared/utils/api/normalizeApiList";
 import { extractExpenseDetails } from "@/domain/expenses/expense.utils";
 
@@ -104,11 +104,11 @@ export function useCashflowData() {
 
   const flow = useFlowData({
     storagePrefix: "cashflow",
-    fetchAction: fetchDailySpendingAction,
+    fetchAction: fetchCashflowAction,
     paramsBuilder,
   });
 
-  const apiData = useSelector((s) => s.expenses?.dailySpending);
+  const apiData = useSelector((s) => s.expenses?.cashflow);
   const chartData = useMemo(() => normalizeChartData(apiData, flow.flowTab), [apiData, flow.flowTab]);
   const totals = useMemo(() => computeTotals(chartData), [chartData]);
   const cardData = useMemo(() => {
