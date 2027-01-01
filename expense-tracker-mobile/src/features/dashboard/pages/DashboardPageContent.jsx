@@ -60,7 +60,7 @@ function MetricsSection() {
   return (
     <SummaryCardGrid>
       <SummaryCard
-        title={t("dashboard.totalBalance")}
+        title={t("analytics.totalBalance")}
         rawAmount={metrics.totalBalance.amount}
         percentage={metrics.totalBalance.percentage}
         trendDirection={metrics.totalBalance.trendDirection}
@@ -68,7 +68,7 @@ function MetricsSection() {
         variant="blue"
       />
       <SummaryCard
-        title={t("dashboard.monthlySpending")}
+        title={t("analytics.monthlySpending")}
         rawAmount={metrics.monthlySpending.amount}
         percentage={metrics.monthlySpending.percentage}
         trendDirection={metrics.monthlySpending.trendDirection}
@@ -84,7 +84,7 @@ function MetricsSection() {
         variant="amber"
       />
       <SummaryCard
-        title={t("dashboard.creditBillPaid")}
+        title={t("analytics.creditBillPaid")}
         rawAmount={metrics.creditBillPaid.amount}
         percentage={metrics.creditBillPaid.percentage}
         trendDirection={metrics.creditBillPaid.trendDirection}

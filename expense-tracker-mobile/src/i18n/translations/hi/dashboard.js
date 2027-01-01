@@ -58,6 +58,7 @@ export default {
     totalBalance: "कुल शेष",
     monthlySpending: "मासिक खर्च",
     creditDue: "देय क्रेडिट",
+    creditBillPaid: "क्रेडिट कार्ड बिल भुगतान",
     billsPaid: "भुगतान किए गए बिल",
     moreThanLastMonth: "पिछले महीने से अधिक",
     lessThanLastMonth: "पिछले महीने से कम",

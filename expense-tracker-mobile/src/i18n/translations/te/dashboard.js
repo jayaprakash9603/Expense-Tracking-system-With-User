@@ -58,6 +58,7 @@ export default {
     totalBalance: "మొత్తం బ్యాలెన్స్",
     monthlySpending: "నెలవారీ ఖర్చు",
     creditDue: "బాకీ క్రెడిట్",
+    creditBillPaid: "క్రెడిట్ కార్డ్ బిల్ చెల్లించబడింది",
     billsPaid: "చెల్లించిన బిల్లులు",
     moreThanLastMonth: "గత నెల కంటే ఎక్కువ",
     lessThanLastMonth: "గత నెల కంటే తక్కువ",
