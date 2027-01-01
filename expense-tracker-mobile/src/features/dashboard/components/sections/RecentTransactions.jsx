@@ -83,7 +83,7 @@ export function RecentTransactions() {
             </div>
           </div>
         ) : (
-          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+          <div className="grid min-h-0 flex-1 grid-cols-1 content-start items-start gap-2.5 sm:grid-cols-2 sm:gap-3">
             {visible.map((tx) => (
               <RecentTransactionCard
                 key={tx.id}
