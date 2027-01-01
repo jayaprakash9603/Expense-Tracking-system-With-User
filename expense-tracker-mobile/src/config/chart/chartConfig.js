@@ -46,7 +46,7 @@ export const CHART_HEIGHTS = {
   expanded: 400,
 };
 
-export const FLOW_PAGE_CHART_HEIGHT = 220;
+export const FLOW_PAGE_CHART_HEIGHT = 180;
 
 // Top inset is larger than the bottom one so the top y-axis label sits the same
 // distance from the card edge as the bottom x-axis labels do.
