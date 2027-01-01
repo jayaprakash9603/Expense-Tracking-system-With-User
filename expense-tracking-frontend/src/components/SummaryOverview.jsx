@@ -228,9 +228,7 @@ const SummaryOverview = ({ summary, loading = false }) => {
             width: "100%",
             gridTemplateColumns: isMobile
               ? "1fr"
-              : isTablet
-                ? "repeat(3, minmax(0, 1fr))"
-                : "repeat(5, minmax(0, 1fr))",
+              : "repeat(auto-fit, minmax(150px, 1fr))",
             gap: isMobile ? 10 : 12,
           }}
         >
@@ -332,9 +330,7 @@ const SummaryOverview = ({ summary, loading = false }) => {
             width: "100%",
             gridTemplateColumns: isMobile
               ? "1fr"
-              : isTablet
-                ? "repeat(2, minmax(0, 1fr))"
-                : "repeat(3, minmax(0, 1fr))",
+              : "repeat(auto-fit, minmax(170px, 1fr))",
             gap: isMobile ? 10 : 12,
           }}
         >
@@ -469,7 +465,7 @@ const SummaryOverview = ({ summary, loading = false }) => {
 
                 gridTemplateColumns: isMobile
                   ? "1fr"
-                  : "repeat(2, minmax(0, 1fr))",
+                  : "repeat(auto-fit, minmax(200px, 1fr))",
                 gap: isMobile ? 8 : 10,
                 width: "100%",
                 boxSizing: "border-box",

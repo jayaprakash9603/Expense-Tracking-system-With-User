@@ -63,7 +63,7 @@ export function AppPieChart({
           cy="45%"
           innerRadius={computedInner}
           outerRadius={computedOuter}
-          paddingAngle={2}
+          paddingAngle={data.length > 1 ? 2 : 0}
           label={label}
           animationDuration={CHART_ANIMATION.duration}
         >

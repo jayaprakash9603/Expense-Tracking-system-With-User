@@ -24,7 +24,7 @@ export function MiniStatCard({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-xl border border-border bg-card p-3 md:p-4",
+        "flex min-w-0 items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:gap-3 sm:p-3 md:p-4",
         animation.enabled && "transition-all duration-200",
         onClick && animation.enabled && hoverClass("hover:-translate-y-0.5 hover:shadow-md"),
         onClick && "cursor-pointer",
@@ -37,19 +37,19 @@ export function MiniStatCard({
     >
       <div
         className={cn(
-          "flex items-center justify-center w-10 h-10 rounded-lg shrink-0",
+          "flex items-center justify-center w-9 h-9 rounded-lg shrink-0 md:w-10 md:h-10",
           `bg-${iconColor === "primary" ? "primary" : iconColor}/10`,
         )}
       >
         <AppIcon icon={icon} color={iconColor} size="md" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs text-muted-foreground whitespace-nowrap">{title}</p>
-        <p className="text-base md:text-lg font-bold leading-tight whitespace-nowrap">
+        <p className="truncate text-xs text-muted-foreground" title={title}>{title}</p>
+        <p className="truncate text-sm font-bold leading-tight sm:text-base md:text-lg" title={String(displayValue)}>
           {displayValue}
         </p>
         {subtitle && (
-          <p className="text-[0.6875rem] text-muted-foreground whitespace-nowrap">{subtitle}</p>
+          <p className="truncate text-[0.6875rem] text-muted-foreground">{subtitle}</p>
         )}
       </div>
     </div>

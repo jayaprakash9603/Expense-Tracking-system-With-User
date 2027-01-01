@@ -105,13 +105,17 @@ export function ApplicationOverview() {
       </AppCard.Header>
       <AppCard.Content className="flex min-h-0 flex-1 flex-col gap-4 pt-0">
         <div className="shrink-0 space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {primaryStats.map((stat) => (
-              <MiniStatCard key={stat.key} {...stat} />
+              <MiniStatCard
+                key={stat.key}
+                {...stat}
+                className={stat.key === "groups" ? "col-span-2 sm:col-span-1" : undefined}
+              />
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {secondaryStats.map((stat) => (
               <MiniStatCard key={stat.key} {...stat} />
             ))}
