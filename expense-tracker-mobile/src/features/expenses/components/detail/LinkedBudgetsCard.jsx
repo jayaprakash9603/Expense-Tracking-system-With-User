@@ -74,8 +74,8 @@ export function LinkedBudgetsCard({ budgets }) {
   };
 
   return (
-    <AppCard className="space-y-4 p-4 md:p-5">
-      <SectionHeader icon={Wallet} title={t("expenses.detail.budgets.title")} className="mb-0">
+    <AppCard className="flex min-h-0 flex-col gap-4 p-4 md:p-5 lg:flex-1">
+      <SectionHeader icon={Wallet} title={t("expenses.detail.budgets.title")} className="mb-0 shrink-0">
         {budgets.length > 0 && <StatusChip status="info" label={String(budgets.length)} />}
       </SectionHeader>
 
@@ -87,21 +87,24 @@ export function LinkedBudgetsCard({ budgets }) {
           className="py-8"
         />
       ) : (
-        <AppDataTable
-          columns={columns}
-          data={rows}
-          searchTerm={search}
-          onSearchChange={setSearch}
-          searchPlaceholder={t("expenses.detail.budgets.search")}
-          sortKey={sortKey}
-          sortDir={sortDir}
-          onSort={handleSort}
-          page={0}
-          pageSize={rows.length || 1}
-          totalPages={1}
-          totalItems={rows.length}
-          onPageChange={() => {}}
-        />
+        // Long budget lists scroll inside the card so the detail page itself never scrolls on desktop.
+        <div className="min-h-0 flex-1 overflow-auto">
+          <AppDataTable
+            columns={columns}
+            data={rows}
+            searchTerm={search}
+            onSearchChange={setSearch}
+            searchPlaceholder={t("expenses.detail.budgets.search")}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onSort={handleSort}
+            page={0}
+            pageSize={rows.length || 1}
+            totalPages={1}
+            totalItems={rows.length}
+            onPageChange={() => {}}
+          />
+        </div>
       )}
     </AppCard>
   );

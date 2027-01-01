@@ -40,7 +40,7 @@ export function ExpenseDetailHeroCard({ expense }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
         <ExpenseDetailStat label={t("expenses.detail.category")} value={expense.categoryName} />
         <ExpenseDetailStat label={t("expenses.detail.paymentMethod")} value={expense.paymentMethod} />
         <ExpenseDetailStat

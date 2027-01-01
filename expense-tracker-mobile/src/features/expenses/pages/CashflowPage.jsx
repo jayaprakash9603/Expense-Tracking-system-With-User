@@ -5,7 +5,7 @@ import { AppBarChart } from "@/shared/components/chart/AppBarChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
 import { ExpenseQuickActions } from "@/features/expenses/components";
 import { useCashflowData } from "@/features/expenses/hooks/charts/useCashflowData";
-import { FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
+import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 
 export function CashflowPage() {
   const navigate = useNavigate();
@@ -65,7 +65,7 @@ export function CashflowPage() {
             xAxisKey="label"
             height={FLOW_PAGE_CHART_HEIGHT}
             className="px-0 py-1"
-            chartMargin={{ top: 8, right: 8, left: 0, bottom: 6 }}
+            chartMargin={FLOW_BAR_CHART_MARGIN}
             yAxisProps={{ width: 34, tickMargin: 2 }}
             stacked
             barRadius={flowTab === "all" ? 0 : 4}

@@ -48,6 +48,10 @@ export const CHART_HEIGHTS = {
 
 export const FLOW_PAGE_CHART_HEIGHT = 280;
 
+// Top inset is larger than the bottom one so the top y-axis label sits the same
+// distance from the card edge as the bottom x-axis labels do.
+export const FLOW_BAR_CHART_MARGIN = { top: 24, right: 8, left: 0, bottom: 6 };
+
 const FLOW_INLINE_DRILLDOWN_VIEWPORT_CLASS =
   "min-h-[calc(100dvh-14rem-1.875rem)] max-h-[calc(100dvh-14rem-1.875rem)] sm:min-h-[calc(100dvh-16rem-1.875rem)] sm:max-h-[calc(100dvh-16rem-1.875rem)] md:min-h-[calc(100dvh-21rem-1.875rem)] md:max-h-[calc(100dvh-21rem-1.875rem)] lg:min-h-[calc(100dvh-23rem-8.125rem)] lg:max-h-[calc(100dvh-23rem-8.125rem)] xl:min-h-[calc(100dvh-23rem-8.125rem)] xl:max-h-[calc(100dvh-23rem-8.125rem)]";
 

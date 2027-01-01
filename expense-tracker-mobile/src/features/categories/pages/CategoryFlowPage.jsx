@@ -16,7 +16,7 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useIsMobile } from "@/shared/hooks/theme/useMediaQuery";
 import { useCategoryFlowData } from "@/features/categories/hooks/flow/useCategoryFlowData";
 import { useEntityFlowDrilldown } from "@/shared/hooks/flow/useEntityFlowDrilldown";
-import { FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
+import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 import { ExpenseQuickActions } from "@/features/expenses/components";
 import { MappedEntityIcon } from "@/shared/components/icons";
 
@@ -101,7 +101,7 @@ export function CategoryFlowPage() {
               xAxisKey="label"
               height={FLOW_PAGE_CHART_HEIGHT}
               className="px-0 py-1"
-              chartMargin={{ top: 8, right: 8, left: 0, bottom: 6 }}
+              chartMargin={FLOW_BAR_CHART_MARGIN}
               yAxisProps={{ width: 34, tickMargin: 2 }}
               stacked
               barRadius={0}

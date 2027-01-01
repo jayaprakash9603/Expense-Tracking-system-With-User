@@ -17,6 +17,10 @@ import { ExpenseOccurrenceCard } from "../components/detail/ExpenseOccurrenceCar
 import { LinkedBudgetsCard } from "../components/detail/LinkedBudgetsCard";
 import { ExpenseDeleteDialog } from "../components/dialogs/ExpenseDeleteDialog";
 
+// Icon-only header actions: fixed 44px touch target, never stretched to full width.
+// Explicit px, because the app scales rem with the viewport and would shrink the target.
+const HEADER_ICON_BUTTON_CLASS = "h-[44px] w-[44px] shrink-0 p-0";
+
 export function ExpenseDetailPageView() {
   const { t } = useLanguage();
   const { id } = useParams();
@@ -53,47 +57,74 @@ export function ExpenseDetailPageView() {
   }
 
   return (
-    <PageContainer maxWidth="xl">
-      <header className="mb-4 flex items-center gap-2 md:mb-6 md:gap-3">
-        <AppButton variant="ghost" size="icon" onClick={() => navigate(-1)} aria-label={t("common.back")}>
-          <AppIcon icon={ArrowLeft} color="foreground" size="md" />
-        </AppButton>
-        <h1 className="min-w-0 flex-1 truncate text-xl font-bold md:text-2xl">{model.name}</h1>
-        <AppButton variant="outline" size="icon" onClick={() => navigate(`/expenses/edit/${id}`)} aria-label={t("common.edit")}>
-          <AppIcon icon={Pencil} color="soft" size="sm" />
-        </AppButton>
-        <AppButton variant="outline" size="icon" onClick={() => setConfirmOpen(true)} aria-label={t("common.delete")}>
-          <AppIcon icon={Trash2} color="error" size="sm" />
-        </AppButton>
-      </header>
+    <PageContainer
+      maxWidth="xl"
+      padding="compact"
+      className="lg:h-full lg:overflow-hidden lg:pb-0"
+    >
+      <div className="flex min-h-0 flex-1 flex-col gap-3 md:gap-4">
+        <header className="flex shrink-0 items-center gap-2">
+          <AppButton
+            variant="ghost"
+            size="icon"
+            fullWidth={false}
+            className={HEADER_ICON_BUTTON_CLASS}
+            onClick={() => navigate(-1)}
+            aria-label={t("common.back")}
+          >
+            <AppIcon icon={ArrowLeft} color="foreground" size="md" />
+          </AppButton>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-bold md:text-2xl">{model.name}</h1>
+          <AppButton
+            variant="outline"
+            size="icon"
+            fullWidth={false}
+            className={HEADER_ICON_BUTTON_CLASS}
+            onClick={() => navigate(`/expenses/edit/${id}`)}
+            aria-label={t("common.edit")}
+          >
+            <AppIcon icon={Pencil} color="soft" size="sm" />
+          </AppButton>
+          <AppButton
+            variant="outline"
+            size="icon"
+            fullWidth={false}
+            className={HEADER_ICON_BUTTON_CLASS}
+            onClick={() => setConfirmOpen(true)}
+            aria-label={t("common.delete")}
+          >
+            <AppIcon icon={Trash2} color="error" size="sm" />
+          </AppButton>
+        </header>
 
-      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div className="space-y-4 md:space-y-6">
-          <ExpenseDetailHeroCard expense={model} />
-          {model.category && (
-            <ExpenseDetailBreakdownCard
-              title={t("expenses.detail.category")}
-              icon={Tag}
-              name={model.category.name}
-              color={model.category.color}
-              percentage={model.category.percentage}
-              stats={model.category.stats}
-            />
-          )}
-          {model.payment && (
-            <ExpenseDetailBreakdownCard
-              title={t("expenses.detail.paymentMethod")}
-              icon={CreditCard}
-              name={model.payment.name}
-              percentage={model.payment.percentage}
-              stats={model.payment.stats}
-            />
-          )}
-        </div>
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+          <div className="flex min-h-0 flex-col gap-3 md:gap-4">
+            <ExpenseDetailHeroCard expense={model} />
+            {model.category && (
+              <ExpenseDetailBreakdownCard
+                title={t("expenses.detail.category")}
+                icon={Tag}
+                name={model.category.name}
+                color={model.category.color}
+                percentage={model.category.percentage}
+                stats={model.category.stats}
+              />
+            )}
+            {model.payment && (
+              <ExpenseDetailBreakdownCard
+                title={t("expenses.detail.paymentMethod")}
+                icon={CreditCard}
+                name={model.payment.name}
+                percentage={model.payment.percentage}
+                stats={model.payment.stats}
+              />
+            )}
+          </div>
 
-        <div className="space-y-4 md:space-y-6">
-          <ExpenseOccurrenceCard occurrence={model.occurrence} />
-          <LinkedBudgetsCard budgets={model.budgets} />
+          <div className="flex min-h-0 flex-col gap-3 md:gap-4">
+            <ExpenseOccurrenceCard occurrence={model.occurrence} />
+            <LinkedBudgetsCard budgets={model.budgets} />
+          </div>
         </div>
       </div>
 
