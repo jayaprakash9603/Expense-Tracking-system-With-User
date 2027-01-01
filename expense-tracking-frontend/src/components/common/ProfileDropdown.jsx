@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Avatar } from "@mui/material";
 import {
   logoutAction,
@@ -15,6 +15,7 @@ const ProfileDropdown = ({
 }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, currentMode } = useSelector((state) => state.auth || {});
   const { mode } = useSelector((state) => state.theme || {});
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -23,6 +24,10 @@ const ProfileDropdown = ({
   const { t } = useTranslation();
 
   const isDark = mode === "dark";
+
+  useEffect(() => {
+    setIsProfileOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
