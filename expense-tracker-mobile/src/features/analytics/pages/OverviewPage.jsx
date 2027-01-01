@@ -26,7 +26,7 @@ function OverviewContent() {
   const user = useSelector((state) => state.auth?.user);
   const displayName = user?.firstName || user?.fullName;
   const { cards, loading } = useOverviewData();
-  const { spendingTrend, categoryBreakdown, monthlyComparison } = useDashboardCharts();
+  const { spendingTrend, categoryBreakdown } = useDashboardCharts();
 
   return (
     <PageContainer>
@@ -69,7 +69,7 @@ function OverviewContent() {
         <ResponsiveGrid cols={{ default: 1, md: 2 }} gap="lg">
           <SpendingTrendChart data={spendingTrend.data} config={spendingTrend.config} />
           <CategoryBreakdownChart data={categoryBreakdown.data} config={categoryBreakdown.config} />
-          <MonthlyComparisonChart data={monthlyComparison.data} />
+          <MonthlyComparisonChart />
         </ResponsiveGrid>
       </ContentSection>
     </PageContainer>

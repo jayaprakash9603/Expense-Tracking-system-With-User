@@ -25,6 +25,7 @@ export const expenseApi = {
     ),
   delete: (id) => safeApiCall(() => api.delete(`/api/expenses/delete/${id}`)),
   getDailySpending: (params) => safeApiCall(() => api.get("/api/expenses/cashflow", { params })),
+  getMonthlyTotals: (params) => safeApiCall(() => api.get("/api/expenses/monthly", { params })),
   search: (query, params) => safeApiCall(() => api.get("/api/expenses/fetch-expenses", { params: { query, ...params } })),
   getByCategory: (categoryId, params) => safeApiCall(() => api.get(`/api/expenses/category/${categoryId}`, { params })),
   exportData: (params) => safeApiCall(() => api.get("/api/expenses/export", { params, responseType: "blob" })),

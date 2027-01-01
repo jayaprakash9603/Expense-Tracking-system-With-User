@@ -9,7 +9,6 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useDashboardContext } from "@/features/dashboard/context/DashboardContext";
 import { useDashboardData } from "@/features/dashboard/hooks/data/useDashboardData";
 import { useDashboardLayout } from "@/features/dashboard/hooks/layout/useDashboardLayout";
-import { useDashboardCharts } from "@/features/dashboard/hooks/charts/useDashboardCharts";
 import { DashboardHeader } from "@/features/dashboard/components/header/DashboardHeader";
 import { QuickAccess } from "@/features/dashboard/components/quick-access/QuickAccess";
 import { ApplicationOverview } from "@/features/dashboard/components/sections/ApplicationOverview";
@@ -78,10 +77,9 @@ function MetricsSection() {
 }
 
 function MonthlyTrendSection() {
-  const { monthlyComparison } = useDashboardCharts();
   return (
     <div className="w-full">
-      <MonthlyComparisonChart data={monthlyComparison.data} />
+      <MonthlyComparisonChart />
     </div>
   );
 }
