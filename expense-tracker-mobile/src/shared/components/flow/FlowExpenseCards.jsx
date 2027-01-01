@@ -697,7 +697,7 @@ export function FlowExpenseCards({
               <div className="flex-1 h-0.5 bg-gradient-to-l from-transparent to-primary/40" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-1.5 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 items-start">
               {group.expenses.map((expense) => (
                 <FlowExpenseCard
                   key={expense.id || expense.expenseId}
