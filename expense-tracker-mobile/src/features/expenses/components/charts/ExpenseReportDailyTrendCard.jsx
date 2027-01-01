@@ -1,8 +1,7 @@
 import { AppAreaChart } from "@/shared/components/chart/AppAreaChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
 import { TimeframeSelector, ChartTypeToggle } from "@/shared/components/chart/ChartControls";
-import { SPENDING_FLOW_OPTIONS } from "@/config/chart/chartConfig";
-import { DASHBOARD_AREA_CHART_HEIGHT } from "@/shared/constants/dashboardChartHeights";
+import { SPENDING_FLOW_OPTIONS, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 import { SpendingChartTooltip } from "@/shared/components/charts/dashboard/SpendingChartTooltip";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { cn } from "@/lib/utils";
@@ -49,7 +48,7 @@ export function ExpenseReportDailyTrendCard({
           config={displayDaily.config}
           dataKeys={areaKeys}
           xAxisKey="date"
-          height={DASHBOARD_AREA_CHART_HEIGHT}
+          height={FLOW_PAGE_CHART_HEIGHT}
           showLegend={false}
           margin={REPORT_AREA_MARGIN}
           customTooltip={<SpendingChartTooltip selectedType={tooltipSelectedType} />}
