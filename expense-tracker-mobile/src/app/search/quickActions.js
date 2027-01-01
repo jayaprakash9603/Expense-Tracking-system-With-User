@@ -9,6 +9,8 @@
  * 4. Set mode: "USER", "ADMIN", or "BOTH" for proper filtering
  */
 
+import { resolveSearchIcon } from "@/shared/components/search/command-palette/data/searchIcons";
+
 // Search result types
 export const SEARCH_TYPES = {
   EXPENSE: "EXPENSE",
@@ -2176,7 +2178,7 @@ export const buildCatalogCommandActions = (currentMode = SEARCH_MODES.USER) =>
     ].filter(Boolean),
     category: resolveCategoryForCommand(action),
     section: resolveSectionLabel(action.section),
-    icon: action.icon || TYPE_ICONS[action.type] || "⚡",
+    icon: resolveSearchIcon(action.icon || TYPE_ICONS[action.type]),
     route: String(action.route || "").startsWith("#action:") ? "" : action.route,
     priority: Number.isFinite(action.priority) ? action.priority : 3,
   }));
@@ -2189,7 +2191,7 @@ export const buildQuickActions = (mode = SEARCH_MODES.USER, t = (key) => key) =>
     label: action.titleKey ? t(action.titleKey) : action.title,
     description: action.subtitleKey ? t(action.subtitleKey) : action.subtitle,
     route: action.route,
-    icon: action.icon,
+    icon: resolveSearchIcon(action.icon || TYPE_ICONS[action.type]),
     searchValue: [action.title, action.subtitle, action.route, ...(action.keywords || [])]
       .filter(Boolean)
       .join(" "),

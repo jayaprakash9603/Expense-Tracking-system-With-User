@@ -1,3 +1,5 @@
+import { resolveSearchIcon } from "./searchIcons";
+
 export const SEARCH_MODES = {
   USER: "USER",
   ADMIN: "ADMIN",
@@ -72,7 +74,7 @@ function routeToAction(route) {
     keywords: [route.key, route.path, route.titleKey, route.navGroup].filter(Boolean),
     category,
     section: category === "Settings" ? "Preferences" : route.navGroup || "App",
-    icon: resolveIconByPath(route.path, category),
+    icon: resolveSearchIcon(resolveIconByPath(route.path, category)),
     route: route.path,
     priority: category === "Navigation" ? 1 : 2,
   };
@@ -102,7 +104,7 @@ export function buildBaseCommandActions(routes = [], mode = SEARCH_MODES.USER) {
       keywords: ["settings", "preferences", "configuration"],
       category: "Settings",
       section: "Settings",
-      icon: "⚙️",
+      icon: resolveSearchIcon("⚙️"),
       priority: 1,
       children: settingsChildren,
     });

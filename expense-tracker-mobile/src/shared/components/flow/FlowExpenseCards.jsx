@@ -4,7 +4,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
-import { FlowExpenseCard } from "./FlowExpenseCard";
+import { ExpenseCard } from "@/features/expenses/components/list/ExpenseCard";
 import { FlowExpenseCardsSkeleton } from "./skeletons";
 import { FlowExpenseNameSearch } from "@/shared/components/form/FlowExpenseNameSearch";
 import { getFuzzyMatchIndices } from "@/shared/utils/fuzzy/expenseFuzzyUtils";
@@ -135,22 +135,37 @@ function expenseMatchesSearchQuery(expense, rawQuery) {
   return getFuzzyMatchIndices(blob, q) != null;
 }
 
+// Adapts a normalized flow row to the shape the Expenses list uses, so the
+// drill-down renders the exact same ExpenseCard as the Expenses tab.
+function toExpenseCardItem(row) {
+  return {
+    id: row.id,
+    title: row.name,
+    subtitle: row.categoryName,
+    amount: row.amount,
+    date: row.date,
+    type: row.type,
+    paymentMethod: row.paymentMethod,
+    comments: row.comments || row.description || "",
+  };
+}
+
 const DEFAULT_LIST_SCROLL_CLASS =
   "flex flex-col min-h-0 flex-1 gap-2 sm:gap-3 overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-4";
 
 export function FlowExpenseCards({
   data = [],
   loading,
-  flowTab,
   onCardClick,
+  onEdit,
+  onDelete,
   className,
-  hideCategory = false,
-  hidePaymentMethod = false,
   listContainerClassName,
   searchQuery = "",
   showSearch = false,
 }) {
   const { t } = useLanguage();
+  const [selectedId, setSelectedId] = useState(null);
   const [sortOrder, setSortOrder] = useState("desc");
   const [activeDateKey, setActiveDateKey] = useState("");
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
@@ -698,16 +713,20 @@ export function FlowExpenseCards({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 items-start">
-              {group.expenses.map((expense) => (
-                <FlowExpenseCard
-                  key={expense.id || expense.expenseId}
-                  expense={expense}
-                  flowTab={flowTab}
-                  hideCategory={hideCategory}
-                  hidePaymentMethod={hidePaymentMethod}
-                  onClick={() => onCardClick?.(expense)}
-                />
-              ))}
+              {group.expenses.map((expense) => {
+                const cardId = expense.id ?? expense.expenseId;
+                return (
+                  <ExpenseCard
+                    key={cardId}
+                    expense={toExpenseCardItem(expense)}
+                    selected={selectedId === cardId}
+                    onSelect={() => setSelectedId((cur) => (cur === cardId ? null : cardId))}
+                    onOpen={() => onCardClick?.(expense)}
+                    onEdit={onEdit ? () => onEdit(expense) : undefined}
+                    onDelete={onDelete ? () => onDelete(expense) : undefined}
+                  />
+                );
+              })}
             </div>
           </div>
         ))}

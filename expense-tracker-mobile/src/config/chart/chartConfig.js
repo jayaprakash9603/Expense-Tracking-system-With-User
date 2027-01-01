@@ -52,10 +52,11 @@ export const FLOW_PAGE_CHART_HEIGHT = 180;
 // distance from the card edge as the bottom x-axis labels do.
 export const FLOW_BAR_CHART_MARGIN = { top: 24, right: 8, left: 0, bottom: 6 };
 
-const FLOW_INLINE_DRILLDOWN_VIEWPORT_CLASS =
-  "min-h-[calc(100dvh-14rem-1.875rem)] max-h-[calc(100dvh-14rem-1.875rem)] sm:min-h-[calc(100dvh-16rem-1.875rem)] sm:max-h-[calc(100dvh-16rem-1.875rem)] md:min-h-[calc(100dvh-21rem-1.875rem)] md:max-h-[calc(100dvh-21rem-1.875rem)] lg:min-h-[calc(100dvh-23rem-8.125rem)] lg:max-h-[calc(100dvh-23rem-8.125rem)] xl:min-h-[calc(100dvh-23rem-8.125rem)] xl:max-h-[calc(100dvh-23rem-8.125rem)]";
-
-export const FLOW_INLINE_DRILLDOWN_MAX_HEIGHT_CLASS = FLOW_INLINE_DRILLDOWN_VIEWPORT_CLASS;
+// The inline drill-down (Categories / Payment methods) fills whatever height the
+// flow page leaves under the header, chart and KPI rows. No hard-coded calc() or
+// viewport breakpoints: those clipped the list on short laptop screens (for
+// example 1280x720) and left a blank gap on taller ones.
+export const FLOW_INLINE_DRILLDOWN_FILL_CLASS = "flex min-h-0 flex-1 flex-col";
 
 export function getResponsiveChartHeight(breakpoint = "sm") {
   if (breakpoint === "sm") return CHART_HEIGHTS.compact;

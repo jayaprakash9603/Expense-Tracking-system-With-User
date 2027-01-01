@@ -10,12 +10,21 @@ export const FLOW_ENTITY_CARDS_GRID_LAYOUT_CLASS = cn(
 );
 
 export function FlowEntityCardsGrid({ title, children, className }) {
+  // The grid fills the flow page's remaining height and scrolls internally, so a
+  // long category / payment-method list never gets clipped at the screen bottom.
   return (
-    <div className={cn("flex min-h-0 flex-col gap-2", className)}>
+    <div className={cn("flex min-h-0 flex-1 flex-col gap-2", className)}>
       {title != null ? (
         <h3 className="px-0.5 text-sm font-semibold text-muted-foreground">{title}</h3>
       ) : null}
-      <div className={FLOW_ENTITY_CARDS_GRID_LAYOUT_CLASS}>{children}</div>
+      <div
+        className={cn(
+          FLOW_ENTITY_CARDS_GRID_LAYOUT_CLASS,
+          "min-h-0 flex-1 content-start overflow-y-auto overscroll-contain theme-scrollbar pb-1 pr-1",
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

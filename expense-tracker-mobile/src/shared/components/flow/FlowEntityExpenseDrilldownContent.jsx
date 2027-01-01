@@ -1,6 +1,10 @@
-import React, { useMemo, useState, useEffect, useCallback } from "react";
+import React, { useMemo, useRef, useState, useEffect, useCallback } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft, LayoutGrid, Table2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { deleteExpenseAction } from "@/redux/expenses/expenses.actions";
+import { ExpenseDeleteDialog } from "@/features/expenses/components/dialogs/ExpenseDeleteDialog";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useUserSettings } from "@/shared/hooks/settings/useUserSettings";
 import { useMoneyFormatter } from "@/shared/hooks/settings/useMoneyFormatter";
@@ -10,15 +14,34 @@ import { EnhancedDataTable } from "@/shared/components/data/EnhancedDataTable";
 import { normalizeFlowExpenseRecords } from "@/shared/utils/flow/normalizeFlowExpenseRecords";
 import { matchFlowExpenseSearchQuery } from "@/shared/utils/flow/matchFlowExpenseSearchQuery";
 import { buildFlowEntityExpenseTableColumns } from "./flowEntityExpenseTableColumns";
-import { FLOW_INLINE_DRILLDOWN_MAX_HEIGHT_CLASS } from "@/config/chart/chartConfig";
+import { FLOW_INLINE_DRILLDOWN_FILL_CLASS } from "@/config/chart/chartConfig";
 import { cn } from "@/lib/utils";
 
 const SHEET_LIST_SCROLL =
   "flex flex-col min-h-0 gap-2 sm:gap-3 max-h-[min(58vh,520px)] sm:max-h-[min(62vh,560px)] overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-1";
+// pb-16 keeps the last card clear of the floating + button when scrolled to the end.
 const INLINE_LIST_SCROLL =
-  "flex flex-1 min-h-0 flex-col gap-2 sm:gap-3 overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-1";
+  "flex flex-1 min-h-0 flex-col gap-2 sm:gap-3 overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-16";
 const TABLE_PAGE_SIZE = 5;
 const DRILLDOWN_TABLE_VIEWPORT_EXTRA_PX = 8;
+// Inline table fills the available height, so its rows-per-page is fitted to the
+// measured height: rows = floor((areaHeight - chrome) / rowHeight), clamped to 5..10.
+// chrome = table header + gap + pagination footer (measured ~27 + 12 + 40px);
+// rowHeight = one body row (measured ~29px). Leftover space is filled by the
+// table's blank placeholder rows, so nothing is left empty below the table.
+const INLINE_TABLE_ROW_PX = 30;
+const INLINE_TABLE_CHROME_PX = 84;
+const INLINE_TABLE_MIN_ROWS = 5;
+const INLINE_TABLE_MAX_ROWS = 10;
+const INLINE_TABLE_BASE_OPTIONS = [5, 10, 20, 50];
+// Right clearance so the pagination footer does not sit under the floating + button.
+const INLINE_TABLE_FOOTER_CLASS = "pr-16";
+
+function computeInlineTablePageSize(areaHeightPx) {
+  if (!areaHeightPx) return INLINE_TABLE_MIN_ROWS;
+  const rows = Math.floor((areaHeightPx - INLINE_TABLE_CHROME_PX) / INLINE_TABLE_ROW_PX);
+  return Math.min(INLINE_TABLE_MAX_ROWS, Math.max(INLINE_TABLE_MIN_ROWS, rows));
+}
 
 function FlowDrilldownViewModeToggle({
   viewMode,
@@ -153,17 +176,44 @@ export function FlowEntityExpenseDrilldownContent({
   entityName,
   expenses,
   entityVariant = "category",
-  flowTab = "all",
   onExpenseNavigate,
+  onExpenseDeleted,
   onCancel,
   layout = "sheet",
 }) {
   const { t } = useLanguage();
   const { settings } = useUserSettings();
   const { format: formatMoney } = useMoneyFormatter();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [viewMode, setViewMode] = useState("cards");
   const [searchQuery, setSearchQuery] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const isInline = layout === "inline";
+  const tableAreaRef = useRef(null);
+  const [tableAreaHeight, setTableAreaHeight] = useState(0);
+
+  // Measure the inline table area so the rows-per-page fits the visible height.
+  useEffect(() => {
+    const el = tableAreaRef.current;
+    if (!isInline || !el) return undefined;
+    const update = () => setTableAreaHeight(el.clientHeight);
+    update();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isInline]);
+
+  const inlineTablePageSize = useMemo(
+    () => computeInlineTablePageSize(tableAreaHeight),
+    [tableAreaHeight],
+  );
+  const inlineTablePageSizeOptions = useMemo(
+    () => [...new Set([...INLINE_TABLE_BASE_OPTIONS, inlineTablePageSize])].sort((a, b) => a - b),
+    [inlineTablePageSize],
+  );
 
   useEffect(() => {
     setViewMode("cards");
@@ -214,12 +264,26 @@ export function FlowEntityExpenseDrilldownContent({
     [onExpenseNavigate],
   );
 
+  const handleEdit = useCallback(
+    (expense) => {
+      if (expense?.id != null) navigate(`/expenses/edit/${expense.id}`);
+    },
+    [navigate],
+  );
+
+  const handleConfirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    await dispatch(deleteExpenseAction(deleteTarget.id));
+    setDeleting(false);
+    setDeleteTarget(null);
+    onExpenseDeleted?.();
+  }, [deleteTarget, dispatch, onExpenseDeleted]);
+
   const filterRowGlobalFn = useCallback((row, _columnId, filterValue) => {
     return matchFlowExpenseSearchQuery(row.original, String(filterValue ?? ""));
   }, []);
 
-  const hideCategory = entityVariant === "category";
-  const hidePaymentMethod = entityVariant === "paymentMethod";
   const title = t("flows.expensesTable.entityTitle", { name: entityName || "—" });
   const listScrollClass = isInline ? INLINE_LIST_SCROLL : SHEET_LIST_SCROLL;
   const sheetTableMaxH = "min-h-0 lg:max-h-[min(52vh,480px)]";
@@ -237,7 +301,7 @@ export function FlowEntityExpenseDrilldownContent({
         isInline &&
           cn(
             "overflow-hidden rounded-lg border bg-card p-3 md:p-4",
-            FLOW_INLINE_DRILLDOWN_MAX_HEIGHT_CLASS,
+            FLOW_INLINE_DRILLDOWN_FILL_CLASS,
           ),
       )}
     >
@@ -259,20 +323,24 @@ export function FlowEntityExpenseDrilldownContent({
         noSearchMatchesText={t("flows.expensesTable.nameSearchNoMatches")}
       />
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-auto overflow-y-visible lg:overflow-y-hidden">
+      <div
+        ref={tableAreaRef}
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-auto overflow-y-visible lg:overflow-y-hidden"
+      >
         {viewMode === "cards" ? (
           <FlowExpenseCards
             data={rows}
             loading={false}
-            flowTab={flowTab}
-            hideCategory={hideCategory}
-            hidePaymentMethod={hidePaymentMethod}
             searchQuery={searchQuery}
             listContainerClassName={listScrollClass}
             className="min-h-0 flex flex-1 flex-col"
             onCardClick={handleCardClick}
+            onEdit={handleEdit}
+            onDelete={setDeleteTarget}
           />
         ) : (
+          // Inline: no fixed row cap. Columns are percentages of the full width, so
+          // every column stays visible and the body scrolls inside the flexible area.
           <EnhancedDataTable
             className="flex min-h-0 flex-1 flex-col gap-3"
             columns={tableColumns}
@@ -283,22 +351,35 @@ export function FlowEntityExpenseDrilldownContent({
             onSearchQueryChange={setSearchQuery}
             filterRowGlobalFn={filterRowGlobalFn}
             showPagination
-            defaultPageSize={TABLE_PAGE_SIZE}
-            pageSizeOptions={[5, 10, 20]}
-            scrollBodyMaxRows={TABLE_PAGE_SIZE}
-            scrollBodyAlwaysSized
-            scrollBodyHeightExtraPx={DRILLDOWN_TABLE_VIEWPORT_EXTRA_PX}
+            defaultPageSize={isInline ? inlineTablePageSize : TABLE_PAGE_SIZE}
+            pageSize={isInline ? inlineTablePageSize : undefined}
+            pageSizeOptions={isInline ? inlineTablePageSizeOptions : [5, 10, 20]}
+            paginationClassName={isInline ? INLINE_TABLE_FOOTER_CLASS : undefined}
+            scrollBodyMaxRows={isInline ? null : TABLE_PAGE_SIZE}
+            scrollBodyAlwaysSized={!isInline}
+            scrollBodyHeightExtraPx={isInline ? 0 : DRILLDOWN_TABLE_VIEWPORT_EXTRA_PX}
+            lockColumnWidths={isInline ? false : undefined}
+            flexColumnSizing={isInline}
+            tableClassName={isInline ? "table-fixed" : undefined}
             emptyMessage={t("flows.expensesTable.empty")}
             emptySubMessage={t("flows.expensesTable.emptyHint")}
             emptyPlaceholderSize={isInline ? "fill" : "sm"}
-            tableSectionClassName={isInline ? "min-h-0 flex-1" : undefined}
-            tableContainerClassName={isInline ? "min-h-0" : sheetTableMaxH}
+            tableSectionClassName={isInline ? "flex min-h-0 flex-1 flex-col" : undefined}
+            tableContainerClassName={isInline ? "min-h-0 flex-1" : sheetTableMaxH}
             onRowClick={
               onExpenseNavigate ? (original) => onExpenseNavigate(original?.id) : undefined
             }
           />
         )}
       </div>
+
+      <ExpenseDeleteDialog
+        open={!!deleteTarget}
+        expense={deleteTarget}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        loading={deleting}
+      />
     </div>
   );
 }

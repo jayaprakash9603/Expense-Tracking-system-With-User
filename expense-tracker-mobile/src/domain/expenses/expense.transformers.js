@@ -126,15 +126,46 @@ export function toApiPayload(formData) {
   };
 }
 
+// Display label for a payment method key, matching the web app's
+// formatPaymentMethodName (e.g. creditNeedToPaid -> "Credit Due").
+export function formatPaymentMethodLabel(value) {
+  const key = String(value || "")
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/_/g, "");
+  switch (key) {
+    case "cash":
+      return "Cash";
+    case "creditneedtopaid":
+    case "creditdue":
+    case "creditneedtopay":
+      return "Credit Due";
+    case "creditpaid":
+      return "Credit Paid";
+    default:
+      return String(value || "")
+        .replace(/([A-Z])/g, " $1")
+        .replace(/^./, (str) => str.toUpperCase())
+        .trim();
+  }
+}
+
 export function toListItem(expense) {
+  // The category can arrive as a string, as an object ({ id, name }), or only as
+  // `categoryName`. Resolve it to a display name so the card subtitle always shows it.
+  const category = expense.category;
+  const categoryName =
+    (category && typeof category === "object" ? category.name : category) ||
+    expense.categoryName ||
+    "";
   return {
     id: expense.id,
     title: expense.name,
-    subtitle: expense.category,
+    subtitle: categoryName,
     amount: expense.amount,
     date: expense.date,
     type: expense.type,
-    paymentMethod: expense.paymentMethod,
+    paymentMethod: formatPaymentMethodLabel(expense.paymentMethod),
     comments: expense.comments || expense.description || "",
     categoryId: expense.categoryId ?? null,
   };

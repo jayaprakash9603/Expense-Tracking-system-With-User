@@ -47,6 +47,7 @@ export function CategoryFlowPage() {
     chartConfig,
     dataKeys,
     expensesMap,
+    refresh,
   } = useCategoryFlowData();
 
   const {
@@ -149,8 +150,8 @@ export function CategoryFlowPage() {
               entityName={selectedEntity.name}
               expenses={selectedExpenses}
               entityVariant="category"
-              flowTab={flowTab}
               layout="inline"
+              onExpenseDeleted={refresh}
               onCancel={clearDrilldown}
               onExpenseNavigate={(id) => {
                 clearDrilldown();
@@ -196,7 +197,7 @@ export function CategoryFlowPage() {
         entityName={selectedEntity?.name}
         expenses={selectedExpenses}
         entityVariant="category"
-        flowTab={flowTab}
+        onExpenseDeleted={refresh}
         onExpenseNavigate={(id) => {
           clearDrilldown();
           navigate(`/expenses/${id}`);

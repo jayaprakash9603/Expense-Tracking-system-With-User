@@ -12,8 +12,8 @@ export function FlowEntityExpenseSheet({
   entityName,
   expenses,
   onExpenseNavigate,
+  onExpenseDeleted,
   entityVariant = "category",
-  flowTab = "all",
 }) {
   const { t } = useLanguage();
   const a11yTitle = t("flows.expensesTable.entityTitle", { name: entityName || "—" });
@@ -31,8 +31,8 @@ export function FlowEntityExpenseSheet({
           entityName={entityName}
           expenses={expenses}
           entityVariant={entityVariant}
-          flowTab={flowTab}
           onExpenseNavigate={onExpenseNavigate}
+          onExpenseDeleted={onExpenseDeleted}
           layout="sheet"
         />
       </SheetContent>

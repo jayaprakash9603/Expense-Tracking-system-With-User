@@ -1,64 +1,28 @@
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { FlowPageLayout, FlowExpenseCards, FlowReportsToolbarButton } from "@/shared/components/flow";
+import {
+  FlowPageLayout,
+  FlowExpenseCards,
+  FlowReportsToolbarButton,
+  FlowViewModeToggle,
+} from "@/shared/components/flow";
 import { AppBarChart } from "@/shared/components/chart/AppBarChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
 import { ExpenseQuickActions } from "@/shared/components/entity-form";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
+import { useFlowViewMode } from "@/shared/hooks/flow/useFlowViewMode";
 import { useBudgetList } from "../hooks/list/useBudgetList";
 import { useBudgetsFlowData } from "../hooks/flow/useBudgetsFlowData";
-import { useBudgetListViewMode } from "../hooks/list/useBudgetListViewMode";
-import { BudgetViewModeToggle } from "../components/overview/BudgetViewModeToggle";
 import { BudgetOverviewPage } from "../components/overview/BudgetOverviewPage";
-import { BudgetOverviewStatCards } from "../components/overview/BudgetOverviewStatCards";
 import { toBudgetCardModel } from "@/domain/budgets/budget.transformers";
-import { FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
+import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 
 export function BudgetListPageView() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
-  const [viewMode, setViewMode] = useBudgetListViewMode();
+  const [viewMode, setViewMode] = useFlowViewMode("budgets");
   const budgetList = useBudgetList({ transformItem: toBudgetCardModel });
-  const flow = useBudgetsFlowData();
-  const {
-    activeRange,
-    setActiveRange,
-    rangeLabel,
-    flowTab,
-    setFlowTab,
-    goNext,
-    goPrev,
-    resetOffset,
-    rangeOptions,
-    loading,
-    chartData,
-    cardData,
-    chartConfig,
-  } = flow;
-
-  const barDataKeys = useMemo(() => {
-    if (flowTab === "inflow") return ["income"];
-    if (flowTab === "outflow") return ["expense"];
-    return ["income", "expense"];
-  }, [flowTab]);
-
-  const viewModeToggle = useMemo(
-    () => <BudgetViewModeToggle value={viewMode} onChange={setViewMode} />,
-    [viewMode, setViewMode],
-  );
-
-  const headerActions = useMemo(
-    () => (
-      <div className="flex items-center gap-1.5 sm:gap-2">
-        <FlowReportsToolbarButton to="/budget/reports" />
-        {viewModeToggle}
-      </div>
-    ),
-    [viewModeToggle],
-  );
 
   const handleAdd = useCallback(() => navigate("/budgets/add"), [navigate]);
-  const handleUpload = useCallback(() => navigate("/upload/expenses"), [navigate]);
   const handleEdit = useCallback((id) => navigate(`/budgets/edit/${id}`), [navigate]);
 
   const overviewStats = useMemo(() => {
@@ -83,29 +47,60 @@ export function BudgetListPageView() {
     };
   }, [budgetList.items]);
 
-  if (viewMode === "overview") {
+  if (viewMode === "details") {
     return (
       <BudgetOverviewPage
         viewMode={viewMode}
         onViewModeChange={setViewMode}
-        activeRange={activeRange}
-        setActiveRange={setActiveRange}
-        rangeLabel={rangeLabel}
-        flowTab={flowTab}
-        setFlowTab={setFlowTab}
-        goNext={goNext}
-        goPrev={goPrev}
-        resetOffset={resetOffset}
-        rangeOptions={rangeOptions}
         budgetList={budgetList}
         overviewStats={overviewStats}
         onAddBudget={handleAdd}
-        onUploadBudget={handleUpload}
         onEditBudget={handleEdit}
         onAfterDelete={budgetList.refresh}
       />
     );
   }
+
+  return <BudgetChartView viewMode={viewMode} onViewModeChange={setViewMode} />;
+}
+
+function BudgetChartView({ viewMode, onViewModeChange }) {
+  const navigate = useNavigate();
+  const { t } = useLanguage();
+  const {
+    activeRange,
+    setActiveRange,
+    rangeLabel,
+    flowTab,
+    setFlowTab,
+    goNext,
+    goPrev,
+    resetOffset,
+    rangeOptions,
+    loading,
+    chartData,
+    cardData,
+    chartConfig,
+  } = useBudgetsFlowData();
+
+  const barDataKeys = useMemo(() => {
+    if (flowTab === "inflow") return ["income"];
+    if (flowTab === "outflow") return ["expense"];
+    return ["income", "expense"];
+  }, [flowTab]);
+
+  const headerActions = useMemo(
+    () => (
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <FlowReportsToolbarButton to="/budget/reports" />
+        <FlowViewModeToggle value={viewMode} onChange={onViewModeChange} />
+      </div>
+    ),
+    [viewMode, onViewModeChange],
+  );
+
+  const handleAdd = useCallback(() => navigate("/budgets/add"), [navigate]);
+  const handleUpload = useCallback(() => navigate("/upload/budgets"), [navigate]);
 
   return (
     <FlowPageLayout
@@ -138,7 +133,7 @@ export function BudgetListPageView() {
             xAxisKey="label"
             height={FLOW_PAGE_CHART_HEIGHT}
             className="px-0 py-1"
-            chartMargin={{ top: 8, right: 8, left: 0, bottom: 6 }}
+            chartMargin={FLOW_BAR_CHART_MARGIN}
             yAxisProps={{ width: 34, tickMargin: 2 }}
             stacked
             barRadius={flowTab === "all" ? 0 : 4}

@@ -16,7 +16,6 @@ export {
   FLOW_ENTITY_CARDS_PANEL_BODY_MIN_CLASS,
 } from "./FlowEntityCardsGrid";
 export { FlowEntityCardsEmptyPanel } from "./FlowEntityCardsEmptyPanel";
-export { FlowExpenseCard } from "./FlowExpenseCard";
 export { FlowExpenseCards } from "./FlowExpenseCards";
 export { FlowEntityExpenseSheet } from "./FlowEntityExpenseSheet";
 export { FlowEntityExpenseDrilldownContent } from "./FlowEntityExpenseDrilldownContent";

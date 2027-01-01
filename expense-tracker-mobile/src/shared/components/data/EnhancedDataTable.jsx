@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useId, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useId, useEffect, useCallback, useRef } from "react";
 import {
   closestCenter,
   DndContext,
@@ -253,6 +253,11 @@ export function EnhancedDataTable({
   showColumnVisibility = false,
   showPagination = true,
   defaultPageSize = 10,
+  // Controlled rows-per-page (e.g. fitted to the available height). User changes
+  // through the rows select still work; this only syncs when the prop changes.
+  pageSize: controlledPageSize,
+  // Optional classes for the pagination footer wrapper (e.g. clearance for a FAB).
+  paginationClassName,
   pageSizeOptions = [10, 20, 30, 50],
   onRowClick,
   onDataReorder,
@@ -444,6 +449,24 @@ export function EnhancedDataTable({
     getFacetedUniqueValues: getFacetedUniqueValues(),
     ...(filterRowGlobalFn ? { globalFilterFn: filterRowGlobalFn } : {}),
   });
+
+  // Keep the latest table instance reachable from the page-size effect below.
+  const tableRef = useRef(null);
+  tableRef.current = table;
+
+  useEffect(() => {
+    if (controlledPageSize == null) return;
+    setPagination((prev) => {
+      if (prev.pageSize === controlledPageSize) return prev;
+      // Keep the current page when it still exists at the new page size.
+      const rowTotal = tableRef.current?.getFilteredRowModel().rows.length ?? 0;
+      const lastPageIndex = Math.max(0, Math.ceil(rowTotal / controlledPageSize) - 1);
+      return {
+        pageIndex: Math.min(prev.pageIndex, lastPageIndex),
+        pageSize: controlledPageSize,
+      };
+    });
+  }, [controlledPageSize]);
 
   const dataIds = useMemo(
     () => data.map((d) => d.id ?? d._id ?? ""),
@@ -800,14 +823,16 @@ export function EnhancedDataTable({
       </div>
 
       {showPagination ? (
-        <DataTablePagination
-          table={table}
-          selectable={selectable}
-          selectedRowsText={selectedRowsText}
-          pageSummaryText={pageSummaryText}
-          rowsPerPageLabel={rowsPerPageLabel}
-          pageSizeOptions={pageSizeOptions}
-        />
+        <div className={paginationClassName}>
+          <DataTablePagination
+            table={table}
+            selectable={selectable}
+            selectedRowsText={selectedRowsText}
+            pageSummaryText={pageSummaryText}
+            rowsPerPageLabel={rowsPerPageLabel}
+            pageSizeOptions={pageSizeOptions}
+          />
+        </div>
       ) : null}
     </div>
   );

@@ -1,11 +1,7 @@
 import React from "react";
 import { formatDate } from "@/shared/utils/format/dateUtils";
-
-function getRenderableIcon(icon) {
-  if (typeof icon === "string" && icon.trim()) return icon;
-  if (typeof icon === "number") return String(icon);
-  return "➡️";
-}
+import { AppIcon } from "@/shared/components/display/AppIcon";
+import { resolveSearchIcon, resolveSearchTypeIcon } from "../data/searchIcons";
 
 function highlightText(text, query) {
   if (!query?.trim() || !text) return text;
@@ -79,7 +75,9 @@ function highlightText(text, query) {
 
 export function ResultItem({ action, isActive, onClick, onMouseEnter, query, itemRef }) {
   const hasChildren = Array.isArray(action.children) && action.children.length > 0;
-  const icon = getRenderableIcon(action.icon);
+  const ActionIcon = action.icon
+    ? resolveSearchIcon(action.icon)
+    : resolveSearchTypeIcon(action.type);
 
   // Check if it's an expense-like item (has amount and date)
   const isExpenseLike = action.type === "EXPENSE" || action.type === "BILL";
@@ -97,8 +95,8 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
         isActive ? "bg-primary/10 ring-1 ring-primary/30" : "hover:bg-accent"
       }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-xl leading-none shadow-sm border border-border/50">
-        {icon}
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-primary/10 shadow-sm">
+        <AppIcon icon={ActionIcon} size="md" color="primary" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-foreground">

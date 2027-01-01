@@ -1,4 +1,5 @@
 import { MAX_RESULTS_PER_CATEGORY, groupAndLimit } from "../utils/ranking";
+import { resolveSearchIcon, resolveSearchTypeIcon } from "../data/searchIcons";
 import {
   LOCAL_ENTITY_SLICE_LIMIT,
   MIN_REMOTE_QUERY_LENGTH,
@@ -53,7 +54,7 @@ export function mapBackendSectionsToActions(sections, currencySymbol = "$") {
         keywords: [name, description, type, sectionLabel],
         category,
         section: sectionLabel,
-        icon: item?.icon || mapBackendItemTypeToIcon(type, sectionKey),
+        icon: item?.icon ? resolveSearchIcon(item.icon) : resolveSearchTypeIcon(type),
         route: item?.route || "",
         priority: 2,
         isRemote: true,

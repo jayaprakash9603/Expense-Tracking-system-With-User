@@ -47,6 +47,7 @@ export function PaymentMethodFlowPage() {
     chartConfig,
     dataKeys,
     expensesMap,
+    refresh,
   } = usePaymentMethodFlowData();
 
   const {
@@ -149,8 +150,8 @@ export function PaymentMethodFlowPage() {
               entityName={selectedEntity.name}
               expenses={selectedExpenses}
               entityVariant="paymentMethod"
-              flowTab={flowTab}
               layout="inline"
+              onExpenseDeleted={refresh}
               onCancel={clearDrilldown}
               onExpenseNavigate={(id) => {
                 clearDrilldown();
@@ -196,7 +197,7 @@ export function PaymentMethodFlowPage() {
         entityName={selectedEntity?.name}
         expenses={selectedExpenses}
         entityVariant="paymentMethod"
-        flowTab={flowTab}
+        onExpenseDeleted={refresh}
         onExpenseNavigate={(id) => {
           clearDrilldown();
           navigate(`/expenses/${id}`);
