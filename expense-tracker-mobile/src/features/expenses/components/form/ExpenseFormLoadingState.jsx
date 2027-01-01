@@ -3,8 +3,8 @@ import { ExpenseFormShell } from "@/shared/components/entity-form/ExpenseFormShe
 import { EntityFormSkeleton } from "@/shared/components/entity-form/EntityFormSkeleton";
 
 const EXPENSE_FORM_SKELETON_LAYOUT = [
-  { type: "fields", count: 3 },
-  { type: "fields", count: 3 },
+  { type: "fields", variants: ["input", "input", "input"] },
+  { type: "fields", variants: ["select", "input", "select"] },
   { type: "textarea" },
 ];
 
