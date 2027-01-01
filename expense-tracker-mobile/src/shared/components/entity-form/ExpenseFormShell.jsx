@@ -38,7 +38,7 @@ export function ExpenseFormShell({
               type="button"
               variant="outline"
               size="icon"
-              className="h-8 w-8 text-primary"
+              className="h-9 w-9"
               onClick={onClose}
               aria-label={t("common.close")}
             >

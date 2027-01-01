@@ -27,7 +27,7 @@ export function QuickAccess() {
   );
 
   return (
-    <div className={cn("grid w-full gap-2 sm:gap-3", "grid-cols-2 sm:grid-cols-4 lg:grid-cols-8")}>
+    <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2 sm:gap-3">
       {actions.map((action) => (
         <Button
           key={action.key}
@@ -48,9 +48,9 @@ export function QuickAccess() {
           >
             <AppIcon icon={action.icon} size="sm" className="!text-current" />
           </div>
-          <span className="flex min-w-0 items-center gap-1">
+          <span className="flex min-w-0 flex-1 items-center gap-1">
             <Plus className="h-3 w-3 shrink-0" />
-            <span className="whitespace-nowrap">{t(action.labelKey)}</span>
+            <span className="min-w-0 truncate">{t(action.labelKey)}</span>
           </span>
         </Button>
       ))}

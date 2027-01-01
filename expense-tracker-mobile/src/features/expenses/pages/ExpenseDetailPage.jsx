@@ -10,7 +10,7 @@ import { LoadingSpinner } from "@/shared/components/feedback/LoadingSpinner";
 import { ErrorState } from "@/shared/components/feedback/ErrorState";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useIsDesktop } from "@/shared/hooks/theme/useMediaQuery";
-import { TOUCH_TARGET_ICON_BUTTON_CLASS, TOUCH_TARGET_MIN_HEIGHT_CLASS } from "@/shared/constants/layoutClasses";
+import { TOUCH_TARGET_MIN_HEIGHT_CLASS } from "@/shared/constants/layoutClasses";
 import { deleteExpenseAction } from "@/redux/expenses/expenses.actions";
 import { useExpenseDetailView } from "../hooks/detail/useExpenseDetailView";
 import { buildExpenseDetailModel } from "../utils/detail/expenseDetailView";
@@ -20,7 +20,7 @@ import { ExpenseOccurrenceCard } from "../components/detail/ExpenseOccurrenceCar
 import { LinkedBudgetsCard } from "../components/detail/LinkedBudgetsCard";
 import { ExpenseDeleteDialog } from "../components/dialogs/ExpenseDeleteDialog";
 
-const HEADER_ICON_BUTTON_CLASS = TOUCH_TARGET_ICON_BUTTON_CLASS;
+const HEADER_ICON_BUTTON_CLASS = "h-9 w-9 shrink-0 p-0";
 const TAB_TRIGGER_CLASS = `${TOUCH_TARGET_MIN_HEIGHT_CLASS} min-w-0 px-2 text-sm`;
 
 const TAB_CONTENT_CLASS =

@@ -28,7 +28,7 @@ export function LinkedEntityTablePanel({
             type="button"
             variant="outline"
             size="icon"
-            className="hidden sm:inline-flex"
+            className="hidden h-9 w-9 sm:inline-flex"
             onClick={() => onOpenChange(false)}
             aria-label={closeAriaLabel}
           >
@@ -54,6 +54,7 @@ export function LinkedEntityTablePanel({
               type="button"
               variant="outline"
               size="icon"
+              className="h-9 w-9"
               onClick={() => onOpenChange(false)}
               aria-label={closeAriaLabel}
             >
