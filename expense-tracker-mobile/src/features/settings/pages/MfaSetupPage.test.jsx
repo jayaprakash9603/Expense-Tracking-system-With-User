@@ -8,7 +8,7 @@ import { MfaSetupPage } from "./MfaSetupPage";
 import { fetchMfaStatus, startMfaSetup, enableMfa } from "../mfa/services/mfaService";
 
 vi.mock("@/shared/hooks/i18n/useLanguage", async () => {
-  const { en } = await import("@/i18n/translations/en.js");
+  const { en } = await import("@/i18n/translations/en/index.js");
   const translate = (key) => key.split(".").reduce((node, part) => node?.[part], en) ?? key;
   return { useLanguage: () => ({ t: translate }) };
 });

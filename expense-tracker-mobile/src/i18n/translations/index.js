@@ -1,5 +1,5 @@
-import { en } from "./en";
-import { hi } from "./hi";
-import { te } from "./te";
+import { en } from "./en/index.js";
+import { hi } from "./hi/index.js";
+import { te } from "./te/index.js";
 
 export const translations = { en, hi, te };
