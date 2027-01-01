@@ -7,6 +7,12 @@ import com.jaya.models.Budget;
 import com.jaya.common.dto.UserDTO;
 import com.jaya.client.BudgetFriendshipClient;
 import com.jaya.service.BudgetService;
+import com.jaya.dto.ProgressStatus;
+import com.jaya.service.BudgetBulkImportService;
+import com.jaya.service.excel.BudgetExcelParser;
+import com.jaya.util.BulkProgressTracker;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 import com.jaya.common.service.client.IUserServiceClient;
 import com.jaya.kafka.service.UnifiedActivityService;
 import jakarta.validation.Valid;
@@ -37,6 +43,15 @@ public class BudgetController {
 
     @Autowired
     private BudgetFriendshipClient friendshipService;
+
+    @Autowired
+    private BudgetExcelParser budgetExcelParser;
+
+    @Autowired
+    private BudgetBulkImportService budgetBulkImportService;
+
+    @Autowired
+    private BulkProgressTracker bulkProgressTracker;
 
     private UserDTO getTargetUserWithPermissionCheck(Integer targetId, UserDTO reqUser, boolean needWriteAccess)
             throws Exception {
@@ -86,6 +101,66 @@ public class BudgetController {
         }
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBudget);
+    }
+
+    /**
+     * Reads budgets from an uploaded workbook for preview. Nothing is saved until the client posts them to
+     * {@code /add-multiple/tracked}.
+     */
+    @PostMapping(value = "/import/excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> importBudgetsFromExcel(
+            @RequestParam("file") MultipartFile file,
+            @RequestHeader("Authorization") String jwt,
+            @RequestParam(required = false) Integer targetId) throws Exception {
+        UserDTO reqUser = authenticate(jwt);
+        getTargetUserWithPermissionCheck(targetId, reqUser, true);
+        try {
+            BudgetExcelParser.ParseResult result = budgetExcelParser.parse(file);
+            return ResponseEntity.ok(Map.of(
+                    "message", "Budgets imported successfully from Excel file",
+                    "totalBudgets", result.budgets().size(),
+                    "skippedRows", result.skippedRows(),
+                    "budgets", result.budgets()));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+        }
+    }
+
+    /**
+     * Starts a tracked bulk save. Returns 202 with a job id; poll {@code /add-multiple/progress/{jobId}} for status.
+     */
+    @PostMapping("/add-multiple/tracked")
+    public ResponseEntity<?> createMultipleBudgetsTracked(
+            @RequestBody List<Budget> budgets,
+            @RequestHeader("Authorization") String jwt,
+            @RequestParam(required = false) Integer targetId) throws Exception {
+        UserDTO reqUser = authenticate(jwt);
+        UserDTO targetUser = getTargetUserWithPermissionCheck(targetId, reqUser, true);
+        if (budgets == null || budgets.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "No budgets to import"));
+        }
+        if (budgets.size() > BudgetExcelParser.MAX_BUDGET_ROWS) {
+            return ResponseEntity.badRequest().body(Map.of("message",
+                    "Import at most " + BudgetExcelParser.MAX_BUDGET_ROWS + " budgets at a time."));
+        }
+        try {
+            String jobId = budgetBulkImportService.startImport(budgets, targetUser.getId(), jwt);
+            return ResponseEntity.accepted().body(Map.of("jobId", jobId));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("message", ex.getMessage()));
+        }
+    }
+
+    @GetMapping("/add-multiple/progress/{jobId}")
+    public ResponseEntity<?> getBudgetImportProgress(
+            @PathVariable String jobId,
+            @RequestHeader("Authorization") String jwt) {
+        authenticate(jwt);
+        ProgressStatus status = bulkProgressTracker.get(jobId);
+        if (status == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(status);
     }
 
     @PutMapping("/{budgetId}")

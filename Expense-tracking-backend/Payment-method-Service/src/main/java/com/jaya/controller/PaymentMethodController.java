@@ -6,6 +6,12 @@ import com.jaya.models.PaymentMethod;
 import com.jaya.common.dto.UserDTO;
 import com.jaya.service.FriendShipService;
 import com.jaya.service.PaymentMethodService;
+import com.jaya.dto.ProgressStatus;
+import com.jaya.service.PaymentMethodBulkImportService;
+import com.jaya.service.excel.PaymentMethodExcelParser;
+import com.jaya.util.BulkProgressTracker;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 import com.jaya.common.service.client.IUserServiceClient;
 import com.jaya.kafka.service.UnifiedActivityService;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/payment-methods")
@@ -29,6 +36,13 @@ public class PaymentMethodController {
     private FriendShipService friendshipService;
     @Autowired
     private UnifiedActivityService unifiedActivityService;
+
+    @Autowired
+    private PaymentMethodExcelParser paymentMethodExcelParser;
+    @Autowired
+    private PaymentMethodBulkImportService paymentMethodBulkImportService;
+    @Autowired
+    private BulkProgressTracker bulkProgressTracker;
 
     private UserDTO getTargetUserWithPermissionCheck(Integer targetId, UserDTO reqUser, boolean needWriteAccess)
             throws Exception {
@@ -189,6 +203,77 @@ public class PaymentMethodController {
             errorDetails.setMessage(e.getMessage());
             return ResponseEntity.status(HttpStatus.CONFLICT).body(errorDetails);
         }
+    }
+
+    /**
+     * Reads payment methods from an uploaded workbook for preview. Nothing is saved until the client posts them to
+     * {@code /add-multiple/tracked}.
+     */
+    @PostMapping(value = "/import/excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> importPaymentMethodsFromExcel(
+            @RequestParam("file") MultipartFile file,
+            @RequestHeader("Authorization") String jwt,
+            @RequestParam(required = false) Integer targetId) throws Exception {
+        UserDTO reqUser = userClient.getUserProfile(jwt);
+        if (reqUser == null)
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
+        try {
+            getTargetUserWithPermissionCheck(targetId, reqUser, true);
+            PaymentMethodExcelParser.ParseResult result = paymentMethodExcelParser.parse(file);
+            return ResponseEntity.ok(Map.of(
+                    "message", "Payment methods imported successfully from Excel file",
+                    "totalPaymentMethods", result.paymentMethods().size(),
+                    "skippedRows", result.skippedRows(),
+                    "paymentMethods", result.paymentMethods()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        } catch (RuntimeException e) {
+            return handleTargetUserException(e);
+        }
+    }
+
+    /**
+     * Starts a tracked bulk save. Returns 202 with a job id; poll {@code /add-multiple/progress/{jobId}} for status.
+     */
+    @PostMapping("/add-multiple/tracked")
+    public ResponseEntity<?> createMultiplePaymentMethodsTracked(
+            @RequestBody List<PaymentMethod> paymentMethods,
+            @RequestHeader("Authorization") String jwt,
+            @RequestParam(required = false) Integer targetId) throws Exception {
+        UserDTO reqUser = userClient.getUserProfile(jwt);
+        if (reqUser == null)
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
+        try {
+            UserDTO targetUser = getTargetUserWithPermissionCheck(targetId, reqUser, true);
+            if (paymentMethods == null || paymentMethods.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("message", "No payment methods to import"));
+            }
+            if (paymentMethods.size() > PaymentMethodExcelParser.MAX_PAYMENT_METHOD_ROWS) {
+                return ResponseEntity.badRequest().body(Map.of("message",
+                        "Import at most " + PaymentMethodExcelParser.MAX_PAYMENT_METHOD_ROWS
+                                + " payment methods at a time."));
+            }
+            String jobId = paymentMethodBulkImportService.startImport(paymentMethods, targetUser.getId(), jwt);
+            return ResponseEntity.accepted().body(Map.of("jobId", jobId));
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("message", e.getMessage()));
+        } catch (RuntimeException e) {
+            return handleTargetUserException(e);
+        }
+    }
+
+    @GetMapping("/add-multiple/progress/{jobId}")
+    public ResponseEntity<?> getPaymentMethodImportProgress(
+            @PathVariable String jobId,
+            @RequestHeader("Authorization") String jwt) {
+        UserDTO reqUser = userClient.getUserProfile(jwt);
+        if (reqUser == null)
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
+        ProgressStatus status = bulkProgressTracker.get(jobId);
+        if (status == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(status);
     }
 
     @PutMapping("/{id}")
