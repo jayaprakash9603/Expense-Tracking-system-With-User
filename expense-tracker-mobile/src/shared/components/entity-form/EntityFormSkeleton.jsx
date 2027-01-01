@@ -2,63 +2,113 @@ import React from "react";
 import { Skeleton } from "@/shared/components/app-shadcn";
 import { cn } from "@/lib/utils";
 import { ExpenseFormRow } from "./ExpenseFormRow";
-import { EXPENSE_FORM_LABEL_LG_WIDTH_CLASS } from "@/shared/constants/expenseFormLayout";
+import { EXPENSE_FORM_FIELD_CONTENT_CLASS, EXPENSE_FORM_LAYOUT } from "@/shared/constants/expenseFormLayout";
 
-export const ENTITY_FORM_SKELETON_ROW_CLASS = "md:grid md:grid-cols-2 md:gap-3 xl:flex xl:gap-4";
+const FIELD_ROW_CLASS = "md:grid md:grid-cols-2 md:gap-2 xl:flex xl:gap-3";
+const TABLE_HEADER_CELLS = [
+  { width: "w-3", hidden: false },
+  { width: "w-14", hidden: false },
+  { width: "w-20", hidden: true },
+  { width: "w-16", hidden: false },
+  { width: "w-16", hidden: true },
+  { width: "w-16", hidden: false },
+  { width: "w-12", hidden: false },
+];
 
-export function EntityFormFieldSkeleton({ className }) {
+function SkeletonFieldLayout({ children, contentClassName }) {
   return (
-    <div className={cn("flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-0", className)}>
-      <Skeleton className={cn("h-4 w-24 shrink-0", EXPENSE_FORM_LABEL_LG_WIDTH_CLASS)} />
-      <Skeleton className="h-12 w-full flex-1 rounded-lg" />
+    <div className="flex w-full flex-1 flex-col">
+      <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-0">
+        <div
+          className="flex h-5 w-full items-center lg:shrink-0"
+          style={{ width: EXPENSE_FORM_LAYOUT.labelWidth, minWidth: EXPENSE_FORM_LAYOUT.labelWidth }}
+        >
+          <Skeleton className="h-4 w-20 rounded" />
+        </div>
+        <div className={cn(EXPENSE_FORM_FIELD_CONTENT_CLASS, contentClassName)}>{children}</div>
+      </div>
     </div>
   );
 }
 
-export function EntityFormTextareaSkeleton() {
-  return (
-    <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-start lg:gap-0">
-      <Skeleton className={cn("mt-0.5 h-4 w-24 shrink-0", EXPENSE_FORM_LABEL_LG_WIDTH_CLASS)} />
-      <Skeleton className="min-h-[4.5rem] w-full max-w-full flex-1 rounded-lg lg:max-w-[47.5rem]" />
-    </div>
-  );
+export function EntityFormFieldSkeleton() {
+  return <Skeleton className="h-12 w-full rounded-lg" />;
 }
 
-function EntityFormFieldsRowSkeleton({ count, first }) {
+export function EntityFormFieldsRowSkeleton({ count = 3, first = false }) {
   return (
-    <ExpenseFormRow first={first} className={ENTITY_FORM_SKELETON_ROW_CLASS}>
+    <ExpenseFormRow first={first} className={FIELD_ROW_CLASS}>
       {Array.from({ length: count }, (_, index) => (
-        <EntityFormFieldSkeleton key={index} />
+        <SkeletonFieldLayout key={index}>
+          <EntityFormFieldSkeleton />
+        </SkeletonFieldLayout>
       ))}
     </ExpenseFormRow>
   );
 }
 
-function EntityFormLayoutBlock({ block, first }) {
-  if (block.type === "textarea") {
-    return (
-      <ExpenseFormRow first={first}>
-        <EntityFormTextareaSkeleton />
-      </ExpenseFormRow>
-    );
-  }
-  return <EntityFormFieldsRowSkeleton count={block.count} first={first} />;
+export function EntityFormTextareaSkeleton({ first = false }) {
+  return (
+    <ExpenseFormRow first={first}>
+      <SkeletonFieldLayout>
+        <Skeleton className="h-11 w-full rounded-lg" />
+      </SkeletonFieldLayout>
+    </ExpenseFormRow>
+  );
 }
 
-export function EntityFormTableSkeleton({ rows = 3 }) {
+export function EntityFormLinkRowSkeleton() {
   return (
-    <div className="rounded-lg border border-border/60 bg-card/50 p-3" aria-hidden="true">
-      <div className="mb-3 flex gap-3">
-        <Skeleton className="h-8 flex-1 rounded-md" />
-        <Skeleton className="h-8 w-24 rounded-md" />
-      </div>
-      <div className="space-y-2">
-        {Array.from({ length: rows }, (_, index) => (
-          <Skeleton key={index} className="h-10 w-full rounded-md" />
+    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+      <Skeleton className="h-10 w-full rounded-md sm:w-[6.5rem]" />
+      <Skeleton className="hidden h-9 w-9 rounded-md sm:block" />
+    </div>
+  );
+}
+
+export function EntityFormTableSkeleton({ rows = 1 }) {
+  return (
+    <div
+      className="mt-2 w-full min-w-0 max-w-full overflow-hidden rounded-lg border border-border/60 bg-card/50"
+      aria-hidden="true"
+    >
+      <div className="flex h-10 items-center gap-4 border-b border-border/60 bg-muted/40 px-3">
+        {TABLE_HEADER_CELLS.map((cell, index) => (
+          <Skeleton
+            key={index}
+            className={cn("h-3 shrink-0 rounded", cell.width, cell.hidden && "hidden md:block", index === 0 && "h-4 w-4")}
+          />
         ))}
+      </div>
+      <div className="flex min-h-[10rem] flex-col items-center justify-center gap-2 p-4">
+        <Skeleton className="h-6 w-6 rounded-md" />
+        <Skeleton className="h-4 w-36 rounded" />
+      </div>
+      {Array.from({ length: rows - 1 }, (_, index) => (
+        <div key={index} className="h-10 border-t border-border/60" />
+      ))}
+      <div className="flex h-11 items-center justify-between gap-2 border-t border-border/60 px-3">
+        <Skeleton className="h-4 w-32 rounded" />
+        <Skeleton className="hidden h-4 w-28 rounded sm:block" />
+        <Skeleton className="h-7 w-24 rounded" />
       </div>
     </div>
   );
+}
+
+export function EntityFormSubmitSkeleton() {
+  return (
+    <div className="mt-1 flex w-full justify-end pb-4 pt-2 lg:mt-2 lg:pb-0 lg:pt-0">
+      <Skeleton className="h-10 w-full rounded sm:w-[8rem]" />
+    </div>
+  );
+}
+
+function EntityFormLayoutBlock({ block, first }) {
+  if (block.type === "textarea") {
+    return <EntityFormTextareaSkeleton first={first} />;
+  }
+  return <EntityFormFieldsRowSkeleton count={block.count} first={first} />;
 }
 
 export function EntityFormSkeleton({
@@ -69,7 +119,7 @@ export function EntityFormSkeleton({
 }) {
   return (
     <div
-      className={cn("mt-2 flex flex-col gap-3 lg:gap-4", className)}
+      className={cn("mt-1 flex flex-col gap-1 lg:gap-2", className)}
       aria-busy="true"
       aria-live="polite"
     >
@@ -77,13 +127,9 @@ export function EntityFormSkeleton({
       {layout.map((block, index) => (
         <EntityFormLayoutBlock key={index} block={block} first={index === 0} />
       ))}
-      <div className="mt-1 flex flex-wrap gap-2">
-        <Skeleton className="h-10 w-full rounded-md sm:w-36" />
-      </div>
+      <EntityFormLinkRowSkeleton />
       {showTable ? <EntityFormTableSkeleton /> : null}
-      <div className="flex justify-end pb-2 pt-4">
-        <Skeleton className="h-11 w-full max-w-[12.5rem] rounded-md sm:w-44" />
-      </div>
+      <EntityFormSubmitSkeleton />
     </div>
   );
 }
