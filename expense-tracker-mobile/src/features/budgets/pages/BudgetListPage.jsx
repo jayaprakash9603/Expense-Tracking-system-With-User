@@ -13,17 +13,43 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useFlowViewMode } from "@/shared/hooks/flow/useFlowViewMode";
 import { useBudgetList } from "../hooks/list/useBudgetList";
 import { useBudgetsFlowData } from "../hooks/flow/useBudgetsFlowData";
-import { BudgetOverviewPage } from "../components/overview/BudgetOverviewPage";
+import { BudgetOverviewStatCards } from "../components/overview/BudgetOverviewStatCards";
+import { BudgetDetailsList } from "../components/overview/BudgetDetailsList";
 import { toBudgetCardModel } from "@/domain/budgets/budget.transformers";
 import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 
+// Chart and Details share one FlowPageLayout so the range, flow tabs and view toggle never move.
 export function BudgetListPageView() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [viewMode, setViewMode] = useFlowViewMode("budgets");
+  const isChartView = viewMode === "chart";
   const budgetList = useBudgetList({ transformItem: toBudgetCardModel });
+  const {
+    activeRange,
+    setActiveRange,
+    rangeLabel,
+    flowTab,
+    setFlowTab,
+    goNext,
+    goPrev,
+    resetOffset,
+    rangeOptions,
+    loading,
+    chartData,
+    cardData,
+    chartConfig,
+  } = useBudgetsFlowData();
 
   const handleAdd = useCallback(() => navigate("/budgets/add"), [navigate]);
   const handleEdit = useCallback((id) => navigate(`/budgets/edit/${id}`), [navigate]);
+  const handleUpload = useCallback(() => navigate("/upload/budgets"), [navigate]);
+
+  const barDataKeys = useMemo(() => {
+    if (flowTab === "inflow") return ["income"];
+    if (flowTab === "outflow") return ["expense"];
+    return ["income", "expense"];
+  }, [flowTab]);
 
   const overviewStats = useMemo(() => {
     const items = budgetList.items || [];
@@ -47,60 +73,19 @@ export function BudgetListPageView() {
     };
   }, [budgetList.items]);
 
-  if (viewMode === "details") {
-    return (
-      <BudgetOverviewPage
-        viewMode={viewMode}
-        onViewModeChange={setViewMode}
-        budgetList={budgetList}
-        overviewStats={overviewStats}
-        onAddBudget={handleAdd}
-        onEditBudget={handleEdit}
-        onAfterDelete={budgetList.refresh}
-      />
-    );
-  }
-
-  return <BudgetChartView viewMode={viewMode} onViewModeChange={setViewMode} />;
-}
-
-function BudgetChartView({ viewMode, onViewModeChange }) {
-  const navigate = useNavigate();
-  const { t } = useLanguage();
-  const {
-    activeRange,
-    setActiveRange,
-    rangeLabel,
-    flowTab,
-    setFlowTab,
-    goNext,
-    goPrev,
-    resetOffset,
-    rangeOptions,
-    loading,
-    chartData,
-    cardData,
-    chartConfig,
-  } = useBudgetsFlowData();
-
-  const barDataKeys = useMemo(() => {
-    if (flowTab === "inflow") return ["income"];
-    if (flowTab === "outflow") return ["expense"];
-    return ["income", "expense"];
-  }, [flowTab]);
-
   const headerActions = useMemo(
     () => (
       <div className="flex items-center gap-1.5 sm:gap-2">
         <FlowReportsToolbarButton to="/budget/reports" />
-        <FlowViewModeToggle value={viewMode} onChange={onViewModeChange} />
+        <FlowViewModeToggle value={viewMode} onChange={setViewMode} />
       </div>
     ),
-    [viewMode, onViewModeChange],
+    [viewMode, setViewMode],
   );
 
-  const handleAdd = useCallback(() => navigate("/budgets/add"), [navigate]);
-  const handleUpload = useCallback(() => navigate("/upload/budgets"), [navigate]);
+  const kpiSection = isChartView ? null : (
+    <BudgetOverviewStatCards stats={overviewStats} loading={budgetList.loading} />
+  );
 
   return (
     <FlowPageLayout
@@ -124,6 +109,8 @@ function BudgetChartView({ viewMode, onViewModeChange }) {
           uploadLabel={t("navigation.upload")}
         />
       }
+      showChart={isChartView}
+      kpiSection={kpiSection}
       chartSection={
         <ChartCard contentClassName="px-1 sm:px-2 pb-2 pt-0">
           <AppBarChart
@@ -141,14 +128,23 @@ function BudgetChartView({ viewMode, onViewModeChange }) {
         </ChartCard>
       }
       cardsSection={
-        <FlowExpenseCards
-          data={cardData}
-          loading={loading}
-          flowTab={flowTab}
-          onCardClick={(row) => navigate(`/expenses/edit/${row.id}`)}
-          className="h-full"
-          showSearch
-        />
+        isChartView ? (
+          <FlowExpenseCards
+            data={cardData}
+            loading={loading}
+            flowTab={flowTab}
+            onCardClick={(row) => navigate(`/expenses/edit/${row.id}`)}
+            className="h-full"
+            showSearch
+          />
+        ) : (
+          <BudgetDetailsList
+            budgetList={budgetList}
+            onEditBudget={handleEdit}
+            onAddBudget={handleAdd}
+            onAfterDelete={budgetList.refresh}
+          />
+        )
       }
     />
   );

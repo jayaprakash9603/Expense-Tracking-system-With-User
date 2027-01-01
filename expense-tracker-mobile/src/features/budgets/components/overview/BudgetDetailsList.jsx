@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Search, PiggyBank, ArrowUpDown, TrendingUp, Plus } from "lucide-react";
-import { PageContainer } from "@/shared/components/layout/PageContainer";
-import { ContentSection } from "@/shared/components/layout/ContentSection";
-import { FlowViewModeToggle } from "@/shared/components/flow";
-import { BudgetOverviewStatCards } from "@/features/budgets/components/overview/BudgetOverviewStatCards";
+import { Search, ArrowUpDown, TrendingUp, Plus } from "lucide-react";
 import { BudgetCard } from "@/features/budgets/components/list/BudgetCard";
 import { ConfirmDialog } from "@/shared/components/overlay/ConfirmDialog";
 import { deleteBudgetAction } from "@/redux/budgets/budgets.actions";
@@ -20,30 +16,18 @@ import { BUDGET_SCROLL_CHUNK_SIZE } from "@/features/budgets/config/budgetConfig
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import dayjs from "dayjs";
 
-export function BudgetOverviewPage({
-  viewMode,
-  onViewModeChange,
-  budgetList,
-  overviewStats,
-  onAddBudget,
-  onEditBudget,
-  onAfterDelete,
-}) {
+/**
+ * Budget list shown in the Details view of the shared flow layout.
+ * Renders inside the cards area, so the range, flow tabs and view toggle stay where they are.
+ */
+export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAfterDelete }) {
   const { t } = useLanguage();
   const dispatch = useDispatch();
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
   const [filterDate, setFilterDate] = useState("");
-  
-  const {
-    items,
-    loading,
-    search,
-    setSearch,
-    sort,
-    setSort,
-    toggleSort,
-  } = budgetList;
+
+  const { items, loading, search, setSearch, sort, setSort, toggleSort } = budgetList;
 
   const [visibleCount, setVisibleCount] = useState(BUDGET_SCROLL_CHUNK_SIZE);
 
@@ -66,19 +50,21 @@ export function BudgetOverviewPage({
 
     // Tab filter
     if (activeTab === "active") {
-      result = result.filter(b => new Date(b.endDate) >= now);
+      result = result.filter((b) => new Date(b.endDate) >= now);
     } else if (activeTab === "expired") {
-      result = result.filter(b => new Date(b.endDate) < now);
+      result = result.filter((b) => new Date(b.endDate) < now);
     }
 
     // Date filter
     if (filterDate) {
       const fDate = dayjs(filterDate);
-      result = result.filter(b => {
+      result = result.filter((b) => {
         const start = dayjs(b.startDate);
         const end = dayjs(b.endDate);
-        return (start.isBefore(fDate, "day") || start.isSame(fDate, "day")) && 
-               (end.isAfter(fDate, "day") || end.isSame(fDate, "day"));
+        return (
+          (start.isBefore(fDate, "day") || start.isSame(fDate, "day")) &&
+          (end.isAfter(fDate, "day") || end.isSame(fDate, "day"))
+        );
       });
     }
 
@@ -98,8 +84,7 @@ export function BudgetOverviewPage({
     (e) => {
       const el = e.currentTarget;
       const thresholdPx = 96;
-      const nearBottom =
-        el.scrollHeight - el.scrollTop - el.clientHeight < thresholdPx;
+      const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < thresholdPx;
       if (!nearBottom) return;
       setVisibleCount((c) => {
         if (c >= filteredItems.length) return c;
@@ -117,56 +102,30 @@ export function BudgetOverviewPage({
   }, [deleteTarget, dispatch, onAfterDelete]);
 
   if (loading && items.length === 0) {
-    return (
-      <PageContainer>
-        <LoadingSpinner size="lg" className="mt-20" />
-      </PageContainer>
-    );
+    return <LoadingSpinner size="lg" className="mt-20" />;
   }
 
   return (
     <>
-      <PageContainer className="relative flex min-h-0 flex-col overflow-y-visible pb-4 pt-2 md:pt-3 lg:pt-3 xl:pt-4">
-        {/* Floating Add Button */}
-        <div className="pointer-events-none fixed bottom-20 right-4 z-40 md:bottom-6 md:right-6">
-          <div className="pointer-events-auto">
-            <AppButton 
-              onClick={onAddBudget} 
-              size="icon" 
-              className="h-14 w-14 rounded-full shadow-lg bg-blue-500 hover:bg-blue-600 border-0"
-              aria-label={t("budgets.addNew")}
-            >
-              <Plus className="h-6 w-6 text-white" />
-            </AppButton>
-          </div>
-        </div>
-
-        <div className="mb-3 flex justify-end">
-          <FlowViewModeToggle value={viewMode} onChange={onViewModeChange} />
-        </div>
-
-        <ContentSection>
-          <BudgetOverviewStatCards stats={overviewStats} loading={loading} />
-        </ContentSection>
-
+      <div className="flex min-h-0 flex-1 flex-col">
         {/* Tabs */}
         <div className="mb-4 bg-card border border-border rounded-xl p-1 shadow-sm">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3 h-12 bg-transparent">
-              <TabsTrigger 
-                value="all" 
+              <TabsTrigger
+                value="all"
                 className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
               >
                 All ({items.length})
               </TabsTrigger>
-              <TabsTrigger 
-                value="active" 
+              <TabsTrigger
+                value="active"
                 className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
               >
                 Active ({activeItemsCount})
               </TabsTrigger>
-              <TabsTrigger 
-                value="expired" 
+              <TabsTrigger
+                value="expired"
                 className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none py-2"
               >
                 Expired ({expiredItemsCount})
@@ -198,7 +157,7 @@ export function BudgetOverviewPage({
             <div className="w-[140px]">
               <AppSelect
                 value={sort.field}
-                onChange={(val) => setSort(prev => ({ ...prev, field: val }))}
+                onChange={(val) => setSort((prev) => ({ ...prev, field: val }))}
                 options={[
                   { value: "name", label: "Name" },
                   { value: "amount", label: "Amount" },
@@ -209,7 +168,12 @@ export function BudgetOverviewPage({
                 triggerClassName="h-10 bg-muted/50"
               />
             </div>
-            <AppButton variant="outline" size="icon" onClick={() => toggleSort(sort.field)} className="h-10 w-10 shrink-0 bg-[#3ab5a4] text-white hover:bg-[#2d9a8a] hover:text-white border-0">
+            <AppButton
+              variant="outline"
+              size="icon"
+              onClick={() => toggleSort(sort.field)}
+              className="h-10 w-10 shrink-0 bg-[#3ab5a4] text-white hover:bg-[#2d9a8a] hover:text-white border-0"
+            >
               <AppIcon icon={ArrowUpDown} color="inherit" size="sm" />
             </AppButton>
           </div>
@@ -238,10 +202,7 @@ export function BudgetOverviewPage({
         ) : null}
 
         {!isEmpty && !isSearchEmpty ? (
-          <div
-            className="flex min-h-0 w-full flex-1 flex-col"
-            style={{ maxHeight: "min(72vh, calc(100dvh - 15rem))" }}
-          >
+          <div className="flex min-h-0 w-full flex-1 flex-col">
             <div
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl bg-transparent p-1 [scrollbar-gutter:stable]"
               onScroll={handleBudgetScroll}
@@ -266,10 +227,8 @@ export function BudgetOverviewPage({
           </div>
         ) : null}
 
-        {loading && items.length > 0 ? (
-          <LoadingSpinner size="sm" className="my-4" />
-        ) : null}
-      </PageContainer>
+        {loading && items.length > 0 ? <LoadingSpinner size="sm" className="my-4" /> : null}
+      </div>
 
       <ConfirmDialog
         open={!!deleteTarget}
