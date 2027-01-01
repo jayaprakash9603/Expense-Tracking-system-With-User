@@ -14,7 +14,7 @@ alwaysApply: false
 ## Key hierarchy
 
 - Dot-separated paths: `expenses.columns.date`, `common.searchRecords`, `settings.sections.appearance`.
-- Common namespaces: `common`, `auth`, `navigation`, `dashboard`, `expenses`, `expenseForm`, `budget`, `budgets`, `reports`, `settings`, `chart`, `dateRange`, `tableFilters`, `flows`, `system`, `validation`, `customization`, `modals`, `profile`, `header`, `sidebar`, `breadcrumb` — extend consistently.
+- Common namespaces: `common`, `auth`, `navigation`, `dashboard`, `expenses`, `expenseForm`, `budget`, `budgets`, `reports`, `settings`, `chart`, `dateRange`, `tableFilters`, `flows`, `system`, `validation`, `customization`, `modals`, `profile`, `header`, `sidebar`, `breadcrumb`, `upload` — extend consistently.
 
 ## Access pattern
 

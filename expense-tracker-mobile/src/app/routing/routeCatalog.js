@@ -729,7 +729,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/bill/upload/:friendId",
@@ -739,7 +739,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/bill/create",
@@ -1121,7 +1121,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/upload/expenses/:friendId",
@@ -1131,7 +1131,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/upload/categories",
@@ -1141,7 +1141,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/upload/categories/:friendId",
@@ -1151,7 +1151,27 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
+  },
+  {
+    path: "/upload/budgets",
+    key: "upload-budgets",
+    titleKey: "navigation.upload",
+    guard: "protected",
+    navGroup: null,
+    navIcon: null,
+    bottomNav: false,
+    elementMode: "implemented",
+  },
+  {
+    path: "/upload/budgets/:friendId",
+    key: "upload-budgets-friend",
+    titleKey: "navigation.upload",
+    guard: "protected",
+    navGroup: null,
+    navIcon: null,
+    bottomNav: false,
+    elementMode: "implemented",
   },
   {
     path: "/upload/payments",
@@ -1161,7 +1181,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
   {
     path: "/upload/payments/:friendId",
@@ -1171,7 +1191,7 @@ export const ROUTE_CATALOG = [
     navGroup: null,
     navIcon: null,
     bottomNav: false,
-    elementMode: "placeholder",
+    elementMode: "implemented",
   },
 
   {

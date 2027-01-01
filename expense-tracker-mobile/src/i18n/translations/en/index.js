@@ -10,6 +10,7 @@ import budgets from "./budgets.js";
 import bills from "./bills.js";
 import categories from "./categories.js";
 import reports from "./reports.js";
+import upload from "./upload.js";
 
 export const en = {
   ...core,
@@ -24,4 +25,5 @@ export const en = {
   ...bills,
   ...categories,
   ...reports,
+  ...upload,
 };

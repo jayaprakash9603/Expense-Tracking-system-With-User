@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { ExpenseCard } from "@/features/expenses/components/list/ExpenseCard";
+import { formatPaymentMethodLabel } from "@/domain/expenses/expense.transformers";
 import { FlowExpenseCardsSkeleton } from "./skeletons";
 import { FlowExpenseNameSearch } from "@/shared/components/form/FlowExpenseNameSearch";
 import { getFuzzyMatchIndices } from "@/shared/utils/fuzzy/expenseFuzzyUtils";
@@ -118,6 +119,14 @@ function buildMonthGroups(dateGroups) {
   return Array.from(monthMap.values());
 }
 
+// Flow rows name the category either `categoryName` (drill-down) or `category`
+// (cashflow rows), and `category` may be a plain string or an object with `name`.
+function resolveFlowCategoryName(row) {
+  const category = row.categoryName || row.category;
+  if (category && typeof category === "object") return category.name || "";
+  return category || "";
+}
+
 function expenseMatchesSearchQuery(expense, rawQuery) {
   const q = (rawQuery || "").trim();
   if (!q) return true;
@@ -125,7 +134,7 @@ function expenseMatchesSearchQuery(expense, rawQuery) {
     expense.name,
     expense.description,
     expense.comments,
-    expense.categoryName,
+    resolveFlowCategoryName(expense),
     expense.paymentMethod,
     String(expense.amount),
     expense.type,
@@ -141,11 +150,11 @@ function toExpenseCardItem(row) {
   return {
     id: row.id,
     title: row.name,
-    subtitle: row.categoryName,
+    subtitle: resolveFlowCategoryName(row),
     amount: row.amount,
     date: row.date,
     type: row.type,
-    paymentMethod: row.paymentMethod,
+    paymentMethod: formatPaymentMethodLabel(row.paymentMethod),
     comments: row.comments || row.description || "",
   };
 }

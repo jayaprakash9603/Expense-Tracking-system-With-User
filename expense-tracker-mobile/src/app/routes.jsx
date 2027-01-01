@@ -50,6 +50,11 @@ const CategoryFlowPage = lazy(() => import("@/features/categories/pages/Category
 const PaymentMethodFlowPage = lazy(
   () => import("@/features/payment-methods/pages/PaymentMethodFlowPage"),
 );
+const UploadExpensesPage = lazy(() => import("@/features/upload/pages/UploadExpensesPage"));
+const UploadCategoriesPage = lazy(() => import("@/features/upload/pages/UploadCategoriesPage"));
+const UploadBillsPage = lazy(() => import("@/features/upload/pages/UploadBillsPage"));
+const UploadBudgetsPage = lazy(() => import("@/features/upload/pages/UploadBudgetsPage"));
+const UploadPaymentsPage = lazy(() => import("@/features/upload/pages/UploadPaymentsPage"));
 const RoutePlaceholderPage = lazy(() => import("@/features/system/pages/RoutePlaceholderPage"));
 const ProfilePage = lazy(() => import("@/features/profile/pages/ProfilePage"));
 const AdminDashboardPage = lazy(() => import("@/features/system/admin/pages/AdminDashboardPage"));
@@ -71,15 +76,25 @@ const IMPLEMENTED_PAGES = {
   "expenses-edit": EditExpensePage,
   "expenses-detail": ExpenseDetailPage,
   "expenses-reports": ExpenseReportsPage,
+  "upload-expenses": UploadExpensesPage,
+  "upload-expenses-friend": UploadExpensesPage,
   budgets: BudgetListPage,
   "budgets-add": NewBudgetPage,
   "budgets-edit": EditBudgetPage,
   categories: CategoryFlowPage,
   "categories-add": CategoryFormPage,
   "categories-edit": CategoryFormPage,
+  "upload-categories": UploadCategoriesPage,
+  "upload-categories-friend": UploadCategoriesPage,
+  "upload-budgets": UploadBudgetsPage,
+  "upload-budgets-friend": UploadBudgetsPage,
+  "upload-payments": UploadPaymentsPage,
+  "upload-payments-friend": UploadPaymentsPage,
   bills: BillListPage,
   "bills-add": NewBillPage,
   "bills-edit": EditBillPage,
+  "bill-upload": UploadBillsPage,
+  "bill-upload-friend": UploadBillsPage,
   notifications: NotificationListPage,
   reports: ReportsPage,
   "reports-monthly": MonthlyReportPage,

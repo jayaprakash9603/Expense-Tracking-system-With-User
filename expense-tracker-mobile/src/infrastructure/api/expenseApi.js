@@ -1,6 +1,6 @@
 import { api } from "@/config/api";
-import { safeApiCall } from "@/shared/utils/network/safeApiCall";
 import { optionalTargetParams } from "@/infrastructure/api/apiUtils";
+import { safeApiCall } from "@/shared/utils/network/safeApiCall";
 
 export const expenseApi = {
   getAll: (params) => safeApiCall(() => api.get("/api/expenses/fetch-expenses", { params })),
@@ -40,10 +40,36 @@ export const expenseApi = {
         params: optionalTargetParams(targetId),
       }),
     ),
-  upload: (formData) => safeApiCall(() => api.post("/api/expenses/upload", formData, { headers: { "Content-Type": "multipart/form-data" } })),
-  uploadCategories: (formData) => safeApiCall(() => api.post("/api/expenses/upload-categories", formData, { headers: { "Content-Type": "multipart/form-data" } })),
+  upload: (formData, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/expenses/upload", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        params: optionalTargetParams(targetId),
+      }),
+    ),
+  uploadCategories: (formData, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/expenses/upload-categories", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        params: optionalTargetParams(targetId),
+      }),
+    ),
   createMultiple: (data) => safeApiCall(() => api.post("/api/expenses/add-multiple", data)),
-  createMultipleTracked: (data) => safeApiCall(() => api.post("/api/expenses/add-multiple/tracked", data)),
+  createMultipleTracked: (data, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/expenses/add-multiple/tracked", data, {
+        params: optionalTargetParams(targetId),
+      }),
+    ),
+  uploadTracked: (formData, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/expenses/upload/tracked", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        params: optionalTargetParams(targetId),
+      }),
+    ),
+  pollUploadProgress: (jobId) => safeApiCall(() => api.get(`/api/expenses/upload/tracked/progress/${jobId}`)),
+  fetchUploadResult: (jobId) => safeApiCall(() => api.get(`/api/expenses/upload/tracked/result/${jobId}`)),
   pollSaveProgress: (jobId) => safeApiCall(() => api.get(`/api/expenses/add-multiple/progress/${jobId}`)),
   getByDate: (params) => safeApiCall(() => api.get("/api/expenses/fetch-expenses-by-date", { params })),
   getByParticularDate: (params) => safeApiCall(() => api.get("/api/expenses/particular-date", { params })),

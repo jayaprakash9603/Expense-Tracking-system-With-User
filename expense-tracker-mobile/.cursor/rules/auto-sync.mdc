@@ -19,7 +19,7 @@ If nothing needs syncing, say nothing — do not clutter the response.
 **Trigger:** A file was created, moved, or deleted under `src/features/` and the set of feature directories changed.
 
 **Known features (current):**
-analytics, auth, bills, budgets, categories, dashboard, errors, expenses, groups, notifications, payment-methods, profile, reports, settings, system
+analytics, auth, bills, budgets, categories, dashboard, errors, expenses, groups, notifications, payment-methods, profile, reports, settings, system, upload
 
 **Actions:**
 - Update `docs/architecture/FOLDER-OWNERSHIP.md` — add/remove the feature row with its owner.

@@ -47,6 +47,20 @@ export const budgetApi = {
       }),
     );
   },
+  importExcel: (formData, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/budgets/import/excel", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        params: optionalTargetParams(targetId),
+      }),
+    ),
+  createMultipleTracked: (data, targetId = "") =>
+    safeApiCall(() =>
+      api.post("/api/budgets/add-multiple/tracked", data, {
+        params: optionalTargetParams(targetId),
+      }),
+    ),
+  pollSaveProgress: (jobId) => safeApiCall(() => api.get(`/api/budgets/add-multiple/progress/${jobId}`)),
   getFilteredReport: (params) =>
     safeApiCall(() => api.get("/api/budgets/all-with-expenses/detailed/filtered", { params })),
 };

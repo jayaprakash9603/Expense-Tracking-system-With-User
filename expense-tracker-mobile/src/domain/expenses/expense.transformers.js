@@ -144,19 +144,21 @@ export function formatPaymentMethodLabel(value) {
       return "Credit Paid";
     default:
       return String(value || "")
-        .replace(/([A-Z])/g, " $1")
+        .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
         .replace(/^./, (str) => str.toUpperCase())
         .trim();
   }
 }
 
 export function toListItem(expense) {
-  // The category can arrive as a string, as an object ({ id, name }), or only as
-  // `categoryName`. Resolve it to a display name so the card subtitle always shows it.
-  const category = expense.category;
+  // Same fallback order as the web cashflow ExpenseCard: categoryName, then
+  // category.name, then a plain category string, then the nested expense's category.
   const categoryName =
-    (category && typeof category === "object" ? category.name : category) ||
     expense.categoryName ||
+    (expense.category && typeof expense.category === "object"
+      ? expense.category.name
+      : expense.category) ||
+    (expense.expense && expense.expense.category) ||
     "";
   return {
     id: expense.id,

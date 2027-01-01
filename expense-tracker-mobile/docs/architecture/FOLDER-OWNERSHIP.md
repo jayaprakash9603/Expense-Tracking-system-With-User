@@ -28,6 +28,7 @@ Phase 0 requires each bounded context to have explicit ownership.
 - `src/features/reports`: Reporting team
 - `src/features/settings`: Settings team
 - `src/features/system`: Platform/system team
+- `src/features/upload`: Platform/system team (Excel bulk import for expenses, categories, and bills; routed under `upload` and `bill-upload`)
 - `src/features/errors`: Platform/error UX team
 - `src/features/groups`: Groups and social expense team
 
