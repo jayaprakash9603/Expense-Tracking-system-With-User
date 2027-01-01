@@ -13,3 +13,4 @@ export * from "./entityVisualConfig";
 export * from "./EntityColorPalettePicker";
 export * from "./EntityIconSymbolPicker";
 export * from "./EntityCommonFormSection";
+export * from "./EntityFormSkeleton";
