@@ -6,6 +6,8 @@ export {
   FlowPeriodNavigation,
 } from "./FlowRangeNavigator";
 export { FlowToggle } from "./FlowToggle";
+export { FlowViewModeToggle } from "./FlowViewModeToggle";
+export { FlowKpiCards } from "./FlowKpiCards";
 export { FlowSummaryHeader } from "./FlowSummaryHeader";
 export { FlowEntityCard } from "./FlowEntityCard";
 export {

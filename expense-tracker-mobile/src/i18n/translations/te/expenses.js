@@ -147,6 +147,16 @@ export default {
       chartDescription: "మీరు ఎంచుకున్న పరిధికి చెల్లింపు విధానం ప్రకారం మొత్తాలు",
       paymentMethods: "చెల్లింపు విధానాలు",
     },
+    viewMode: {
+      chart: "చార్ట్",
+      details: "వివరాలు",
+      switchLabel: "చార్ట్ మరియు వివరాల మధ్య మారండి",
+    },
+    kpi: {
+      income: "మొత్తం ఆదాయం",
+      expense: "మొత్తం ఖర్చు",
+      net: "నికర ప్రవాహం",
+    },
     expensesTable: {
       entityTitle: "ఖర్చులు — {{name}}",
       empty: "ఖర్చులు లేవు",

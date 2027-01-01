@@ -1,18 +1,29 @@
 import React, { useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { FlowPageLayout, FlowExpenseCards, FlowReportsToolbarButton } from "@/shared/components/flow";
+import {
+  FlowPageLayout,
+  FlowExpenseCards,
+  FlowReportsToolbarButton,
+  FlowViewModeToggle,
+  FlowKpiCards,
+} from "@/shared/components/flow";
 import { AppBarChart } from "@/shared/components/chart/AppBarChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
 import { ExpenseQuickActions } from "@/features/expenses/components";
 import { useCashflowData } from "@/features/expenses/hooks/charts/useCashflowData";
+import { useFlowViewMode } from "@/shared/hooks/flow/useFlowViewMode";
+import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 
 export function CashflowPage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const [viewMode, setViewMode] = useFlowViewMode("cashflow");
+  const isChartView = viewMode === "chart";
   const {
     activeRange, setActiveRange, rangeLabel, flowTab, setFlowTab,
     goNext, goPrev, resetOffset, rangeOptions, loading,
-    chartData, cardData, chartConfig,
+    chartData, cardData, totals, chartConfig,
   } = useCashflowData();
 
   const barDataKeys = useMemo(() => {
@@ -31,9 +42,22 @@ export function CashflowPage() {
 
   const headerActions = useMemo(
     () => (
-      <FlowReportsToolbarButton to="/expenses/reports" ariaLabelKey="expenses.expenseReportsAria" />
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <FlowReportsToolbarButton to="/expenses/reports" ariaLabelKey="expenses.expenseReportsAria" />
+        <FlowViewModeToggle value={viewMode} onChange={setViewMode} />
+      </div>
     ),
-    [],
+    [viewMode, setViewMode],
+  );
+
+  const kpiSection = isChartView ? null : (
+    <FlowKpiCards
+      countLabel={t("flows.cashflow.transactions")}
+      count={cardData.length}
+      income={totals?.income}
+      expense={totals?.expense}
+      loading={loading}
+    />
   );
 
   return (
@@ -56,6 +80,8 @@ export function CashflowPage() {
           onUpload={handleQuickUpload}
         />
       }
+      showChart={isChartView}
+      kpiSection={kpiSection}
       chartSection={
         <ChartCard contentClassName="px-1 sm:px-2 pb-2 pt-0">
           <AppBarChart

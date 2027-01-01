@@ -147,6 +147,16 @@ export default {
       chartDescription: "Totals by payment method for the range you select",
       paymentMethods: "Payment Methods",
     },
+    viewMode: {
+      chart: "Chart",
+      details: "Details",
+      switchLabel: "Switch between chart and details",
+    },
+    kpi: {
+      income: "Income total",
+      expense: "Expense total",
+      net: "Net flow",
+    },
     expensesTable: {
       entityTitle: "Expenses — {{name}}",
       empty: "No expenses",

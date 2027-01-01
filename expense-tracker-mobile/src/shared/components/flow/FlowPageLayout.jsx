@@ -25,6 +25,8 @@ export function FlowPageLayout({
   headerActions,
   floatingActions,
   beforeChartSection,
+  kpiSection,
+  showChart = true,
   stackedMobileHeader = false,
   mobileChartTitle,
   mobileChartDescription,
@@ -108,19 +110,23 @@ export function FlowPageLayout({
         <ContentSection className="shrink-0">{beforeChartSection}</ContentSection>
       ) : null}
 
-      <ContentSection className="shrink-0">
-        {loading ? (
-          <div className="overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm">
-            <div className="px-1 pb-2 pt-0 sm:px-2">
-              <FlowChartSkeleton />
+      {showChart ? (
+        <ContentSection className="shrink-0">
+          {loading ? (
+            <div className="overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm">
+              <div className="px-1 pb-2 pt-0 sm:px-2">
+                <FlowChartSkeleton />
+              </div>
             </div>
-          </div>
-        ) : chartSection ? (
-          chartSection
-        ) : (
-          <ChartEmptyState height={CHART_HEIGHTS.default} />
-        )}
-      </ContentSection>
+          ) : chartSection ? (
+            chartSection
+          ) : (
+            <ChartEmptyState height={CHART_HEIGHTS.default} />
+          )}
+        </ContentSection>
+      ) : null}
+
+      {kpiSection ? <ContentSection className="shrink-0">{kpiSection}</ContentSection> : null}
 
       {cardsSection ? <ContentSection className="mb-0 md:mb-0 flex-1 min-h-0 flex flex-col">{cardsSection}</ContentSection> : null}
     </PageContainer>

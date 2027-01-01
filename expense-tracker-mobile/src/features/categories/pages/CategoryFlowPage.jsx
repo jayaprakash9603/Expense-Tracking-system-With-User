@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import {
   FlowPageLayout,
   FlowReportsToolbarButton,
+  FlowViewModeToggle,
+  FlowKpiCards,
   FlowEntityCard,
   FlowEntityCardsEmptyPanel,
   FlowEntityCardsGrid,
@@ -16,6 +18,7 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useIsMobile } from "@/shared/hooks/theme/useMediaQuery";
 import { useCategoryFlowData } from "@/features/categories/hooks/flow/useCategoryFlowData";
 import { useEntityFlowDrilldown } from "@/shared/hooks/flow/useEntityFlowDrilldown";
+import { useFlowViewMode } from "@/shared/hooks/flow/useFlowViewMode";
 import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 import { ExpenseQuickActions } from "@/features/expenses/components";
 import { MappedEntityIcon } from "@/shared/components/icons";
@@ -24,6 +27,8 @@ export function CategoryFlowPage() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const [viewMode, setViewMode] = useFlowViewMode("categoryFlow");
+  const isChartView = viewMode === "chart";
   const {
     activeRange,
     setActiveRange,
@@ -38,6 +43,7 @@ export function CategoryFlowPage() {
     offset,
     chartData,
     cardData,
+    totals,
     chartConfig,
     dataKeys,
     expensesMap,
@@ -66,8 +72,23 @@ export function CategoryFlowPage() {
   const handleQuickUpload = useCallback(() => navigate("/upload/categories"), [navigate]);
 
   const headerActions = useMemo(
-    () => <FlowReportsToolbarButton to="/categories/reports" />,
-    [],
+    () => (
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <FlowReportsToolbarButton to="/categories/reports" />
+        <FlowViewModeToggle value={viewMode} onChange={setViewMode} />
+      </div>
+    ),
+    [viewMode, setViewMode],
+  );
+
+  const kpiSection = isChartView ? null : (
+    <FlowKpiCards
+      countLabel={t("flows.categoryFlow.categories")}
+      count={cardData.length}
+      income={totals?.income}
+      expense={totals?.expense}
+      loading={loading}
+    />
   );
 
   return (
@@ -84,6 +105,8 @@ export function CategoryFlowPage() {
         rangeOptions={rangeOptions}
         loading={loading}
         headerActions={headerActions}
+        showChart={isChartView}
+        kpiSection={kpiSection}
         floatingActions={
           <ExpenseQuickActions
             floating

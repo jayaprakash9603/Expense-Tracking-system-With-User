@@ -147,6 +147,16 @@ export default {
       chartDescription: "आपके चुने हुए अंतराल के लिए भुगतान विधि के अनुसार कुल",
       paymentMethods: "भुगतान विधियाँ",
     },
+    viewMode: {
+      chart: "चार्ट",
+      details: "विवरण",
+      switchLabel: "चार्ट और विवरण के बीच स्विच करें",
+    },
+    kpi: {
+      income: "कुल आय",
+      expense: "कुल व्यय",
+      net: "शुद्ध प्रवाह",
+    },
     expensesTable: {
       entityTitle: "खर्च — {{name}}",
       empty: "कोई खर्च नहीं",
