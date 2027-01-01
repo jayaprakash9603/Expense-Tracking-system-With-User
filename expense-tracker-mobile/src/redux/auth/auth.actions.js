@@ -103,8 +103,14 @@ export const registerUserAction = (loginData) => async (dispatch) => {
     return { success: false, error: errKey, fieldErrors };
   }
 
-  dispatch({ type: LOGIN_SUCCESS, payload: null });
-  return { success: true, data: data ?? {} };
+  if (data?.jwt) {
+    const session = await completeLoginWithJwt(dispatch, data.jwt);
+    if (session.success) return session;
+  }
+
+  return dispatch(
+    loginUserAction({ data: { email: loginData.data.email, password: loginData.data.password } }),
+  );
 };
 
 export const getProfileAction = (jwt) => async (dispatch) => {

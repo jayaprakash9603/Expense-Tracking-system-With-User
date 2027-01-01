@@ -31,7 +31,7 @@ export default {
       googleSignup: "Sign Up with Google",
       hasAccount: "Already have an account?",
       login: "Login",
-      success: "Account created successfully! Please login.",
+      success: "Account created successfully! Welcome aboard.",
       successWithRedirect: "Registration successful! Please login to continue to the shared page.",
       emailTaken: "This email is already taken",
       emailCheckFailed: "Error checking email availability",

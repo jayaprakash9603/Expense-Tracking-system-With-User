@@ -11,6 +11,7 @@ import {
   applyRegisterFieldErrors,
   formatRegisterFieldErrors,
 } from "../../utils/registerServerErrors";
+import { resolvePostLoginPath } from "../../utils/loginFlowNavigation";
 import { RegisterFormFields } from "./RegisterFormFields";
 
 const sanitizeName = (s) => s?.replace(/[<>]/g, "").trim();
@@ -41,10 +42,13 @@ export function RegisterForm() {
     const result = await dispatch(registerUserAction({ data: payload }));
     if (result.success) {
       const redirectUrl = sessionStorage.getItem("redirectAfterLogin");
-      toast.success(
-        redirectUrl ? t("auth.register.successWithRedirect") : t("auth.register.success"),
-      );
-      navigate("/login");
+      toast.success(t("auth.register.success"));
+      if (redirectUrl) {
+        sessionStorage.removeItem("redirectAfterLogin");
+        navigate(redirectUrl, { replace: true });
+      } else {
+        navigate(resolvePostLoginPath(result.data), { replace: true });
+      }
     } else if (result.fieldErrors?.length) {
       applyRegisterFieldErrors(result.fieldErrors, helpers);
       setServerError(formatRegisterFieldErrors(result.fieldErrors, t));
