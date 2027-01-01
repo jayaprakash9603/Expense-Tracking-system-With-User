@@ -4,32 +4,38 @@ export function isGainType(type) {
   return GAIN_TYPES.includes(String(type || "").toLowerCase());
 }
 
+function asObject(value) {
+  return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+}
+
 export function buildCategoryStats(category) {
-  if (!category) return null;
+  const cat = asObject(category);
+  if (!cat) return null;
   return {
-    name: category.name || "-",
-    color: category.color || null,
-    percentage: category.percentageOfTotalExpenses ?? 0,
+    name: cat.name || "-",
+    color: cat.color || null,
+    percentage: Math.round(cat.percentageOfTotalExpenses ?? 0),
     stats: [
-      { key: "count", value: category.totalExpensesInCategory ?? 0, kind: "count" },
-      { key: "total", value: category.totalAmountInCategory ?? 0, kind: "money" },
-      { key: "average", value: category.averageAmountInCategory ?? 0, kind: "money" },
-      { key: "thisMonth", value: category.expensesThisMonthInCategory ?? 0, kind: "count" },
+      { key: "count", value: cat.totalExpensesInCategory ?? 0, kind: "count" },
+      { key: "total", value: cat.totalAmountInCategory ?? 0, kind: "money" },
+      { key: "average", value: cat.averageAmountInCategory ?? 0, kind: "money" },
+      { key: "thisMonth", value: cat.expensesThisMonthInCategory ?? 0, kind: "count" },
     ],
   };
 }
 
 export function buildPaymentStats(paymentMethodInfo) {
-  if (!paymentMethodInfo) return null;
+  const pm = asObject(paymentMethodInfo);
+  if (!pm) return null;
   return {
-    name: paymentMethodInfo.displayName || paymentMethodInfo.name || "-",
+    name: pm.displayName || pm.name || "-",
     color: null,
-    percentage: paymentMethodInfo.percentageOfTotalExpenses ?? 0,
+    percentage: Math.round(pm.percentageOfTotalExpenses ?? 0),
     stats: [
-      { key: "count", value: paymentMethodInfo.totalExpensesWithMethod ?? 0, kind: "count" },
-      { key: "total", value: paymentMethodInfo.totalAmountWithMethod ?? 0, kind: "money" },
-      { key: "average", value: paymentMethodInfo.averageAmountWithMethod ?? 0, kind: "money" },
-      { key: "thisMonth", value: paymentMethodInfo.expensesThisMonthWithMethod ?? 0, kind: "count" },
+      { key: "count", value: pm.totalExpensesWithMethod ?? 0, kind: "count" },
+      { key: "total", value: pm.totalAmountWithMethod ?? 0, kind: "money" },
+      { key: "average", value: pm.averageAmountWithMethod ?? 0, kind: "money" },
+      { key: "thisMonth", value: pm.expensesThisMonthWithMethod ?? 0, kind: "count" },
     ],
   };
 }
@@ -37,14 +43,14 @@ export function buildPaymentStats(paymentMethodInfo) {
 export function buildOccurrenceTiles(occurrence) {
   if (!occurrence) return [];
   return [
-    { key: "thisMonth", value: occurrence.occurrencesThisMonth ?? 0, kind: "count", icon: "calendar" },
-    { key: "thisYear", value: occurrence.occurrencesThisYear ?? 0, kind: "count", icon: "calendarRange" },
-    { key: "average", value: occurrence.averageAmount ?? 0, kind: "money", icon: "trend" },
-    { key: "allTime", value: occurrence.totalAmountAllTime ?? 0, kind: "money", icon: "wallet" },
-    { key: "first", value: occurrence.firstOccurrence, kind: "date", icon: "flag" },
-    { key: "last", value: occurrence.lastOccurrence, kind: "date", icon: "flagEnd" },
-    { key: "min", value: occurrence.minAmount ?? 0, kind: "money", icon: "down" },
-    { key: "max", value: occurrence.maxAmount ?? 0, kind: "money", icon: "up" },
+    { key: "thisMonth", value: occurrence.occurrencesThisMonth ?? 0, kind: "count" },
+    { key: "thisYear", value: occurrence.occurrencesThisYear ?? 0, kind: "count" },
+    { key: "average", value: occurrence.averageAmount ?? 0, kind: "money" },
+    { key: "allTime", value: occurrence.totalAmountAllTime ?? 0, kind: "money" },
+    { key: "first", value: occurrence.firstOccurrence, kind: "date" },
+    { key: "last", value: occurrence.lastOccurrence, kind: "date" },
+    { key: "min", value: occurrence.minAmount ?? 0, kind: "money" },
+    { key: "max", value: occurrence.maxAmount ?? 0, kind: "money" },
   ];
 }
 
@@ -59,4 +65,29 @@ export function mapBudgetRows(linkedBudgets) {
     usedAmount: Number(budget.usedAmount ?? 0),
     percentageUsed: Number(budget.percentageUsed ?? 0),
   }));
+}
+
+/** Builds the single view model the detail page renders from the detailed API payload. */
+export function buildExpenseDetailModel(data) {
+  if (!data) return null;
+  const paymentName =
+    asObject(data.paymentMethodInfo)?.displayName ||
+    asObject(data.paymentMethodInfo)?.name ||
+    (typeof data.paymentMethod === "string" ? data.paymentMethod : "") ||
+    "-";
+  return {
+    id: data.id,
+    name: data.expenseName || data.name || "-",
+    amount: Number(data.amount ?? 0),
+    date: data.date || "",
+    type: data.type || "",
+    comments: data.comments || "",
+    isRecurring: Boolean(data.isRecurring ?? data.recurring ?? false),
+    categoryName: asObject(data.category)?.name || "-",
+    paymentMethod: paymentName,
+    category: buildCategoryStats(data.category),
+    payment: buildPaymentStats(data.paymentMethodInfo),
+    occurrence: asObject(data.occurrenceInfo),
+    budgets: mapBudgetRows(data.linkedBudgets),
+  };
 }
