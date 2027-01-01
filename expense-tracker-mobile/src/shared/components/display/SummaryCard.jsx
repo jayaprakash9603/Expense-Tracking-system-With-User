@@ -206,7 +206,7 @@ export function SummaryCardSkeleton({ variant = "blue", className }) {
     <div
       className={cn(
         "relative overflow-hidden rounded-2xl bg-gradient-to-br p-3 sm:p-4 md:p-5",
-        "min-h-[6.5rem] sm:min-h-[7.375rem] md:min-h-[8.125rem] flex flex-col justify-between animate-pulse",
+        "min-h-[6.5rem] sm:min-h-[7.375rem] md:min-h-[8.125rem] flex flex-col justify-between skeleton-shimmer",
         styles.light,
         styles.dark,
         className

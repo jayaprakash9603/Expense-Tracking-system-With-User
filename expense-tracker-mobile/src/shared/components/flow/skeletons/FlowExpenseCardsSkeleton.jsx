@@ -17,7 +17,7 @@ export function FlowExpenseCardsSkeleton({ count = 5, className }) {
 
   return (
     <div className={cn("flex flex-col min-h-0 gap-2 sm:gap-3", className)}>
-      <div className="rounded-lg bg-card border px-2.5 sm:px-3 py-1.5 sm:py-2 animate-pulse">
+      <div className="rounded-lg bg-card border px-2.5 sm:px-3 py-1.5 sm:py-2 skeleton-shimmer">
         <div className="sm:hidden flex items-center gap-1.5">
           <div className="h-6 w-[6.5rem] rounded-full bg-muted" />
           <div className="flex items-center gap-1 min-w-0 flex-1">
@@ -49,7 +49,7 @@ export function FlowExpenseCardsSkeleton({ count = 5, className }) {
         {groups.map((group, groupIdx) => (
           <div key={group.id}>
             {group.showDivider && (
-              <div className="flex items-center gap-4 my-4 animate-pulse">
+              <div className="flex items-center gap-4 my-4 skeleton-shimmer">
                 <div className="flex-1 h-0.5 bg-muted/50" />
                 <div className="h-6 w-20 rounded-full bg-muted" />
                 <div className="flex-1 h-0.5 bg-muted/50" />
@@ -60,7 +60,7 @@ export function FlowExpenseCardsSkeleton({ count = 5, className }) {
               {Array.from({ length: group.cards }).map((_, cardIdx) => (
                 <div
                   key={`${group.id}-${cardIdx}`}
-                  className="rounded-lg border bg-card p-2 sm:p-2.5 flex flex-col gap-1 w-full animate-pulse"
+                  className="rounded-lg border bg-card p-2 sm:p-2.5 flex flex-col gap-1 w-full skeleton-shimmer"
                   style={{ animationDelay: `${(groupIdx * 4 + cardIdx) * 70}ms` }}
                 >
                   <div className="border-b border-border pb-1">

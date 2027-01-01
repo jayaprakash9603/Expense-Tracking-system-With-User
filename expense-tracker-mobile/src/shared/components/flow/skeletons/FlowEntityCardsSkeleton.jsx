@@ -6,7 +6,7 @@ function FlowEntityCardSkeletonCell({ delayMs, compact }) {
   if (compact) {
     return (
       <div
-        className="h-full min-h-[5.5rem] animate-pulse overflow-hidden rounded-lg border bg-card"
+        className="h-full min-h-[5.5rem] skeleton-shimmer overflow-hidden rounded-lg border bg-card"
         style={{ animationDelay: `${delayMs}ms` }}
       >
         <div className="flex h-full items-stretch">
@@ -25,7 +25,7 @@ function FlowEntityCardSkeletonCell({ delayMs, compact }) {
   }
   return (
     <div
-      className="animate-pulse overflow-hidden rounded-lg border bg-card"
+      className="skeleton-shimmer overflow-hidden rounded-lg border bg-card"
       style={{ animationDelay: `${delayMs}ms` }}
     >
       <div className="flex items-stretch">

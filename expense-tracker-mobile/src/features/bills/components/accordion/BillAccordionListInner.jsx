@@ -71,7 +71,7 @@ export function BillAccordionListSkeleton({ isMobile, className }) {
         {Array.from({ length: BILLS_ACCORDION_DEFAULT_PAGE_SIZE }).map((_, i) => (
           <div
             key={i}
-            className="h-[5.75rem] sm:h-[4.25rem] shrink-0 animate-pulse rounded-xl border border-border bg-muted/40"
+            className="h-[5.75rem] sm:h-[4.25rem] shrink-0 skeleton-shimmer rounded-xl border border-border bg-muted/40"
           />
         ))}
       </div>
