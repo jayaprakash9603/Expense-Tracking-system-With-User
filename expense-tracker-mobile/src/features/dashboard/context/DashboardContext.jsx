@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
 import { useDashboardFetch } from "@/features/dashboard/hooks/data/useDashboardFetch";
 import { useApplicationOverview } from "@/features/dashboard/hooks/data/useApplicationOverview";
+import { useExpenseSummary } from "@/features/dashboard/hooks/data/useExpenseSummary";
 
 const DashboardContext = createContext(null);
 
@@ -24,6 +25,7 @@ export function DashboardProvider({ children }) {
     paymentMethodsFlowType,
   });
   const { data: overviewData, loading: overviewLoading } = useApplicationOverview(refreshKey);
+  const { data: summaryData, loading: summaryLoading } = useExpenseSummary(refreshKey);
 
   const value = useMemo(() => ({
     categoryTimeframe,
@@ -42,11 +44,13 @@ export function DashboardProvider({ children }) {
     forceRefresh,
     overviewData,
     overviewLoading,
+    summaryData,
+    summaryLoading,
   }), [
     categoryTimeframe, categoryFlowType,
     spendingTimeframe, spendingType,
     paymentMethodsTimeframe, paymentMethodsFlowType,
-    refreshKey, forceRefresh, overviewData, overviewLoading,
+    refreshKey, forceRefresh, overviewData, overviewLoading, summaryData, summaryLoading,
   ]);
 
   return (

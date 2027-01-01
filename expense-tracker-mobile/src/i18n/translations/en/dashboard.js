@@ -57,6 +57,7 @@ export default {
     overview: "Financial Overview",
     totalBalance: "Total Balance",
     monthlySpending: "Monthly Spending",
+    creditBillPaid: "Credit Card Bill Paid",
     creditDue: "Credit Due",
     billsPaid: "Bills Paid",
     moreThanLastMonth: "more than last month",

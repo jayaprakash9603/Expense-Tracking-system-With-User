@@ -3,11 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { Wallet, Receipt, CreditCard, PiggyBank } from "lucide-react";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { ContentSection } from "@/shared/components/layout/ContentSection";
-import { SummaryCard, SummaryCardGrid } from "@/shared/components/display/SummaryCard";
+import { SummaryCard, SummaryCardGrid, SummaryCardSkeleton } from "@/shared/components/display/SummaryCard";
 import { SectionCustomizationModal } from "@/shared/components/customization/SectionCustomizationModal";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useDashboardContext } from "@/features/dashboard/context/DashboardContext";
-import { useDashboardData } from "@/features/dashboard/hooks/data/useDashboardData";
+import { buildDashboardKpiMetrics } from "@/features/dashboard/utils/dashboardKpiMetrics";
 import { useDashboardLayout } from "@/features/dashboard/hooks/layout/useDashboardLayout";
 import { DashboardHeader } from "@/features/dashboard/components/header/DashboardHeader";
 import { QuickAccess } from "@/features/dashboard/components/quick-access/QuickAccess";
@@ -39,39 +39,57 @@ const SECTION_COMPONENTS = {
   "budget-overview": () => <BudgetOverviewSection />,
 };
 
+const KPI_VARIANTS = ["blue", "purple", "amber", "rose"];
+
 function MetricsSection() {
   const { t } = useLanguage();
-  const { totalExpenses, creditDue, totalSpent, upcomingBillsAmount } = useDashboardData();
+  const { summaryData, summaryLoading } = useDashboardContext();
+
+  if (summaryLoading) {
+    return (
+      <SummaryCardGrid>
+        {KPI_VARIANTS.map((variant) => (
+          <SummaryCardSkeleton key={variant} variant={variant} />
+        ))}
+      </SummaryCardGrid>
+    );
+  }
+
+  const metrics = buildDashboardKpiMetrics(summaryData || {});
 
   return (
     <SummaryCardGrid>
       <SummaryCard
-        title={t("dashboard.totalSpending")}
-        rawAmount={totalExpenses}
-        icon={Receipt}
+        title={t("dashboard.totalBalance")}
+        rawAmount={metrics.totalBalance.amount}
+        percentage={metrics.totalBalance.percentage}
+        trendDirection={metrics.totalBalance.trendDirection}
+        icon={Wallet}
         variant="blue"
-        sparklineData={[3, 4, 3, 5, 8, 6, 7]}
+      />
+      <SummaryCard
+        title={t("dashboard.monthlySpending")}
+        rawAmount={metrics.monthlySpending.amount}
+        percentage={metrics.monthlySpending.percentage}
+        trendDirection={metrics.monthlySpending.trendDirection}
+        icon={Receipt}
+        variant="purple"
       />
       <SummaryCard
         title={t("analytics.creditDue")}
-        rawAmount={creditDue}
+        rawAmount={metrics.creditDue.amount}
+        percentage={metrics.creditDue.percentage}
+        trendDirection={metrics.creditDue.trendDirection}
         icon={CreditCard}
         variant="amber"
-        sparklineData={[2, 3, 2, 4, 3, 5, 6]}
       />
       <SummaryCard
-        title={t("dashboard.budgetUsed")}
-        rawAmount={totalSpent}
-        icon={Wallet}
-        variant="emerald"
-        sparklineData={[5, 6, 4, 7, 8, 5, 9]}
-      />
-      <SummaryCard
-        title={t("dashboard.upcomingBills")}
-        rawAmount={upcomingBillsAmount}
+        title={t("dashboard.creditBillPaid")}
+        rawAmount={metrics.creditBillPaid.amount}
+        percentage={metrics.creditBillPaid.percentage}
+        trendDirection={metrics.creditBillPaid.trendDirection}
         icon={PiggyBank}
         variant="rose"
-        sparklineData={[4, 3, 5, 7, 6, 8, 9]}
       />
     </SummaryCardGrid>
   );
