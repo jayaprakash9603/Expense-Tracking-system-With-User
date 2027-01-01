@@ -61,7 +61,7 @@ function searchActions(fuse, actions, query, rankingContext) {
   const fuseMatchedIds = new Set(fuseMatches.map((result) => result.item.id));
   const extraMatches = collectExtraMatches(actions, fuseMatchedIds, query);
   const ranked = rankMatches([...fuseMatches, ...extraMatches], { ...rankingContext, query });
-  const grouped = groupAndLimit(ranked);
+  const grouped = groupAndLimit(ranked, Number.POSITIVE_INFINITY);
   return { groupedResults: grouped, flatResults: buildFlattenedGroups(grouped) };
 }
 
