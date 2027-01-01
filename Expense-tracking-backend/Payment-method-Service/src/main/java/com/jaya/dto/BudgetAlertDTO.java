@@ -27,7 +27,7 @@ public class BudgetAlertDTO {
     @JsonSerialize(using = LocalDateSerializer.class)
     private LocalDate endDate;
     private int daysRemaining;
-    private String alertType; 
-    private String severity; 
+    private String alertType;
+    private String severity;
     private String recommendation;
 }

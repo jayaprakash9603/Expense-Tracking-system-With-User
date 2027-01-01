@@ -2,19 +2,6 @@ import React from "react";
 import { Box, Typography } from "@mui/material";
 import useUserSettings from "../hooks/useUserSettings";
 
-/**
- * DateIndicator Component
- *
- * A reusable component for displaying date indicators with badges and animations
- *
- * @param {string} type - Type of indicator: 'today' or 'salary'
- * @param {string} position - Position of the badge: 'top-left', 'top-right', 'bottom-left', 'bottom-right'
- * @param {boolean} showAnimation - Whether to show the pulsing animation (default: true)
- * @param {boolean} showCornerAccent - Whether to show the corner triangular accent (default: true)
- * @param {boolean} showBadge - Whether to show the text badge (default: true)
- * @param {string} customBadgeText - Custom text for the badge (optional)
- * @param {object} customColors - Custom color scheme { primary, secondary, accent } (optional)
- */
 const DateIndicator = ({
   type = "today",
   position = "top-left",
@@ -27,7 +14,6 @@ const DateIndicator = ({
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Default color schemes for different types
   const colorSchemes = {
     today: {
       primary: "#00dac6",
@@ -47,7 +33,6 @@ const DateIndicator = ({
   const colors = customColors || colorSchemes[type] || colorSchemes.today;
   const badgeText = customBadgeText || colors.text;
 
-  // Position configurations
   const positionConfig = {
     "top-left": {
       badge: { top: -8, left: -2 },
@@ -99,7 +84,7 @@ const DateIndicator = ({
 
   return (
     <>
-      {/* Animated pulse/shimmer effect */}
+
       {showAnimation && (
         <Box
           sx={{
@@ -125,7 +110,6 @@ const DateIndicator = ({
         />
       )}
 
-      {/* Badge */}
       {showBadge && (
         <Box
           sx={{
@@ -160,7 +144,6 @@ const DateIndicator = ({
         </Box>
       )}
 
-      {/* Corner accent */}
       {showCornerAccent && (
         <Box
           sx={{

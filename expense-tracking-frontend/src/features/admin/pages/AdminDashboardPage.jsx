@@ -38,7 +38,7 @@ const AdminDashboard = () => {
         minHeight: "100vh",
       }}
     >
-      {/* Tab Navigation */}
+
       <Box
         sx={{
           borderBottom: 1,
@@ -81,7 +81,6 @@ const AdminDashboard = () => {
         </Tabs>
       </Box>
 
-      {/* Tab Content */}
       <Box>
         {tabs[activeTab].component}
       </Box>

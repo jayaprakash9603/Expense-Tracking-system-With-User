@@ -1,7 +1,5 @@
 package com.jaya.controller;
 
-
-
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -29,33 +27,28 @@ import java.util.regex.Pattern;
 @RestController
 public class LogErrorProcessorController {
 
-    private static final String LOGS_DIR = "logs"; 
+    private static final String LOGS_DIR = "logs";
 
     @PostMapping("/upload-logs")
     public ResponseEntity<Resource> uploadAndProcessLogs(@RequestParam("files") MultipartFile[] files) {
         try {
-            
+
             Map<String, List<String>> fileErrorLogs = new HashMap<>();
 
-            
             for (MultipartFile file : files) {
                 String fileName = file.getOriginalFilename();
                 List<String> errorLogs = extractErrorLogs(file);
                 fileErrorLogs.put(fileName, errorLogs);
             }
 
-            
             List<String> commonErrorLogs = findCommonErrorLogs(fileErrorLogs);
 
-            
             String outputFileName = "common_error_logs_" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".log";
             Path logsDir = Paths.get(LOGS_DIR);
             Path outputPath = logsDir.resolve(outputFileName);
 
-            
             Files.createDirectories(logsDir);
 
-            
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             try (BufferedWriter writer = Files.newBufferedWriter(outputPath)) {
                 for (String errorLog : commonErrorLogs) {
@@ -65,7 +58,6 @@ public class LogErrorProcessorController {
                 }
             }
 
-            
             ByteArrayResource resource = new ByteArrayResource(outputStream.toByteArray());
 
             return ResponseEntity.ok()
@@ -100,10 +92,8 @@ public class LogErrorProcessorController {
             return new ArrayList<>();
         }
 
-        
         Set<String> commonErrors = new HashSet<>(fileErrorLogs.values().iterator().next());
 
-        
         for (List<String> errorLogs : fileErrorLogs.values()) {
             commonErrors.retainAll(new HashSet<>(errorLogs));
         }

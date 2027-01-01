@@ -10,13 +10,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
-
-
-
-
-
-
-
 @Entity
 @Table(name = "user_settings", indexes = {
         @Index(name = "idx_user_id", columnList = "user_id")
@@ -34,14 +27,13 @@ public class UserSettings {
     @Column(name = "user_id", nullable = false, unique = true)
     private Integer userId;
 
-    
     @Column(name = "theme_mode", nullable = false, length = 10)
     @Builder.Default
-    private String themeMode = "dark"; 
+    private String themeMode = "dark";
 
     @Column(name = "font_size", nullable = false, length = 20)
     @Builder.Default
-    private String fontSize = "medium"; 
+    private String fontSize = "medium";
 
     @Column(name = "compact_mode", nullable = false)
     @Builder.Default
@@ -55,7 +47,6 @@ public class UserSettings {
     @Builder.Default
     private Boolean highContrast = false;
 
-    
     @Column(name = "email_notifications", nullable = false)
     @Builder.Default
     private Boolean emailNotifications = true;
@@ -76,27 +67,25 @@ public class UserSettings {
     @Builder.Default
     private Boolean friendRequestNotifications = true;
 
-    
     @Column(name = "language", nullable = false, length = 5)
     @Builder.Default
-    private String language = "en"; 
+    private String language = "en";
 
     @Column(name = "currency", nullable = false, length = 5)
     @Builder.Default
-    private String currency = "INR"; 
+    private String currency = "INR";
 
     @Column(name = "date_format", nullable = false, length = 15)
     @Builder.Default
-    private String dateFormat = "DD/MM/YYYY"; 
+    private String dateFormat = "DD/MM/YYYY";
 
     @Column(name = "time_format", nullable = false, length = 5)
     @Builder.Default
-    private String timeFormat = "12h"; 
+    private String timeFormat = "12h";
 
-    
     @Column(name = "profile_visibility", nullable = false, length = 10)
     @Builder.Default
-    private String profileVisibility = "PUBLIC"; 
+    private String profileVisibility = "PUBLIC";
 
     @Column(name = "two_factor_enabled", nullable = false)
     @Builder.Default
@@ -108,22 +97,20 @@ public class UserSettings {
 
     @Column(name = "mask_sensitive_data", nullable = false)
     @Builder.Default
-    private Boolean maskSensitiveData = false; 
+    private Boolean maskSensitiveData = false;
 
-    
     @Column(name = "auto_backup", nullable = false)
     @Builder.Default
     private Boolean autoBackup = true;
 
     @Column(name = "backup_frequency", nullable = false, length = 10)
     @Builder.Default
-    private String backupFrequency = "weekly"; 
+    private String backupFrequency = "weekly";
 
     @Column(name = "cloud_sync", nullable = false)
     @Builder.Default
     private Boolean cloudSync = true;
 
-    
     @Column(name = "auto_categorize", nullable = false)
     @Builder.Default
     private Boolean autoCategorize = true;
@@ -134,7 +121,7 @@ public class UserSettings {
 
     @Column(name = "scheduled_reports", nullable = false, length = 10)
     @Builder.Default
-    private String scheduledReports = "weekly"; 
+    private String scheduledReports = "weekly";
 
     @Column(name = "expense_reminders", nullable = false)
     @Builder.Default
@@ -144,7 +131,6 @@ public class UserSettings {
     @Builder.Default
     private Boolean predictiveAnalytics = false;
 
-    
     @Column(name = "screen_reader", nullable = false)
     @Builder.Default
     private Boolean screenReader = false;
@@ -155,7 +141,7 @@ public class UserSettings {
 
     @Column(name = "show_shortcut_indicators", nullable = false)
     @Builder.Default
-    private Boolean showShortcutIndicators = false; 
+    private Boolean showShortcutIndicators = false;
 
     @Column(name = "reduce_motion", nullable = false)
     @Builder.Default
@@ -168,7 +154,6 @@ public class UserSettings {
     @Column(name = "export_directory_path", length = 255)
     private String exportDirectoryPath;
 
-    
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -177,49 +162,42 @@ public class UserSettings {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    
-
-
-
-
-
-
     public static UserSettings createDefaultSettings(Integer userId) {
         return UserSettings.builder()
                 .userId(userId)
-                
+
                 .themeMode("dark")
                 .fontSize("medium")
                 .compactMode(false)
                 .animations(true)
                 .highContrast(false)
-                
+
                 .emailNotifications(true)
                 .budgetAlerts(true)
                 .weeklyReports(false)
                 .pushNotifications(true)
                 .friendRequestNotifications(true)
-                
+
                 .language("en")
                 .currency("INR")
                 .dateFormat("DD/MM/YYYY")
                 .timeFormat("12h")
-                
+
                 .profileVisibility("PUBLIC")
                 .twoFactorEnabled(false)
                 .sessionTimeout(true)
                 .maskSensitiveData(false)
-                
+
                 .autoBackup(true)
                 .backupFrequency("weekly")
                 .cloudSync(true)
-                
+
                 .autoCategorize(true)
                 .smartBudgeting(true)
                 .scheduledReports("weekly")
                 .expenseReminders(true)
                 .predictiveAnalytics(false)
-                
+
                 .screenReader(false)
                 .keyboardShortcuts(false)
                 .showShortcutIndicators(false)

@@ -9,11 +9,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
-/**
- * Consumes {@link PurgeUserResult} messages emitted by participant services
- * and forwards them to the orchestrator. Enabled only when Kafka is
- * configured; the monolithic in-memory router bypasses this listener.
- */
 @Component
 @RequiredArgsConstructor
 @Slf4j

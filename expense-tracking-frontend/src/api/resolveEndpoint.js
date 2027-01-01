@@ -11,27 +11,10 @@ const CATALOG = Object.freeze({
   ...FRONTEND_ONLY_ENDPOINTS,
 });
 
-/**
- * @param {string} key
- * @returns {object|null}
- */
 export const getEndpoint = (key) => CATALOG[key] || null;
 
 export const listEndpoints = () => Object.keys(CATALOG);
 
-/**
- * Resolve a catalog key to a concrete request target.
- *
- * Precedence:
- * 1. config.endpointOverrides[key]
- * 2. active transport profile rewrite (snow)
- * 3. config.serviceBaseUrls[service] (absolute prefix)
- * 4. catalog path
- *
- * @param {string} key
- * @param {Record<string, string|number>} [pathParams]
- * @param {import('../platform/config/appConfig').AppConfig|object} [config]
- */
 export const resolveEndpoint = (key, pathParams = {}, config = {}) => {
   const base = getEndpoint(key);
   if (!base) {
@@ -75,9 +58,6 @@ export const resolveEndpoint = (key, pathParams = {}, config = {}) => {
   };
 };
 
-/**
- * Adapter-friendly resolver used by the container.
- */
 export const createCatalogResolver = () => {
   return (endpointId, pathParams, config) => {
     const resolved = resolveEndpoint(endpointId, pathParams, config);

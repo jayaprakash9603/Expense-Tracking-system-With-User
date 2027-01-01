@@ -1,23 +1,3 @@
-/**
- * =============================================================================
- * ShareReviewStep - Step 3: Review and Generate QR Code
- * =============================================================================
- *
- * Final step in the share creation flow allowing users to:
- * - Review all share settings
- * - See selected items summary
- * - Generate the QR code
- *
- * UI/UX Improvements:
- * - Structured, visually appealing detail cards
- * - Scrollable, clean list of selected items
- * - High-contrast summaries for better readability
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React from "react";
 import {
   Box,
@@ -50,10 +30,6 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import NoDataPlaceholder from "../NoDataPlaceholder";
 
-// =============================================================================
-// Icon Mapping
-// =============================================================================
-
 const ICONS = {
   EXPENSE: <ReceiptIcon />,
   CATEGORY: <CategoryIcon />,
@@ -75,10 +51,6 @@ const VISIBILITY_LABELS = {
   FRIENDS_ONLY: "Friends Only",
   SPECIFIC_USERS: "Specific Friends",
 };
-
-// =============================================================================
-// Helper Component for Details
-// =============================================================================
 
 const DetailCard = ({ icon, title, value, valueColor, colors }) => (
   <Box
@@ -138,10 +110,6 @@ const DetailCard = ({ icon, title, value, valueColor, colors }) => (
   </Box>
 );
 
-// =============================================================================
-// Component
-// =============================================================================
-
 const ShareReviewStep = ({
   shareName,
   resourceType,
@@ -187,7 +155,7 @@ const ShareReviewStep = ({
       </Box>
 
       <Grid container spacing={2} sx={{ mb: 4 }}>
-        {/* Share Name */}
+
         {shareName && (
           <Grid item xs={12} sm={6} md={4}>
             <DetailCard
@@ -200,7 +168,6 @@ const ShareReviewStep = ({
           </Grid>
         )}
 
-        {/* Data Type */}
         <Grid item xs={12} sm={6} md={4}>
           <DetailCard
             icon={ICONS[resourceType] || ICONS.EXPENSE}
@@ -211,7 +178,6 @@ const ShareReviewStep = ({
           />
         </Grid>
 
-        {/* Permission */}
         <Grid item xs={12} sm={6} md={4}>
           <DetailCard
             icon={permission === "VIEW" ? <LockIcon /> : <LockOpenIcon />}
@@ -223,7 +189,6 @@ const ShareReviewStep = ({
           />
         </Grid>
 
-        {/* Expiry */}
         <Grid item xs={12} sm={6} md={4}>
           <DetailCard
             icon={<ScheduleIcon />}
@@ -234,7 +199,6 @@ const ShareReviewStep = ({
           />
         </Grid>
 
-        {/* Visibility */}
         <Grid item xs={12} sm={6} md={4}>
           <DetailCard
             icon={VISIBILITY_ICONS[visibility] || <LinkIcon />}
@@ -246,7 +210,6 @@ const ShareReviewStep = ({
         </Grid>
       </Grid>
 
-      {/* Specific Friends Section */}
       {visibility === "SPECIFIC_USERS" && selectedFriends?.length > 0 && (
         <Box sx={{ mb: 4 }}>
           <Typography
@@ -282,7 +245,6 @@ const ShareReviewStep = ({
         </Box>
       )}
 
-      {/* Selected Items List */}
       <Box sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
         <Typography
           variant="subtitle2"
@@ -367,7 +329,6 @@ const ShareReviewStep = ({
         </Paper>
       </Box>
 
-      {/* Error Display */}
       {(error || createShareError) && (
         <Alert severity="error" sx={{ mt: 3, borderRadius: "12px", flexShrink: 0 }}>
           {error || createShareError}

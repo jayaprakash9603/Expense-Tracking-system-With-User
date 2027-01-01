@@ -336,7 +336,6 @@ const OverflowActionMenu = ({
         <MoreVertIcon sx={{ fontSize: isMobile ? 20 : 22 }} />
       </IconButton>
 
-      {/* Mobile: bottom sheet for reliable icon + touch targets */}
       {isMobile ? (
         <Drawer
           anchor="bottom"

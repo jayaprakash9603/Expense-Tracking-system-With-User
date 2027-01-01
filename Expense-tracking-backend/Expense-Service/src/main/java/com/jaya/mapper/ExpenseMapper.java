@@ -21,18 +21,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-
-
-
-
-
-
-
-
-
-
-
-
 @Component
 @Slf4j
 public class ExpenseMapper {
@@ -48,22 +36,9 @@ public class ExpenseMapper {
     @Autowired
     private PaymentMethodServices paymentMethodServices;
 
-    
-
-
-
-
-
     public ExpenseDTO toDTO(Expense entity) {
         return toDTO(entity, false);
     }
-
-    
-
-
-
-
-
 
     public ExpenseDTO toDTO(Expense entity, Boolean maskSensitiveData) {
         if (entity == null) {
@@ -81,25 +56,16 @@ public class ExpenseMapper {
         dto.setUserId(entity.getUserId());
         dto.setBudgetIds(entity.getBudgetIds() != null ? new HashSet<>(entity.getBudgetIds()) : new HashSet<>());
 
-        
         enrichWithCategoryDetails(dto, entity.getCategoryId(), entity.getUserId());
 
-        
         if (entity.getExpense() != null) {
             dto.setExpense(toDetailsDTO(entity.getExpense(), maskSensitiveData));
-            
+
             enrichWithPaymentMethodDetails(dto, entity.getExpense().getPaymentMethod(), entity.getUserId());
         }
 
         return dto;
     }
-
-    
-
-
-
-
-
 
     private void enrichWithCategoryDetails(ExpenseDTO dto, Integer categoryId, Integer userId) {
         if (categoryId == null || userId == null) {
@@ -116,13 +82,6 @@ public class ExpenseMapper {
                     categoryId, userId, e.getMessage());
         }
     }
-
-    
-
-
-
-
-
 
     private void enrichWithPaymentMethodDetails(ExpenseDTO dto, String paymentMethodName, Integer userId) {
         if (paymentMethodName == null || paymentMethodName.isEmpty() || userId == null) {
@@ -141,36 +100,10 @@ public class ExpenseMapper {
         }
     }
 
-    
-    
-
-    
-
-
-
-
-
-
-
-
-
-
-
     public ExpenseDTO toDTO(Expense entity, Map<Integer, ExpenseCategory> categoryMap,
             Map<String, ExpensePaymentMethod> paymentMethodMap) {
         return toDTO(entity, false, categoryMap, paymentMethodMap);
     }
-
-    
-
-
-
-
-
-
-
-
-
 
     public ExpenseDTO toDTO(Expense entity, Boolean maskSensitiveData,
             Map<Integer, ExpenseCategory> categoryMap,
@@ -190,7 +123,6 @@ public class ExpenseMapper {
         dto.setUserId(entity.getUserId());
         dto.setBudgetIds(entity.getBudgetIds() != null ? new HashSet<>(entity.getBudgetIds()) : new HashSet<>());
 
-        
         if (categoryMap != null && entity.getCategoryId() != null) {
             ExpenseCategory category = categoryMap.get(entity.getCategoryId());
             if (category != null) {
@@ -199,11 +131,9 @@ public class ExpenseMapper {
             }
         }
 
-        
         if (entity.getExpense() != null) {
             dto.setExpense(toDetailsDTO(entity.getExpense(), maskSensitiveData));
 
-            
             String paymentMethodName = entity.getExpense().getPaymentMethod();
             if (paymentMethodMap != null && paymentMethodName != null && !paymentMethodName.isEmpty()) {
                 ExpensePaymentMethod paymentMethod = paymentMethodMap.get(paymentMethodName);
@@ -218,13 +148,6 @@ public class ExpenseMapper {
         return dto;
     }
 
-    
-
-
-
-
-
-
     public Map<Integer, ExpenseCategory> fetchCategoryMapForUser(Integer userId) {
         try {
             List<ExpenseCategory> categories = categoryServices.getAllForUser(userId);
@@ -237,13 +160,6 @@ public class ExpenseMapper {
         }
         return Map.of();
     }
-
-    
-
-
-
-
-
 
     public Map<String, ExpensePaymentMethod> fetchPaymentMethodMapForUser(Integer userId) {
         try {
@@ -259,24 +175,9 @@ public class ExpenseMapper {
         return Map.of();
     }
 
-    
-
-    
-
-
-
-
-
     public ExpenseDetailsDTO toDetailsDTO(ExpenseDetails details) {
         return toDetailsDTO(details, false);
     }
-
-    
-
-
-
-
-
 
     public ExpenseDetailsDTO toDetailsDTO(ExpenseDetails details, Boolean maskSensitiveData) {
         if (details == null) {
@@ -287,16 +188,13 @@ public class ExpenseMapper {
         dto.setId(details.getId());
         dto.setExpenseName(details.getExpenseName());
 
-        
         boolean shouldMask = dataMaskingUtil.shouldMaskData(maskSensitiveData);
         dto.setMasked(shouldMask);
 
-        
-        
         if (shouldMask) {
-            dto.setAmount(dataMaskingUtil.maskAmount(details.getAmount())); 
-            dto.setNetAmount(dataMaskingUtil.maskAmount(details.getNetAmount())); 
-            dto.setCreditDue(dataMaskingUtil.maskCreditDue(details.getCreditDue())); 
+            dto.setAmount(dataMaskingUtil.maskAmount(details.getAmount()));
+            dto.setNetAmount(dataMaskingUtil.maskAmount(details.getNetAmount()));
+            dto.setCreditDue(dataMaskingUtil.maskCreditDue(details.getCreditDue()));
         } else {
             dto.setAmount(details.getAmount());
             dto.setNetAmount(details.getNetAmount());
@@ -309,13 +207,6 @@ public class ExpenseMapper {
 
         return dto;
     }
-
-    
-
-
-
-
-
 
     public Expense toEntity(ExpenseDTO dto) {
         if (dto == null) {
@@ -333,7 +224,6 @@ public class ExpenseMapper {
         entity.setUserId(dto.getUserId());
         entity.setBudgetIds(dto.getBudgetIds() != null ? new HashSet<>(dto.getBudgetIds()) : new HashSet<>());
 
-        
         if (dto.getExpense() != null) {
             ExpenseDetails details = toDetailsEntity(dto.getExpense());
             details.setExpense(entity);
@@ -342,12 +232,6 @@ public class ExpenseMapper {
 
         return entity;
     }
-
-    
-
-
-
-
 
     public ExpenseDetails toDetailsEntity(ExpenseDetailsDTO dto) {
         if (dto == null) {
@@ -366,13 +250,6 @@ public class ExpenseMapper {
 
         return details;
     }
-
-    
-
-
-
-
-
 
     public void updateEntityFromDTO(Expense entity, ExpenseDTO dto) {
         if (entity == null || dto == null) {
@@ -398,7 +275,6 @@ public class ExpenseMapper {
             entity.setBudgetIds(new HashSet<>(dto.getBudgetIds()));
         }
 
-        
         if (dto.getExpense() != null && entity.getExpense() != null) {
             updateDetailsEntityFromDTO(entity.getExpense(), dto.getExpense());
         } else if (dto.getExpense() != null) {
@@ -407,12 +283,6 @@ public class ExpenseMapper {
             entity.setExpense(details);
         }
     }
-
-    
-
-
-
-
 
     public void updateDetailsEntityFromDTO(ExpenseDetails details, ExpenseDetailsDTO dto) {
         if (details == null || dto == null) {
@@ -442,5 +312,4 @@ public class ExpenseMapper {
         }
     }
 }
-
 

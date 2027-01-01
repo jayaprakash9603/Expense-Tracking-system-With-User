@@ -8,10 +8,6 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 
-
-
-
-
 @Component("searchServiceJwtUtil")
 public class JwtUtil {
 
@@ -25,17 +21,9 @@ public class JwtUtil {
         this.key = Keys.hmacShaKeyFor(secretKey.getBytes());
     }
 
-    
-
-
-
-
-
-
     public Long extractUserId(String token) {
         Claims claims = parseToken(token);
 
-        
         Object userId = claims.get("userId");
         if (userId != null) {
             if (userId instanceof Number) {
@@ -44,44 +32,24 @@ public class JwtUtil {
             return Long.parseLong(userId.toString());
         }
 
-        
         String email = extractEmail(token);
         if (email != null) {
-            
-            
+
             return (long) Math.abs(email.hashCode());
         }
 
         throw new IllegalArgumentException("Unable to extract user ID from token");
     }
 
-    
-
-
-
-
-
     public String extractEmail(String token) {
         Claims claims = parseToken(token);
         return claims.get("email", String.class);
     }
 
-    
-
-
-
-
-
     public String extractAuthorities(String token) {
         Claims claims = parseToken(token);
         return claims.get("authorities", String.class);
     }
-
-    
-
-
-
-
 
     public boolean isTokenValid(String token) {
         try {
@@ -92,14 +60,8 @@ public class JwtUtil {
         }
     }
 
-    
-
-
-
-
-
     private Claims parseToken(String token) {
-        
+
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }

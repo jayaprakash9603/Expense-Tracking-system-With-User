@@ -40,8 +40,6 @@ public class GlobalCategorySeeder {
         return true;
     }
 
-    // Matched on name alone: existing global rows carry inconsistent type values
-    // ("Expense", "income", null), so matching on type would seed duplicate names.
     private boolean existsGlobally(DefaultGlobalCategory definition) {
         return !categoryRepository
                 .findGlobalByName(definition.getCategoryName())

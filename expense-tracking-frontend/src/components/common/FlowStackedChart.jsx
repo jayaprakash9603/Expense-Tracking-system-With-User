@@ -13,7 +13,6 @@ import { useTheme } from "../../hooks/useTheme";
 import useUserSettings from "../../hooks/useUserSettings";
 import { getEntityIcon } from "../../utils/ui/iconMapping";
 
-// Generic tooltip for stacked flow charts (categories, payment methods, etc.)
 const FlowStackTooltip = ({
   active,
   payload,
@@ -133,11 +132,6 @@ const FlowStackTooltip = ({
   );
 };
 
-/**
- * FlowStackedChart
- * Generic stacked bar chart component.
- * Props: stackedChartData, barSegments, xAxisKey, isMobile, isTablet, formatCompactNumber, onSegmentClick, accentColor
- */
 const FlowStackedChart = ({
   stackedChartData,
   barSegments,

@@ -3,7 +3,7 @@ import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 import GroupedDataTable from "../GroupedDataTable/GroupedDataTable";
 import { useBudgetTableConfig } from "../../../features/budgets/hooks/useBudgetTableConfig";
-import { FilterPopover } from "../../ui"; // Adjust import based on where FilterPopover is located
+import { FilterPopover } from "../../ui";
 
 const BudgetSelectionTable = ({
   budgets = [],
@@ -28,7 +28,6 @@ const BudgetSelectionTable = ({
     "Clear column filters or change your search."
   );
 
-  // --- Table Configuration ---
   const {
     columns,
     columnFilters,
@@ -45,7 +44,6 @@ const BudgetSelectionTable = ({
     ? noBudgetsSubtitle
     : noMatchingSubtitle;
 
-  // --- Filter Popover State ---
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
   const [filterColumn, setFilterColumn] = useState(null);
 
@@ -78,7 +76,6 @@ const BudgetSelectionTable = ({
     }
   };
 
-  // --- Selection Logic Adapter ---
   const selectedRowsMap = useMemo(() => {
     return selectedBudgetIds.reduce((acc, id) => {
       acc[id] = true;
@@ -104,7 +101,7 @@ const BudgetSelectionTable = ({
 
     if (isSelected) {
       const newIds = rows.map((r) => r.id);
-      // Merge unique
+
       const merged = Array.from(new Set([...selectedBudgetIds, ...newIds]));
       onSelectionChange(merged);
     } else {

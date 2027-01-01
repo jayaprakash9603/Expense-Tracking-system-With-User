@@ -1,4 +1,3 @@
-# Test JWT Tokens Configuration
 test:
   jwt:
     admin-token: eyJhbGciOiJIUzM4NCJ9.eyJpYXQiOjE3NTA1NzY0NTksImV4cCI6MTc1MDY2Mjg1OSwiZW1haWwiOiJqYXlhQGdtYWlsLmNvbSIsImF1dGhvcml0aWVzIjoiUk9MRV9BRE1JTiJ9.VCMJDo5sbrY7IliTu60AFGetgd5L6yPvIV-Tco8RIN9XLSz2pE0eBDAzwaIT6Y_O
@@ -31,7 +30,6 @@ common-library:
   internal-service-auth:
     token: test-internal-token
 
-# Spring Configuration
 spring:
   profiles:
     active: test
@@ -71,7 +69,6 @@ mfa:
   encryption:
     key: TestMfaEncryptionKeyForTests!!
 
-# Logging Configuration
 logging:
   level:
     com.jaya.task.user.service: DEBUG
@@ -81,7 +78,6 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
 
-# Management and Monitoring
 management:
   endpoints:
     web:
@@ -91,7 +87,6 @@ management:
     health:
       show-details: always
 
-# Test specific configurations
 test-config:
   cleanup:
     enabled: true

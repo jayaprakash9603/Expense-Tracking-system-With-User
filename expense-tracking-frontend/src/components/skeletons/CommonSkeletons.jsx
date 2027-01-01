@@ -1,15 +1,8 @@
-import React from "react";
+﻿import React from "react";
 import { useTheme } from "../../hooks/useTheme";
 import "../ReportHeader.css";
 import { DailySpendingSkeleton } from "../../pages/Dashboard";
 
-/**
- * Shared Skeleton Components
- * Lightweight presentational placeholders reused across analytics pages.
- * Each component accepts minimal props to adjust sizing/counts without duplicating markup.
- */
-
-// Helper function to get skeleton gradient based on theme
 const getSkeletonGradient = (mode) => {
   if (mode === "dark") {
     return "linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%)";
@@ -69,37 +62,6 @@ export const HeaderSkeleton = ({
   );
 };
 
-/**
- * ReportHeaderSkeleton - Skeleton loader for ReportHeader component
- * Matches the structure of ReportHeader with back button, title, subtitle, and controls
- *
- * Usage:
- * ```jsx
- * import { ReportHeaderSkeleton } from "../../components/skeletons/CommonSkeletons";
- *
- * // In your page component with conditional rendering:
- * {loading ? (
- *   <div style={{ background: colors.secondary_bg, padding: "24px" }}>
- *     <ReportHeaderSkeleton />
- *     {/* Rest of your loading skeleton components *\/}
- *   </div>
- * ) : (
- *   <ReportHeader
- *     title="📊 Your Report Title"
- *     subtitle="Your subtitle"
- *     timeframe={timeframe}
- *     flowType={flowType}
- *     onTimeframeChange={setTimeframe}
- *     onFlowTypeChange={setFlowType}
- *     onFilter={handleFilter}
- *     onExport={handleExport}
- *     onBack={handleBack}
- *   />
- * )}
- * ```
- *
- * @param {number} controls - Number of control skeletons (default: 4 for flowType, timeframe, filter, export)
- */
 export const ReportHeaderSkeleton = ({
   controls = 4,
   showDateRange = true,
@@ -495,18 +457,14 @@ export const RecurringLossGainCardsSkeleton = ({ rows = 5 }) => {
 
   return (
     <>
-      {/* Top Recurring Expenses skeleton */}
+      {                                     }
       <TopRecurringExpensesSkeleton rows={rows} />
-      {/* Loss vs Gain breakdown skeleton */}
+      {                                     }
       <LossGainBreakdownSkeleton />
     </>
   );
 };
 
-/**
- * TopRecurringExpensesSkeleton - Skeleton for the Top Recurring Expenses card
- * Shows a list of skeleton rows matching the actual component structure
- */
 export const TopRecurringExpensesSkeleton = ({ rows = 5 }) => {
   const { colors, mode } = useTheme();
 
@@ -592,10 +550,6 @@ export const TopRecurringExpensesSkeleton = ({ rows = 5 }) => {
   );
 };
 
-/**
- * LossGainBreakdownSkeleton - Skeleton for the Loss/Gain Breakdown card
- * Shows a bar chart skeleton with legend and summary pills
- */
 export const LossGainBreakdownSkeleton = () => {
   const { colors, mode } = useTheme();
 
@@ -665,7 +619,7 @@ export const LossGainBreakdownSkeleton = () => {
         />
       </div>
 
-      {/* Legend line */}
+      {                 }
       <div
         style={{
           display: "flex",
@@ -685,7 +639,7 @@ export const LossGainBreakdownSkeleton = () => {
         />
       </div>
 
-      {/* Summary pills row */}
+      {                       }
       <div
         style={{
           display: "flex",
@@ -883,7 +837,7 @@ export const BudgetOverviewCardSkeleton = () => {
         overflow: "hidden",
       }}
     >
-      {/* Top indicator bar */}
+      {                       }
       <div
         className="skeleton"
         aria-hidden="true"
@@ -898,7 +852,7 @@ export const BudgetOverviewCardSkeleton = () => {
         }}
       />
 
-      {/* Header: title + date badge */}
+      {                                }
       <div style={{ marginBottom: 12, marginTop: 6 }}>
         <div
           className="skeleton"
@@ -922,7 +876,7 @@ export const BudgetOverviewCardSkeleton = () => {
         />
       </div>
 
-      {/* Utilization row + progress */}
+      {                                }
       <div style={{ marginBottom: 10 }}>
         <div
           style={{
@@ -964,7 +918,7 @@ export const BudgetOverviewCardSkeleton = () => {
         />
       </div>
 
-      {/* Stats grid: spent + allocated */}
+      {                                   }
       <div
         style={{
           display: "grid",
@@ -1006,7 +960,7 @@ export const BudgetOverviewCardSkeleton = () => {
         ))}
       </div>
 
-      {/* Remaining row */}
+      {                   }
       <div
         style={{
           display: "flex",
@@ -1038,7 +992,7 @@ export const BudgetOverviewCardSkeleton = () => {
         />
       </div>
 
-      {/* Transactions row */}
+      {                      }
       <div
         style={{
           marginTop: 8,
@@ -1072,7 +1026,6 @@ export const BudgetOverviewCardSkeleton = () => {
   );
 };
 
-// Convenience composite for pages needing a full loading layout pattern (optional use)
 export const CategoryLoadingSkeleton = () => {
   const { colors } = useTheme();
 
@@ -1158,8 +1111,8 @@ export const AllBudgetsLoadingSkeleton = () => {
       </div>
 
       <div className="charts-grid">
-        {/* Top recurring + loss/gain row (side-by-side) */}
-        {/* Daily spending pattern */}
+        {                                                  }
+        {                            }
         <div className="chart-row full-width">
           <DailySpendingSkeleton height={300} />
         </div>
@@ -1168,17 +1121,17 @@ export const AllBudgetsLoadingSkeleton = () => {
           <RecurringLossGainCardsSkeleton />
         </div>
 
-        {/* Category Distribution */}
+        {                           }
         <div className="chart-row full-width">
           <PieChartSkeleton height={360} />
         </div>
 
-        {/* Payment Method Distribution */}
+        {                                 }
         <div className="chart-row full-width">
           <PieChartSkeleton height={360} />
         </div>
 
-        {/* Budget Overview cards skeleton */}
+        {                                    }
         <div className="chart-row full-width">
           <div
             className="chart-container"
@@ -1237,7 +1190,6 @@ export const AllBudgetsLoadingSkeleton = () => {
   );
 };
 
-// Budget-specific loading skeleton combining header, overview, category/payment distributions, and expenses accordion
 export const BudgetReportLoadingSkeleton = () => {
   const { colors } = useTheme();
 
@@ -1250,7 +1202,7 @@ export const BudgetReportLoadingSkeleton = () => {
         ))}
       </div>
 
-      {/* Category + Payment distributions */}
+      {                                      }
       <div className="chart-row full-width" style={{ marginBottom: 32 }}>
         <PieChartSkeleton height={360} />
       </div>
@@ -1286,9 +1238,9 @@ export const ExpensesLoadingSkeleton = () => {
           <OverviewCardSkeleton key={i} />
         ))}
       </div>
-      {/* <div className="chart-row full-width" style={{ marginBottom: 32 }}>
-      <PieChartSkeleton height={360} />
-    </div> */}
+      {
+
+             }
       <div className="charts-grid">
         <div className="chart-row full-width">
           <DailySpendingSkeleton height={200} />

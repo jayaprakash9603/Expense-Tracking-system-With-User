@@ -5,10 +5,6 @@ import com.jaya.common.service.client.IUserServiceClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-/**
- * Payment-method-service-specific helper. Named to avoid conflict with com.jaya.util.ServiceHelper
- * from other services in monolithic mode.
- */
 @Component("paymentMethodServiceHelper")
 public class PaymentMethodServiceHelper {
 

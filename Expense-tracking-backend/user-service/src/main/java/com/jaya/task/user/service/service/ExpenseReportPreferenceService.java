@@ -20,7 +20,6 @@ public class ExpenseReportPreferenceService {
     private final ExpenseReportPreferenceRepository expenseReportPreferenceRepository;
     private final UserService userService;
 
-    
     private static final String DEFAULT_LAYOUT_CONFIG = """
             [
               {"id":"overview-cards","name":"Overview Cards","visible":true,"type":"full"},
@@ -31,10 +30,6 @@ public class ExpenseReportPreferenceService {
             ]
             """.trim();
 
-    
-
-
-
     @Transactional(readOnly = true)
     public ExpenseReportPreferenceDTO getUserExpenseReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -44,7 +39,7 @@ public class ExpenseReportPreferenceService {
         if (existing.isPresent()) {
             return toDTO(existing.get());
         } else {
-            
+
             ExpenseReportPreferenceDTO defaultDto = new ExpenseReportPreferenceDTO();
             defaultDto.setUserId(user.getId());
             defaultDto.setLayoutConfig(DEFAULT_LAYOUT_CONFIG);
@@ -56,9 +51,6 @@ public class ExpenseReportPreferenceService {
             return defaultDto;
         }
     }
-
-    
-
 
     @Transactional
     public ExpenseReportPreferenceDTO saveExpenseReportPreference(String jwt, String layoutConfig) {
@@ -78,9 +70,6 @@ public class ExpenseReportPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
     @Transactional
     public void resetExpenseReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -89,9 +78,6 @@ public class ExpenseReportPreferenceService {
 
         log.info("Expense report preference reset for user: userId={}", user.getId());
     }
-
-    
-
 
     private ExpenseReportPreferenceDTO toDTO(ExpenseReportPreference entity) {
         ExpenseReportPreferenceDTO dto = new ExpenseReportPreferenceDTO();

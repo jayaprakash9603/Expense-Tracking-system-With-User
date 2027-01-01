@@ -1,4 +1,3 @@
-/* Admin Panel Container Styles */
 .admin-panel-container {
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
@@ -9,7 +8,6 @@
   position: relative;
 }
 
-/* Custom Scrollbar for Admin Panels */
 .admin-panel-container::-webkit-scrollbar {
   width: 8px;
 }
@@ -28,13 +26,11 @@
   background: linear-gradient(135deg, #06d6a0, #14b8a6);
 }
 
-/* Hide scrollbar for Firefox but keep functionality */
 .admin-panel-container {
   scrollbar-width: thin;
   scrollbar-color: #14b8a6 rgba(20, 184, 166, 0.1);
 }
 
-/* Responsive adjustments */
 @media (max-width: 1024px) {
   .admin-panel-container {
     width: calc(100vw - 320px);

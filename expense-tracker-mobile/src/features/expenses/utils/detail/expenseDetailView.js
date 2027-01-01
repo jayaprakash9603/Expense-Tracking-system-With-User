@@ -67,7 +67,6 @@ export function mapBudgetRows(linkedBudgets) {
   }));
 }
 
-/** Builds the single view model the detail page renders from the detailed API payload. */
 export function buildExpenseDetailModel(data) {
   if (!data) return null;
   const paymentName =

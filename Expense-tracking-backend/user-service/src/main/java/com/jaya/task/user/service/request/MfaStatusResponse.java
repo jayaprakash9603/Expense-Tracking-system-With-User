@@ -1,41 +1,17 @@
 package com.jaya.task.user.service.request;
 
-
-
-
-
-
-
-
 public class MfaStatusResponse {
-
-    
-
 
     private boolean mfaEnabled;
 
-    
-
-
     private boolean twoFactorEnabled;
-
-    
-
 
     private int remainingBackupCodes;
 
-    
-
-
     private String mfaEnabledAt;
-
-    
-
-
 
     private String activePriority;
 
-    
     public MfaStatusResponse() {
     }
 
@@ -46,7 +22,6 @@ public class MfaStatusResponse {
         this.remainingBackupCodes = remainingBackupCodes;
         this.mfaEnabledAt = mfaEnabledAt;
 
-        
         if (mfaEnabled) {
             this.activePriority = "MFA";
         } else if (twoFactorEnabled) {
@@ -56,7 +31,6 @@ public class MfaStatusResponse {
         }
     }
 
-    
     public boolean isMfaEnabled() {
         return mfaEnabled;
     }

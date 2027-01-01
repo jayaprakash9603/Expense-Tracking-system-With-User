@@ -29,8 +29,6 @@ public class ExpenseServiceHelper {
     @Autowired
     private IUserServiceClient IUserServiceClient;
 
-
-    
     public static class RequestContext {
         private final UserDTO reqUser;
         private final UserDTO targetUser;
@@ -47,7 +45,6 @@ public class ExpenseServiceHelper {
         public String getAuditMessage() { return auditMessage; }
     }
 
-    
     public static class EmailReportContext {
         private final UserDTO reqUser;
         private final UserDTO targetUser;
@@ -67,13 +64,12 @@ public class ExpenseServiceHelper {
         public String getReportType() { return reportType; }
     }
 
-    
     public ResponseEntity<Map<String, Object>> validateYear(int year) {
         if (year != 0 && (year < 2000 || year > 2100)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Year must be between 2000 and 2100"));
         }
-        return null; 
+        return null;
     }
 
     public int normalizeYear(int year) {
@@ -148,8 +144,6 @@ public class ExpenseServiceHelper {
         return null;
     }
 
-    
-
     public UserDTO authenticateUser(String jwt) {
         return IUserServiceClient.getUserProfile(jwt);
     }
@@ -165,7 +159,7 @@ public class ExpenseServiceHelper {
         }
 
         if (!targetId.equals(reqUser.getId())) {
-            
+
             try {
                 UserDTO fetched = IUserServiceClient.getUserById(targetId);
                 if (fetched == null) {
@@ -180,7 +174,6 @@ public class ExpenseServiceHelper {
         return reqUser;
     }
 
-    
     public ResponseEntity<?> setupRequestContext(String jwt, Integer targetId, String auditMessageTemplate, Object... params) {
         UserDTO reqUser = authenticateUser(jwt);
         if (reqUser == null) {
@@ -201,7 +194,6 @@ public class ExpenseServiceHelper {
         return ResponseEntity.ok(new RequestContext(reqUser, targetUser, auditMessage));
     }
 
-    
     public ResponseEntity<?> setupEmailReportContext(String jwt, Integer targetId, String email, String reportType) {
         ResponseEntity<Map<String, Object>> emailValidation = validateEmail(email);
         if (emailValidation != null) {
@@ -239,7 +231,6 @@ public class ExpenseServiceHelper {
         }
     }
 
-    
     public Map<String, LocalDate> calculateDateRange(String rangeType, int offset) {
         LocalDate now = LocalDate.now();
         LocalDate startDate;
@@ -268,9 +259,8 @@ public class ExpenseServiceHelper {
         return dateRange;
     }
 
-    
     public void logAudit(UserDTO UserDTO, Integer expenseId, String action, String message) {
-        
+
     }
 
     public String createAuditMessage(String baseMessage, Integer targetId, Integer reqUserId, Object... params) {
@@ -281,7 +271,6 @@ public class ExpenseServiceHelper {
         return formattedMessage;
     }
 
-    
     public <T> ResponseEntity<?> executeWithErrorHandling(Supplier<T> operation, String errorContext) {
         try {
             T result = operation.get();
@@ -301,7 +290,6 @@ public class ExpenseServiceHelper {
         }
     }
 
-    
     public <T> ResponseEntity<?> executeEmailReport(
             String jwt,
             Integer targetId,
@@ -333,7 +321,6 @@ public class ExpenseServiceHelper {
         Object process(EmailReportContext context, T data) throws Exception;
     }
 
-    
     public Map<String, Object> buildPaginatedResponse(Object data, int page, int size, String sortBy, String sortOrder) {
         Map<String, Object> response = new HashMap<>();
         response.put("data", data);
@@ -346,7 +333,6 @@ public class ExpenseServiceHelper {
         return response;
     }
 
-    
     public ResponseEntity<Map<String, Object>> validateYearAndNormalize(int year) {
         ResponseEntity<Map<String, Object>> validation = validateYear(year);
         return validation;
@@ -362,7 +348,6 @@ public class ExpenseServiceHelper {
         return validateSortBy(sortBy, validSortFields);
     }
 
-    
     public ResponseEntity<Map<String, Object>> validatePathParameter(String paramName, String value) {
         if (value == null || value.trim().isEmpty()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -379,7 +364,6 @@ public class ExpenseServiceHelper {
         return null;
     }
 
-    
     public LocalDate parseDate(String dateString, String paramName) {
         try {
             return LocalDate.parse(dateString);

@@ -4,20 +4,6 @@ import PropTypes from "prop-types";
 import AppCard from "./AppCard";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * StatsCard - Semantic card for displaying statistics
- *
- * Use for dashboard stats like "Total Expenses", "Budget Remaining", etc.
- *
- * @example
- * <StatsCard
- *   title="Total Expenses"
- *   value="$1,234.56"
- *   subtitle="This month"
- *   icon={<MoneyIcon />}
- *   trend={{ value: 12, direction: 'up' }}
- * />
- */
 const StatsCard = ({
   title,
   value,
@@ -31,7 +17,6 @@ const StatsCard = ({
 }) => {
   const { colors } = useTheme();
 
-  // Trend color based on direction
   const getTrendColor = () => {
     if (!trend) return colors.secondary_text;
     return trend.direction === "up"
@@ -156,24 +141,24 @@ const StatsCard = ({
 };
 
 StatsCard.propTypes = {
-  /** Card title */
+
   title: PropTypes.string.isRequired,
-  /** Main value to display */
+
   value: PropTypes.node.isRequired,
-  /** Subtitle text */
+
   subtitle: PropTypes.string,
-  /** Icon element */
+
   icon: PropTypes.node,
-  /** Trend indicator */
+
   trend: PropTypes.shape({
     value: PropTypes.number.isRequired,
     direction: PropTypes.oneOf(["up", "down", "neutral"]).isRequired,
   }),
-  /** Click handler */
+
   onClick: PropTypes.func,
-  /** Loading state */
+
   loading: PropTypes.bool,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

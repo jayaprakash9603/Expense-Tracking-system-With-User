@@ -15,10 +15,6 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -62,7 +58,6 @@ public class BudgetDTO implements Serializable {
     @Builder.Default
     private boolean includeInBudget = false;
 
-    
     @Builder.Default
     private boolean notification50PercentSent = false;
 
@@ -76,7 +71,6 @@ public class BudgetDTO implements Serializable {
 
     private boolean edited;
 
-    
     private String status;
 
     private boolean active;
@@ -85,20 +79,12 @@ public class BudgetDTO implements Serializable {
 
     private boolean exceeded;
 
-    
-
-    
-
-
     public Double calculatePercentageUsed() {
         if (amount == null || amount <= 0 || spentAmount == null) {
             return 0.0;
         }
         return (spentAmount / amount) * 100;
     }
-
-    
-
 
     public Double calculateRemainingAmount() {
         if (amount == null || spentAmount == null) {
@@ -107,29 +93,17 @@ public class BudgetDTO implements Serializable {
         return amount - spentAmount;
     }
 
-    
-
-
     public boolean isExceeded() {
         return spentAmount != null && amount != null && spentAmount > amount;
     }
-
-    
-
 
     public boolean isExpired() {
         return endDate != null && LocalDate.now().isAfter(endDate);
     }
 
-    
-
-
     public boolean isActive() {
         return !isExpired() && !isExceeded();
     }
-
-    
-
 
     public String getStatusString() {
         if (isExpired())
@@ -142,20 +116,12 @@ public class BudgetDTO implements Serializable {
         return "ACTIVE";
     }
 
-    
-
-    
-
-
     public static BudgetDTO minimal(Integer id, Integer userId) {
         return BudgetDTO.builder()
                 .id(id)
                 .userId(userId)
                 .build();
     }
-
-    
-
 
     public static BudgetDTO basic(Integer id, String name, Double amount, Integer userId) {
         return BudgetDTO.builder()

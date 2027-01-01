@@ -12,10 +12,6 @@ import {
 } from "@mui/icons-material";
 import { getMoveButtonStyles } from "./customizationStyles";
 
-/**
- * BulkMoveControls - Buttons for bulk section movement
- * Follows Single Responsibility: Only handles bulk move actions
- */
 const BulkMoveControls = ({
   onMoveAllToActive,
   onMoveSelectedToActive,
@@ -35,8 +31,7 @@ const BulkMoveControls = ({
     moveAllToAvailable: "Move all to Available",
   },
 }) => {
-  // Mobile layout: horizontal with down arrows
-  // Desktop layout: vertical with left/right arrows
+
   const LeftIcon = isMobile ? DoubleArrowUpIcon : DoubleArrowLeftIcon;
   const RightIcon = isMobile ? DoubleArrowDownIcon : DoubleArrowRightIcon;
   const SingleLeftIcon = isMobile ? ChevronUpIcon : ChevronLeftIcon;

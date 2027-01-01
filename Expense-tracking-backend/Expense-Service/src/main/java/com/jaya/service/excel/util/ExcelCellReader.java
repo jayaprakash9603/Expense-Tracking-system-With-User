@@ -5,13 +5,7 @@ import org.apache.poi.ss.usermodel.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-
-
-
 public class ExcelCellReader {
-
-    
-
 
     public static String getCellValueAsString(Cell cell, FormulaEvaluator evaluator) {
         if (cell == null)
@@ -30,7 +24,7 @@ public class ExcelCellReader {
                     return cell.getLocalDateTimeCellValue().toLocalDate().toString();
                 } else {
                     double val = cell.getNumericCellValue();
-                    
+
                     String s = Double.toString(val);
                     if (s.endsWith(".0")) {
                         s = s.substring(0, s.length() - 2);
@@ -48,19 +42,14 @@ public class ExcelCellReader {
         }
     }
 
-    
-
-
     public static LocalDate getCellValueAsLocalDate(Cell cell, FormulaEvaluator evaluator) {
         if (cell == null)
             return null;
 
-        
         if (cell.getCellType() == CellType.NUMERIC && DateUtil.isCellDateFormatted(cell)) {
             return cell.getLocalDateTimeCellValue().toLocalDate();
         }
 
-        
         String dateStr = getCellValueAsString(cell, evaluator);
         if (dateStr.isEmpty())
             return null;
@@ -71,9 +60,6 @@ public class ExcelCellReader {
             return null;
         }
     }
-
-    
-
 
     public static Double getCellValueAsDouble(Cell cell, FormulaEvaluator evaluator) {
         if (cell == null)
@@ -92,9 +78,6 @@ public class ExcelCellReader {
         return parseDoubleSafe(strValue, null);
     }
 
-    
-
-
     public static Integer getCellValueAsInteger(Cell cell, FormulaEvaluator evaluator) {
         if (cell == null)
             return null;
@@ -111,9 +94,6 @@ public class ExcelCellReader {
         String strValue = getCellValueAsString(cell, evaluator);
         return parseIntegerSafe(strValue, null);
     }
-
-    
-
 
     public static Boolean getCellValueAsBoolean(Cell cell, FormulaEvaluator evaluator) {
         if (cell == null)
@@ -132,7 +112,6 @@ public class ExcelCellReader {
         return parseBooleanSafe(strValue, null);
     }
 
-    
     private static Double parseDoubleSafe(String s, Double defaultVal) {
         if (s == null || s.trim().isEmpty())
             return defaultVal;

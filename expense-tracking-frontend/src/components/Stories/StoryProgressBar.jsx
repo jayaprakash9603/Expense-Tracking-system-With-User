@@ -1,7 +1,3 @@
-/**
- * StoryProgressBar Component
- * Instagram-style segmented progress bar at the top of story viewer
- */
 import React from "react";
 import { Box } from "@mui/material";
 

@@ -1,10 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { fetchExpenseSummary } from "../../../utils/api/Api";
 
-/**
- * useAnalyticsSummary
- * Fetches the analytics summary object for the dashboard based on timeframe.
- */
 export default function useAnalyticsSummary({
   timeframe = "this_month",
   refreshTrigger,
@@ -34,7 +30,7 @@ export default function useAnalyticsSummary({
   }, [timeframe]);
 
   useEffect(() => {
-    // Skip API call if skip flag is true
+
     if (skip) {
       setSummary(null);
       setLoading(false);

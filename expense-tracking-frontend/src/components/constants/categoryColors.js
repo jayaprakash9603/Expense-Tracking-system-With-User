@@ -1,98 +1,84 @@
-// Common category colors - expanded to 50 colors following color theory
 const CATEGORY_COLORS = [
-  // Reds
-  "#FF5252", // Red
-  "#FF1744", // Red Accent
-  "#D50000", // Red A700
-  "#E53935", // Red 600
-  "#C62828", // Red 800
 
-  // Pinks
-  "#FF4081", // Pink
-  "#F50057", // Pink Accent
-  "#C51162", // Pink A700
-  "#EC407A", // Pink 400
-  "#AD1457", // Pink 900
+  "#FF5252",
+  "#FF1744",
+  "#D50000",
+  "#E53935",
+  "#C62828",
 
-  // Purples
-  "#E040FB", // Purple
-  "#D500F9", // Purple Accent
-  "#AA00FF", // Purple A700
-  "#9C27B0", // Purple 500
-  "#6A1B9A", // Purple 900
+  "#FF4081",
+  "#F50057",
+  "#C51162",
+  "#EC407A",
+  "#AD1457",
 
-  // Deep Purples
-  "#7C4DFF", // Deep Purple
-  "#651FFF", // Deep Purple Accent
-  "#6200EA", // Deep Purple A700
-  "#5E35B1", // Deep Purple 600
-  "#4527A0", // Deep Purple 800
+  "#E040FB",
+  "#D500F9",
+  "#AA00FF",
+  "#9C27B0",
+  "#6A1B9A",
 
-  // Indigos
-  "#536DFE", // Indigo
-  "#3D5AFE", // Indigo Accent
-  "#304FFE", // Indigo A700
-  "#3949AB", // Indigo 600
-  "#283593", // Indigo 800
+  "#7C4DFF",
+  "#651FFF",
+  "#6200EA",
+  "#5E35B1",
+  "#4527A0",
 
-  // Blues
-  "#448AFF", // Blue
-  "#2979FF", // Blue Accent
-  "#2962FF", // Blue A700
-  "#1E88E5", // Blue 600
-  "#1565C0", // Blue 800
+  "#536DFE",
+  "#3D5AFE",
+  "#304FFE",
+  "#3949AB",
+  "#283593",
 
-  // Light Blues
-  "#40C4FF", // Light Blue
-  "#00B0FF", // Light Blue Accent
-  "#0091EA", // Light Blue A700
-  "#039BE5", // Light Blue 600
-  "#0277BD", // Light Blue 800
+  "#448AFF",
+  "#2979FF",
+  "#2962FF",
+  "#1E88E5",
+  "#1565C0",
 
-  // Cyans
-  "#18FFFF", // Cyan
-  "#00E5FF", // Cyan Accent
-  "#00B8D4", // Cyan A700
-  "#00ACC1", // Cyan 600
-  "#00838F", // Cyan 800
+  "#40C4FF",
+  "#00B0FF",
+  "#0091EA",
+  "#039BE5",
+  "#0277BD",
 
-  // Teals
-  "#64FFDA", // Teal
-  "#1DE9B6", // Teal Accent
-  "#00BFA5", // Teal A700
-  "#26A69A", // Teal 400
-  "#00796B", // Teal 700
+  "#18FFFF",
+  "#00E5FF",
+  "#00B8D4",
+  "#00ACC1",
+  "#00838F",
 
-  // Greens
-  "#69F0AE", // Green
-  "#00E676", // Green Accent
-  "#00C853", // Green A700
-  "#43A047", // Green 600
-  "#2E7D32", // Green 800
+  "#64FFDA",
+  "#1DE9B6",
+  "#00BFA5",
+  "#26A69A",
+  "#00796B",
 
-  // Light Greens
-  "#B2FF59", // Light Green
-  "#76FF03", // Light Green Accent
-  "#64DD17", // Light Green A700
-  "#7CB342", // Light Green 600
-  "#558B2F", // Light Green 800
+  "#69F0AE",
+  "#00E676",
+  "#00C853",
+  "#43A047",
+  "#2E7D32",
 
-  // Yellows & Ambers
-  "#FFFF00", // Yellow
-  "#FFD740", // Amber
-  "#FFC400", // Amber Accent
-  "#FFB300", // Amber 600
-  "#FF8F00", // Amber 800
+  "#B2FF59",
+  "#76FF03",
+  "#64DD17",
+  "#7CB342",
+  "#558B2F",
 
-  // Oranges & Deep Oranges
-  "#FFAB40", // Orange
-  "#FF9100", // Orange Accent
-  "#FF6E40", // Deep Orange
-  "#FF3D00", // Deep Orange Accent
-  "#DD2C00", // Deep Orange A700
+  "#FFFF00",
+  "#FFD740",
+  "#FFC400",
+  "#FFB300",
+  "#FF8F00",
+
+  "#FFAB40",
+  "#FF9100",
+  "#FF6E40",
+  "#FF3D00",
+  "#DD2C00",
 ];
 
-// Default color for new categories
 const DEFAULT_CATEGORY_COLOR = "#00DAC6";
 
 export { CATEGORY_COLORS, DEFAULT_CATEGORY_COLOR };

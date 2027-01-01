@@ -17,10 +17,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -28,20 +24,10 @@ public class FriendActivityService {
 
     private final FriendActivityProducer friendActivityProducer;
 
-    
-
-
-
-
-
-
     @Async("friendActivityExecutor")
     public void sendExpenseCreatedByFriend(ExpenseDTO expense, Integer targetUserId, UserDTO actorUser) {
         sendExpenseCreatedByFriendInternal(expense, targetUserId, actorUser, null);
     }
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseCreatedByFriend(ExpenseDTO expense, Integer targetUserId, UserDTO actorUser, UserDTO targetUser) {
@@ -52,7 +38,7 @@ public class FriendActivityService {
             UserDTO targetUser) {
         try {
             if (targetUserId.equals(actorUser.getId())) {
-                
+
                 log.debug("Skipping friend activity notification - UserDTO creating own expense");
                 return;
             }
@@ -84,21 +70,14 @@ public class FriendActivityService {
 
         } catch (Exception e) {
             log.error("Failed to send friend activity notification for expense creation: {}", e.getMessage(), e);
-            
+
         }
     }
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseUpdatedByFriend(Expense expense, Integer targetUserId, UserDTO actorUser) {
         sendExpenseUpdatedByFriendInternal(expense, null, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseUpdatedByFriend(Expense expense, Expense previousExpense, Integer targetUserId,
@@ -143,18 +122,11 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendExpenseDeletedByFriend(Integer expenseId, String expenseName, Double amount,
             Integer targetUserId, UserDTO actorUser) {
         sendExpenseDeletedByFriendInternal(expenseId, expenseName, amount, null, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseDeletedByFriend(Integer expenseId, String expenseName, Double amount, Expense deletedExpense,
@@ -198,16 +170,10 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendExpenseCopiedByFriend(Expense expense, Integer targetUserId, UserDTO actorUser) {
         sendExpenseCopiedByFriendInternal(expense, targetUserId, actorUser, null);
     }
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseCopiedByFriend(Expense expense, Integer targetUserId, UserDTO actorUser, UserDTO targetUser) {
@@ -250,10 +216,6 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
-
     private String getActorDisplayName(UserDTO actor) {
         if (actor == null) {
             return "A friend";
@@ -261,9 +223,6 @@ public class FriendActivityService {
         String displayName = actor.getDisplayName();
         return (displayName != null && !displayName.trim().isEmpty()) ? displayName : "A friend";
     }
-
-    
-
 
     private FriendActivityEvent.UserInfo buildUserInfo(UserDTO UserDTO) {
         if (UserDTO == null)
@@ -285,10 +244,6 @@ public class FriendActivityService {
                 .bio(UserDTO.getBio())
                 .build();
     }
-
-    
-
-
 
     private Map<String, Object> buildExpensePayload(Expense expense) {
         if (expense == null)
@@ -317,9 +272,6 @@ public class FriendActivityService {
 
         return payload;
     }
-
-    
-
 
     private Map<String, Object> buildExpenseDTOPayload(ExpenseDTO expense) {
         if (expense == null)
@@ -373,17 +325,10 @@ public class FriendActivityService {
                 category, paymentMethod, type);
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesCreatedByFriend(List<Expense> expenses, Integer targetUserId, UserDTO actorUser) {
         sendBulkExpensesCreatedByFriendInternal(expenses, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendBulkExpensesCreatedByFriend(List<Expense> expenses, Integer targetUserId, UserDTO actorUser,
@@ -405,7 +350,6 @@ public class FriendActivityService {
                     .mapToDouble(e -> e.getExpense().getAmount())
                     .sum() : 0.0;
 
-            
             Map<String, Object> bulkPayload = new HashMap<>();
             bulkPayload.put("expenseCount", count);
             bulkPayload.put("totalAmount", totalAmount);
@@ -440,17 +384,10 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesUpdatedByFriend(List<Expense> expenses, Integer targetUserId, UserDTO actorUser) {
         sendBulkExpensesUpdatedByFriendInternal(expenses, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendBulkExpensesUpdatedByFriend(List<Expense> expenses, Integer targetUserId, UserDTO actorUser,
@@ -468,7 +405,6 @@ public class FriendActivityService {
             String actorName = getActorDisplayName(actorUser);
             int count = expenses != null ? expenses.size() : 0;
 
-            
             Map<String, Object> bulkPayload = new HashMap<>();
             bulkPayload.put("expenseCount", count);
             if (expenses != null) {
@@ -502,17 +438,10 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesDeletedByFriend(int count, Integer targetUserId, UserDTO actorUser) {
         sendBulkExpensesDeletedByFriendInternal(count, null, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendBulkExpensesDeletedByFriend(int count, List<Expense> deletedExpenses, Integer targetUserId,
@@ -529,7 +458,6 @@ public class FriendActivityService {
 
             String actorName = getActorDisplayName(actorUser);
 
-            
             Map<String, Object> payload = new HashMap<>();
             payload.put("deletedCount", count);
             if (deletedExpenses != null && !deletedExpenses.isEmpty()) {
@@ -567,17 +495,10 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendAllExpensesDeletedByFriend(int count, Integer targetUserId, UserDTO actorUser) {
         sendAllExpensesDeletedByFriendInternal(count, null, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendAllExpensesDeletedByFriend(int count, List<Expense> deletedExpenses, Integer targetUserId,
@@ -594,7 +515,6 @@ public class FriendActivityService {
 
             String actorName = getActorDisplayName(actorUser);
 
-            
             Map<String, Object> payload = new HashMap<>();
             payload.put("deletedCount", count);
             payload.put("deleteAll", true);
@@ -633,5 +553,4 @@ public class FriendActivityService {
         }
     }
 }
-
 

@@ -1,5 +1,3 @@
-// utils/handleShowExpenses.js
-
 const handleShowExpenses = (
   searchTerm,
   specificYear,

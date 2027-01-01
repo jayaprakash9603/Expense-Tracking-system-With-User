@@ -42,9 +42,8 @@ export function useChat() {
   const typingTimeoutRef = useRef({});
   const messageBufferRef = useRef([]);
   const batchTimeoutRef = useRef(null);
-  const BATCH_DELAY = 50; // ms to wait before dispatching batched messages
+  const BATCH_DELAY = 50;
 
-  // Flush message buffer and dispatch in batch
   const flushMessageBuffer = useCallback(() => {
     if (messageBufferRef.current.length === 0) return;
 
@@ -57,12 +56,11 @@ export function useChat() {
       dispatch(receiveMessagesBatch(messages.map((m) => m.normalized)));
     }
 
-    // Update conversations and unread counts
     const conversationUpdates = {};
     const unreadUpdates = [];
 
     messages.forEach(({ normalized, senderId, otherUserId }) => {
-      // Keep only the latest message per conversation
+
       conversationUpdates[otherUserId] = normalized;
 
       if (
@@ -73,17 +71,14 @@ export function useChat() {
       }
     });
 
-    // Dispatch conversation updates
     Object.entries(conversationUpdates).forEach(([friendId, msg]) => {
       dispatch(updateConversationLastMessage(parseInt(friendId), msg));
     });
 
-    // Increment unread counts (deduplicated)
     [...new Set(unreadUpdates)].forEach((friendId) => {
       dispatch(incrementUnreadCount(friendId));
     });
 
-    // Mark as read if active conversation
     const activeMessages = messages.filter(
       (m) =>
         m.senderId !== user?.id &&
@@ -125,19 +120,16 @@ export function useChat() {
           conversationId: otherUserId,
         };
 
-        // Add to buffer for batching
         messageBufferRef.current.push({
           normalized: normalizedMessage,
           senderId,
           otherUserId,
         });
 
-        // Clear existing timeout and set new one
         if (batchTimeoutRef.current) {
           clearTimeout(batchTimeoutRef.current);
         }
 
-        // Flush after short delay (batches rapid messages)
         batchTimeoutRef.current = setTimeout(() => {
           flushMessageBuffer();
         }, BATCH_DELAY);
@@ -179,7 +171,6 @@ export function useChat() {
       dispatch(updateMessageReaction(messageId, reactions));
     });
 
-    // Subscribe to read receipts for tick/double-tick/blue-tick updates
     const unsubscribeReadReceipt = chatWebSocket.onReadReceipt(
       "chatHook",
       (data) => {
@@ -212,7 +203,6 @@ export function useChat() {
       unsubscribeReaction();
       unsubscribeReadReceipt();
 
-      // Clear batch timeout and flush any remaining messages
       if (batchTimeoutRef.current) {
         clearTimeout(batchTimeoutRef.current);
         flushMessageBuffer();
@@ -262,10 +252,8 @@ export function useChat() {
     (content, replyToId = null) => {
       if (!activeConversation) return;
 
-      // Generate temp ID for optimistic update
       const tempId = `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-      // Create optimistic message
       const optimisticMessage = {
         tempId,
         content,
@@ -282,12 +270,10 @@ export function useChat() {
         },
       };
 
-      // Add optimistic message immediately
       dispatch(
         addOptimisticMessage(optimisticMessage, activeConversation.friendId),
       );
 
-      // Send via WebSocket with tempId for confirmation matching
       chatWebSocket.sendMessage(
         activeConversation.friendId,
         content,

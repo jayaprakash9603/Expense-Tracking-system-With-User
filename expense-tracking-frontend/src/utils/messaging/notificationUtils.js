@@ -1,15 +1,5 @@
-/**
- * Notification Utilities
- * Helper functions for notification handling and formatting
- * Following DRY (Don't Repeat Yourself) principles
- */
-
-/**
- * Notification type configurations
- * Maps notification types to their display properties
- */
 export const NOTIFICATION_TYPE_CONFIG = {
-  // Friend & Social Notifications
+
   FRIEND_REQUEST_RECEIVED: {
     category: "info",
     icon: "person",
@@ -29,7 +19,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: false,
   },
 
-  // Budget Notifications
   BUDGET_EXCEEDED: {
     category: "error",
     icon: "warning",
@@ -61,7 +50,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: true,
   },
 
-  // Expense Notifications
   EXPENSE_ADDED: {
     category: "success",
     icon: "money",
@@ -87,7 +75,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: true,
   },
 
-  // Bill Notifications
   BILL_DUE_REMINDER: {
     category: "warning",
     icon: "bill",
@@ -113,7 +100,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: false,
   },
 
-  // Payment Method Notifications
   PAYMENT_METHOD_ADDED: {
     category: "success",
     icon: "money",
@@ -133,7 +119,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: false,
   },
 
-  // Category Notifications
   CATEGORY_CREATED: {
     category: "success",
     icon: "category",
@@ -153,7 +138,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: true,
   },
 
-  // Report Notifications
   MONTHLY_SUMMARY: {
     category: "info",
     icon: "report",
@@ -167,7 +151,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
     sound: false,
   },
 
-  // System Notifications
   CUSTOM_ALERT: {
     category: "info",
     icon: "info",
@@ -182,11 +165,6 @@ export const NOTIFICATION_TYPE_CONFIG = {
   },
 };
 
-/**
- * Get notification configuration by type
- * @param {string} type - Notification type
- * @returns {Object} Notification configuration
- */
 export const getNotificationConfig = (type) => {
   return (
     NOTIFICATION_TYPE_CONFIG[type] || {
@@ -198,11 +176,6 @@ export const getNotificationConfig = (type) => {
   );
 };
 
-/**
- * Format notification for display
- * @param {Object} rawNotification - Raw notification from backend
- * @returns {Object} Formatted notification
- */
 export const formatNotification = (rawNotification) => {
   const config = getNotificationConfig(rawNotification.type);
 
@@ -224,13 +197,8 @@ export const formatNotification = (rawNotification) => {
   };
 };
 
-/**
- * Format timestamp to relative time
- * @param {string|Date} timestamp - Timestamp to format
- * @returns {string} Formatted relative time
- */
 export const formatRelativeTime = (timestamp) => {
-  // ✅ Handle null, undefined, or invalid timestamps
+
   if (!timestamp) {
     return "Unknown time";
   }
@@ -239,7 +207,6 @@ export const formatRelativeTime = (timestamp) => {
     const date =
       typeof timestamp === "string" ? new Date(timestamp) : timestamp;
 
-    // ✅ Check if date is valid
     if (isNaN(date.getTime())) {
       console.warn("Invalid timestamp:", timestamp);
       return "Invalid date";
@@ -248,7 +215,6 @@ export const formatRelativeTime = (timestamp) => {
     const now = new Date();
     const diff = now - date;
 
-    // ✅ Handle future dates (system clock issues)
     if (diff < 0) {
       return "Just now";
     }
@@ -274,11 +240,6 @@ export const formatRelativeTime = (timestamp) => {
   }
 };
 
-/**
- * Group notifications by time period
- * @param {Array} notifications - Array of notifications
- * @returns {Object} Grouped notifications
- */
 export const groupNotificationsByTime = (notifications) => {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -313,38 +274,27 @@ export const groupNotificationsByTime = (notifications) => {
   return groups;
 };
 
-/**
- * Filter notifications by criteria
- * @param {Array} notifications - Array of notifications
- * @param {Object} filters - Filter criteria
- * @returns {Array} Filtered notifications
- */
 export const filterNotifications = (notifications, filters = {}) => {
   let filtered = [...notifications];
 
-  // Filter by read status
   if (filters.read === true) {
     filtered = filtered.filter((n) => n.read === true);
   } else if (filters.read === false) {
     filtered = filtered.filter((n) => n.read === false);
   }
 
-  // Filter by type
   if (filters.type) {
     filtered = filtered.filter((n) => n.type === filters.type);
   }
 
-  // Filter by category
   if (filters.category) {
     filtered = filtered.filter((n) => n.category === filters.category);
   }
 
-  // Filter by priority
   if (filters.priority) {
     filtered = filtered.filter((n) => n.priority === filters.priority);
   }
 
-  // Filter by date range
   if (filters.startDate) {
     const startDate = new Date(filters.startDate);
     filtered = filtered.filter((n) => {
@@ -364,13 +314,6 @@ export const filterNotifications = (notifications, filters = {}) => {
   return filtered;
 };
 
-/**
- * Sort notifications
- * @param {Array} notifications - Array of notifications
- * @param {string} sortBy - Sort field (timestamp, priority, read)
- * @param {string} order - Sort order (asc, desc)
- * @returns {Array} Sorted notifications
- */
 export const sortNotifications = (
   notifications,
   sortBy = "timestamp",
@@ -409,10 +352,6 @@ export const sortNotifications = (
   return sorted;
 };
 
-/**
- * Play notification sound
- * @param {boolean} enabled - Whether sound is enabled
- */
 export const playNotificationSound = (enabled = true) => {
   if (!enabled) return;
 
@@ -427,10 +366,6 @@ export const playNotificationSound = (enabled = true) => {
   }
 };
 
-/**
- * Request browser notification permission
- * @returns {Promise<boolean>} Whether permission was granted
- */
 export const requestBrowserNotificationPermission = async () => {
   if (!("Notification" in window)) {
     console.log("This browser does not support notifications");
@@ -449,10 +384,6 @@ export const requestBrowserNotificationPermission = async () => {
   return false;
 };
 
-/**
- * Show browser notification
- * @param {Object} notification - Notification object
- */
 export const showBrowserNotification = (notification) => {
   if (Notification.permission !== "granted") {
     return;
@@ -480,21 +411,10 @@ export const showBrowserNotification = (notification) => {
   }
 };
 
-/**
- * Get unread notification count
- * @param {Array} notifications - Array of notifications
- * @returns {number} Unread count
- */
 export const getUnreadCount = (notifications) => {
   return notifications.filter((n) => !n.read).length;
 };
 
-/**
- * Mark notifications as read
- * @param {Array} notifications - Array of notifications
- * @param {Array|number} ids - Notification ID(s) to mark as read
- * @returns {Array} Updated notifications
- */
 export const markNotificationsAsRead = (notifications, ids) => {
   const idArray = Array.isArray(ids) ? ids : [ids];
 
@@ -506,11 +426,6 @@ export const markNotificationsAsRead = (notifications, ids) => {
   });
 };
 
-/**
- * Get notification icon component based on type
- * @param {string} type - Notification type
- * @returns {JSX.Element} Icon component
- */
 export const getNotificationIcon = (type) => {
   const config = getNotificationConfig(type);
   const iconType = config.icon;
@@ -600,11 +515,6 @@ export const getNotificationIcon = (type) => {
   return icons[iconType] || icons.info;
 };
 
-/**
- * Get notification color based on type
- * @param {string} type - Notification type
- * @returns {string} CSS class for background color
- */
 export const getNotificationColor = (type) => {
   const config = getNotificationConfig(type);
   const category = config.category;

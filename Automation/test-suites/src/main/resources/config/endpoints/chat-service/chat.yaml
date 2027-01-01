@@ -1,6 +1,5 @@
 endpoints:
 
-  # Chats
   - key: chats.send-direct
     method: POST
     path: /api/chats/one-to-one
@@ -36,7 +35,6 @@ endpoints:
     path: /api/chats/conversations
     auth: true
 
-  # Presence
   - key: presence.user
     method: GET
     path: /api/chats/presence/{userId}

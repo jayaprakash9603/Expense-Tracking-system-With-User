@@ -7,27 +7,13 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-/**
- * AppAccordionGroup - Reusable accordion group for reports and layouts
- * Ported and adapted from old codebase to use shadcn/ui primitives.
- *
- * Usage:
- *   <AppAccordionGroup
- *     items={[
- *       { id: '1', summary: 'Panel 1', content: <div>Content 1</div> },
- *       { id: '2', summary: 'Panel 2', content: <div>Content 2</div> },
- *     ]}
- *     exclusive={true}
- *     defaultExpanded="1"
- *   />
- */
 export function AppAccordionGroup({
   items = [],
   expanded,
   defaultExpanded,
   onChange,
   exclusive = true,
-  variant = "rounded", // 'rounded' | 'square' | 'outlined' | 'ghost'
+  variant = "rounded",
   dividers = false,
   className,
   ...rest
@@ -35,8 +21,6 @@ export function AppAccordionGroup({
   const isControlled = expanded !== undefined;
   const type = exclusive ? "single" : "multiple";
 
-  // Radix Accordion handles controlled vs uncontrolled via value/defaultValue
-  // For 'multiple', value must be an array. For 'single', it must be a string.
   const normalizeValue = (val) => {
     if (val === undefined || val === null) return exclusive ? "" : [];
     if (exclusive) return Array.isArray(val) ? val[0] || "" : String(val);
@@ -83,7 +67,7 @@ export function AppAccordionGroup({
             )}
             {...itemRest}
           >
-            <AccordionTrigger 
+            <AccordionTrigger
               className={cn(
                 "px-4 py-3.5 hover:no-underline hover:bg-muted/40 transition-colors text-sm font-semibold",
                 triggerClassName

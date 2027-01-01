@@ -14,23 +14,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -38,74 +21,31 @@ import java.util.Map;
 public class FriendActivityEvent implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    
-
-
     private Integer targetUserId;
-
-    
-
 
     private Integer actorUserId;
 
-    
-
-
     private String actorUserName;
-
-    
-
 
     private UserInfo actorUser;
 
-    
-
-
     private UserInfo targetUser;
-
-    
-
 
     private String sourceService;
 
-    
-
-
     private String entityType;
-
-    
-
 
     private Integer entityId;
 
-    
-
-
     private String action;
-
-    
-
 
     private String description;
 
-    
-
-
     private Double amount;
-
-    
-
 
     private String metadata;
 
-    
-
-
-
     private Map<String, Object> entityPayload;
-
-    
-
 
     private Map<String, Object> previousEntityState;
 
@@ -114,23 +54,11 @@ public class FriendActivityEvent implements Serializable {
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     private LocalDateTime timestamp;
 
-    
-
-
     private Boolean isRead;
-
-    
-
 
     private String actorIpAddress;
 
-    
-
-
     private String actorUserAgent;
-
-    
-
 
     @Data
     @NoArgsConstructor
@@ -151,9 +79,6 @@ public class FriendActivityEvent implements Serializable {
         private String location;
         private String bio;
 
-        
-
-
         public String getDisplayName() {
             if (fullName != null && !fullName.trim().isEmpty()) {
                 return fullName;
@@ -171,9 +96,6 @@ public class FriendActivityEvent implements Serializable {
         }
     }
 
-    
-
-
     public static class SourceService {
         public static final String EXPENSE = "EXPENSE";
         public static final String BudgetModel = "BudgetModel";
@@ -184,9 +106,6 @@ public class FriendActivityEvent implements Serializable {
         private SourceService() {
         }
     }
-
-    
-
 
     public static class EntityType {
         public static final String EXPENSE = "EXPENSE";
@@ -199,9 +118,6 @@ public class FriendActivityEvent implements Serializable {
         }
     }
 
-    
-
-
     public static class Action {
         public static final String CREATE = "CREATE";
         public static final String UPDATE = "UPDATE";
@@ -212,5 +128,4 @@ public class FriendActivityEvent implements Serializable {
         }
     }
 }
-
 

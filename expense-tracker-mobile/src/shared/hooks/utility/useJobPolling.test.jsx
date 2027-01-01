@@ -26,8 +26,7 @@ describe("useJobPolling", () => {
   });
 
   it("polls and handles successful completion", async () => {
-    // We need to return a Promise that doesn't resolve immediately
-    // to simulate network delay, otherwise the first poll finishes instantly
+
     jobApi.get
       .mockReturnValueOnce(Promise.resolve({ data: { status: "RUNNING" }, error: null }))
       .mockReturnValueOnce(Promise.resolve({ data: { status: "COMPLETED", id: "123" }, error: null }));
@@ -35,10 +34,8 @@ describe("useJobPolling", () => {
     const onSuccess = vi.fn();
     const { result } = renderHook(() => useJobPolling("123", { interval: 1000, onSuccess }));
 
-    // First call happens immediately inside useEffect due to autoStart
     expect(result.current.status).toBe("POLLING");
 
-    // Wait for the first promise to resolve
     await act(async () => {
       await vi.runAllTimersAsync();
     });
@@ -52,7 +49,7 @@ describe("useJobPolling", () => {
     jobApi.get.mockReturnValueOnce(Promise.resolve({ data: { status: "FAILED" }, error: null }));
 
     const onError = vi.fn();
-    const { result } = renderHook(() => useJobPolling("124", { onError })); // Different id to not clash
+    const { result } = renderHook(() => useJobPolling("124", { onError }));
 
     await act(async () => {
       await vi.runAllTimersAsync();
@@ -68,7 +65,6 @@ describe("useJobPolling", () => {
     const onError = vi.fn();
     const { result } = renderHook(() => useJobPolling("125", { interval: 1000, maxRetries: 2, onError }));
 
-    // Let all timers and microtasks drain
     await act(async () => {
       await vi.runAllTimersAsync();
     });
@@ -79,20 +75,18 @@ describe("useJobPolling", () => {
 
   it("cleans up (stops polling) on unmount", async () => {
     jobApi.get.mockResolvedValue({ data: { status: "RUNNING" }, error: null });
-    
+
     const { result, unmount } = renderHook(() => useJobPolling("123"));
 
     await act(async () => await Promise.resolve());
     expect(result.current.status).toBe("POLLING");
 
     unmount();
-    
-    // Timer should be cleared so this won't trigger another fetch
+
     await act(async () => {
       vi.advanceTimersByTime(10000);
     });
 
-    // It was 1 immediate call, should not be any more
     expect(jobApi.get).toHaveBeenCalledTimes(1);
   });
 });

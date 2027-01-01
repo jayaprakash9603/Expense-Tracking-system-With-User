@@ -16,13 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Reference participant purge implementation for the Expense service. Every
- * other user-data-owning service should add an analogous {@code *PurgeHandler}
- * that extends {@link AbstractPurgeHandler} and deletes its owned rows via
- * repository methods or JPQL/native SQL. All statements MUST be idempotent
- * (missing rows are a successful outcome).
- */
 @Component
 @Slf4j
 @ConditionalOnProperty(prefix = "spring.kafka", name = "bootstrap-servers")
@@ -68,8 +61,7 @@ public class ExpensePurgeHandler extends AbstractPurgeHandler {
             try {
                 entityManager.createQuery(jpql).setParameter("userId", userId).executeUpdate();
             } catch (RuntimeException e) {
-                // Idempotency: an entity/table missing in a given deployment
-                // is not a purge failure.
+
                 log.warn("expense-service purge: '{}' best-effort skipped: {}", jpql, e.getMessage());
             }
         }

@@ -1,16 +1,3 @@
-/**
- * =============================================================================
- * AccessLevelBadge - Reusable Access Level Badge Component
- * =============================================================================
- *
- * Displays access level with appropriate icon, color, and optional description.
- * Used across SharedWithMe and related sharing pages.
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import { Box, Chip, Typography, Tooltip, Avatar } from "@mui/material";
 import {
@@ -23,13 +10,6 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import { ACCESS_LEVEL_CONFIG, getAccessConfig } from "../../utils/domain/sharesUtils";
 
-// =============================================================================
-// Badge Variants
-// =============================================================================
-
-/**
- * Compact chip variant - just icon and label
- */
 const ChipBadge = ({ config, size = "small", showIcon = true }) => {
   const Icon = config.icon;
 
@@ -57,9 +37,6 @@ const ChipBadge = ({ config, size = "small", showIcon = true }) => {
   );
 };
 
-/**
- * Full badge with description
- */
 const FullBadge = ({ config, colors, showDescription = true }) => {
   const Icon = config.icon;
 
@@ -115,9 +92,6 @@ const FullBadge = ({ config, colors, showDescription = true }) => {
   );
 };
 
-/**
- * Inline badge - icon and text inline
- */
 const InlineBadge = ({ config }) => {
   const Icon = config.icon;
 
@@ -145,9 +119,6 @@ const InlineBadge = ({ config }) => {
   );
 };
 
-/**
- * Avatar badge - circular icon with tooltip
- */
 const AvatarBadge = ({ config, size = 32 }) => {
   const Icon = config.icon;
 
@@ -167,20 +138,6 @@ const AvatarBadge = ({ config, size = 32 }) => {
   );
 };
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
-/**
- * AccessLevelBadge - Displays access level information
- * @param {Object} props
- * @param {string} props.level - Access level (FULL, WRITE, READ, NONE)
- * @param {string} props.variant - Display variant (chip, full, inline, avatar)
- * @param {string} props.size - Size (small, medium, large)
- * @param {boolean} props.showIcon - Whether to show icon
- * @param {boolean} props.showDescription - Whether to show description (full variant)
- * @param {boolean} props.showTooltip - Whether to show tooltip on hover
- */
 const AccessLevelBadge = ({
   level,
   variant = "chip",
@@ -192,7 +149,6 @@ const AccessLevelBadge = ({
   const { colors } = useTheme();
   const config = getAccessConfig(level);
 
-  // Wrap in tooltip if needed
   const wrapWithTooltip = (content) => {
     if (showTooltip && variant !== "full" && variant !== "avatar") {
       return (
@@ -233,13 +189,6 @@ const AccessLevelBadge = ({
   }
 };
 
-// =============================================================================
-// Utility Components
-// =============================================================================
-
-/**
- * Access Level Legend - Shows all access levels with descriptions
- */
 export const AccessLevelLegend = ({ compact = false }) => {
   const { colors } = useTheme();
   const levels = ["FULL", "WRITE", "READ", "NONE"];
@@ -281,18 +230,11 @@ export const AccessLevelLegend = ({ compact = false }) => {
   );
 };
 
-/**
- * Compare access levels - returns true if level1 >= level2
- * FULL > WRITE > READ > NONE
- */
 export const compareAccessLevels = (level1, level2) => {
   const order = { FULL: 4, WRITE: 3, READ: 2, NONE: 1 };
   return (order[level1] || 0) >= (order[level2] || 0);
 };
 
-/**
- * Get permission capabilities for a level
- */
 export const getPermissions = (level) => {
   const config = getAccessConfig(level);
   return config.permissions || [];

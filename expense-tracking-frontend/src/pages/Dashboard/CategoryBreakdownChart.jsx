@@ -2,7 +2,6 @@ import React from "react";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import ReusablePieChart from "./ReusablePieChart";
 
-// Wrapper specialized for Category Breakdown using normalization logic
 const CategoryBreakdownChart = ({
   data,
   timeframe,
@@ -26,8 +25,7 @@ const CategoryBreakdownChart = ({
       };
     }
     if (raw && typeof raw === "object") {
-      // The API returns each category as a key with its details (id, name, icon, color, totalAmount, etc.)
-      // and a "summary" key with aggregated totals
+
       const categoryKeys = Object.keys(raw).filter(
         (k) => k !== "summary" && k !== "metadata",
       );

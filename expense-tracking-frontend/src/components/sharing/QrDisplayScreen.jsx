@@ -38,10 +38,6 @@ import {
 } from "../../Redux/Shares/shares.actions";
 import ShareWithFriendModal from "./ShareWithFriendModal";
 
-/**
- * Component to display QR code and share link.
- * Allows copying link, downloading QR, and revoking share.
- */
 const QrDisplayScreen = ({ open, onClose, share }) => {
   const dispatch = useDispatch();
   const { colors, mode } = useTheme();
@@ -55,7 +51,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
   const [regenerating, setRegenerating] = useState(false);
   const [localQrCode, setLocalQrCode] = useState(null);
 
-  // Copy share URL to clipboard
   const handleCopyLink = useCallback(async () => {
     const linkToCopy = share?.token ? `${window.location.origin}/share/${share.token}` : share?.shareUrl;
     if (linkToCopy) {
@@ -69,7 +64,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
     }
   }, [share?.shareUrl]);
 
-  // Download QR code as image
   const handleDownloadQr = useCallback(() => {
     const qrCode = localQrCode || share?.qrCodeDataUri;
     if (qrCode) {
@@ -82,7 +76,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
     }
   }, [share, localQrCode]);
 
-  // Regenerate QR code
   const handleRegenerateQr = useCallback(async () => {
     if (share?.token) {
       setRegenerating(true);
@@ -97,7 +90,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
     }
   }, [dispatch, share?.token]);
 
-  // Revoke share
   const handleRevoke = useCallback(async () => {
     if (share?.token) {
       const result = await dispatch(revokeShare(share.token));
@@ -108,17 +100,14 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
     }
   }, [dispatch, share?.token, onClose]);
 
-  // Handle close
   const handleClose = () => {
     dispatch(clearCurrentShare());
     setLocalQrCode(null);
     onClose();
   };
 
-  // Get current QR code (local or from share prop)
   const currentQrCode = localQrCode || share?.qrCodeDataUri;
 
-  // Format expiry date
   const formatExpiry = (expiresAt) => {
     if (!expiresAt) return "Never";
     const date = new Date(expiresAt);
@@ -222,7 +211,7 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           overflow: "hidden",
         }}
       >
-        {/* QR Code Display */}
+
         <Box
           sx={{
             display: "flex",
@@ -279,7 +268,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           )}
         </Box>
 
-        {/* QR Actions */}
         <Box sx={{ display: "flex", justifyContent: "center", gap: 1, mb: 2 }}>
           <Tooltip title="Download QR Code">
             <span>
@@ -317,7 +305,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           </Tooltip>
         </Box>
 
-        {/* Share URL */}
         <TextField
           fullWidth
           value={share?.token ? `${window.location.origin}/share/${share.token}` : share?.shareUrl || ""}
@@ -356,7 +343,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           }}
         />
 
-        {/* Share Info */}
         <Box
           sx={{
             display: "flex",
@@ -366,7 +352,7 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
             mb: 2,
           }}
         >
-          {/* Permission */}
+
           <Chip
             icon={share.permission === "VIEW" ? <ViewIcon /> : <EditIcon />}
             label={share.permission === "VIEW" ? "View Only" : "Edit Access"}
@@ -379,7 +365,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
             }}
           />
 
-          {/* Expiry */}
           <Chip
             icon={<TimeIcon />}
             label={formatExpiry(share.expiresAt)}
@@ -392,7 +377,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
             }}
           />
 
-          {/* Resource Count */}
           <Chip
             label={`${share.resourceCount || 0} items`}
             size="small"
@@ -404,14 +388,12 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           />
         </Box>
 
-        {/* Status */}
         {share.isActive === false && (
           <Alert severity="warning" sx={{ mt: 1, width: "100%" }}>
             This share has been revoked and is no longer accessible.
           </Alert>
         )}
 
-        {/* Instructions */}
         <Typography
           variant="body2"
           sx={{ color: "var(--color-secondary-text)", mt: 1, fontSize: "0.8rem" }}
@@ -431,7 +413,7 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
           flexShrink: 0,
         }}
       >
-        {/* Revoke Button */}
+
         {share.isActive !== false && (
           <>
             {showRevokeConfirm ? (
@@ -488,7 +470,6 @@ const QrDisplayScreen = ({ open, onClose, share }) => {
         </Button>
       </DialogActions>
 
-      {/* Share with Friends Modal */}
       <ShareWithFriendModal
         open={showShareWithFriend}
         onClose={() => setShowShareWithFriend(false)}

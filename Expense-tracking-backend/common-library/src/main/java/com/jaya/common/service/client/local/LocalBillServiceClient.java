@@ -11,10 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Local implementation for Bill Service client in monolithic mode.
- * Calls the local BillService bean directly instead of making HTTP calls.
- */
 @Component
 @Profile("monolithic")
 @Slf4j

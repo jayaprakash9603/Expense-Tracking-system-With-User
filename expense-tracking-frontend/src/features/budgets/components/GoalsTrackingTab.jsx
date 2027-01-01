@@ -11,7 +11,7 @@ import { Add, Lightbulb, Warning, CheckCircle } from "@mui/icons-material";
 
 const GoalsTrackingTab = ({ dummyStats, setOpenGoalDialog }) => (
   <div className="space-y-6">
-    {/* Goals Overview */}
+
     <div className="flex items-center justify-between">
       <Typography variant="h5" sx={{ color: "white", fontWeight: "bold" }}>
         Financial Goals
@@ -30,7 +30,6 @@ const GoalsTrackingTab = ({ dummyStats, setOpenGoalDialog }) => (
       </Button>
     </div>
 
-    {/* Active Goals */}
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {dummyStats.financialGoals.map((goal) => (
         <Card
@@ -115,7 +114,6 @@ const GoalsTrackingTab = ({ dummyStats, setOpenGoalDialog }) => (
       ))}
     </div>
 
-    {/* Goal Insights */}
     <Card
       sx={{
         backgroundColor: "#1a1a1a",

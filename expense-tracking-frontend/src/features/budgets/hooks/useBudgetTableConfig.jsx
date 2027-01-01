@@ -2,19 +2,12 @@ import { useState, useMemo } from "react";
 import dayjs from "dayjs";
 import { applyColumnFilter } from "../../../utils/data/filterLogic";
 
-/**
- * Shared hook for Budget Table configuration (Columns, Sorting, Filtering)
- * @param {Array} data - The raw list of budgets
- * @param {Function} t - Translation function
- * @returns {Object} { columns, filteredRows, sort, setSort, columnFilters, setColumnFilters, search, setSearch }
- */
 export const useBudgetTableConfig = (data = [], t) => {
-  // State
+
   const [sort, setSort] = useState({ key: "name", direction: "asc" });
   const [search, setSearch] = useState("");
   const [columnFilters, setColumnFilters] = useState({});
 
-  // Column Definitions
   const columns = useMemo(
     () => [
       {
@@ -77,12 +70,10 @@ export const useBudgetTableConfig = (data = [], t) => {
     [t],
   );
 
-  // Derived Data
   const filteredRows = useMemo(() => {
     if (!data) return [];
     let rows = [...data];
 
-    // 1. Global Search
     if (search) {
       const lowerSearch = search.toLowerCase();
       rows = rows.filter(
@@ -93,7 +84,6 @@ export const useBudgetTableConfig = (data = [], t) => {
       );
     }
 
-    // 2. Column Filters
     Object.keys(columnFilters).forEach((key) => {
       const filter = columnFilters[key];
       if (!filter) return;
@@ -101,12 +91,10 @@ export const useBudgetTableConfig = (data = [], t) => {
       rows = rows.filter((row) => {
         let cellValue = row[key];
 
-        // Special mapping for remainingAmount derived field
         if (key === "remainingAmount") {
           cellValue = (row.amount || 0) - (row.spentAmount || 0);
         }
 
-        // Determine filter type from columns definition
         const column = columns.find((c) => c.key === key);
         const filterType = column?.filterType || "text";
 
@@ -114,26 +102,12 @@ export const useBudgetTableConfig = (data = [], t) => {
       });
     });
 
-    // 3. Sorting
-    // Note: GroupedDataTable usually handles sorting if we pass 'sort' prop but here we sort data ourselves?
-    // Wait, GroupedDataTable in its implementation sorts internally if onSortChange is managed but data is passed.
-    // Actually, if we pass 'sort' prop to GroupedDataTable, it might re-sort?
-    // Let's rely on GroupedDataTable's internal sorting if we pass the raw 'filteredRows' to it?
-    // NO, if we implement server-side or complex sorting, we usually sort before passing.
-    // But `GroupedDataTable` has:
-    // `const sortedRows = useMemo(() => { ... }, [rows, sort, columns]);`
-    // So `GroupedDataTable` DOES sort internally based on the `sort` prop we pass it.
-    // SO WE SHOULD NOT SORT HERE to avoid double sorting,
-    // UNLESS we want to control it fully.
-    // The `GroupedDataTable` sort logic seems fine (uses col.value or row[key]).
-    // We will just return filtered rows and let the table sort them.
-
     return rows;
-  }, [data, search, columnFilters]); // Removed 'sort' from dependencies because table handles it
+  }, [data, search, columnFilters]);
 
   return {
     columns,
-    filteredRows, // These are searching + filtered, but NOT sorted (Table sorts them)
+    filteredRows,
     sort,
     setSort,
     search,

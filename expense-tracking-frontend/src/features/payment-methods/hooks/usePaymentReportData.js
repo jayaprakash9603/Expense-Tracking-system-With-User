@@ -22,7 +22,7 @@ export default function usePaymentReportData({
   friendId,
   initialTimeframe = "month",
   initialFlowType = "all",
-  skip = false, // Skip API calls when all sections are hidden
+  skip = false,
 }) {
   const [timeframe, setTimeframe] = useState(initialTimeframe);
   const [flowType, setFlowType] = useState(initialFlowType);
@@ -39,7 +39,7 @@ export default function usePaymentReportData({
 
   const fetchData = useCallback(
     async ({ nextTimeframe, nextFlowType, nextRange } = {}) => {
-      // Skip API calls when all sections are hidden
+
       if (skip) {
         setLoading(false);
         return;

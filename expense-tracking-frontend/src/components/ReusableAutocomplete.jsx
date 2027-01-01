@@ -9,66 +9,6 @@ import { useTheme } from "../hooks/useTheme";
 import HighlightedText from "./common/HighlightedText";
 import { createFuzzyFilterOptions } from "../utils/data/fuzzyMatchUtils";
 
-/**
- * @deprecated Use `AppAutocomplete` from `components/ui` instead.
- * This component is kept for backward compatibility.
- *
- * Migration:
- * ```jsx
- * // Old
- * import ReusableAutocomplete from './ReusableAutocomplete';
- *
- * // New
- * import { AppAutocomplete } from './ui';
- * ```
- */
-
-/**
- * ReusableAutocomplete - A robust, reusable Autocomplete component
- *
- * Features:
- * - Consistent dark theme styling
- * - Loading state with spinner
- * - Error handling
- * - Custom filtering
- * - Custom rendering
- * - Highlight support
- * - Fully extensible
- *
- * @param {Array} options - Array of options
- * @param {any} value - Selected value
- * @param {function} onChange - Change handler (event, newValue)
- * @param {function} onInputChange - Input change handler (event, value, reason)
- * @param {function} getOptionLabel - Function to get option label
- * @param {function} isOptionEqualToValue - Function to compare options
- * @param {function} filterOptions - Custom filter function
- * @param {function} renderOption - Custom option renderer
- * @param {string} placeholder - Placeholder text
- * @param {boolean} error - Error state
- * @param {string} helperText - Helper text
- * @param {boolean} disabled - Disabled state
- * @param {boolean} loading - Loading state
- * @param {string} loadingText - Loading text
- * @param {string} noOptionsText - No options text
- * @param {string} size - Size: "small", "medium"
- * @param {boolean} autoHighlight - Auto highlight first option
- * @param {boolean} autoFocus - Auto focus on mount
- * @param {boolean} clearOnBlur - Clear on blur
- * @param {boolean} clearOnEscape - Clear on escape
- * @param {boolean} disableClearable - Disable clear button
- * @param {boolean} freeSolo - Allow free text input
- * @param {object} sx - Additional MUI sx styles
- * @param {string} backgroundColor - Background color
- * @param {string} textColor - Text color
- * @param {string} borderColor - Border color
- * @param {string} focusBorderColor - Focus border color
- * @param {string} errorBorderColor - Error border color
- * @param {string} placeholderColor - Placeholder color
- * @param {React.Element} startAdornment - Start adornment
- * @param {React.Element} endAdornment - End adornment
- * @param {boolean} multiple - Multiple selection
- * @param {string} id - Component ID
- */
 const ReusableAutocomplete = ({
   options = [],
   value = null,
@@ -107,7 +47,6 @@ const ReusableAutocomplete = ({
 }) => {
   const { colors } = useTheme();
 
-  // Use theme colors as defaults if no custom colors provided
   const effectiveBgColor =
     backgroundColor === "#29282b" ? colors.primary_bg : backgroundColor;
   const effectiveTextColor =
@@ -185,7 +124,6 @@ const ReusableAutocomplete = ({
     return createFuzzyFilterOptions({ getOptionLabel });
   }, [getOptionLabel]);
 
-  // Default render option with custom styling
   const defaultRenderOption = (props, option, { inputValue }) => {
     const label = getOptionLabel(option);
     return (

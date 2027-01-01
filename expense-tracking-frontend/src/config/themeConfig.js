@@ -1,11 +1,3 @@
-/**
- * Theme Configuration for Expensio Finance Application
- *
- * Brand identity constants and icon filter utilities.
- * For dynamic theme colors, use generateThemeTokens() from themeTokens.js
- * or the useTheme() hook.
- */
-
 export const ICON_FILTERS = {
   dark: {
     default: "invert(100%)",

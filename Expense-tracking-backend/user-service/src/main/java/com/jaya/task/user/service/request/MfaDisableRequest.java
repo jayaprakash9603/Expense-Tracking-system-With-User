@@ -1,33 +1,13 @@
 package com.jaya.task.user.service.request;
 
-
-
-
-
-
-
-
 public class MfaDisableRequest {
-
-    
-
-
 
     private String password;
 
-    
-
-
-
     private String otp;
-
-    
-
-
 
     private boolean useOtp;
 
-    
     public MfaDisableRequest() {
     }
 
@@ -37,7 +17,6 @@ public class MfaDisableRequest {
         this.useOtp = useOtp;
     }
 
-    
     public String getPassword() {
         return password;
     }

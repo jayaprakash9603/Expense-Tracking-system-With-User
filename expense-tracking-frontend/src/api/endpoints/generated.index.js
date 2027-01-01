@@ -1,7 +1,3 @@
-/**
- * AUTO-GENERATED barrel — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 import { ANALYTICS_ENDPOINTS } from "./analytics.generated";
 import { AUDIT_ENDPOINTS } from "./audit.generated";
 import { BILL_ENDPOINTS } from "./bill.generated";

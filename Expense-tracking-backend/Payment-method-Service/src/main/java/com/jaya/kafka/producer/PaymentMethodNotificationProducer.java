@@ -8,15 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-
-
-
-
-
-
-
-
-
 @Component
 public class PaymentMethodNotificationProducer {
 
@@ -28,11 +19,6 @@ public class PaymentMethodNotificationProducer {
     @Autowired
     private MessagingPort messagingPort;
 
-    
-
-
-
-
     public void sendPaymentMethodCreatedNotification(Integer userId, String paymentMethodName,
             String paymentType, String description, String icon, String color) {
         PaymentMethodEvent event = new PaymentMethodEvent(
@@ -42,11 +28,6 @@ public class PaymentMethodNotificationProducer {
                 userId, paymentMethodName);
     }
 
-    
-
-
-
-
     public void sendPaymentMethodUpdatedNotification(Integer userId, String paymentMethodName,
             String paymentType, String description, String icon, String color) {
         PaymentMethodEvent event = new PaymentMethodEvent(
@@ -55,11 +36,6 @@ public class PaymentMethodNotificationProducer {
         logger.info("Sent payment method UPDATED notification for user: {} and payment method: {}",
                 userId, paymentMethodName);
     }
-
-    
-
-
-
 
     public void sendPaymentMethodDeletedNotification(Integer userId, String paymentMethodName,
             String paymentType) {

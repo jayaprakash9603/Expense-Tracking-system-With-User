@@ -15,10 +15,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-/**
- * Service for caching user information to avoid N+1 query issues.
- * Uses Redis for persistent caching and local request-scope cache for batch operations.
- */
 @Service
 public class UserCacheService {
 
@@ -32,21 +28,13 @@ public class UserCacheService {
     @Autowired
     private KeyValueStorePort keyValueStore;
 
-    // Thread-local cache for batch operations within a single request
     private final ThreadLocal<Map<Integer, UserDTO>> requestScopeCache = ThreadLocal.withInitial(ConcurrentHashMap::new);
 
-    /**
-     * Get a user by ID, using cache first.
-     * 
-     * @param userId The user ID to fetch
-     * @return The UserDTO or null if not found
-     */
     public UserDTO getUser(Integer userId) {
         if (userId == null) {
             return null;
         }
 
-        // Check request-scope cache first
         Map<Integer, UserDTO> localCache = requestScopeCache.get();
         if (localCache.containsKey(userId)) {
             return localCache.get(userId);
@@ -63,7 +51,6 @@ public class UserCacheService {
             logger.debug("Redis cache miss for user {}: {}", userId, e.getMessage());
         }
 
-        // Fetch from service
         try {
             UserDTO user = userClient.getUserById(userId);
             if (user != null) {
@@ -78,12 +65,6 @@ public class UserCacheService {
         return null;
     }
 
-    /**
-     * Preload multiple users into cache.
-     * This is the key method to avoid N+1 issues - call this before processing a list of chats.
-     * 
-     * @param userIds The set of user IDs to preload
-     */
     public void preloadUsers(Set<Integer> userIds) {
         if (userIds == null || userIds.isEmpty()) {
             return;
@@ -92,7 +73,6 @@ public class UserCacheService {
         Map<Integer, UserDTO> localCache = requestScopeCache.get();
         Set<Integer> toFetch = new HashSet<>();
 
-        // Find which users we need to fetch
         for (Integer userId : userIds) {
             if (userId != null && !localCache.containsKey(userId)) {
                 String cacheKey = USER_CACHE_PREFIX + userId;
@@ -112,7 +92,6 @@ public class UserCacheService {
             return;
         }
 
-        // Fetch users in parallel using CompletableFuture
         logger.debug("Preloading {} users: {}", toFetch.size(), toFetch);
         List<CompletableFuture<Void>> futures = toFetch.stream()
                 .map(userId -> CompletableFuture.runAsync(() -> {
@@ -128,7 +107,6 @@ public class UserCacheService {
                 }))
                 .collect(Collectors.toList());
 
-        // Wait for all fetches to complete
         try {
             CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                     .get(10, TimeUnit.SECONDS);
@@ -137,12 +115,6 @@ public class UserCacheService {
         }
     }
 
-    /**
-     * Extract all sender IDs from a list of chats for preloading.
-     * 
-     * @param chats List of chats
-     * @return Set of unique sender IDs
-     */
     public Set<Integer> extractSenderIds(List<?> chats) {
         if (chats == null || chats.isEmpty()) {
             return Collections.emptySet();
@@ -160,17 +132,10 @@ public class UserCacheService {
         return senderIds;
     }
 
-    /**
-     * Clear the request-scope cache.
-     * Call this at the end of a request if needed.
-     */
     public void clearRequestCache() {
         requestScopeCache.remove();
     }
 
-    /**
-     * Cache a user in Redis.
-     */
     private void cacheUser(Integer userId, UserDTO user) {
         String cacheKey = USER_CACHE_PREFIX + userId;
         try {
@@ -180,10 +145,6 @@ public class UserCacheService {
         }
     }
 
-    /**
-     * Invalidate cache for a specific user.
-     * Call this when a user's profile is updated.
-     */
     public void invalidateUser(Integer userId) {
         if (userId == null) {
             return;

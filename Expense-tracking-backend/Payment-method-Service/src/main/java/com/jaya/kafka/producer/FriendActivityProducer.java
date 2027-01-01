@@ -9,12 +9,6 @@ import org.springframework.beans.factory.annotation.Value;
 import com.jaya.common.messaging.MessagingPort;
 import org.springframework.stereotype.Component;
 
-
-
-
-
-
-
 @Slf4j
 @Component
 public class FriendActivityProducer extends NotificationEventProducer<FriendActivityEvent> {
@@ -37,10 +31,6 @@ public class FriendActivityProducer extends NotificationEventProducer<FriendActi
     protected String getEventTypeName() {
         return "FriendActivity";
     }
-
-    
-
-
 
     @Override
     protected String generatePartitionKey(FriendActivityEvent event) {

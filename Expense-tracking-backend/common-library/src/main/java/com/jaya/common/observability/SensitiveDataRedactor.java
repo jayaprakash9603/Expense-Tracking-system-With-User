@@ -3,7 +3,6 @@ package com.jaya.common.observability;
 import java.util.Map;
 import java.util.Set;
 
-/** Central redaction policy for structured logs and job metadata. */
 public final class SensitiveDataRedactor {
     private static final Set<String> SENSITIVE_KEYS = Set.of(
             "password", "token", "authorization", "secret", "otp",

@@ -2,10 +2,6 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class ValidationException extends BaseException {
 
     private static final long serialVersionUID = 1L;
@@ -26,7 +22,6 @@ public class ValidationException extends BaseException {
         super(errorCode, cause);
     }
 
-    
     public static ValidationException fieldRequired(String fieldName) {
         return new ValidationException(ErrorCode.VALIDATION_FIELD_REQUIRED,
                 "Field '" + fieldName + "' is required");

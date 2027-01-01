@@ -3,12 +3,6 @@ import { Box, Typography, IconButton } from "@mui/material";
 import { ArrowBack as ArrowBackIcon } from "@mui/icons-material";
 import { useTranslation } from "../../../hooks/useTranslation";
 
-/**
- * SettingsHeader Component
- * Dedicated header component for Settings page
- * Follows Single Responsibility Principle
- * Supports custom title and subtitle for reusability
- */
 const SettingsHeader = ({ colors, isSmallScreen, onBack, title, subtitle }) => {
   const { t } = useTranslation();
   const headerTitle = title || t("settings.title");

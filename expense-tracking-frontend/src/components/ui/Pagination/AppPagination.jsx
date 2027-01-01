@@ -4,12 +4,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS } from "@shared/theme/tokens";
 
-/**
- * AppPagination — theme-aware page navigation.
- *
- * @example
- * <AppPagination count={10} page={page} onChange={(_, p) => setPage(p)} />
- */
 const AppPagination = React.forwardRef(
   (
     {

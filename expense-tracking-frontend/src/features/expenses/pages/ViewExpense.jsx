@@ -43,7 +43,6 @@ import {
 } from "../../../Redux/Expenses/expense.action";
 import dayjs from "dayjs";
 
-// Payment method icon helper
 const getPaymentMethodIcon = (methodName, color = "#f97316", size = 16) => {
   const name = (methodName || "").toLowerCase();
   if (name.includes("cash") || name.includes("atm")) {
@@ -87,7 +86,6 @@ const ViewExpense = () => {
   const deleteEnabled = isActionEnabledInState(featureFlags, FEATURE_KEYS.EXPENSES, "delete");
   const displayDateFormat = dateFormat || "DD/MM/YYYY";
 
-  // --- Filtering State ---
   const [search, setSearch] = useState("");
   const [columnFilters, setColumnFilters] = useState({});
   const [filterPopover, setFilterPopover] = useState(null);
@@ -168,7 +166,6 @@ const ViewExpense = () => {
     }
   };
 
-  // Navigate to category analytics page
   const handleCategoryClick = (categoryId) => {
     if (categoryId) {
       const categoryPath = friendId
@@ -178,7 +175,6 @@ const ViewExpense = () => {
     }
   };
 
-  // Generate full URL for category tooltip
   const getCategoryUrl = (categoryId) => {
     if (!categoryId) return "";
     const routePath = friendId
@@ -202,7 +198,6 @@ const ViewExpense = () => {
     return dayjs(date).format(displayDateFormat);
   };
 
-  // Budget status colors helper
   const getStatusStyle = (status) => {
     const statusColors = {
       ACTIVE: { bg: "#52c41a20", text: "#52c41a" },
@@ -214,14 +209,12 @@ const ViewExpense = () => {
     return statusColors[status] || statusColors.ACTIVE;
   };
 
-  // Get percentage color
   const getPercentageColor = (value) => {
     if (value >= 90) return "#ff4d4f";
     if (value >= 70) return "#faad14";
     return "#52c41a";
   };
 
-  // Budget table column definitions for GroupedDataTable
   const budgetTableColumns = useMemo(
     () => [
       {
@@ -342,7 +335,7 @@ const ViewExpense = () => {
         },
       },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
     [colors, displayDateFormat, formatDate, formatCurrency],
   );
 
@@ -401,7 +394,6 @@ const ViewExpense = () => {
     budgetTableColumns,
   ]);
 
-  // Loading state with Skeleton
   if (expenseDetailedViewLoading) {
     return (
       <ViewExpenseSkeleton
@@ -411,7 +403,6 @@ const ViewExpense = () => {
     );
   }
 
-  // Error state
   if (expenseDetailedViewError) {
     return (
       <div className="flex flex-col relative" style={containerStyle}>
@@ -434,7 +425,6 @@ const ViewExpense = () => {
     );
   }
 
-  // No data state
   if (!expenseDetailedView) {
     return (
       <div className="flex flex-col relative" style={containerStyle}>
@@ -465,7 +455,7 @@ const ViewExpense = () => {
 
   return (
     <div className="flex flex-col relative" style={containerStyle}>
-      {/* Header */}
+
       <PageHeader
         title="View Expense"
         onClose={handleOnClose}
@@ -517,11 +507,10 @@ const ViewExpense = () => {
         }
       />
 
-      {/* Main Content - stacks on mobile/tablet */}
       <Box sx={mainRowSx}>
-        {/* Left Column - Hero Expense Card + Category + Payment */}
+
         <Box sx={sideColumnSx}>
-          {/* Hero Expense Card */}
+
           <div
             style={{
               background: `linear-gradient(135deg, ${colors.primary_bg} 0%, ${colors.secondary_bg} 100%)`,
@@ -535,7 +524,7 @@ const ViewExpense = () => {
               flexDirection: "column",
             }}
           >
-            {/* Accent stripe */}
+
             <div
               style={{
                 position: "absolute",
@@ -549,7 +538,6 @@ const ViewExpense = () => {
               }}
             />
 
-            {/* Expense Name */}
             <Typography
               sx={{
                 color: "var(--color-primary-text)",
@@ -564,7 +552,6 @@ const ViewExpense = () => {
               {expenseName || "Untitled Expense"}
             </Typography>
 
-            {/* Amount - Large and Prominent */}
             <div className="flex items-center gap-3 mb-3">
               <div
                 style={{
@@ -605,7 +592,6 @@ const ViewExpense = () => {
               />
             </div>
 
-            {/* Date */}
             <div className="flex items-center gap-2 mb-1">
               <CalendarTodayIcon sx={{ fontSize: 14, color: "#00dac6" }} />
               <span
@@ -619,7 +605,6 @@ const ViewExpense = () => {
               </span>
             </div>
 
-            {/* Comments/Notes Section */}
             {comments && (
               <Tooltip
                 title={comments.length > 80 ? comments : ""}
@@ -672,7 +657,6 @@ const ViewExpense = () => {
             )}
           </div>
 
-          {/* Category Card - Dynamic Color from Category */}
           {(() => {
             const categoryColor = category?.color || "#a855f7";
             return (
@@ -689,7 +673,7 @@ const ViewExpense = () => {
                   flexDirection: "column",
                 }}
               >
-                {/* Accent stripe */}
+
                 <div
                   style={{
                     position: "absolute",
@@ -959,7 +943,6 @@ const ViewExpense = () => {
             );
           })()}
 
-          {/* Payment Method Card - Orange Theme with Dynamic Icon */}
           {(() => {
             const paymentColor = "#f97316";
             return (
@@ -976,7 +959,7 @@ const ViewExpense = () => {
                   flexDirection: "column",
                 }}
               >
-                {/* Accent stripe */}
+
                 <div
                   style={{
                     position: "absolute",
@@ -1215,9 +1198,8 @@ const ViewExpense = () => {
           })()}
         </Box>
 
-        {/* Right Column - Statistics & Budgets */}
         <Box sx={contentColumnSx}>
-          {/* Occurrence Statistics */}
+
           {occurrenceInfo && (
             <div
               style={{
@@ -1352,7 +1334,6 @@ const ViewExpense = () => {
             </div>
           )}
 
-          {/* Linked Budgets */}
           <div
             style={{
               backgroundColor: "var(--color-primary-bg)",
@@ -1363,7 +1344,7 @@ const ViewExpense = () => {
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
-              // CSS Variables for GroupedDataTable themes
+
               "--pm-text-primary": colors.primary_text,
               "--pm-text-secondary": colors.secondary_text,
               "--pm-text-tertiary": colors.secondary_text,
@@ -1375,7 +1356,7 @@ const ViewExpense = () => {
               "--pm-scrollbar-track": colors.secondary_bg,
             }}
           >
-            {/* Header with title and badge */}
+
             <div className="flex items-center gap-2 mb-3">
               <AccountBalanceWalletIcon
                 sx={{ fontSize: 16, color: "#00dac6" }}
@@ -1405,7 +1386,6 @@ const ViewExpense = () => {
               )}
             </div>
 
-            {/* Toolbar for GroupedDataTable */}
             <div className="flex items-center justify-between mb-3 px-1">
               <TextField
                 placeholder="Search budgets..."
@@ -1433,7 +1413,6 @@ const ViewExpense = () => {
               />
             </div>
 
-            {/* GroupedDataTable for Linked Budgets */}
             <GroupedDataTable
               rows={filteredRows}
               columns={budgetTableColumns}
@@ -1455,7 +1434,6 @@ const ViewExpense = () => {
               }
             />
 
-            {/* Filter Popover Helper */}
             <FilterPopover
               open={Boolean(filterPopover)}
               anchorEl={filterPopover?.anchorEl}

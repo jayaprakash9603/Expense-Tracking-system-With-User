@@ -1,6 +1,5 @@
 package com.jaya.service;
 
-
 import com.jaya.models.InvestmentInput;
 import com.jaya.models.InvestmentResult;
 import com.jaya.models.LumpsumInvestment;
@@ -17,7 +16,6 @@ public class InvestmentService {
         int totalPeriod = input.getSipPeriods().stream().mapToInt(SipPeriod::getTotalMonths).sum();
         double annualInflationRate = input.getInflationRate() / 100;
 
-        
         if (input.getLumpsumInvestments() != null) {
             for (LumpsumInvestment lumpsum : input.getLumpsumInvestments()) {
                 if (lumpsum.getMonth() > totalPeriod) {
@@ -26,7 +24,6 @@ public class InvestmentService {
             }
         }
 
-        
         List<InvestmentResult.SipContribution> sipContributions = new ArrayList<>();
         double totalSipValue = 0;
         int monthsElapsed = 0;
@@ -55,7 +52,6 @@ public class InvestmentService {
             monthsElapsed += period.getTotalMonths();
         }
 
-        
         List<InvestmentResult.LumpsumContribution> lumpsumContributions = new ArrayList<>();
         double totalLumpsumValue = 0;
         if (input.getLumpsumInvestments() != null) {
@@ -71,11 +67,9 @@ public class InvestmentService {
             }
         }
 
-        
         double nominalFutureValue = totalSipValue + totalLumpsumValue;
         double realFutureValue = nominalFutureValue / Math.pow(1 + annualInflationRate, totalPeriod / 12.0);
 
-        
         InvestmentResult result = new InvestmentResult();
         result.setTotalFutureValue(nominalFutureValue);
         result.setRealFutureValue(realFutureValue);
@@ -90,11 +84,11 @@ public class InvestmentService {
         double currentMonthlyAmount = initialMonthlyAmount;
 
         for (int month = 1; month <= months; month++) {
-            
+
             if (month % stepUpIntervalMonths == 1 && month > 1) {
                 currentMonthlyAmount *= (1 + annualStepUpRate);
             }
-            
+
             int globalMonth = monthsElapsed + month;
             totalFv += currentMonthlyAmount * calculateCompoundFactor(globalMonth, periods, totalPeriod);
         }
@@ -119,12 +113,12 @@ public class InvestmentService {
 
             if (startMonth <= periodEnd) {
                 foundPeriod = true;
-                
+
                 int monthsInPeriod = Math.min(periodEnd - startMonth + 1, totalPeriod - startMonth + 1);
                 if (monthsInPeriod > 0) {
                     factor *= Math.pow(1 + monthlyRate, monthsInPeriod);
                 }
-                
+
                 startMonth += monthsInPeriod;
             }
             monthsElapsed += periodMonths;
@@ -132,7 +126,6 @@ public class InvestmentService {
             if (startMonth > totalPeriod) break;
         }
 
-        
         if (!foundPeriod && startMonth <= totalPeriod) {
             double defaultRate = periods.get(0).getAnnualReturnRate() / 100 / 12;
             factor *= Math.pow(1 + defaultRate, totalPeriod - startMonth + 1);

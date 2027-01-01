@@ -39,8 +39,6 @@ public final class UiActionExecutor {
         return page.isLoaded();
     }
 
-    
-
     public String navigateToTab(String tabLabel, String baseUrl) {
         String tabPath = resolveTabPath(tabLabel);
         if (isAuthRoute(tabPath)) {

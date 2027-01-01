@@ -1,13 +1,12 @@
 .width {
   margin-left: 1vw;
   width: 18vw;
-  /* background-color: aqua; */
+
 }
 .log-period {
   margin-left: 1vw;
   width: 18vw;
 
-  /* background-color: aqua; */
   padding: 2px;
   border-radius: 7px;
   border: none;
@@ -19,7 +18,7 @@
 .audit-container {
   width: 20vw;
   height: 80vh;
-  /* background-color: aqua; */
+
 }
 .audit-expense-period-div {
   width: 18vw;
@@ -35,19 +34,19 @@
 .error-message {
   display: flex;
   align-items: center;
-  /* background-color: green; */
+
 }
 .error-message {
   color: red;
   width: 20vw;
   height: 4vh;
-  /* background-color: red; */
+
 }
 .error-message-div {
   display: flex;
   align-items: center;
   margin-left: 1vw;
-  /* background-color: green; */
+
 }
 
 .error-icon {

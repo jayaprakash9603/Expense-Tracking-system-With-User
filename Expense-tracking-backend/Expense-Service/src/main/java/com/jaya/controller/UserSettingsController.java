@@ -21,29 +21,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @RestController
 @RequestMapping("/api/settings")
 @RequiredArgsConstructor
@@ -53,13 +30,6 @@ public class UserSettingsController {
 
     private final UserSettingsService settingsService;
     private final IUserServiceClient IUserServiceClient;
-
-    
-
-
-
-
-
 
     @GetMapping
     @Operation(summary = "Get UserDTO settings", description = "Retrieve current UserDTO settings. Creates default settings if none exist.")
@@ -73,23 +43,13 @@ public class UserSettingsController {
 
         log.debug("GET /api/settings - Fetching UserDTO settings");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         UserSettingsDTO settings = settingsService.getUserSettings(UserDTO.getId());
 
         log.info("Successfully retrieved settings for UserDTO ID: {}", UserDTO.getId());
         return ResponseEntity.ok(settings);
     }
-
-    
-
-
-
-
-
-
 
     @PutMapping
     @Operation(summary = "Update UserDTO settings", description = "Update UserDTO settings. Supports partial updates - only provided fields will be updated.")
@@ -105,22 +65,13 @@ public class UserSettingsController {
 
         log.debug("PUT /api/settings - Updating UserDTO settings");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         UserSettingsDTO updatedSettings = settingsService.updateUserSettings(UserDTO.getId(), request);
 
         log.info("Successfully updated settings for UserDTO ID: {}", UserDTO.getId());
         return ResponseEntity.ok(updatedSettings);
     }
-
-    
-
-
-
-
-
 
     @PostMapping("/reset")
     @Operation(summary = "Reset settings to defaults", description = "Reset all UserDTO settings to default values.")
@@ -134,22 +85,13 @@ public class UserSettingsController {
 
         log.debug("POST /api/settings/reset - Resetting UserDTO settings to defaults");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         UserSettingsDTO defaultSettings = settingsService.resetToDefaults(UserDTO.getId());
 
         log.info("Successfully reset settings to defaults for UserDTO ID: {}", UserDTO.getId());
         return ResponseEntity.ok(defaultSettings);
     }
-
-    
-
-
-
-
-
 
     @DeleteMapping
     @Operation(summary = "Delete UserDTO settings", description = "Delete all UserDTO settings. Default settings will be created on next access.")
@@ -163,10 +105,8 @@ public class UserSettingsController {
 
         log.debug("DELETE /api/settings - Deleting UserDTO settings");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         settingsService.deleteUserSettings(UserDTO.getId());
 
         Map<String, Object> response = new HashMap<>();
@@ -176,13 +116,6 @@ public class UserSettingsController {
         log.info("Successfully deleted settings for UserDTO ID: {}", UserDTO.getId());
         return ResponseEntity.ok(response);
     }
-
-    
-
-
-
-
-
 
     @GetMapping("/exists")
     @Operation(summary = "Check if settings exist", description = "Check if UserDTO has settings configured.")
@@ -195,10 +128,8 @@ public class UserSettingsController {
 
         log.debug("GET /api/settings/exists - Checking if settings exist");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         boolean exists = settingsService.settingsExist(UserDTO.getId());
 
         Map<String, Boolean> response = new HashMap<>();
@@ -206,13 +137,6 @@ public class UserSettingsController {
 
         return ResponseEntity.ok(response);
     }
-
-    
-
-
-
-
-
 
     @PostMapping("/default")
     @Operation(summary = "Create default settings", description = "Explicitly create default settings for the UserDTO.")
@@ -226,10 +150,8 @@ public class UserSettingsController {
 
         log.debug("POST /api/settings/default - Creating default settings");
 
-        
         UserDTO UserDTO = IUserServiceClient.getUserProfile(jwt);
 
-        
         UserSettingsDTO settings = settingsService.createDefaultSettings(UserDTO.getId());
 
         log.info("Successfully created default settings for UserDTO ID: {}", UserDTO.getId());

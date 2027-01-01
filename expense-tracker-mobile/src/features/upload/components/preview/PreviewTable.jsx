@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
-/**
- * Desktop/tablet grid table (md and up). Columns carry a `width` track size and
- * a translated `label`; `renderCell` returns the cell content for a row.
- */
 export function PreviewTable({ columns, rows, renderCell, renderActions, minWidthClass = "min-w-[56rem]", className }) {
   const { t } = useLanguage();
   const gridTemplate = [...columns.map((column) => column.width), "auto"].join(" ");

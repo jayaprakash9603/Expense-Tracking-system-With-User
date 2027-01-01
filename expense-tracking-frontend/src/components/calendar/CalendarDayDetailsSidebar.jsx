@@ -29,8 +29,7 @@ function safeArray(value) {
 }
 
 function extractExpenseLike(item) {
-  // Cashflow endpoints sometimes return { expense: {...}, type, amount }.
-  // Day endpoints sometimes return the expense directly.
+
   return item?.expense || item;
 }
 
@@ -41,11 +40,6 @@ function classifyFlowType(t) {
   return "neutral";
 }
 
-/**
- * Reusable side panel for calendar day details.
- * Designed for category/payment-method calendars now, but can be reused for
- * expenses/bills calendar split-view later.
- */
 const CalendarDayDetailsSidebar = ({
   dateStr,
   items,
@@ -57,8 +51,8 @@ const CalendarDayDetailsSidebar = ({
   availableDates,
   showCategoryChip = true,
   showPaymentMethodChip = true,
-  leadingIconTooltipType = "auto", // 'auto' | 'category' | 'paymentMethod'
-  titleMode = "expense", // 'expense' | 'category'
+  leadingIconTooltipType = "auto",
+  titleMode = "expense",
 }) => {
   const { colors, mode } = useAppTheme();
   const settings = useUserSettings();
@@ -142,8 +136,7 @@ const CalendarDayDetailsSidebar = ({
     if (!newMonth) return;
     const month = dayjs(newMonth);
     if (!month.isValid()) return;
-    // Trigger parent month fetch by navigating to a safe anchor in that month.
-    // Parent auto-snaps to a valid available date once data loads.
+
     onNavigateDate?.(month.startOf("month").format("YYYY-MM-DD"), {
       source: "pickerMonth",
     });
@@ -156,7 +149,6 @@ const CalendarDayDetailsSidebar = ({
     if (idx > 0) return sortedAvailableDates[idx - 1];
     if (idx === 0) return null;
 
-    // If currentKey not present, find insertion point and step back.
     let lo = 0;
     let hi = sortedAvailableDates.length;
     while (lo < hi) {
@@ -176,7 +168,6 @@ const CalendarDayDetailsSidebar = ({
       return sortedAvailableDates[idx + 1];
     if (idx === sortedAvailableDates.length - 1) return null;
 
-    // If currentKey not present, find insertion point and take that.
     let lo = 0;
     let hi = sortedAvailableDates.length;
     while (lo < hi) {
@@ -195,8 +186,6 @@ const CalendarDayDetailsSidebar = ({
       return;
     }
 
-    // Cross-month navigation: move to previous month anchor, parent will load month
-    // and can auto-snap to the nearest available date.
     const prevMonthAnchor = dateObj
       .startOf("month")
       .subtract(1, "day")
@@ -241,7 +230,7 @@ const CalendarDayDetailsSidebar = ({
         flexDirection: "column",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -403,7 +392,6 @@ const CalendarDayDetailsSidebar = ({
         />
       </Box>
 
-      {/* Totals */}
       <Box sx={{ px: 1.5, pt: 1.25, pb: 0 }}>
         <Box
           sx={{
@@ -476,7 +464,6 @@ const CalendarDayDetailsSidebar = ({
 
       <Divider sx={{ borderColor: "var(--color-border-color)" }} />
 
-      {/* List */}
       <Box
         sx={{
           px: 1.5,
@@ -844,7 +831,6 @@ const CalendarDayDetailsSidebar = ({
 
       <Divider sx={{ borderColor: "var(--color-border-color)" }} />
 
-      {/* Pagination */}
       <Box
         sx={{
           px: 1.5,

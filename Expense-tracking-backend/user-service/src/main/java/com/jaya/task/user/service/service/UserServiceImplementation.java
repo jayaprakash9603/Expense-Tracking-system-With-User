@@ -273,11 +273,9 @@ public class UserServiceImplementation implements UserService {
 
         userRepository.updateCurrentMode(user.getId(), newMode, LocalDateTime.now());
 
-        // Detach so Hibernate won't try to flush/validate the full entity on commit
         entityManager.detach(user);
         user.setCurrentMode(newMode);
 
-        // Bulk JPQL update bypasses JPA entity listeners, so evict the cache explicitly.
         UserCacheEvictor.evict(user.getId(), user.getEmail());
 
         return user;

@@ -39,8 +39,6 @@ class CategoryAnalyticsServiceTest {
     private static final LocalDate START = LocalDate.now().minusMonths(6);
     private static final LocalDate END = LocalDate.now();
 
-    // ─── Helper: build categorized data like Feign returns ──────────
-
     private Map<String, Object> buildCategorizedData(Integer categoryId, String categoryName,
                                                      List<Map<String, Object>> expenses) {
         Map<String, Object> data = new HashMap<>();
@@ -83,10 +81,6 @@ class CategoryAnalyticsServiceTest {
         data.put("summary", summaryEntry);
         return data;
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── getCategoryAnalytics ─────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("getCategoryAnalytics")
@@ -141,14 +135,13 @@ class CategoryAnalyticsServiceTest {
         @Test
         @DisplayName("should handle fetch failure gracefully with fallback metadata")
         void shouldHandleFetchFailureGracefully() {
-            // fetchAllCategoryDataDetailed catches exceptions internally and returns emptyMap
+
             when(expenseService.getAllExpensesByCategoriesDetailed(eq(JWT), anyString(), anyString(), eq("outflow"), eq(TARGET_ID)))
                     .thenThrow(new RuntimeException("Service unavailable"));
-            // budgetService unstubbed returns null, handled by fetchAllBudgets null-check
+
             when(budgetService.getAllBudgets(JWT, TARGET_ID))
                     .thenReturn(Collections.emptyList());
-            // categoryAnalyticsClient.getCategoryById is called when categoryData is empty;
-            // stub to throw so the catch block returns "Unknown Category" fallback
+
             when(categoryAnalyticsClient.getCategoryById(JWT, CATEGORY_ID, TARGET_ID))
                     .thenThrow(new RuntimeException("Category service unavailable"));
 
@@ -160,10 +153,6 @@ class CategoryAnalyticsServiceTest {
             assertThat(result.getCategoryMetadata().getCategoryName()).isEqualTo("Unknown Category");
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── getPaymentMethodAnalytics ────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("getPaymentMethodAnalytics")
@@ -211,7 +200,7 @@ class CategoryAnalyticsServiceTest {
         @Test
         @DisplayName("should handle payment data fetch failure gracefully")
         void shouldHandlePaymentFetchFailureGracefully() {
-            // fetchAllPaymentMethodDataDetailed catches exceptions internally and returns emptyMap
+
             when(expenseService.getAllExpensesByPaymentMethodDetailed(eq(JWT), anyString(), anyString(), eq("outflow"), eq(TARGET_ID)))
                     .thenThrow(new RuntimeException("Payment service down"));
 
@@ -223,10 +212,6 @@ class CategoryAnalyticsServiceTest {
             assertThat(result.getCategoryMetadata().getCategoryName()).isEqualTo("Unknown Payment Method");
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── getBillAnalytics ─────────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("getBillAnalytics")
@@ -268,10 +253,6 @@ class CategoryAnalyticsServiceTest {
         }
     }
 
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Summary Statistics ───────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
-
     @Nested
     @DisplayName("Summary Statistics calculations")
     class SummaryStatisticsTests {
@@ -291,7 +272,7 @@ class CategoryAnalyticsServiceTest {
                     JWT, CATEGORY_ID, START, END, "MONTHLY", TARGET_ID);
 
             SummaryStatistics stats = result.getSummaryStatistics();
-            assertThat(stats.getTotalSpent()).isEqualTo(2500.0); // 500 + 1200 + 800
+            assertThat(stats.getTotalSpent()).isEqualTo(2500.0);
             assertThat(stats.getTotalTransactions()).isEqualTo(3);
             assertThat(stats.getAverageExpense()).isCloseTo(833.33, within(1.0));
             assertThat(stats.getMinExpense()).isEqualTo(500.0);
@@ -319,10 +300,6 @@ class CategoryAnalyticsServiceTest {
             assertThat(stats.getTotalTransactions()).isZero();
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Trend Analytics ──────────────────────────────────════════
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("Trend Analytics calculations")
@@ -425,10 +402,6 @@ class CategoryAnalyticsServiceTest {
         }
     }
 
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Payment Method Distribution ──────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
-
     @Nested
     @DisplayName("Payment Method Distribution")
     class PaymentMethodDistributionTests {
@@ -474,10 +447,6 @@ class CategoryAnalyticsServiceTest {
         }
     }
 
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Budget Analytics ─────────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
-
     @Nested
     @DisplayName("Budget Analytics calculations")
     class BudgetAnalyticsTests {
@@ -510,7 +479,7 @@ class CategoryAnalyticsServiceTest {
 
             when(expenseService.getAllExpensesByCategoriesDetailed(eq(JWT), anyString(), anyString(), eq("outflow"), eq(TARGET_ID)))
                     .thenReturn(categorizedData);
-            // fetchAllBudgets catches exceptions internally and returns emptyList
+
             when(budgetService.getAllBudgets(JWT, TARGET_ID))
                     .thenThrow(new RuntimeException("Budget service down"));
 
@@ -522,10 +491,6 @@ class CategoryAnalyticsServiceTest {
             assertThat(result.getBudgetAnalytics().getTotalAllocated()).isZero();
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Expense Highlights ───────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("Expense Highlights")
@@ -574,10 +539,6 @@ class CategoryAnalyticsServiceTest {
                     .isAfterOrEqualTo(highlights.getOldestExpense().getDate());
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Transaction Data ─────────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("Transaction Data")
@@ -647,10 +608,6 @@ class CategoryAnalyticsServiceTest {
             assertThat(hasBudgetIds).isTrue();
         }
     }
-
-    // ═══════════════════════════════════════════════════════════════
-    // ─── Insights Generation ──────────────────────────────────────
-    // ═══════════════════════════════════════════════════════════════
 
     @Nested
     @DisplayName("Insights Generation")

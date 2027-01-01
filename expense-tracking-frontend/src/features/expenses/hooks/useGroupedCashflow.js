@@ -1,26 +1,12 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useDispatch } from "react-redux";
-import { api } from "../../../config/api"; // adjust if path differs
+import { api } from "../../../config/api";
 import { computeDateRange } from "../../../utils/data/reportParams";
 import {
   FETCH_CASHFLOW_EXPENSES_REQUEST,
   FETCH_CASHFLOW_EXPENSES_FAILURE,
 } from "../../../Redux/Expenses/expense.actionType";
 
-/**
- * useGroupedCashflow
- * Encapsulates logic for computing date ranges, fetching grouped cashflow (expenses) data,
- * and transforming it into overview-friendly structures.
- *
- * Params:
- * - friendId: optional target user id for multi-user context
- * - initialTimeframe: 'week' | 'month' | 'year'
- * - initialFlowType: 'all' | 'outflow' | 'inflow'
- *
- * Returns:
- * { timeframe, setTimeframe, flowType, setFlowType, loading, error, rawData, summary,
- *   methodsData, refetch, computedDates }
- */
 export function useGroupedCashflow({
   friendId,
   initialTimeframe = "month",
@@ -36,7 +22,6 @@ export function useGroupedCashflow({
   const [rawData, setRawData] = useState(null);
   const [customRange, setCustomRange] = useState(null);
 
-  // Compute date boundaries based on timeframe or custom range
   const computedDates = useMemo(() => {
     if (customRange?.fromDate && customRange?.toDate) {
       return { start: customRange.fromDate, end: customRange.toDate };
@@ -89,7 +74,6 @@ export function useGroupedCashflow({
 
   const summary = rawData?.summary;
 
-  // Transform groups -> overview data (with percentage)
   const methodsData = useMemo(() => {
     if (!rawData) return [];
     const total = Number(summary?.totalAmount || 0);

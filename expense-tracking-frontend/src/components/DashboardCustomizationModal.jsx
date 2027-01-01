@@ -2,11 +2,6 @@ import React from "react";
 import { Dashboard as DashboardIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * DashboardCustomizationModal
- * Dashboard-specific wrapper around the generic SectionCustomizationModal.
- * Follows Open/Closed Principle: Extends base component without modification.
- */
 export default function DashboardCustomizationModal({
   open,
   onClose,
@@ -23,7 +18,7 @@ export default function DashboardCustomizationModal({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Dashboard-specific customization
+
       title="Customize Dashboard"
       subtitle="Drag sections between columns • Reorder active sections"
       icon={DashboardIcon}

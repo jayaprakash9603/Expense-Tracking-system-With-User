@@ -18,12 +18,6 @@
   opacity: 0.85;
 }
 
-/*
- * Legacy skins such as .time-selector and .expense-filter-select were authored
- * for a raw <select> element. AppSelect draws its own outlined border, so those
- * rules would stack a second box around the control and repaint it teal on
- * hover/focus. Strip the box here and let the sizing rules through.
- */
 .app-select.app-select.time-selector,
 .app-select.app-select.expense-filter-select,
 .app-select.app-select.time-selector:hover,

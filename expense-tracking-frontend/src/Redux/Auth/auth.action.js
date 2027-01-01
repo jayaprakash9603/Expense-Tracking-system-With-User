@@ -25,12 +25,10 @@ import {
 } from "../../features/settings/utils/accountDeletionSession";
 import { normalizeUserProfile } from "../../utils/user/resolveUserProfileImage";
 
-// Redirect helper function
 const redirectToHome = (navigate) => {
   navigate("/");
 };
 
-// Load user dashboard preferences after login
 const loadUserDashboardPreferences = async () => {
   const { data, error } = await safeApiCall(() =>
     api.get("/api/user/report-preferences/dashboard"),
@@ -63,11 +61,9 @@ const completeLoginWithJwt = async (dispatch, jwt, authMeta = {}) => {
     clearDeletionPendingSession();
   }
 
-  // Immediately fetch the user profile after login
   const profileResult = await dispatch(getProfileAction(jwt));
   updateAuthHeader();
 
-  // Load user dashboard preferences (non-blocking)
   loadUserDashboardPreferences().catch(() => {});
 
   if (!profileResult?.success) {
@@ -103,7 +99,6 @@ const completeLoginWithJwt = async (dispatch, jwt, authMeta = {}) => {
   };
 };
 
-// Login User Action
 export const loginUserAction = (loginData) => async (dispatch) => {
   dispatch({ type: LOGIN_REQUEST });
 
@@ -120,11 +115,6 @@ export const loginUserAction = (loginData) => async (dispatch) => {
     };
   }
 
-  // ==========================================================================
-  // MFA Check (Priority over email 2FA)
-  // ==========================================================================
-  // If MFA (Google Authenticator) is enabled, user needs to verify TOTP.
-  // MFA takes priority over email 2FA when both are enabled.
   if (data?.message === "MFA_REQUIRED" || data?.mfaRequired) {
     dispatch({ type: LOGIN_FAILURE, payload: "MFA_REQUIRED" });
     return {
@@ -136,12 +126,8 @@ export const loginUserAction = (loginData) => async (dispatch) => {
     };
   }
 
-  // ==========================================================================
-  // Email 2FA Check
-  // ==========================================================================
-  // If email-based 2FA is enabled (and MFA is not), user needs to verify OTP.
   if (data?.message === "OTP_REQUIRED" || data?.twoFactorRequired) {
-    // 2FA enabled: OTP has been sent and JWT will be issued after verification
+
     dispatch({ type: LOGIN_FAILURE, payload: "OTP_REQUIRED" });
     return {
       success: false,
@@ -190,7 +176,6 @@ export const verifyTwoFactorOtpAction = (payload) => async (dispatch) => {
   });
 };
 
-// Google OAuth Login Action
 export const googleLoginAction = (googleData) => async (dispatch) => {
   dispatch({ type: LOGIN_REQUEST });
 
@@ -254,7 +239,6 @@ const clearBrowserStorage = () => {
   }
 };
 
-// Action Creators
 export const uploadToCloudinary = (file) => {
   return async (dispatch) => {
     dispatch({ type: UPLOAD_TO_CLOUDINARY_REQUEST });
@@ -297,7 +281,6 @@ export const resetCloudinaryState = () => ({
   type: RESET_CLOUDINARY_STATE,
 });
 
-// Register User Action (no auto-login; user must manually sign in)
 export const registerUserAction = (loginData) => async (dispatch) => {
   dispatch({ type: LOGIN_REQUEST });
   const { data, error } = await safeApiCall(() =>
@@ -310,12 +293,10 @@ export const registerUserAction = (loginData) => async (dispatch) => {
     return { success: false, message };
   }
 
-  // Do NOT store token or mark as logged in; require explicit login afterwards
   dispatch({ type: LOGIN_SUCCESS, payload: null });
   return { success: true };
 };
 
-// Get Profile Action
 export const getProfileAction = (jwt) => async (dispatch) => {
   dispatch({ type: GET_PROFILE_REQUEST });
 
@@ -355,7 +336,6 @@ export const getProfileAction = (jwt) => async (dispatch) => {
   return { success: true, data: normalizeUserProfile(data) };
 };
 
-// Update Profile Action
 export const updateProfileAction = (reqData) => async (dispatch) => {
   dispatch({ type: UPDATE_PROFILE_REQUEST });
 
@@ -371,7 +351,6 @@ export const updateProfileAction = (reqData) => async (dispatch) => {
       },
     });
 
-    // Extract user object from response (backend returns {message, user})
     const updatedUser = normalizeUserProfile(data.user || data);
     dispatch({ type: UPDATE_PROFILE_SUCCESS, payload: updatedUser });
 
@@ -386,16 +365,14 @@ export const updateProfileAction = (reqData) => async (dispatch) => {
   }
 };
 
-// Logout Action
 export const logoutAction = () => (dispatch) => {
   clearBrowserStorage();
 
   dispatch({ type: LOGOUT });
-  dispatch({ type: CLEAR_USER_SETTINGS }); // Clear user settings on logout
+  dispatch({ type: CLEAR_USER_SETTINGS });
   updateAuthHeader();
 };
 
-// Switch User Mode Action (USER <-> ADMIN)
 export const switchUserModeAction = (mode) => async (dispatch) => {
   try {
     const token = localStorage.getItem("jwt");

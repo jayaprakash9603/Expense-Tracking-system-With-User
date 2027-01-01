@@ -16,12 +16,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Best-effort background publisher for the deletion outbox. Uses
- * {@link KafkaTemplate} when a broker is configured; otherwise the outbox
- * still records intent (useful in tests / monolithic mode where the
- * in-memory router can consume the same records directly).
- */
 @Component
 @Slf4j
 public class OutboxPublisher {

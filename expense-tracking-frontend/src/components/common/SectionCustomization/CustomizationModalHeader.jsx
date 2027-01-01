@@ -9,10 +9,6 @@ import {
 import { Close as CloseIcon } from "@mui/icons-material";
 import { getHeaderStyles } from "./customizationStyles";
 
-/**
- * CustomizationModalHeader - Reusable modal header
- * Follows Interface Segregation: Minimal props for specific purpose
- */
 const CustomizationModalHeader = ({
   title,
   subtitle,

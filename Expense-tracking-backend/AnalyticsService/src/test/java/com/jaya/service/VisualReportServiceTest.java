@@ -43,8 +43,6 @@ class VisualReportServiceTest {
                 .thenReturn(TestDataFactory.buildBudgetReports());
     }
 
-    // ─── generateVisualReport Tests ─────────────────────────────────
-
     @Nested
     @DisplayName("generateVisualReport")
     class GenerateVisualReportTests {
@@ -119,8 +117,6 @@ class VisualReportServiceTest {
         }
     }
 
-    // ─── generateExpenseReport Tests ────────────────────────────────
-
     @Nested
     @DisplayName("generateExpenseReport")
     class GenerateExpenseReportTests {
@@ -143,8 +139,6 @@ class VisualReportServiceTest {
         }
     }
 
-    // ─── generateMonthlyReport Tests ────────────────────────────────
-
     @Nested
     @DisplayName("generateMonthlyReport")
     class GenerateMonthlyReportTests {
@@ -161,12 +155,10 @@ class VisualReportServiceTest {
             verify(reportGenerator).generateReport(
                     argThat(data ->
                             data.getStartDate().equals(LocalDate.of(2024, 2, 1)) &&
-                            data.getEndDate().equals(LocalDate.of(2024, 2, 29))), // 2024 is leap year
+                            data.getEndDate().equals(LocalDate.of(2024, 2, 29))),
                     eq(true), eq(true), eq(true));
         }
     }
-
-    // ─── collectReportData Tests ────────────────────────────────────
 
     @Nested
     @DisplayName("collectReportData - data building")
@@ -228,7 +220,6 @@ class VisualReportServiceTest {
 
             VisualReportRequest request = TestDataFactory.buildDefaultVisualReportRequest();
 
-            // fetchExpenseData catches the exception internally and returns emptyMap
             ByteArrayInputStream result = visualReportService.generateVisualReport(JWT, request);
             assertThat(result).isNotNull();
         }

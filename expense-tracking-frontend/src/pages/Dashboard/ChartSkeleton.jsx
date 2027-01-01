@@ -1,11 +1,6 @@
 import React from "react";
 import { useTheme } from "../../hooks/useTheme";
 
-// Reusable chart skeleton component extracted from ExpenseDashboard.jsx
-// Props:
-//  height: number (px)
-//  variant: 'bar' | 'line' | 'pie'
-//  noHeader: boolean - when true, omit header skeleton (useful when parent already renders header)
 const ChartSkeleton = ({ height = 300, variant = "bar", noHeader = false }) => {
     const { colors, mode } = useTheme();
 
@@ -14,7 +9,7 @@ const ChartSkeleton = ({ height = 300, variant = "bar", noHeader = false }) => {
       className={`chart-skeleton variant-${variant} ${mode}`}
       style={{
         height,
-        border: "none", // Remove border as requested
+        border: "none",
       }}
     >
       {!noHeader && (

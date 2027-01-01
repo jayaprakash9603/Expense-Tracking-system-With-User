@@ -35,9 +35,7 @@ export function FlowPageLayout({
   return (
     <PageContainer
       className={cn(
-        // Bottom padding is set at every breakpoint because PageContainer's responsive
-        // padding (md/lg/xl) would otherwise add extra space under the drill-down.
-        // The floating + button clearance is handled inside the drill-down itself.
+
         "relative overflow-y-hidden pt-2 md:pt-3 lg:pt-3 xl:pt-4 pb-2 md:pb-2 lg:pb-2 xl:pb-2 flex flex-col h-full min-h-0",
         className,
       )}

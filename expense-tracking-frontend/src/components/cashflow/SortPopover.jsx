@@ -5,15 +5,6 @@ import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-// Reusable SortPopover component
-// Props:
-// open: boolean controlling visibility
-// anchorRect: DOMRect of anchor element (computed outside) or null
-// sortType: current sort selection
-// onClose: function to close popover (used by parent outside click handler)
-// onSelect: function(type) -> set selected sort type
-// recentIcon: optional image src for recent icon
-// styling overrides could be added later via className or style prop
 const SortPopover = ({ open, anchorRect, sortType, onSelect, recentIcon }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();

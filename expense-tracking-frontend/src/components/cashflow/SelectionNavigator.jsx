@@ -5,9 +5,6 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * Navigates between selected expense cards while keeping count visible.
- */
 function SelectionNavigator({ label, onNavigate, disablePrev, disableNext }) {
   const { colors } = useTheme();
   const { t } = useTranslation();

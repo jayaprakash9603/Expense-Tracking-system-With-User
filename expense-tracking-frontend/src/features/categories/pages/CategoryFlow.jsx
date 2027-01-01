@@ -12,12 +12,11 @@ import { setCategorySelection } from "../../../Redux/SharedSelection/sharedSelec
 import { useTranslation } from "../../../hooks/useTranslation";
 
 const CategoryFlow = () => {
-  // Acquire params & local searchable state BEFORE invoking data hook
+
   const { friendId } = useParams();
   const [search, setSearch] = useState("");
   const isFriendView = Boolean(friendId && friendId !== "undefined");
 
-  // Orchestrator state now comes from custom hook for parity with CashFlow
   const {
     activeRange,
     setActiveRange,
@@ -40,7 +39,7 @@ const CategoryFlow = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  // Back button appears if navigated from another flow (location.state.fromFlow) or in friend view.
+
   const originFlow = location?.state?.fromFlow;
   const showBackButton = isFriendView || Boolean(originFlow);
   const handlePageBack = () => {

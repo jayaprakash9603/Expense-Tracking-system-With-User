@@ -88,7 +88,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
 
             return expenseReportRepository.save(report);
         } else {
-            
+
             throw new RuntimeException("Expense not found for ID: " + expenseId);
         }
     }
@@ -173,7 +173,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         }
     }
 
-    
     private void writeExpensesHeader(Sheet sheet) {
         Row headerRow = sheet.createRow(0);
         headerRow.createCell(0).setCellValue("Expense ID");
@@ -212,7 +211,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         }
     }
 
-    
     private void writeCategorySummaryHeader(Sheet summarySheet) {
         Row summaryHeader = summarySheet.createRow(0);
         summaryHeader.createCell(0).setCellValue("ExpenseCategory ID");
@@ -293,7 +291,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         }
     }
 
-    
     private void writePaymentMethodHeader(Sheet sheet) {
         Row header = sheet.createRow(0);
         header.createCell(0).setCellValue("Payment Method");
@@ -343,7 +340,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         }
     }
 
-    
     private void writeBudgetHeader(Sheet sheet) {
         Row header = sheet.createRow(0);
         header.createCell(0).setCellValue("BudgetModel ID");
@@ -373,7 +369,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         }
     }
 
-    
     private Map<Integer, ExpenseCategory> preloadCategories(Integer userId) throws Exception {
         Map<Integer, ExpenseCategory> cache = new HashMap<>();
         List<ExpenseCategory> categories = categoryService.getAllForUser(userId);

@@ -1,7 +1,3 @@
-/**
- * EditStory Page
- * Full page component for editing existing stories with media upload support
- */
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { CircularProgress, Box, Typography } from "@mui/material";
@@ -41,7 +37,6 @@ const EditStory = () => {
     setMediaPreview,
   } = useStoryForm(id, true, null);
 
-  // Load story data on mount
   useEffect(() => {
     const fetchStory = async () => {
       setIsLoading(true);
@@ -96,7 +91,7 @@ const EditStory = () => {
           overflow: "auto",
         }}
       >
-        {/* Header */}
+
         <PageHeader
           title="Edit Story"
           onClose={handleClose}
@@ -124,7 +119,6 @@ const EditStory = () => {
         />
       </div>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}

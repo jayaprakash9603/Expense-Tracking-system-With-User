@@ -29,12 +29,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Orchestrator for the five-day account-deletion saga. All state changes go
- * through this service; controllers, schedulers, and Kafka listeners are thin
- * adapters. Every mutation is wrapped in a database transaction that also
- * writes to {@link DeletionOutbox} so publications survive a broker outage.
- */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -47,7 +41,6 @@ public class AccountDeletionService {
     private final AccountDeletionProperties properties;
     private final ObjectMapper objectMapper;
 
-    /** Idempotent request-deletion entry point (self or admin). */
     @Transactional
     public DeletionSaga requestDeletion(Integer userId, DeletionInitiator initiator, Integer initiatorUserId) {
         requireEnabled();
@@ -103,7 +96,6 @@ public class AccountDeletionService {
         return saga;
     }
 
-    /** Cancels an in-grace-period deletion. No-op if already terminal. */
     @Transactional
     public DeletionSaga cancelDeletion(Integer userId, Integer cancelledBy) {
         DeletionSaga saga = sagaRepository.findActiveByUserId(userId)
@@ -134,7 +126,6 @@ public class AccountDeletionService {
         return saga;
     }
 
-    /** Called by the scheduler once the grace period elapses. */
     @Transactional
     public void beginPurge(DeletionSaga saga) {
         if (saga.getState() != DeletionSaga.State.REQUESTED) {
@@ -157,7 +148,6 @@ public class AccountDeletionService {
         writeLifecycleEvent("PURGING", saga);
     }
 
-    /** Consumes a purge result reported by a participant service. */
     @Transactional
     public void handleResult(PurgeUserResult result) {
         Optional<DeletionStep> stepOpt = stepRepository.findByIdempotencyKey(result.getIdempotencyKey());
@@ -192,7 +182,6 @@ public class AccountDeletionService {
         recomputeSagaState(saga);
     }
 
-    /** Scheduler hook to retry stalled steps. */
     @Transactional
     public void retryPendingSteps(DeletionSaga saga) {
         LocalDateTime now = LocalDateTime.now();
@@ -205,7 +194,6 @@ public class AccountDeletionService {
         }
     }
 
-    /** Admin-only manual retry for FAILED sagas. */
     @Transactional
     public DeletionSaga adminRetry(Integer userId) {
         DeletionSaga saga = sagaRepository.findActiveByUserId(userId)
@@ -287,9 +275,6 @@ public class AccountDeletionService {
         saga.setCompletedAt(LocalDateTime.now());
         sagaRepository.save(saga);
 
-        // At this point every participant (including user-service's own step) has
-        // purged owned data. Anonymize and mark the identity DELETED; the row is
-        // kept for foreign-key/audit stability but stripped of PII.
         userRepository.findById(saga.getUserId()).ifPresent(u -> {
             u.setAccountStatus(AccountStatus.DELETED);
             u.setEmail("deleted-" + u.getId() + "@invalid.local");

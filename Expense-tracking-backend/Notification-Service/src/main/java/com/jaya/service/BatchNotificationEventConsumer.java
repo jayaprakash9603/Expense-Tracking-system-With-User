@@ -32,7 +32,7 @@ public class BatchNotificationEventConsumer {
 
     private <T> T convertToDto(Object payload, Class<T> dtoClass) {
         try {
-            // Unwrap ConsumerRecord if needed (monolithic mode)
+
             Object actualPayload = payload;
             while (actualPayload instanceof ConsumerRecord) {
                 actualPayload = ((ConsumerRecord<?, ?>) actualPayload).value();

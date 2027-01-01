@@ -20,7 +20,6 @@ public class CategoryReportPreferenceService {
     private final CategoryReportPreferenceRepository categoryReportPreferenceRepository;
     private final UserService userService;
 
-    
     private static final String DEFAULT_LAYOUT_CONFIG = """
             [
               {"id":"overview-cards","name":"Overview Cards","visible":true,"type":"full"},
@@ -31,10 +30,6 @@ public class CategoryReportPreferenceService {
             ]
             """.trim();
 
-    
-
-
-
     @Transactional(readOnly = true)
     public CategoryReportPreferenceDTO getUserCategoryReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -44,7 +39,7 @@ public class CategoryReportPreferenceService {
         if (existing.isPresent()) {
             return toDTO(existing.get());
         } else {
-            
+
             CategoryReportPreferenceDTO defaultDto = new CategoryReportPreferenceDTO();
             defaultDto.setUserId(user.getId());
             defaultDto.setLayoutConfig(DEFAULT_LAYOUT_CONFIG);
@@ -56,9 +51,6 @@ public class CategoryReportPreferenceService {
             return defaultDto;
         }
     }
-
-    
-
 
     @Transactional
     public CategoryReportPreferenceDTO saveCategoryReportPreference(String jwt, String layoutConfig) {
@@ -78,9 +70,6 @@ public class CategoryReportPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
     @Transactional
     public void resetCategoryReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -89,9 +78,6 @@ public class CategoryReportPreferenceService {
 
         log.info("Category report preference reset for user: userId={}", user.getId());
     }
-
-    
-
 
     private CategoryReportPreferenceDTO toDTO(CategoryReportPreference entity) {
         CategoryReportPreferenceDTO dto = new CategoryReportPreferenceDTO();

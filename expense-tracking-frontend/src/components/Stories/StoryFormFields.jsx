@@ -1,7 +1,3 @@
-/**
- * StoryFormFields Component
- * Shared form fields component for Create and Edit Story pages
- */
 import React from "react";
 import {
   Box,
@@ -38,7 +34,7 @@ import {
 const StoryFormFields = ({
   formData,
   handleFormChange,
-  // Media props
+
   mediaType,
   mediaPreview,
   uploadProgress,
@@ -47,16 +43,16 @@ const StoryFormFields = ({
   fileInputRef,
   handleFileSelect,
   handleRemoveMedia,
-  // CTA props
+
   addCtaButton,
   removeCtaButton,
   updateCtaButton,
-  // Submit props
+
   handleSubmit,
   handleClose,
   isSubmitting,
   isLoading,
-  // Mode
+
   isEditMode = false,
 }) => {
   const { colors } = useTheme();
@@ -79,7 +75,7 @@ const StoryFormFields = ({
   return (
     <form onSubmit={handleSubmit}>
       <Grid container spacing={2} sx={{ mt: 0 }}>
-        {/* Left Column - Form Fields */}
+
         <Grid item xs={12} md={7}>
           <Paper
             sx={{
@@ -327,7 +323,6 @@ const StoryFormFields = ({
             </Box>
           </Paper>
 
-          {/* CTA Buttons Section */}
           <Paper
             sx={{
               p: 2,
@@ -451,7 +446,6 @@ const StoryFormFields = ({
           </Paper>
         </Grid>
 
-        {/* Right Column - Media Upload & Preview */}
         <Grid item xs={12} md={5}>
           <Paper
             sx={{
@@ -468,7 +462,6 @@ const StoryFormFields = ({
               Media Upload
             </Typography>
 
-            {/* Upload Area with Preview */}
             <Box
               sx={{
                 border: `2px dashed ${uploadError ? "#f44336" : colors.border_color}`,
@@ -503,7 +496,6 @@ const StoryFormFields = ({
                 disabled={isUploading}
               />
 
-              {/* Media Preview Background */}
               {mediaPreview && !isUploading && (
                 <>
                   <Box
@@ -545,7 +537,7 @@ const StoryFormFields = ({
                       />
                     )}
                   </Box>
-                  {/* Overlay for upload icon */}
+
                   <Box
                     sx={{
                       position: "absolute",
@@ -570,7 +562,7 @@ const StoryFormFields = ({
                       Click to replace
                     </Typography>
                   </Box>
-                  {/* Media type badge and remove button */}
+
                   <Box
                     sx={{
                       position: "absolute",
@@ -612,7 +604,6 @@ const StoryFormFields = ({
                 </>
               )}
 
-              {/* Uploading State */}
               {isUploading && (
                 <Box sx={{ p: 2 }}>
                   <CloudUpload
@@ -638,7 +629,6 @@ const StoryFormFields = ({
                 </Box>
               )}
 
-              {/* Empty State */}
               {!mediaPreview && !isUploading && (
                 <Box sx={{ p: 2 }}>
                   <Box
@@ -684,7 +674,6 @@ const StoryFormFields = ({
               </Alert>
             )}
 
-            {/* Story Preview */}
             <Box sx={{ mt: 2 }}>
               <Typography
                 variant="subtitle2"
@@ -708,7 +697,7 @@ const StoryFormFields = ({
                   overflow: "hidden",
                 }}
               >
-                {/* Preview Image/Video */}
+
                 {(formData.imageUrl || formData.videoUrl) && (
                   <Box
                     sx={{
@@ -743,7 +732,6 @@ const StoryFormFields = ({
                   </Box>
                 )}
 
-                {/* Content Overlay */}
                 <Box
                   sx={{
                     position: "relative",
@@ -767,7 +755,6 @@ const StoryFormFields = ({
         </Grid>
       </Grid>
 
-      {/* Action Buttons */}
       <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2, mt: 3 }}>
         <Button
           variant="outlined"

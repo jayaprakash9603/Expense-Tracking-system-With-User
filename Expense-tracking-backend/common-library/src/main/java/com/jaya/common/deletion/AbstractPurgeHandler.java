@@ -6,12 +6,6 @@ import org.springframework.kafka.core.KafkaTemplate;
 
 import java.time.Instant;
 
-/**
- * Reusable base for participant purge handlers. Concrete services implement
- * {@link #purge(PurgeUserCommand)} with their own idempotent delete/anonymize
- * logic; this base takes care of result publication, exception mapping, and
- * safe no-op behavior when the target user has no data in this service.
- */
 @Slf4j
 public abstract class AbstractPurgeHandler {
 
@@ -27,11 +21,6 @@ public abstract class AbstractPurgeHandler {
         this.objectMapper = objectMapper;
     }
 
-    /**
-     * Perform the actual delete/anonymize work for this service. Implementations
-     * MUST be idempotent: repeated invocations for the same {@code userId} must
-     * be safe and MUST NOT throw when the user has no data here.
-     */
     protected abstract void purge(PurgeUserCommand command) throws Exception;
 
     public final void handle(String rawPayload) {

@@ -8,10 +8,6 @@ const getShareBaseUrlHeaders = () => {
   return { "X-Share-Base-Url": origin };
 };
 
-/**
- * Create a new share with QR code generation.
- * @param {Object} shareData - { resourceType, resourceRefs, permission, expiryDays, customExpiry, shareName }
- */
 export const createShare = (shareData) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.CREATE_SHARE_REQUEST });
 
@@ -41,15 +37,11 @@ export const createShare = (shareData) => async (dispatch) => {
   }
 };
 
-/**
- * Access shared data via token.
- * @param {string} token - Share token from URL
- */
 export const accessShare = (token) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.ACCESS_SHARE_REQUEST });
 
   try {
-    // Can access without auth, so use skipAuth option if not logged in
+
     const jwt = localStorage.getItem("jwt");
     const config = jwt ? {} : { skipAuth: true };
 
@@ -77,10 +69,6 @@ export const accessShare = (token) => async (dispatch) => {
   }
 };
 
-/**
- * Validate a share token without recording access.
- * @param {string} token - Share token
- */
 export const validateShare = (token) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.VALIDATE_SHARE_REQUEST });
 
@@ -110,10 +98,6 @@ export const validateShare = (token) => async (dispatch) => {
   }
 };
 
-/**
- * Revoke a share (owner only).
- * @param {string} token - Share token to revoke
- */
 export const revokeShare = (token) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.REVOKE_SHARE_REQUEST });
 
@@ -141,10 +125,6 @@ export const revokeShare = (token) => async (dispatch) => {
   }
 };
 
-/**
- * Fetch user's shares.
- * @param {boolean} activeOnly - If true, fetch only active shares
- */
 export const fetchMyShares =
   (activeOnly = false) =>
   async (dispatch) => {
@@ -176,9 +156,6 @@ export const fetchMyShares =
     }
   };
 
-/**
- * Fetch share statistics.
- */
 export const fetchShareStats = () => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.FETCH_SHARE_STATS_REQUEST });
 
@@ -206,11 +183,6 @@ export const fetchShareStats = () => async (dispatch) => {
   }
 };
 
-/**
- * Regenerate QR code for an existing share (owner only).
- * @param {string} token - Share token
- * @param {number} size - QR code size in pixels
- */
 export const regenerateQr =
   (token, size = 300) =>
   async (dispatch) => {
@@ -246,12 +218,6 @@ export const regenerateQr =
     }
   };
 
-/**
- * Get QR code for any valid share (including public shares).
- * Unlike regenerateQr, this doesn't require ownership.
- * @param {string} token - Share token
- * @param {number} size - QR code size in pixels
- */
 export const getShareQr =
   (token, size = 300) =>
   async (dispatch) => {
@@ -284,33 +250,18 @@ export const getShareQr =
     }
   };
 
-/**
- * Clear share error.
- */
 export const clearShareError = () => ({
   type: SHARES_ACTION_TYPES.CLEAR_SHARE_ERROR,
 });
 
-/**
- * Clear current share (after modal close).
- */
 export const clearCurrentShare = () => ({
   type: SHARES_ACTION_TYPES.CLEAR_CURRENT_SHARE,
 });
 
-/**
- * Clear shared data view.
- */
 export const clearSharedData = () => ({
   type: SHARES_ACTION_TYPES.CLEAR_SHARED_DATA,
 });
 
-/**
- * Share directly with a friend and notify them.
- * @param {string} token - Share token
- * @param {number} friendId - Friend's user ID
- * @param {string} message - Optional message to send with notification
- */
 export const shareWithFriend =
   (token, friendId, message = "") =>
   async (dispatch) => {
@@ -349,16 +300,6 @@ export const shareWithFriend =
     }
   };
 
-// ========== Paginated Access Actions ==========
-
-/**
- * Access shared data with pagination support.
- * @param {string} token - Share token
- * @param {string} resourceType - Type of resource (EXPENSE, CATEGORY, BUDGET, BILL, PAYMENT_METHOD, or ALL for overview)
- * @param {number} page - Page number (0-indexed)
- * @param {number} size - Page size
- * @param {string} search - Optional search query
- */
 export const accessSharePaginated =
   (token, resourceType = "ALL", page = 0, size = 50, search = "") =>
   async (dispatch) => {
@@ -400,14 +341,6 @@ export const accessSharePaginated =
     }
   };
 
-/**
- * Load more items for current resource type (append to existing).
- * @param {string} token - Share token
- * @param {string} resourceType - Type of resource
- * @param {number} page - Next page number
- * @param {number} size - Page size
- * @param {string} search - Optional search query
- */
 export const loadMoreSharedItems =
   (token, resourceType, page, size = 50, search = "") =>
   async (dispatch) => {
@@ -447,21 +380,11 @@ export const loadMoreSharedItems =
     }
   };
 
-/**
- * Set the active resource tab.
- * @param {string} resourceType - Type of resource tab to set active
- */
 export const setActiveResourceTab = (resourceType) => ({
   type: SHARES_ACTION_TYPES.SET_ACTIVE_RESOURCE_TAB,
   payload: resourceType,
 });
 
-// ========== User Added Items Tracking Actions ==========
-
-/**
- * Fetch items that the user has already added from a share.
- * @param {string} token - Share token
- */
 export const fetchAddedItems = (token) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.FETCH_ADDED_ITEMS_REQUEST });
 
@@ -492,11 +415,6 @@ export const fetchAddedItems = (token) => async (dispatch) => {
   }
 };
 
-/**
- * Track that a user has added an item from a share.
- * @param {string} token - Share token
- * @param {Object} itemData - { externalRef, resourceType, originalOwnerId, newItemId }
- */
 export const trackAddedItem = (token, itemData) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.TRACK_ADDED_ITEM_REQUEST });
 
@@ -531,11 +449,6 @@ export const trackAddedItem = (token, itemData) => async (dispatch) => {
   }
 };
 
-/**
- * Track multiple items at once.
- * @param {string} token - Share token
- * @param {Array} items - Array of { externalRef, resourceType, originalOwnerId, newItemId }
- */
 export const trackAddedItemsBulk = (token, items) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.TRACK_ADDED_ITEMS_BULK_REQUEST });
 
@@ -569,11 +482,6 @@ export const trackAddedItemsBulk = (token, items) => async (dispatch) => {
   }
 };
 
-/**
- * Untrack an item (allow re-adding later).
- * @param {string} token - Share token
- * @param {string} externalRef - External reference of the item
- */
 export const untrackItem = (token, externalRef) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.UNTRACK_ITEM_REQUEST });
 
@@ -604,13 +512,6 @@ export const untrackItem = (token, externalRef) => async (dispatch) => {
   }
 };
 
-// ========== Public Shares Actions ==========
-
-/**
- * Fetch all public shares visible to all users.
- * NOTE: This endpoint may not exist yet - returns empty array as fallback.
- * @param {Object} options - { page, size, search, resourceType }
- */
 export const fetchPublicShares =
   (options = {}) =>
   async (dispatch) => {
@@ -631,7 +532,7 @@ export const fetchPublicShares =
 
       return { success: true, data: response.data };
     } catch (error) {
-      // If endpoint doesn't exist, return empty data instead of error
+
       if (error.response?.status === 404 || error.response?.status === 500) {
         dispatch({
           type: SHARES_ACTION_TYPES.FETCH_PUBLIC_SHARES_SUCCESS,
@@ -654,13 +555,6 @@ export const fetchPublicShares =
     }
   };
 
-// ========== Shared With Me Actions ==========
-
-/**
- * Fetch QR-code based shares that have been shared with the current user.
- * Uses the shares endpoint /api/shares/shared-with-me
- * @param {Object} options - { savedOnly }
- */
 export const fetchSharedWithMe =
   (options = {}) =>
   async (dispatch) => {
@@ -672,13 +566,8 @@ export const fetchSharedWithMe =
         `/api/shares/shared-with-me?savedOnly=${savedOnly}`,
       );
 
-      // Response is already in the correct format from backend
-      // SharedWithMeItem: { shareId, token, shareUrl, resourceType, permission, shareName,
-      //                     resourceCount, expiresAt, isActive, firstAccessedAt, lastAccessedAt,
-      //                     myAccessCount, isSaved, owner: { id, firstName, lastName, username, email, profileImage } }
       const shares = response.data || [];
 
-      // Map to frontend expected format
       const transformedShares = shares.map((item) => ({
         id: item.shareId,
         token: item.token,
@@ -704,7 +593,7 @@ export const fetchSharedWithMe =
               profileImage: item.owner.profileImage,
             }
           : null,
-        // For compatibility with old code
+
         accessLevel: item.permission === "EDIT" ? "WRITE" : "READ",
         canModify: item.permission === "EDIT",
       }));
@@ -730,11 +619,6 @@ export const fetchSharedWithMe =
     }
   };
 
-/**
- * Fetch friend expense access shared with the current user.
- * Uses the friendship endpoint /api/friends/shared-with-me for direct friend sharing.
- * @param {Object} options - { page, size, search }
- */
 export const fetchFriendSharedWithMe =
   (options = {}) =>
   async (dispatch) => {
@@ -743,7 +627,6 @@ export const fetchFriendSharedWithMe =
     try {
       const response = await api.get(`/api/friends/shared-with-me`);
 
-      // Transform friendship shared data to share-like format
       const sharedData = response.data || [];
       const transformedShares = sharedData.map((item, index) => ({
         id: item.userId || index,
@@ -761,7 +644,7 @@ export const fetchFriendSharedWithMe =
         },
         accessLevel: item.accessLevel,
         canModify: item.canModify,
-        // For friend expense sharing, we don't have tokens or expiry
+
         token: null,
         expiresAt: null,
         accessCount: 0,
@@ -789,10 +672,6 @@ export const fetchFriendSharedWithMe =
     }
   };
 
-/**
- * Toggle save/bookmark status for a share.
- * @param {string} token - Share token
- */
 export const toggleSaveShare = (token) => async (dispatch) => {
   dispatch({ type: SHARES_ACTION_TYPES.TOGGLE_SAVE_SHARE_REQUEST });
 

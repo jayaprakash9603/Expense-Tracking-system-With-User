@@ -12,12 +12,11 @@ import useMonthlyTrendData from "../../hooks/useMonthlyTrendData";
 import useDailySpendingData from "../../hooks/useDailySpendingData";
 import { useDashboardLayout } from "./hooks/useDashboardLayout";
 
-// Dashboard context holds UI selection state + aggregated hook outputs.
 const DashboardContext = createContext(null);
 
 export function DashboardProvider({ children }) {
-  // Selection states (centralized)
-  const [timeframe, setTimeframe] = useState("this_month"); // daily + summary timeframe
+
+  const [timeframe, setTimeframe] = useState("this_month");
   const [dailyType, setDailyType] = useState("loss");
   const [categoryTimeframe, setCategoryTimeframe] = useState("this_month");
   const [categoryFlowType, setCategoryFlowType] = useState("loss");
@@ -30,10 +29,8 @@ export function DashboardProvider({ children }) {
 
   const forceRefresh = useCallback(() => setRefreshKey((k) => k + 1), []);
 
-  // Dashboard layout configuration - get this first to determine which APIs to skip
   const layoutConfig = useDashboardLayout();
 
-  // Check which sections are visible to optimize API calls
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
   const sectionVisibility = useMemo(
     () => ({
@@ -49,7 +46,7 @@ export function DashboardProvider({ children }) {
       monthlyTrend: layoutConfig.visibleSections.some(
         (s) => s.id === "monthly-trend"
       ),
-      // These sections use analyticsSummary
+
       needsAnalytics: layoutConfig.visibleSections.some((s) =>
         [
           "metrics",
@@ -62,7 +59,6 @@ export function DashboardProvider({ children }) {
     [layoutConfig.visibleSections]
   );
 
-  // Data hooks wired to shared refreshKey - skip when section not visible
   const {
     summary: analyticsSummary,
     loading: analyticsLoading,
@@ -114,7 +110,7 @@ export function DashboardProvider({ children }) {
   });
 
   const value = {
-    // selections
+
     timeframe,
     setTimeframe,
     dailyType,
@@ -132,7 +128,7 @@ export function DashboardProvider({ children }) {
     refreshKey,
     forceRefresh,
     currentYear,
-    // data & loading
+
     analyticsSummary,
     analyticsLoading,
     analyticsError,
@@ -149,7 +145,7 @@ export function DashboardProvider({ children }) {
     monthlyTrendData,
     monthlyTrendLoading,
     monthlyTrendError,
-    // layout configuration
+
     layoutConfig,
   };
 

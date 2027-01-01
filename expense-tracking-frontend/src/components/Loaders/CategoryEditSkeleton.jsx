@@ -2,11 +2,6 @@ import React from "react";
 import { Box, Grid, Skeleton } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * CategoryEditSkeleton
- * Structured skeleton placeholder used while loading Edit Category data.
- * Keeps layout dimensions stable to prevent layout shift.
- */
 const CategoryEditSkeleton = () => {
   const { colors } = useTheme();
 
@@ -16,7 +11,7 @@ const CategoryEditSkeleton = () => {
         className="flex lg:w-[calc(100vw-370px)] flex-col sm:w-full"
         style={{
           height: "auto",
-          minHeight: "calc(100vh - 100px)", // match real component
+          minHeight: "calc(100vh - 100px)",
           backgroundColor: "var(--color-secondary-bg)",
           borderRadius: "8px",
           border: "1px solid var(--color-border-color)",
@@ -44,7 +39,6 @@ const CategoryEditSkeleton = () => {
           sx={{ bgcolor: colors.border_color, mb: 2 }}
         />
 
-        {/* Top three fields skeleton */}
         <Box
           sx={{
             display: "flex",
@@ -70,7 +64,6 @@ const CategoryEditSkeleton = () => {
           />
         </Box>
 
-        {/* Color & Icons panel skeleton */}
         <Grid container spacing={2} sx={{ mt: 1.5 }}>
           <Grid item xs={12} md={6}>
             <Box
@@ -130,7 +123,6 @@ const CategoryEditSkeleton = () => {
           </Grid>
         </Grid>
 
-        {/* Global + Link expenses row */}
         <Box
           sx={{
             display: "flex",
@@ -161,7 +153,6 @@ const CategoryEditSkeleton = () => {
           />
         </Box>
 
-        {/* Table placeholder */}
         <Box sx={{ mt: 2 }}>
           <Skeleton
             variant="rectangular"
@@ -170,7 +161,6 @@ const CategoryEditSkeleton = () => {
           />
         </Box>
 
-        {/* Submit button placeholder */}
         <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 3 }}>
           <Skeleton
             variant="rounded"

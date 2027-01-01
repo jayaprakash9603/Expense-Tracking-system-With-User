@@ -1,4 +1,3 @@
-// Button colours mirror the web upload buttons (Upload.jsx / Fileupload).
 export const UPLOAD_BUTTON_CLASSES = {
   expenses: "bg-blue-600 text-white hover:bg-blue-700",
   categories: "bg-emerald-600 text-white hover:bg-emerald-700",
@@ -6,7 +5,6 @@ export const UPLOAD_BUTTON_CLASSES = {
   budgets: "bg-fuchsia-600 text-white hover:bg-fuchsia-700",
 };
 
-// Where a successful save lands: the personal list, or the friend-scoped list when uploading for a friend.
 const LIST_ROUTES = {
   expenses: { personal: "/expenses", friend: "/cashflow" },
   categories: { personal: "/categories", friend: "/category-flow" },
@@ -23,7 +21,6 @@ export function getUploadListPath(kind, friendId = "") {
 export const PREVIEW_PAGE_SIZE_OPTIONS = [10, 15, 20];
 export const BILL_PAGE_SIZE = 5;
 
-// Matches the web polling cadence: expenses 750ms, bills 2000ms.
 export const EXPENSE_POLL_INTERVAL_MS = 750;
 export const BILL_POLL_INTERVAL_MS = 2000;
 

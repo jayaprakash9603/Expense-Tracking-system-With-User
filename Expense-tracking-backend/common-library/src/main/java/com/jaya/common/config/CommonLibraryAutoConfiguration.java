@@ -14,26 +14,6 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
-/**
- * Main auto-configuration class for the common-library.
- * 
- * This configuration is automatically applied when common-library is on the classpath.
- * It provides:
- * - Global exception handlers (via component scan)
- * - JWT utilities (when security is enabled)
- * - Conditional Kafka/Event configuration
- * - Service client abstractions (Feign or Local based on profile)
- * 
- * Services can override any bean by defining their own with the same name.
- * 
- * Configuration Properties:
- * - common-library.exception-handling.enabled=true (default)
- * - common-library.security.enabled=true (default)
- * - common-library.jwt.enabled=true (default)
- * - common-library.jwt.filter.enabled=false (opt-in)
- * - common-library.feign.enabled=true (default)
- * - common-library.events.enabled=true (default)
- */
 @AutoConfiguration
 @Slf4j
 @EnableConfigurationProperties(CommonLibraryProperties.class)
@@ -44,15 +24,11 @@ import org.springframework.context.annotation.Import;
     SharedMailConfig.class
 })
 public class CommonLibraryAutoConfiguration {
-    
+
     public CommonLibraryAutoConfiguration() {
         log.info("Initializing Common Library Auto-Configuration");
     }
-    
-    /**
-     * Web-specific auto-configuration for exception handlers.
-     * Exception handlers are picked up via component scan since they use @RestControllerAdvice.
-     */
+
     @Configuration
     @ConditionalOnWebApplication
     @ConditionalOnProperty(name = "common-library.exception-handling.enabled", havingValue = "true", matchIfMissing = true)
@@ -62,15 +38,12 @@ public class CommonLibraryAutoConfiguration {
             log.debug("Exception handler configuration enabled");
         }
     }
-    
-    /**
-     * Security-specific auto-configuration for JWT utilities.
-     */
+
     @Configuration
     @ConditionalOnClass(name = "org.springframework.security.core.Authentication")
     @ConditionalOnProperty(name = "common-library.security.enabled", havingValue = "true", matchIfMissing = true)
     static class SecurityConfiguration {
-        
+
         @Bean
         @ConditionalOnMissingBean
         @ConditionalOnProperty(name = "common-library.jwt.enabled", havingValue = "true", matchIfMissing = true)
@@ -97,15 +70,7 @@ public class CommonLibraryAutoConfiguration {
             return new JwtAuthenticationFilter(jwtUtil);
         }
     }
-    
-    /**
-     * Feign clients are registered via {@link CommonFeignClientsAutoConfiguration}.
-     */
-    
-    /**
-     * Local client configuration for monolithic mode.
-     * Enables direct bean-to-bean calls instead of HTTP.
-     */
+
     @Configuration
     @ConditionalOnProperty(name = "spring.profiles.active", havingValue = "monolithic")
     @ComponentScan(basePackages = "com.jaya.common.service.client.local")
@@ -114,10 +79,7 @@ public class CommonLibraryAutoConfiguration {
             log.debug("Local client configuration enabled for monolithic mode");
         }
     }
-    
-    /**
-     * Event handling configuration for EventPublisher abstraction.
-     */
+
     @Configuration
     @ConditionalOnProperty(name = "common-library.events.enabled", havingValue = "true", matchIfMissing = true)
     @ComponentScan(basePackages = "com.jaya.common.event")
@@ -127,113 +89,3 @@ public class CommonLibraryAutoConfiguration {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

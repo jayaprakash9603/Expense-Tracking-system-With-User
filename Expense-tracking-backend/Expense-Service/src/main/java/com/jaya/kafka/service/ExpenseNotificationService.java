@@ -15,11 +15,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -27,9 +22,6 @@ public class ExpenseNotificationService {
 
     private final ExpenseNotificationProducer expenseNotificationProducer;
     private final ObjectMapper objectMapper;
-
-    
-
 
     public void sendExpenseCreatedNotification(Expense expense) {
         try {
@@ -43,12 +35,9 @@ public class ExpenseNotificationService {
         } catch (Exception e) {
             log.error("Failed to send expense created notification for expenseId: {}",
                     expense.getId(), e);
-            
+
         }
     }
-
-    
-
 
     public void sendExpenseUpdatedNotification(Expense expense) {
         try {
@@ -64,9 +53,6 @@ public class ExpenseNotificationService {
                     expense.getId(), e);
         }
     }
-
-    
-
 
     public void sendExpenseDeletedNotification(Integer expenseId, Integer userId, String description) {
         try {
@@ -87,9 +73,6 @@ public class ExpenseNotificationService {
         }
     }
 
-    
-
-
     public void sendExpenseApprovedNotification(Expense expense) {
         try {
             ExpenseNotificationEvent event = buildExpenseEvent(
@@ -104,9 +87,6 @@ public class ExpenseNotificationService {
                     expense.getId(), e);
         }
     }
-
-    
-
 
     public void sendExpenseRejectedNotification(Expense expense) {
         try {
@@ -123,9 +103,6 @@ public class ExpenseNotificationService {
         }
     }
 
-    
-
-
     private ExpenseNotificationEvent buildExpenseEvent(Expense expense, String action) {
         ExpenseNotificationEvent.ExpenseNotificationEventBuilder builder = ExpenseNotificationEvent.builder()
                 .expenseId(expense.getId())
@@ -133,7 +110,6 @@ public class ExpenseNotificationService {
                 .action(action)
                 .timestamp(LocalDateTime.now());
 
-        
         if (expense.getExpense() != null) {
             ExpenseDetails details = expense.getExpense();
             builder.amount(details.getAmount());
@@ -141,12 +117,10 @@ public class ExpenseNotificationService {
             builder.paymentMethod(details.getPaymentMethod());
         }
 
-        
         if (expense.getCategoryName() != null && !expense.getCategoryName().isEmpty()) {
             builder.category(expense.getCategoryName());
         }
 
-        
         try {
             Map<String, Object> metadata = new HashMap<>();
             metadata.put("expenseDate", expense.getDate());
@@ -170,5 +144,4 @@ public class ExpenseNotificationService {
         return builder.build();
     }
 }
-
 

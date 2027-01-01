@@ -13,10 +13,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
 @Component
 public class StandardExpenseCalculationStrategy implements ExpenseCalculationStrategy {
 
@@ -48,7 +44,6 @@ public class StandardExpenseCalculationStrategy implements ExpenseCalculationStr
 
             BigDecimal amountDecimal = BigDecimal.valueOf(amount);
 
-            
             if (ExpenseConstants.TYPE_GAIN.equalsIgnoreCase(type)) {
                 totalGain = totalGain.add(amountDecimal);
                 if (ExpenseConstants.PAYMENT_CASH.equalsIgnoreCase(paymentMethod)) {
@@ -62,20 +57,17 @@ public class StandardExpenseCalculationStrategy implements ExpenseCalculationStr
                 }
             }
 
-            
             if (ExpenseConstants.CREDIT_PAID.equalsIgnoreCase(paymentMethod)) {
                 totalCreditPaid = totalCreditPaid.add(amountDecimal);
             }
 
-            
             categoryBreakdown.merge(category, amountDecimal, BigDecimal::add);
         }
 
-        
         CashSummary cashSummary = new CashSummary();
         cashSummary.setGain(cashGain);
-        cashSummary.setLoss(cashLoss.negate()); 
-        cashSummary.calculateDifference(); 
+        cashSummary.setLoss(cashLoss.negate());
+        cashSummary.calculateDifference();
 
         return ExpenseCalculationResult.builder()
                 .totalGain(totalGain)
@@ -91,5 +83,4 @@ public class StandardExpenseCalculationStrategy implements ExpenseCalculationStr
         return "STANDARD_CALCULATION";
     }
 }
-
 

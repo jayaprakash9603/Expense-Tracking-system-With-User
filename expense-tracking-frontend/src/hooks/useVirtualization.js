@@ -6,17 +6,6 @@ import React, {
   useCallback,
 } from "react";
 
-/**
- * A simple virtualization hook that renders only visible items plus a buffer.
- * Works without external dependencies by using IntersectionObserver.
- *
- * @param {Object} options
- * @param {number} options.totalCount - Total number of items
- * @param {number} options.estimatedItemHeight - Estimated height per item in pixels
- * @param {number} options.overscan - Number of items to render above/below visible area (default: 5)
- * @param {React.RefObject} options.containerRef - Ref to the scrollable container
- * @returns {{ visibleRange: { start: number, end: number }, containerStyle: object, totalHeight: number }}
- */
 export function useVirtualization({
   totalCount,
   estimatedItemHeight = 160,
@@ -62,14 +51,11 @@ export function useVirtualization({
       updateVisibleRange();
     };
 
-    // Initial calculation
     handleResize();
     updateVisibleRange();
 
-    // Use passive listener for better scroll performance
     container.addEventListener("scroll", updateVisibleRange, { passive: true });
 
-    // Handle resize
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
@@ -95,10 +81,6 @@ export function useVirtualization({
   };
 }
 
-/**
- * A simple virtual list component that renders only visible items.
- * Suitable for homogeneous lists with fixed or estimated item heights.
- */
 export function VirtualList({
   items,
   renderItem,
@@ -155,16 +137,6 @@ export function VirtualList({
   );
 }
 
-/**
- * Hook for implementing windowed rendering with variable height items.
- * Uses a simpler approach that batches items and renders only visible batches.
- *
- * @param {Object} options
- * @param {any[]} options.items - Array of items to virtualize
- * @param {number} options.batchSize - Number of items per batch (default: 50)
- * @param {number} options.initialBatches - Number of batches to render initially (default: 2)
- * @returns {{ visibleItems: any[], loadMore: Function, hasMore: boolean, resetBatches: Function }}
- */
 export function useBatchedRendering({
   items,
   batchSize = 50,
@@ -189,7 +161,6 @@ export function useBatchedRendering({
     setLoadedBatches(initialBatches);
   }, [initialBatches]);
 
-  // Reset when items change significantly
   useEffect(() => {
     setLoadedBatches(initialBatches);
   }, [items.length, initialBatches]);
@@ -204,13 +175,6 @@ export function useBatchedRendering({
   };
 }
 
-/**
- * Intersection Observer hook for lazy loading more items when scrolling to bottom.
- *
- * @param {Function} onIntersect - Callback when the sentinel comes into view
- * @param {Object} options - IntersectionObserver options
- * @returns {React.RefObject} - Ref to attach to the sentinel element
- */
 export function useInfiniteScroll(onIntersect, options = {}) {
   const sentinelRef = useRef(null);
   const onIntersectRef = useRef(onIntersect);

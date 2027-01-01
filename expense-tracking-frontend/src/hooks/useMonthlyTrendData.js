@@ -2,19 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { fetchMonthlyExpenses } from "../utils/api/Api";
 
-/**
- * Hook: useMonthlyTrendData
- * Fetches and normalizes monthly expense data for a given year.
- * Supports external refreshTrigger and aborts in-flight requests on param change.
- *
- * Input:
- *  - year: number (defaults to current year if falsy)
- *  - refreshTrigger: any (change to refetch)
- *
- * Output:
- *  { data, loading, error }
- *  where data shape: { labels: string[], datasets: [{ data: number[] }] } | null
- */
 export default function useMonthlyTrendData({
   year,
   refreshTrigger,
@@ -26,7 +13,7 @@ export default function useMonthlyTrendData({
   const abortRef = useRef();
 
   useEffect(() => {
-    // Skip API call if skip flag is true
+
     if (skip) {
       setData(null);
       setLoading(false);
@@ -35,7 +22,6 @@ export default function useMonthlyTrendData({
 
     const effectiveYear = Number(year) || new Date().getFullYear();
 
-    // Abort previous
     if (abortRef.current) {
       abortRef.current.abort();
     }
@@ -124,7 +110,7 @@ export default function useMonthlyTrendData({
           e?.code === "ERR_CANCELED" ||
           e?.message === "canceled"
         ) {
-          return; // ignore cancellations
+          return;
         }
         console.error("Failed to load monthly expenses:", e);
         if (mounted) setError(e);

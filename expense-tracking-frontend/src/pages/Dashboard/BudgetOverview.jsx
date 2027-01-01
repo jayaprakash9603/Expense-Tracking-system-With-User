@@ -10,18 +10,6 @@ import useUserSettings from "../../hooks/useUserSettings";
 import { useMediaQuery } from "@mui/material";
 import EmptyStateCard from "../../components/EmptyStateCard";
 
-// Flexible BudgetOverview component
-// Supports either a list of detailed budgets or a simple remaining/total view.
-// Props:
-//  budgets: array of { id, name, allocated, spent }
-//  remainingBudget: number (for circle view)
-//  totalLosses: number (for circle view)
-//  loading: boolean
-//  onManageBudgets: callback
-//  maxItems: number (default 4)
-//  mode: 'auto' | 'list' | 'summary' - auto chooses based on provided props
-//  sectionType: 'full' | 'half' | 'bottom' - layout type for responsive sizing
-//  isCompact: boolean - if true, uses compact layout
 const BudgetOverview = ({
   budgets = [],
   remainingBudget,
@@ -39,10 +27,9 @@ const BudgetOverview = ({
   const isMobile = useMediaQuery("(max-width:600px)");
   const isTablet = useMediaQuery("(max-width:900px)");
 
-  // Adjust maxItems based on layout type - only reduce for truly compact (half) layouts
   const effectiveMaxItems =
     sectionType === "half" ? Math.min(maxItems, 3) : maxItems;
-  // Only apply compact styling for half-width layout
+
   const useCompactStyle = sectionType === "half";
 
   if (loading)
@@ -221,7 +208,6 @@ const BudgetOverview = ({
     );
   }
 
-  // List mode
   const list = budgets.slice(0, effectiveMaxItems);
   return (
     <div

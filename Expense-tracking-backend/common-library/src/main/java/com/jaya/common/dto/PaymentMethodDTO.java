@@ -9,10 +9,6 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -50,8 +46,6 @@ public class PaymentMethodDTO implements Serializable {
 
     private Double totalAmount;
 
-    
-
     public static final String TYPE_CASH = "cash";
     public static final String TYPE_CREDIT_CARD = "credit_card";
     public static final String TYPE_DEBIT_CARD = "debit_card";
@@ -61,20 +55,12 @@ public class PaymentMethodDTO implements Serializable {
     public static final String TYPE_CHEQUE = "cheque";
     public static final String TYPE_OTHER = "other";
 
-    
-
-    
-
-
     public static PaymentMethodDTO minimal(Integer id, String name) {
         return PaymentMethodDTO.builder()
                 .id(id)
                 .name(name)
                 .build();
     }
-
-    
-
 
     public static PaymentMethodDTO basic(Integer id, String name, String type, String icon, String color) {
         return PaymentMethodDTO.builder()
@@ -86,9 +72,6 @@ public class PaymentMethodDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public static PaymentMethodDTO global(Integer id, String name, String type) {
         return PaymentMethodDTO.builder()
                 .id(id)
@@ -97,9 +80,6 @@ public class PaymentMethodDTO implements Serializable {
                 .isGlobal(true)
                 .build();
     }
-
-    
-
 
     public static PaymentMethodDTO forUser(Integer id, String name, String type, Integer userId) {
         return PaymentMethodDTO.builder()

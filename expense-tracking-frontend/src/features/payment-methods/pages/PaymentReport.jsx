@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-// (Removed individual Recharts imports; charts are encapsulated in child components)
 
-// (Removed direct icon imports; header component encapsulates icons internally)
 import "../styles/PaymentReport.css";
 import usePaymentReportData from "../hooks/usePaymentReportData";
 import usePaymentReportLayout from "../hooks/usePaymentReportLayout";
@@ -37,19 +35,15 @@ import PaymentDailySpendingChart from "../../../components/payment/PaymentDailyS
 
 const COLORS = getChartColors();
 
-// Main Payment Methods Report Component
 const PaymentMethodsReport = () => {
   const { colors, mode } = useTheme();
   const { friendId } = useParams();
   const navigate = useNavigate();
 
-  // Layout configuration for section customization
   const layoutConfig = usePaymentReportLayout();
 
-  // Check if all sections are hidden early
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
 
-  // State for customization modal
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
   const {
@@ -98,7 +92,6 @@ const PaymentMethodsReport = () => {
     categories,
   });
 
-  // Responsive detection
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
   const handleExport = () => {
@@ -118,7 +111,6 @@ const PaymentMethodsReport = () => {
     }
   };
 
-  // Three-dot menu using reusable component
   const reportHeaderActions = (
     <ReportActionsMenu
       exportFeatureKey={SUB_FEATURE_KEYS.PAYMENT_METHODS_EXPORT}
@@ -130,7 +122,6 @@ const PaymentMethodsReport = () => {
     />
   );
 
-  // If all sections are hidden, show AllSectionsHiddenCard immediately (no loading/skeleton)
   if (allSectionsHidden) {
     return (
       <div
@@ -165,7 +156,7 @@ const PaymentMethodsReport = () => {
             height={280}
           />
         </div>
-        {/* Customization Modal */}
+
         <PaymentReportCustomizationModal
           open={customizationOpen}
           onClose={() => setCustomizationOpen(false)}
@@ -179,7 +170,6 @@ const PaymentMethodsReport = () => {
     );
   }
 
-  // Render aligned skeleton based on visible sections order
   if (loading) {
     return (
       <div
@@ -208,7 +198,7 @@ const PaymentMethodsReport = () => {
                 const nextIsHalf = nextSection?.type === "half";
 
                 if (isHalf && nextIsHalf) {
-                  // Render two half-width skeletons in same row
+
                   elements.push(
                     <div
                       key={`half-row-${section.id}-${nextSection.id}`}
@@ -362,7 +352,6 @@ const PaymentMethodsReport = () => {
         </div>
       ) : null}
 
-      {/* Render sections in the order defined by layout config */}
       <div
         className="charts-grid"
         style={{
@@ -379,13 +368,12 @@ const PaymentMethodsReport = () => {
           while (i < visibleSections.length) {
             const section = visibleSections[i];
 
-            // Check if current and next sections are both half-width
             const nextSection = visibleSections[i + 1];
             const isHalf = section.type === "half";
             const nextIsHalf = nextSection?.type === "half";
 
             if (isHalf && nextIsHalf) {
-              // Render two half-width sections in same row
+
               elements.push(
                 <div
                   key={`half-row-${section.id}-${nextSection.id}`}
@@ -401,9 +389,9 @@ const PaymentMethodsReport = () => {
                   {renderSection(nextSection)}
                 </div>
               );
-              i += 2; // Skip next section as it's already rendered
+              i += 2;
             } else {
-              // Render full-width or single half-width section
+
               elements.push(renderSection(section));
               i += 1;
             }
@@ -554,7 +542,6 @@ const PaymentMethodsReport = () => {
         })()}
       </div>
 
-      {/* Customization Modal */}
       <PaymentReportCustomizationModal
         open={customizationOpen}
         onClose={() => setCustomizationOpen(false)}

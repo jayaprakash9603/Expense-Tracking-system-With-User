@@ -2,9 +2,6 @@ import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { getExpensesAction, createExpenseAction } from "../../../Redux/Expenses/expense.action";
 
-/**
- * React binding for expense use-cases (via Redux thunks that call repositories).
- */
 export const useExpenses = () => {
   const dispatch = useDispatch();
 

@@ -10,7 +10,6 @@ import {
 } from "../../../Redux/Bill/bill.action";
 import usePreserveNavigationState from "../../../hooks/usePreserveNavigationState";
 
-// Wrapper using generic DayUnifiedView with async id resolution
 const DayBillsView = () => {
   const dispatch = useDispatch();
   const { date, friendId } = useParams();
@@ -23,7 +22,6 @@ const DayBillsView = () => {
     [dispatch, friendId]
   );
 
-  // Resolve bill id for edit/delete by first obtaining bill via expense id
   const resolveBillId = async (item) => {
     const expenseId = item?.id || item?.expense?.id || item?.expenseId;
     if (!expenseId) return null;

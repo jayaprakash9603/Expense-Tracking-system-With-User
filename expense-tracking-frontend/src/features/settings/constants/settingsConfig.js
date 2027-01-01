@@ -1,9 +1,3 @@
-/**
- * Settings Configuration Constants
- * Centralized configuration for all settings options
- * Following DRY principle - define once, use everywhere
- */
-
 import {
   Email as EmailIcon,
   Assessment as AssessmentIcon,
@@ -59,17 +53,10 @@ import {
   TrendingDown as TrendingDownIcon,
 } from "@mui/icons-material";
 
-/**
- * Language options for user selection
- * Supports English, Hindi, and Telugu languages
- */
 export const LANGUAGE_OPTIONS = [
   { value: "en", label: "English", icon: LanguageIcon },
 ];
 
-/**
- * Currency options for user selection
- */
 export const CURRENCY_OPTIONS = [
   {
     value: "USD",
@@ -103,9 +90,6 @@ export const CURRENCY_OPTIONS = [
   },
 ];
 
-/**
- * Date format options
- */
 export const DATE_FORMAT_OPTIONS = [
   {
     value: "MM/DD/YYYY",
@@ -127,9 +111,6 @@ export const DATE_FORMAT_OPTIONS = [
   },
 ];
 
-/**
- * Font size options
- */
 export const FONT_SIZE_OPTIONS = [
   { value: "small", label: "Small", labelKey: "settings.small" },
   { value: "medium", label: "Medium (Default)", labelKey: "settings.medium" },
@@ -141,9 +122,6 @@ export const FONT_SIZE_OPTIONS = [
   },
 ];
 
-/**
- * Time format options
- */
 export const TIME_FORMAT_OPTIONS = [
   {
     value: "12h",
@@ -159,9 +137,6 @@ export const TIME_FORMAT_OPTIONS = [
   },
 ];
 
-/**
- * Auto-backup frequency options
- */
 export const BACKUP_FREQUENCY_OPTIONS = [
   {
     value: "daily",
@@ -189,9 +164,6 @@ export const BACKUP_FREQUENCY_OPTIONS = [
   },
 ];
 
-/**
- * Report schedule options
- */
 export const REPORT_SCHEDULE_OPTIONS = [
   {
     value: "daily",
@@ -219,9 +191,6 @@ export const REPORT_SCHEDULE_OPTIONS = [
   },
 ];
 
-/**
- * Profile visibility options
- */
 export const PROFILE_VISIBILITY_OPTIONS = [
   {
     value: "PUBLIC",
@@ -243,37 +212,24 @@ export const PROFILE_VISIBILITY_OPTIONS = [
   },
 ];
 
-/**
- * Profile visibility messages for feedback
- */
 export const PROFILE_VISIBILITY_MESSAGES = {
   PUBLIC: "Your profile is now public - anyone can view your information",
   FRIENDS: "Your profile is now friends only - only friends can view",
   PRIVATE: "Your profile is now private - only you can view your information",
 };
 
-/**
- * Profile visibility display labels with icons
- */
 export const PROFILE_VISIBILITY_LABELS = {
   PUBLIC: { label: "Public", labelKey: "settings.publicLabel", icon: PublicIcon },
   FRIENDS: { label: "Friends", labelKey: "settings.friendsLabel", icon: GroupsIcon },
   PRIVATE: { label: "Private", labelKey: "settings.privateLabel", icon: LockIcon },
 };
 
-/**
- * App version information
- */
 export const APP_INFO = {
   version: "v2.0.0",
   lastUpdated: "October 2025",
   buildNumber: "2025.10.29",
 };
 
-/**
- * Settings sections configuration
- * Each section contains its items with complete configuration
- */
 export const SETTINGS_SECTIONS = {
   APPEARANCE: {
     id: "appearance",
@@ -283,9 +239,9 @@ export const SETTINGS_SECTIONS = {
     items: [
       {
         id: "theme",
-        icon: null, // Dynamic based on theme
+        icon: null,
         title: "Theme Mode",
-        description: null, // Dynamic based on theme
+        description: null,
         type: "switch",
         stateKey: "isDark",
         settingsKey: "themeMode",
@@ -298,7 +254,7 @@ export const SETTINGS_SECTIONS = {
         titleKey: "settings.accentColor",
         description: "Choose your preferred color palette",
         descriptionKey: "settings.accentColorDescription",
-        type: "themePicker", // New component type for color palette selection
+        type: "themePicker",
         featureKey: "themeCustomization",
       },
       {
@@ -462,7 +418,7 @@ export const SETTINGS_SECTIONS = {
         buttonText: "Configure",
         buttonTextKey: "settings.configure",
         action: "configureMfa",
-        priority: true, // Shows priority badge
+        priority: true,
         featureKey: "auth.mfa",
       },
       {
@@ -673,7 +629,7 @@ export const SETTINGS_SECTIONS = {
         type: "switch",
         stateKey: "showShortcutIndicators",
         settingsKey: "showShortcutIndicators",
-        indent: true, // Sub-option visual indicator
+        indent: true,
         featureKey: "keyboardShortcuts",
       },
       {
@@ -729,7 +685,7 @@ export const SETTINGS_SECTIONS = {
         descriptionKey: "settings.notificationSettingsDescription",
         type: "navigation",
         action: "notificationSettings",
-        showStatus: true, // Special flag to show ON/OFF status
+        showStatus: true,
         featureKey: "notifications",
       },
       {

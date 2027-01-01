@@ -14,7 +14,7 @@ const initialState = {
 
 export const reportHistoryReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch all report history
+
     case actionTypes.FETCH_REPORT_HISTORY_REQUEST:
     case actionTypes.FETCH_REPORT_HISTORY_BY_STATUS_REQUEST:
     case actionTypes.FETCH_RECENT_REPORT_HISTORY_REQUEST:
@@ -46,7 +46,6 @@ export const reportHistoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Fetch report statistics
     case actionTypes.FETCH_REPORT_STATISTICS_REQUEST:
       return {
         ...state,
@@ -69,7 +68,6 @@ export const reportHistoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Clear report history
     case actionTypes.CLEAR_REPORT_HISTORY:
       return initialState;
 

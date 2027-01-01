@@ -6,27 +6,6 @@ import ReportAccordionItem from "./ReportAccordionItem";
 import EmptyReportsState from "./EmptyReportsState";
 import PropTypes from "prop-types";
 
-/**
- * ReportsHistoryContainer - Main container for Reports History with Accordion Layout
- *
- * Features:
- * - Accordion layout for expandable details
- * - Sticky header with search
- * - Smooth scrolling with custom scrollbar
- * - Search functionality
- * - Pagination
- * - Loading states
- * - Empty state handling
- * - Theme-aware styling
- *
- * @param {Array} reports - Array of report objects
- * @param {boolean} loading - Loading state
- * @param {function} onView - View report handler
- * @param {function} onDownload - Download report handler
- * @param {function} onDelete - Delete report handler
- * @param {function} onRefresh - Refresh handler
- * @param {number} itemsPerPage - Items per page (default: 8)
- */
 const ReportsHistoryContainer = ({
   reports = [],
   loading = false,
@@ -40,7 +19,6 @@ const ReportsHistoryContainer = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Filter reports based on search query
   const filteredReports = useMemo(() => {
     if (!searchQuery.trim()) return reports;
 
@@ -55,7 +33,6 @@ const ReportsHistoryContainer = ({
     );
   }, [reports, searchQuery]);
 
-  // Pagination calculation
   const totalPages = Math.ceil(filteredReports.length / itemsPerPage);
   const paginatedReports = useMemo(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -65,23 +42,20 @@ const ReportsHistoryContainer = ({
 
   const shouldEnableScroll = filteredReports.length > itemsPerPage;
 
-  // Handle page change
   const handlePageChange = (event, value) => {
     setCurrentPage(value);
-    // Smooth scroll to top of container
+
     const container = document.getElementById("reports-scroll-container");
     if (container) {
       container.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  // Handle search change
   const handleSearchChange = (value) => {
     setSearchQuery(value);
-    setCurrentPage(1); // Reset to first page on search
+    setCurrentPage(1);
   };
 
-  // Handle refresh
   const handleRefresh = () => {
     setSearchQuery("");
     setCurrentPage(1);
@@ -97,7 +71,7 @@ const ReportsHistoryContainer = ({
         position: "relative",
       }}
     >
-      {/* Sticky Header */}
+
       <Box
         sx={{
           position: "sticky",
@@ -117,7 +91,6 @@ const ReportsHistoryContainer = ({
         />
       </Box>
 
-      {/* Scrollable Content */}
       <Box
         id="reports-scroll-container"
         sx={{
@@ -148,7 +121,7 @@ const ReportsHistoryContainer = ({
         }}
       >
         {loading ? (
-          // Loading State
+
           <Box
             sx={{
               display: "flex",
@@ -173,14 +146,14 @@ const ReportsHistoryContainer = ({
             </Stack>
           </Box>
         ) : filteredReports.length === 0 ? (
-          // Empty State
+
           <Fade in timeout={400}>
             <Box>
               <EmptyReportsState />
             </Box>
           </Fade>
         ) : (
-          // Reports Accordion List
+
           <Fade in timeout={400}>
             <Box sx={{ pb: 0 }}>
               {paginatedReports.map((report, index) => (
@@ -212,13 +185,13 @@ const ReportsHistoryContainer = ({
           </Fade>
         )}
       </Box>
-      {/* Pagination pinned below the list, using the gap under last accordion */}
+
       {totalPages > 1 && (
         <Box
           sx={{
             display: "flex",
             justifyContent: "center",
-            // mt: shouldEnableScroll ? 1.5 : 0,
+
             pt: shouldEnableScroll ? 0.5 : 0,
             pb: 0,
           }}

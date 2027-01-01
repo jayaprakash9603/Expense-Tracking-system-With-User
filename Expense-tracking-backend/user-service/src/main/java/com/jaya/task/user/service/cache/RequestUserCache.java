@@ -5,10 +5,6 @@ import com.jaya.task.user.service.modal.User;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Per-request L1 cache so the security filter, controllers, and services
- * resolving the same user within one HTTP request share a single lookup.
- */
 public final class RequestUserCache {
 
     private static final ThreadLocal<Map<String, User>> BY_EMAIL = ThreadLocal.withInitial(HashMap::new);

@@ -5,11 +5,6 @@ import { useMediaQuery } from "@mui/material";
 import { useTheme } from "../hooks/useTheme";
 import ReportActionMenu from "./common/ReportActionMenu";
 
-/**
- * DashboardHeader
- * Compact, responsive header: title + subtitle on the left, actions on the right.
- * On small screens stays a single horizontal bar (no stacked/centered menu).
- */
 const DashboardHeader = ({
   title,
   subtitle = "Real-time insights into your financial health",

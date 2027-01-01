@@ -1,54 +1,30 @@
-/**
- * Notification WebSocket Service
- * Handles real-time notifications via STOMP over WebSocket
- * Modular, reusable, and follows DRY principles
- */
-
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 import { NOTIFICATION_WS_URL } from "../config/api";
 
-// Configuration
-const RECONNECT_DELAY = 5000; // 5 seconds
+const RECONNECT_DELAY = 5000;
 
-// Notification topic patterns
 const NOTIFICATION_TOPICS = {
-  // User-specific notifications using BROADCAST pattern /topic/user/{userId}/notifications
-  // This works WITHOUT authentication/Principal (proven working in subscription confirmation)
-  // Backend uses: messagingTemplate.convertAndSend("/topic/user/" + userId + "/notifications", notification)
+
   USER_NOTIFICATIONS: (userId) => `/topic/user/${userId}/notifications`,
 
-  // Broadcast topics
   SYSTEM_NOTIFICATIONS: "/topic/notifications",
 
-  // All specific notification types come through the main user topic
   FRIEND_REQUESTS: (userId) => `/topic/user/${userId}/notifications`,
   BUDGET_ALERTS: (userId) => `/topic/user/${userId}/notifications`,
   BILL_REMINDERS: (userId) => `/topic/user/${userId}/notifications`,
   EXPENSE_UPDATES: (userId) => `/topic/user/${userId}/notifications`,
 };
 
-/**
- * NotificationWebSocketService Class
- * Singleton service for managing WebSocket connections for notifications
- */
 class NotificationWebSocketService {
   constructor() {
     this.client = null;
     this.subscriptions = new Map();
     this.isConnected = false;
     this.reconnectTimeout = null;
-    this.listeners = new Map(); // Store all listeners by topic
+    this.listeners = new Map();
   }
 
-  /**
-   * Initialize and connect to WebSocket
-   * @param {Object} options - Connection options
-   * @param {string} options.token - JWT authentication token
-   * @param {function} options.onConnect - Callback when connected
-   * @param {function} options.onError - Callback on error
-   * @param {function} options.onDisconnect - Callback on disconnect
-   */
   connect({ token, onConnect, onError, onDisconnect } = {}) {
     if (this.client && this.isConnected) return;
 
@@ -67,7 +43,6 @@ class NotificationWebSocketService {
       onConnect: (connectFrame) => {
         this.isConnected = true;
 
-        // Resubscribe to all previous subscriptions
         this.resubscribeAll();
 
         if (onConnect) {
@@ -99,9 +74,6 @@ class NotificationWebSocketService {
     this.client.activate();
   }
 
-  /**
-   * Disconnect from WebSocket
-   */
   disconnect() {
     if (this.client) {
       this.client.deactivate();
@@ -112,16 +84,9 @@ class NotificationWebSocketService {
     }
   }
 
-  /**
-   * Subscribe to a notification topic
-   * @param {string} topic - Topic to subscribe to
-   * @param {function} callback - Callback function to handle messages
-   * @param {Object} headers - Additional headers (optional)
-   * @returns {Object} Subscription object with unsubscribe method
-   */
   subscribe(topic, callback, headers = {}) {
     if (!this.client || !this.isConnected) {
-      // Store the listener for later subscription
+
       if (!this.listeners.has(topic)) {
         this.listeners.set(topic, []);
       }
@@ -143,10 +108,8 @@ class NotificationWebSocketService {
         headers
       );
 
-      // Store subscription
       this.subscriptions.set(topic, subscription);
 
-      // Store listener for reconnection
       if (!this.listeners.has(topic)) {
         this.listeners.set(topic, []);
       }
@@ -162,10 +125,6 @@ class NotificationWebSocketService {
     }
   }
 
-  /**
-   * Unsubscribe from a topic
-   * @param {string} topic - Topic to unsubscribe from
-   */
   unsubscribe(topic) {
     const subscription = this.subscriptions.get(topic);
     if (subscription) {
@@ -175,9 +134,6 @@ class NotificationWebSocketService {
     }
   }
 
-  /**
-   * Resubscribe to all stored topics (used after reconnection)
-   */
   resubscribeAll() {
     const topicsToResubscribe = Array.from(this.listeners.entries());
     this.listeners.clear();
@@ -190,17 +146,10 @@ class NotificationWebSocketService {
     });
   }
 
-  /**
-   * Subscribe to user-specific notifications
-   * @param {number|string} userId - User ID
-   * @param {function} callback - Callback to handle notifications
-   * @returns {Object} Subscription object
-   */
   subscribeToUserNotifications(userId, callback) {
     const topic = NOTIFICATION_TOPICS.USER_NOTIFICATIONS(userId);
     const subscription = this.subscribe(topic, callback);
 
-    // Send subscription message to backend
     if (this.isConnected) {
       this.send("/app/notifications/subscribe", userId.toString());
     }
@@ -208,16 +157,10 @@ class NotificationWebSocketService {
     return subscription;
   }
 
-  /**
-   * Subscribe to friend request notifications
-   * @param {number|string} userId - User ID
-   * @param {function} callback - Callback to handle friend request notifications
-   * @returns {Object} Subscription object
-   */
   subscribeToFriendRequests(userId, callback) {
-    // All notifications come through the same user queue
+
     return this.subscribeToUserNotifications(userId, (notification) => {
-      // Filter for friend request notifications
+
       if (
         notification &&
         (notification.type === "FRIEND_REQUEST_RECEIVED" ||
@@ -229,16 +172,10 @@ class NotificationWebSocketService {
     });
   }
 
-  /**
-   * Subscribe to budget alert notifications
-   * @param {number|string} userId - User ID
-   * @param {function} callback - Callback to handle budget alerts
-   * @returns {Object} Subscription object
-   */
   subscribeToBudgetAlerts(userId, callback) {
-    // All notifications come through the same user queue
+
     return this.subscribeToUserNotifications(userId, (notification) => {
-      // Filter for budget notifications
+
       if (
         notification &&
         (notification.type === "BUDGET_EXCEEDED" ||
@@ -250,16 +187,10 @@ class NotificationWebSocketService {
     });
   }
 
-  /**
-   * Subscribe to bill reminder notifications
-   * @param {number|string} userId - User ID
-   * @param {function} callback - Callback to handle bill reminders
-   * @returns {Object} Subscription object
-   */
   subscribeToBillReminders(userId, callback) {
-    // All notifications come through the same user queue
+
     return this.subscribeToUserNotifications(userId, (notification) => {
-      // Filter for bill notifications
+
       if (
         notification &&
         (notification.type === "BILL_DUE_REMINDER" ||
@@ -271,16 +202,10 @@ class NotificationWebSocketService {
     });
   }
 
-  /**
-   * Subscribe to expense update notifications
-   * @param {number|string} userId - User ID
-   * @param {function} callback - Callback to handle expense updates
-   * @returns {Object} Subscription object
-   */
   subscribeToExpenseUpdates(userId, callback) {
-    // All notifications come through the same user queue
+
     return this.subscribeToUserNotifications(userId, (notification) => {
-      // Filter for expense notifications
+
       if (
         notification &&
         (notification.type === "EXPENSE_ADDED" ||
@@ -292,12 +217,6 @@ class NotificationWebSocketService {
     });
   }
 
-  /**
-   * Send a message to the server (if needed)
-   * @param {string} destination - Destination endpoint
-   * @param {Object} body - Message body
-   * @param {Object} headers - Additional headers
-   */
   send(destination, body, headers = {}) {
     if (!this.client || !this.isConnected) return;
 
@@ -308,22 +227,16 @@ class NotificationWebSocketService {
         headers,
       });
     } catch {
-      // Send failed - not connected
+
     }
   }
 
-  /**
-   * Check if connected
-   * @returns {boolean} Connection status
-   */
   isWebSocketConnected() {
     return this.isConnected && this.client && this.client.connected;
   }
 }
 
-// Create singleton instance
 const notificationWebSocketService = new NotificationWebSocketService();
 
-// Export singleton instance and class
 export default notificationWebSocketService;
 export { NotificationWebSocketService, NOTIFICATION_TOPICS };

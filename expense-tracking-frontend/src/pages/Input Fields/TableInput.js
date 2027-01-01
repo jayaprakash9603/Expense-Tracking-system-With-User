@@ -31,55 +31,53 @@ async function fetchData() {
 
 export { fetchData, expensesData, summaryData, auditsData, loading, error };
 
-// TableInput.js
-
 export const columns = [
   {
     Header: "Date",
     accessor: "date",
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Amount",
     accessor: "totalAmount",
     Cell: ({ value }) => value.toFixed(2),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Loss",
     accessor: "categoryBreakdown.loss",
     Cell: ({ value }) => (value ? value.toFixed(2) : "0.00"),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Gain",
     accessor: "categoryBreakdown.gain",
     Cell: ({ value }) => (value ? value.toFixed(2) : "0.00"),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Remaining",
     accessor: "balanceRemaining",
     Cell: ({ value }) => value.toFixed(2),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Due",
     accessor: "creditDue",
     Cell: ({ value }) => value.toFixed(2),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
   {
     Header: "Credit Paid",
     accessor: "creditPaid",
     Cell: ({ value }) => value.toFixed(2),
-    // Filter: DefaultColumnFilter,
+
     sortType: "basic",
   },
 ];

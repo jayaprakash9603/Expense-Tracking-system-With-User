@@ -9,7 +9,6 @@ const wait = (ms) =>
     window.setTimeout(resolve, ms);
   });
 
-// Accepts the same alias fields the web poller reads (percent/percentage, processed/completed, ...).
 export function normalizeProgress(payload = {}) {
   const rawPercent = Number(payload.percent ?? payload.percentage ?? 0);
   return {
@@ -23,11 +22,6 @@ export function normalizeProgress(payload = {}) {
   };
 }
 
-/**
- * Starts a tracked bulk-save job and polls its progress until it finishes.
- * `startJob` must resolve to `{ data: { jobId }, error }` and `pollProgress(jobId)`
- * to `{ data, error }`, matching the safeApiCall contract.
- */
 export function useBulkSaveJob({ pollIntervalMs = 750 } = {}) {
   const [progress, setProgress] = useState(IDLE_PROGRESS);
   const [isSaving, setSaving] = useState(false);

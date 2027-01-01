@@ -109,7 +109,6 @@
   }
 }
 
-/* ── Utility Classes ── */
 @layer utilities {
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -214,7 +213,6 @@
   }
 }
 
-/* ── Responsive Container Queries (Desktop Adaptations) ── */
 @media (min-width: 768px) {
   .app-shell main {
     scrollbar-width: thin;
@@ -234,7 +232,6 @@
   }
 }
 
-/* ── Settings Page Grid ── */
 .settings-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -277,7 +274,6 @@
   }
 }
 
-/* ── Icon Color Utilities ── */
 @layer utilities {
   .icon-primary {
     color: hsl(var(--icon-primary));
@@ -314,7 +310,6 @@
   }
 }
 
-/* ── Reduce Motion ── */
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
@@ -324,7 +319,6 @@
   scroll-behavior: auto !important;
 }
 
-/* ── Disable Animations ── */
 .no-animations *,
 .no-animations *::before,
 .no-animations *::after {
@@ -332,7 +326,6 @@
   transition: none !important;
 }
 
-/* ── High Contrast Mode ── */
 .high-contrast {
   --border: 0 0% 40%;
   --input: 0 0% 40%;
@@ -363,14 +356,12 @@
   opacity: 0.85;
 }
 
-/* ── Enhanced Focus Indicators ── */
 .enhanced-focus *:focus-visible {
   outline: 3px solid hsl(var(--ring)) !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 4px hsl(var(--ring) / 0.3) !important;
 }
 
-/* ── Compact Mode ── */
 .compact {
   --app-spacing: 0.75;
 }
@@ -499,7 +490,6 @@
   animation: tab-icon-pop 300ms ease-out;
 }
 
-/* Shared shimmer for every loading skeleton. Change it here and all skeletons update. */
 @keyframes skeleton-shimmer {
   from {
     background-position: 200% 0;

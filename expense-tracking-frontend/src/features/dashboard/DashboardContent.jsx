@@ -26,7 +26,6 @@ import { createDashboardActions } from "./dashboardActions";
 import EmptyStateCard from "../../components/EmptyStateCard";
 import AllSectionsHiddenCard from "../../components/common/AllSectionsHiddenCard";
 
-// Section component mapping
 const SECTION_COMPONENTS = {
   metrics: ({ analyticsSummary, analyticsLoading, currencySymbol }) => (
     <MetricsGrid
@@ -144,7 +143,6 @@ const SECTION_COMPONENTS = {
   ),
 };
 
-// Central presentation component - minimal logic; relies on context for data/state.
 export default function DashboardContent() {
   const { colors } = useTheme();
   const settings = useUserSettings();
@@ -169,7 +167,7 @@ export default function DashboardContent() {
     paymentMethodsData,
     paymentMethodsRawData,
     paymentMethodsLoading,
-    dailySpendingData, // not directly needed (container fetches internally, kept for potential stats)
+    dailySpendingData,
     monthlyTrendLoading,
     monthlyTrendData,
     layoutConfig,
@@ -178,13 +176,11 @@ export default function DashboardContent() {
   const navigate = useNavigate();
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
-  // Inject dependencies into centralized action creators.
   const { exportReports, viewAllTransactions, openFilter } = useMemo(
     () => createDashboardActions({ navigate, settings }),
     [navigate, settings]
   );
 
-  // Use MUI's useMediaQuery for responsive detection (reacts to window resize)
   const isMobile = useMediaQuery("(max-width:600px)");
   const isTablet = useMediaQuery("(max-width:900px)");
   const isSmallDesktop = useMediaQuery("(max-width:1200px)");
@@ -213,7 +209,6 @@ export default function DashboardContent() {
     hasTransactions ||
     hasBudgetData;
 
-  // Prepare props for section components
   const sectionProps = {
     analyticsSummary,
     analyticsLoading,
@@ -240,12 +235,10 @@ export default function DashboardContent() {
     viewAllTransactions,
   };
 
-  // Render a section based on its configuration
   const renderSection = (section, layoutType = null) => {
     const Component = SECTION_COMPONENTS[section.id];
     if (!Component) return null;
 
-    // Pass layout info to components that need it
     const extendedProps = {
       ...sectionProps,
       sectionType: layoutType || section.type,
@@ -266,28 +259,25 @@ export default function DashboardContent() {
     );
   };
 
-  // Build layout groups from visible sections in their actual order
-  // Groups consecutive non-full sections together for side-by-side rendering
   const buildLayoutGroups = () => {
     const groups = [];
     let currentGroup = null;
 
     layoutConfig.visibleSections.forEach((section) => {
       if (section.type === "full") {
-        // Full sections always get their own row
+
         if (currentGroup) {
           groups.push(currentGroup);
           currentGroup = null;
         }
         groups.push({ type: "full", sections: [section] });
       } else {
-        // Half or bottom sections can be grouped together
+
         if (!currentGroup) {
           currentGroup = { type: "row", sections: [] };
         }
         currentGroup.sections.push(section);
 
-        // If we have 2 sections in a row, close the group
         if (currentGroup.sections.length >= 2) {
           groups.push(currentGroup);
           currentGroup = null;
@@ -295,7 +285,6 @@ export default function DashboardContent() {
       }
     });
 
-    // Don't forget any remaining sections
     if (currentGroup) {
       groups.push(currentGroup);
     }
@@ -305,16 +294,13 @@ export default function DashboardContent() {
 
   const layoutGroups = buildLayoutGroups();
 
-  // Determine grid columns based on section IDs and types in a row
   const getRowGridColumns = (sections) => {
-    // Mobile and tablet: always stack vertically
+
     if (isMobile || isTablet) return "1fr";
     if (sections.length === 1) return "1fr";
 
     const sectionIds = sections.map((s) => s.id);
 
-    // Special case: Recent Transactions + Budget Overview = 2:1 ratio
-    // Recent Transactions should be wider
     if (
       sectionIds.includes("recent-transactions") &&
       sectionIds.includes("budget-overview")
@@ -323,13 +309,11 @@ export default function DashboardContent() {
       return recentIndex === 0 ? "2fr 1fr" : "1fr 2fr";
     }
 
-    // All other combinations get equal width
     return "1fr 1fr";
   };
 
-  // Render a row of sections (half/bottom types)
   const renderRowGroup = (group, groupIndex) => {
-    // Only mark as compact if it's a half-width section and not on mobile/tablet
+
     const hasOnlyHalfSections = group.sections.every((s) => s.type === "half");
     const isCompact =
       group.sections.length > 1 &&
@@ -373,7 +357,7 @@ export default function DashboardContent() {
               if (section.id === "summary-overview") {
                 return <SummaryOverviewSkeleton key={section.id} />;
               }
-              // For chart sections during loading, render the section with loading state
+
               return renderSection(section, section.type);
             })
           : group.sections.map((section) => {
@@ -397,7 +381,6 @@ export default function DashboardContent() {
     );
   };
 
-  // On small screens, drop the outer card chrome so each section reads as its own card
   const flattenShell = isMobile || isTablet;
 
   return (
@@ -427,7 +410,6 @@ export default function DashboardContent() {
         onSaveLayout={layoutConfig.saveLayout}
       />
 
-      {/* Render sections in their actual order, grouping non-full sections */}
       {layoutGroups.map((group, index) => {
         if (group.type === "full") {
           return renderSection(group.sections[0]);
@@ -435,7 +417,6 @@ export default function DashboardContent() {
         return renderRowGroup(group, index);
       })}
 
-      {/* Show message when all sections are hidden */}
       {layoutConfig.visibleSections.length === 0 && (
         <div
           style={{

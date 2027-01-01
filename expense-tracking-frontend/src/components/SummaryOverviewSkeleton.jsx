@@ -2,10 +2,6 @@ import React from "react";
 import { useTheme } from "../hooks/useTheme";
 import { useMediaQuery } from "@mui/material";
 
-/**
- * SummaryOverviewSkeleton
- * Loading skeleton for the SummaryOverview component
- */
 const SummaryOverviewSkeleton = () => {
   const { colors } = useTheme();
   const isMobile = useMediaQuery("(max-width:600px)");
@@ -41,7 +37,6 @@ const SummaryOverviewSkeleton = () => {
     >
       <style>{shimmer}</style>
 
-      {/* Header Skeleton */}
       <div
         style={{
           background: `linear-gradient(135deg, ${colors.primary_accent}15 0%, ${colors.primary_accent}05 100%)`,
@@ -73,7 +68,6 @@ const SummaryOverviewSkeleton = () => {
         />
       </div>
 
-      {/* Metrics Grid Skeleton */}
       <div style={{ padding: "20px 24px 16px" }}>
         <div
           style={{
@@ -114,7 +108,6 @@ const SummaryOverviewSkeleton = () => {
         </div>
       </div>
 
-      {/* KPI Cards Skeleton */}
       <div style={{ padding: "0 24px 20px" }}>
         <div
           style={{
@@ -167,7 +160,6 @@ const SummaryOverviewSkeleton = () => {
         </div>
       </div>
 
-      {/* Top Expenses Skeleton */}
       <div style={{ padding: "0 24px 24px" }}>
         <div
           style={{

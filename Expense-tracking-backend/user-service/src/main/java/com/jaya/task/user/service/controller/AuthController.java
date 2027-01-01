@@ -90,7 +90,6 @@ public class AuthController {
         String username = loginRequest.getEmail();
         String password = loginRequest.getPassword();
 
-        
         User user = userRepository.findByEmail(username);
         if (user != null && "GOOGLE".equals(user.getAuthProvider()) &&
                 (user.getPassword() == null || user.getPassword().isEmpty())) {
@@ -104,15 +103,8 @@ public class AuthController {
             Authentication authentication = authenticate(username, password);
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
-            
-            
-            
-            
-            
-
-            
             if (user != null && user.isMfaEnabled()) {
-                
+
                 String mfaToken = JwtProvider.generateMfaToken(authentication);
 
                 AuthResponse authResponse = new AuthResponse();
@@ -126,7 +118,6 @@ public class AuthController {
                 return new ResponseEntity<>(authResponse, HttpStatus.OK);
             }
 
-            
             if (user != null && user.isTwoFactorEnabled()) {
                 otpService.generateAndSendLoginOtp(username);
 
@@ -140,7 +131,6 @@ public class AuthController {
                 return new ResponseEntity<>(authResponse, HttpStatus.OK);
             }
 
-            
             String token = JwtProvider.generateToken(authentication);
 
             AuthResponse authResponse = new AuthResponse();
@@ -225,19 +215,16 @@ public class AuthController {
         if (jwt == null || jwt.isBlank()) {
             throw new IllegalArgumentException("Authorization header is required");
         }
-        
+
         String email = JwtProvider.getEmailFromJwt(jwt);
 
-        
         UserDetails userDetails = customUserService.loadUserByUsername(email);
 
-        
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 userDetails.getUsername(),
                 null,
                 userDetails.getAuthorities());
 
-        
         String newToken = JwtProvider.generateToken(authentication);
 
         AuthResponse authResponse = new AuthResponse();
@@ -269,12 +256,6 @@ public class AuthController {
         response.put("isAvailable", isAvailable);
         return ResponseEntity.ok(response);
     }
-
-    
-
-
-
-
 
     @GetMapping("/check-auth-method")
     public ResponseEntity<Map<String, Object>> checkAuthMethod(@RequestParam String email) {
@@ -358,13 +339,12 @@ public class AuthController {
                     .body(Map.of("error", "Email not found"));
         }
         try {
-            
+
             boolean isOAuthUserCreatingPassword = "GOOGLE".equals(userOptional.getAuthProvider()) &&
                     (userOptional.getPassword() == null || userOptional.getPassword().isEmpty());
 
             userService.updatePassword(userOptional, newPassword);
 
-            
             String message = isOAuthUserCreatingPassword
                     ? "Password created successfully. You can now login with email and password."
                     : "Password reset successfully";

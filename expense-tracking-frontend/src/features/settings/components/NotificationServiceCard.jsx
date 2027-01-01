@@ -6,18 +6,6 @@ import {
   Cancel as CancelIcon,
 } from "@mui/icons-material";
 
-/**
- * Notification Service Card Component
- * Displays a service with master toggle and collapsible notification list
- *
- * @param {Object} service - Service configuration
- * @param {boolean} serviceEnabled - Whether service notifications are enabled
- * @param {Function} onServiceToggle - Callback when service toggle changes
- * @param {boolean} expanded - Whether the card is expanded
- * @param {Function} onToggleExpand - Callback to toggle expansion
- * @param {Object} colors - Theme colors
- * @param {ReactNode} children - Child notification items
- */
 const NotificationServiceCard = ({
   service,
   serviceEnabled,
@@ -45,7 +33,7 @@ const NotificationServiceCard = ({
         },
       }}
     >
-      {/* Service Header */}
+
       <Box
         sx={{
           p: 2,
@@ -61,7 +49,7 @@ const NotificationServiceCard = ({
         }}
         onClick={onToggleExpand}
       >
-        {/* Service Icon */}
+
         <Box
           sx={{
             width: 48,
@@ -78,7 +66,6 @@ const NotificationServiceCard = ({
           <ServiceIcon sx={{ fontSize: 28 }} />
         </Box>
 
-        {/* Service Info */}
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
             <Typography
@@ -118,7 +105,6 @@ const NotificationServiceCard = ({
           </Typography>
         </Box>
 
-        {/* Master Toggle */}
         <Switch
           checked={serviceEnabled}
           onChange={(e) => {
@@ -136,7 +122,6 @@ const NotificationServiceCard = ({
           onClick={(e) => e.stopPropagation()}
         />
 
-        {/* Expand Icon */}
         <ExpandMoreIcon
           sx={{
             color: colors.icon_muted,
@@ -146,7 +131,6 @@ const NotificationServiceCard = ({
         />
       </Box>
 
-      {/* Notification Items (Collapsible) */}
       {expanded && (
         <Box
           sx={{

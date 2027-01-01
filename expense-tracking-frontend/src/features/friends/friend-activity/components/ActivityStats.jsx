@@ -1,9 +1,3 @@
-/**
- * ActivityStats Component
- * Compact summary statistics for friend activities.
- * Displays service breakdown with progress bars in a single row.
- */
-
 import React, { useMemo } from "react";
 import { Box, Typography, LinearProgress, Tooltip } from "@mui/material";
 import {
@@ -30,10 +24,8 @@ const ActivityStats = ({ activities = [] }) => {
 
   const stats = useMemo(() => calculateActivityStats(activities), [activities]);
 
-  // All available services for consistent display
   const ALL_SERVICES = ["BILL", "EXPENSE", "BUDGET", "PAYMENT", "CATEGORY"];
 
-  // Calculate percentages for service breakdown - always show all services
   const serviceBreakdown = useMemo(() => {
     return ALL_SERVICES.map((service) => {
       const count = stats.byService[service] || 0;
@@ -60,7 +52,7 @@ const ActivityStats = ({ activities = [] }) => {
         width: "100%",
       }}
     >
-      {/* Header Row - Title and Total Amount */}
+
       <Box
         sx={{
           display: "flex",
@@ -96,7 +88,6 @@ const ActivityStats = ({ activities = [] }) => {
         </Typography>
       </Box>
 
-      {/* Service Breakdown - Horizontal Layout, Full Width */}
       <Box
         sx={{
           display: "flex",
@@ -123,7 +114,7 @@ const ActivityStats = ({ activities = [] }) => {
                   flex: "1 1 auto",
                 }}
               >
-                {/* Icon and Label */}
+
                 <Box
                   sx={{
                     display: "flex",
@@ -145,7 +136,6 @@ const ActivityStats = ({ activities = [] }) => {
                   </Typography>
                 </Box>
 
-                {/* Count and Progress */}
                 <Box sx={{ flex: 1, minWidth: "60px" }}>
                   <Box
                     sx={{

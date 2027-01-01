@@ -1,17 +1,16 @@
 .payment-methods-report {
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
-  /* margin-top: 50px; */
+
   margin-right: 20px;
   padding: 0px 24px 24px 24px;
   background: #0f0f0f;
   color: #fff;
   overflow-y: auto;
   overflow-x: hidden;
-  position: relative; /* establish stacking context for sticky header */
+  position: relative;
 }
 
-/* Theme Variables (align with other report pages) */
 .light.payment-methods-report,
 .light .payment-methods-report {
   --chip-bg: #f5f5f5;
@@ -39,7 +38,6 @@
   color: #14b8a6;
 }
 
-/* Header Styles */
 .payment-methods-header {
   display: flex;
   justify-content: space-between;
@@ -47,7 +45,7 @@
   margin-bottom: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid #2a2a2a;
-  /* Sticky header within the scrollable report container */
+
   position: sticky;
   top: 0;
   z-index: 20;
@@ -103,7 +101,6 @@
   border-color: #14b8a6;
 }
 
-/* Overview Cards */
 .payment-overview-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -180,7 +177,6 @@
   color: #ef4444;
 }
 
-/* Charts Grid */
 .charts-grid {
   display: flex;
   flex-direction: column;
@@ -204,29 +200,25 @@
   padding: 24px;
   transition: box-shadow 0.2s;
   position: relative;
-  overflow: hidden; /* prevent inner content bleeding over sticky header */
-  z-index: 1; /* keep below sticky header */
+  overflow: hidden;
+  z-index: 1;
 }
 
-/* Remove hover shadow and lift specifically for the Daily Spending chart */
 .daily-spending-chart .chart-container:hover,
 .daily-spending-chart.chart-container:hover {
   box-shadow: none;
   transform: none;
 }
 
-/* Allow Daily Spending chart tooltips to overflow and be visible */
 .daily-spending-chart,
 .daily-spending-chart .chart-container {
   overflow: visible !important;
 }
 
-/* Ensure Daily Spending chart has proper z-index for tooltip visibility */
 .chart-row > .daily-spending-chart {
   z-index: 5;
 }
 
-/* Enhanced Pie Chart Styles for Better UX with Small Segments */
 .reusable-pie-chart {
   position: relative;
   overflow: visible !important;
@@ -236,14 +228,12 @@
   overflow: visible !important;
 }
 
-/* Ensure pie chart labels are visible */
 .reusable-pie-chart .recharts-pie-label-text {
   font-weight: 600;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
   pointer-events: none;
 }
 
-/* Legend hover effect */
 .reusable-pie-chart .recharts-legend-item {
   cursor: pointer !important;
   transition: all 0.3s ease;
@@ -262,7 +252,6 @@
   font-weight: 700;
 }
 
-/* Pie segment hover effects */
 .reusable-pie-chart .recharts-sector {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -292,7 +281,6 @@
   color: #888;
 }
 
-/* Performance Table */
 .performance-table {
   overflow-x: auto;
 }
@@ -320,7 +308,6 @@
   font-size: 14px;
 }
 
-/* Distribution layout (borrowed from Category Report for consistency) */
 .distribution-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -400,9 +387,8 @@
   border-radius: 999px;
 }
 
-/* Keep Recharts tooltip below sticky header */
 .payment-methods-report .recharts-tooltip-wrapper {
-  z-index: 10 !important; /* header uses 20+ */
+  z-index: 10 !important;
 }
 
 .payment-method-cell {
@@ -452,7 +438,6 @@
   color: #ef4444;
 }
 
-/* Skeleton Loading Styles */
 .skeleton {
   animation: skeleton-loading 1.5s infinite ease-in-out;
 }
@@ -478,7 +463,6 @@
   }
 }
 
-/* Header Skeleton */
 .skeleton-title {
   height: 32px;
   width: 350px;
@@ -507,7 +491,6 @@
   border-radius: 6px;
 }
 
-/* Overview Card Skeleton */
 .overview-card.skeleton {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
@@ -516,7 +499,7 @@
 .skeleton-icon {
   width: 60px;
   height: 60px;
-  /* background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%); */
+
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s infinite;
   border-radius: 12px;
@@ -551,7 +534,6 @@
   border-radius: 4px;
 }
 
-/* Chart Skeleton */
 .chart-container.skeleton {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
@@ -577,7 +559,7 @@
 }
 
 .skeleton-chart-body {
-  /* background: #1a1a1a; */
+
   border-radius: 8px;
   display: flex;
   align-items: end;
@@ -611,7 +593,6 @@
   min-height: 20px;
 }
 
-/* Table Skeleton */
 .skeleton-table {
   width: 100%;
 }
@@ -650,27 +631,22 @@
   border-radius: 4px;
 }
 
-/* Custom Scrollbar for the main container */
-/* Hidden scrollbars (keep scrolling) to match Category report */
 .payment-methods-report {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .payment-methods-report::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
-/* Custom Scrollbar for performance table */
-/* Hide performance table scrollbar for consistency */
 .performance-table {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .performance-table::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
   .chart-row {
     grid-template-columns: 1fr;
@@ -704,7 +680,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* Skeleton responsive adjustments */
   .skeleton-title {
     width: 280px;
   }
@@ -721,7 +696,6 @@
     width: 280px;
   }
 
-  /* Table responsive */
   .performance-table {
     font-size: 12px;
   }
@@ -750,7 +724,6 @@
     height: calc(100vh - 80px);
   }
 
-  /* Mobile skeleton adjustments */
   .skeleton-title {
     width: 220px;
     height: 28px;
@@ -780,7 +753,6 @@
     height: 12px;
   }
 
-  /* Mobile table adjustments */
   .skeleton-table-header {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -799,7 +771,6 @@
   }
 }
 
-/* Additional skeleton animations for better UX */
 .skeleton-bar:nth-child(1) {
   animation-delay: 0.1s;
 }
@@ -850,7 +821,6 @@
   animation-delay: 0.8s;
 }
 
-/* Skeleton loading state improvements */
 .overview-card.skeleton:hover {
   transform: none;
   box-shadow: none;
@@ -860,12 +830,10 @@
   box-shadow: none;
 }
 
-/* Payment method specific styling */
 .payment-method-cell .method-icon {
   filter: drop-shadow(0 0 4px rgba(20, 184, 166, 0.3));
 }
 
-/* Enhanced chart styling */
 .chart-container {
   position: relative;
   overflow: hidden;
@@ -883,7 +851,6 @@
   transition: opacity 0.3s;
 }
 
-/* Status indicators */
 .status {
   position: relative;
   overflow: hidden;
@@ -909,7 +876,6 @@
   left: 100%;
 }
 
-/* Trend animations */
 .trend {
   transition: all 0.3s ease;
 }
@@ -918,7 +884,6 @@
   transform: scale(1.05);
 }
 
-/* Card hover effects */
 .overview-card {
   position: relative;
   overflow: hidden;
@@ -941,7 +906,6 @@
   pointer-events: none;
 }
 
-/* Loading state for charts */
 .chart-container.loading {
   position: relative;
 }
@@ -957,14 +921,12 @@
   font-weight: 500;
 }
 
-/* Accessibility improvements */
 .control-btn:focus,
 .timeframe-selector:focus {
   outline: 2px solid #14b8a6;
   outline-offset: 2px;
 }
 
-/* Print styles */
 @media print {
   .payment-methods-report {
     width: 100%;

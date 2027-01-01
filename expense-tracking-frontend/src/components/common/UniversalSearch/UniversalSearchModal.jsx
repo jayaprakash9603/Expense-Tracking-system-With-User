@@ -17,17 +17,12 @@ import {
 import UserSettingsHelper from "../../../utils/settings/UserSettingsHelper";
 import { formatDate } from "../../../utils/formatting/dateFormatter";
 
-/**
- * UniversalSearchModal - Spotlight-like search overlay
- * Provides global search across all entities in the expense tracking system
- */
 const UniversalSearchModal = () => {
   const { colors, mode } = useTheme();
   const { t } = useTranslation();
   const inputRef = useRef(null);
   const resultsContainerRef = useRef(null);
 
-  // Get user settings at parent level for performance
   const userCurrency = useSelector(
     (state) => state.userSettings?.settings?.currency || "INR",
   );
@@ -56,7 +51,6 @@ const UniversalSearchModal = () => {
 
   const isDark = mode === "dark";
 
-  // Helper to format amount and date for search results
   const getFormattedAmountDate = useCallback(
     (result) => {
       const isExpenseOrBill =
@@ -71,7 +65,6 @@ const UniversalSearchModal = () => {
           ? result.metadata?.dueDate
           : result.metadata?.date;
 
-      // Check if expense is a gain (type = "Gain") or loss (type = "Loss")
       const expenseType = result.metadata?.type;
       const isGain = expenseType?.toLowerCase() === "gain";
 
@@ -87,14 +80,12 @@ const UniversalSearchModal = () => {
     [userCurrency, dateFormat],
   );
 
-  // Focus input when modal opens
   useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus();
     }
   }, [isOpen]);
 
-  // Scroll selected item into view
   useEffect(() => {
     if (resultsContainerRef.current && selectedIndex >= 0) {
       const selectedElement = resultsContainerRef.current.querySelector(
@@ -109,7 +100,6 @@ const UniversalSearchModal = () => {
     }
   }, [selectedIndex]);
 
-  // Calculate flat index for each result across sections
   const flatIndexMap = useMemo(() => {
     const map = new Map();
     let index = 0;
@@ -122,19 +112,17 @@ const UniversalSearchModal = () => {
     return map;
   }, [groupedResults]);
 
-  // Handle backdrop click
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
       closeSearch();
     }
   };
 
-  // Get section label
   const getSectionLabel = (section) => {
     const key = SECTION_LABELS[section];
     if (key) {
       const translated = t(key);
-      // If translation returns the key, use a fallback
+
       return translated !== key
         ? translated
         : section.charAt(0).toUpperCase() + section.slice(1).replace("_", " ");
@@ -151,7 +139,7 @@ const UniversalSearchModal = () => {
 
   return (
     <>
-      {/* Backdrop */}
+
       <Box
         onClick={handleBackdropClick}
         sx={{
@@ -169,7 +157,7 @@ const UniversalSearchModal = () => {
           paddingTop: "10vh",
         }}
       >
-        {/* Search Modal */}
+
         <Box
           sx={{
             width: "100%",
@@ -187,7 +175,7 @@ const UniversalSearchModal = () => {
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Search Input Section */}
+
           <Box
             sx={{
               display: "flex",
@@ -228,14 +216,14 @@ const UniversalSearchModal = () => {
               autoComplete="off"
               spellCheck="false"
             />
-            {/* Loading indicator - only shown when API is fetching */}
+
             {loading && (
               <CircularProgress
                 size={20}
                 sx={{ color: "var(--color-primary-accent)" }}
               />
             )}
-            {/* Clear button - always shown when there's a query */}
+
             {query && (
               <button
                 onClick={() => handleQueryChange("")}
@@ -263,7 +251,6 @@ const UniversalSearchModal = () => {
             )}
           </Box>
 
-          {/* Results Section */}
           <Box
             ref={resultsContainerRef}
             sx={{
@@ -282,7 +269,7 @@ const UniversalSearchModal = () => {
               },
             }}
           >
-            {/* Loading Skeleton */}
+
             {loading && query.length >= 2 && !hasResults && (
               <Box sx={{ padding: "16px 20px" }}>
                 {[1, 2, 3].map((i) => (
@@ -336,7 +323,6 @@ const UniversalSearchModal = () => {
               </Box>
             )}
 
-            {/* Empty State */}
             {showEmptyState && (
               <Box
                 sx={{
@@ -371,10 +357,9 @@ const UniversalSearchModal = () => {
               </Box>
             )}
 
-            {/* Results by Section */}
             {Object.keys(groupedResults).map((section) => (
               <Box key={section} sx={{ marginBottom: "8px" }}>
-                {/* Section Header */}
+
                 <Box
                   sx={{
                     padding: "8px 20px 4px",
@@ -397,7 +382,6 @@ const UniversalSearchModal = () => {
                   </Typography>
                 </Box>
 
-                {/* Section Items */}
                 <Box sx={{ padding: "0 8px" }}>
                   {groupedResults[section].map((result) => {
                     const flatIndex = flatIndexMap.get(
@@ -426,7 +410,6 @@ const UniversalSearchModal = () => {
               </Box>
             ))}
 
-            {/* Default State - No Query */}
             {!query && !hasResults && (
               <Box sx={{ padding: "16px 20px" }}>
                 <Typography
@@ -453,7 +436,6 @@ const UniversalSearchModal = () => {
             )}
           </Box>
 
-          {/* Footer with Keyboard Shortcuts */}
           <Box
             sx={{
               display: "flex",

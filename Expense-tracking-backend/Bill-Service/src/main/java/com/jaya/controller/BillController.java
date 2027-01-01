@@ -41,6 +41,26 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class BillController {
 
+    /**
+     * Bills due within the next {@code days} days (today inclusive), soonest first.
+     * Literal path, so it is matched before {@code /{id}}.
+     */
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<Bill>> getUpcomingBills(@RequestHeader("Authorization") String jwt,
+                                                       @RequestParam(defaultValue = "7") int days) throws Exception {
+        UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
+        if (reqUser == null || reqUser.getId() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        LocalDate today = LocalDate.now();
+        LocalDate end = today.plusDays(Math.max(0, Math.min(days, 365)));
+        List<Bill> upcoming = billService.getAllBillsForUser(reqUser.getId()).stream()
+                .filter(b -> b.getDate() != null && !b.getDate().isBefore(today) && !b.getDate().isAfter(end))
+                .sorted(java.util.Comparator.comparing(Bill::getDate))
+                .toList();
+        return ResponseEntity.ok(upcoming);
+    }
+
     private final BillService billService;
     private final IUserServiceClient IUserServiceClient;
     private final BillServiceHelper helper;

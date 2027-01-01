@@ -28,11 +28,10 @@ import { useNavigate } from "react-router-dom";
 import useUserSettings from "../../../hooks/useUserSettings";
 import { useTheme } from "../../../hooks/useTheme";
 import ReportActionMenu from "../../../components/common/ReportActionMenu";
-import { AppSelect } from "../../../components/ui";
+import { AppSelect, AppCheckbox } from "../../../components/ui";
 import { setBillSelection } from "../../../Redux/SharedSelection/sharedSelection.action";
 import NoDataPlaceholder from "../../../components/NoDataPlaceholder";
 
-// Skeleton Components (type-specific)
 const BarChartSkeletonInner = () => (
   <div className="skeleton-chart">
     <div className="skeleton-bars">
@@ -120,7 +119,6 @@ const ChartSectionHeading = ({ iconKey, children }) => {
   );
 };
 
-// Header Component (aligned with Category/Payment headers, unique classes)
 const ReportHeader = ({
   selectedTimeframe,
   setSelectedTimeframe,
@@ -231,7 +229,6 @@ const ReportHeader = ({
   </div>
 );
 
-// Filter Info Component
 const FilterInfo = ({
   filteredBills,
   allBills,
@@ -257,7 +254,6 @@ const FilterInfo = ({
   </div>
 );
 
-// Summary Cards Component
 const SummaryCards = ({ analytics, currencySymbol = "₹" }) => {
   const { colors } = useTheme();
   const cardIcon = (iconKey) =>
@@ -315,7 +311,6 @@ const SummaryCards = ({ analytics, currencySymbol = "₹" }) => {
   );
 };
 
-// No Data Message Component
 const NoDataMessage = () => (
   <NoDataPlaceholder
     message="No expenses found"
@@ -326,7 +321,6 @@ const NoDataMessage = () => (
   />
 );
 
-// Category Bar Chart Component
 const CategoryBarChart = ({ categoryChartData, currencySymbol = "₹" }) => {
   const hasData =
     Array.isArray(categoryChartData) && categoryChartData.length > 0;
@@ -361,7 +355,6 @@ const CategoryBarChart = ({ categoryChartData, currencySymbol = "₹" }) => {
   );
 };
 
-// Payment Method Pie Chart Component
 const PaymentMethodPieChart = ({
   paymentMethodChartData,
   COLORS,
@@ -412,7 +405,6 @@ const PaymentMethodPieChart = ({
   );
 };
 
-// Daily/Periodic Trend Chart Component with navigation
 const DailyTrendChart = ({
   dailyTrendData,
   timeframe,
@@ -518,7 +510,6 @@ const DailyTrendChart = ({
   );
 };
 
-// Top Items Radial Chart Component
 const TopItemsRadialChart = ({
   topItemsRadialData,
   renderRadialLabel,
@@ -568,7 +559,6 @@ const TopItemsRadialChart = ({
   );
 };
 
-// Top Items Bar Chart Component
 const TopItemsBarChart = ({
   topItemsBarData,
   COLORS,
@@ -618,7 +608,6 @@ const TopItemsBarChart = ({
   );
 };
 
-// Bills Table Component
 const BillsTable = ({ filteredBills, currencySymbol = "₹" }) => {
   const dispatch = useDispatch();
   const selectedBills = useSelector(state => state.sharedSelection?.selectedBills || []);
@@ -658,14 +647,12 @@ const BillsTable = ({ filteredBills, currencySymbol = "₹" }) => {
           <thead>
             <tr>
               <th style={{ width: '40px', textAlign: 'center' }}>
-                <input 
-                  type="checkbox" 
+                <AppCheckbox
+                  size="small"
                   checked={allSelected}
-                  ref={input => {
-                    if (input) input.indeterminate = someSelected;
-                  }}
+                  indeterminate={someSelected}
                   onChange={(e) => handleSelectAll(e.target.checked)}
-                  style={{ cursor: 'pointer' }}
+                  inputProps={{ "aria-label": "Select all bills" }}
                 />
               </th>
               <th>Date</th>
@@ -680,11 +667,10 @@ const BillsTable = ({ filteredBills, currencySymbol = "₹" }) => {
             {filteredBills.map((bill) => (
               <tr key={bill.id}>
                 <td style={{ textAlign: 'center' }}>
-                  <input 
-                    type="checkbox" 
+                  <AppCheckbox
+                    size="small"
                     checked={selectedBills.includes(bill.id)}
                     onChange={(e) => handleCheckboxChange(bill.id, e.target.checked)}
-                    style={{ cursor: 'pointer' }}
                   />
                 </td>
                 <td>{new Date(bill.date).toLocaleDateString()}</td>
@@ -735,7 +721,6 @@ const BillsTable = ({ filteredBills, currencySymbol = "₹" }) => {
   );
 };
 
-// Category Details Component
 const CategoryDetails = ({ analytics, currencySymbol = "₹" }) => (
   <div className="category-details">
     <ChartSectionHeading iconKey="category">
@@ -776,7 +761,6 @@ const CategoryDetails = ({ analytics, currencySymbol = "₹" }) => (
   </div>
 );
 
-// Loading Skeleton Component
 const LoadingSkeleton = () => (
   <div className="expense-report">
     <div className="expense-report-header">
@@ -816,31 +800,27 @@ const LoadingSkeleton = () => (
     </div>
 
     <div className="chart-report-grid">
-      {/* Expenses by Category (Bar) */}
+
       <div className="chart-container chart-half-width">
         <div className="skeleton-title" />
         <BarChartSkeletonInner />
       </div>
 
-      {/* Payment Methods (Pie/Donut) */}
       <div className="chart-container chart-half-width">
         <div className="skeleton-title" />
         <PieChartSkeletonInner />
       </div>
 
-      {/* Expense Trend (Line/Area) */}
       <div className="chart-container full-width">
         <div className="skeleton-title" />
         <LineAreaChartSkeletonInner />
       </div>
 
-      {/* Top Expense Items (Radial) */}
       <div className="chart-container chart-half-width">
         <div className="skeleton-title" />
         <RadialChartSkeletonInner />
       </div>
 
-      {/* Top Expense Items (Bar) */}
       <div className="chart-container chart-half-width">
         <div className="skeleton-title" />
         <BarChartSkeletonInner />
@@ -851,11 +831,10 @@ const LoadingSkeleton = () => (
   </div>
 );
 
-// Main ExpenseReport Component
 const ExpenseReport = () => {
   const [selectedTimeframe, setSelectedTimeframe] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  // pagination for recent bills
+
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
   const [reportActionAnchorEl, setReportActionAnchorEl] = useState(null);
@@ -871,7 +850,7 @@ const ExpenseReport = () => {
   const { colors, mode } = useTheme();
 
   const handleBack = () => {
-    // Always go to bill root of current context
+
     if (friendId) {
       navigate(`/bill/${friendId}`);
     } else {
@@ -942,7 +921,7 @@ const ExpenseReport = () => {
             return billDateTime >= monthAgo;
           }
           case "year": {
-            // Current calendar year
+
             const startOfYear = new Date(now.getFullYear(), 0, 1);
             return billDateTime >= startOfYear;
           }
@@ -963,13 +942,12 @@ const ExpenseReport = () => {
     return filtered;
   }, [allBills, selectedCategory, selectedTimeframe]);
 
-  // pagination logic for recent bills
   const totalPages = Math.max(
     1,
     Math.ceil(filteredBills.length / itemsPerPage),
   );
   useEffect(() => {
-    // reset to first page when filters change
+
     setCurrentPage(1);
   }, [filteredBills.length, selectedCategory, selectedTimeframe]);
 
@@ -1053,24 +1031,21 @@ const ExpenseReport = () => {
     value: amount,
   }));
 
-  // Trend navigation cursor - used for year/month/week navigation
   const [trendCursor, setTrendCursor] = useState(() => new Date());
 
-  // helper: sample dates for a year -> pick 2-3 dates per month
   const pad = (n) => String(n).padStart(2, "0");
   const isoLocal = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
   const sampleYearly = (year) => {
     const samples = [];
     for (let m = 0; m < 12; m++) {
-      // pick 2 dates per month: 1st and 15th (local dates, not UTC)
+
       samples.push(isoLocal(year, m, 1));
       samples.push(isoLocal(year, m, 15));
     }
     return samples;
   };
 
-  // helper: for a month return every date in that month
   const sampleMonthly = (year, month) => {
     const s = [];
     const lastDay = new Date(year, month + 1, 0).getDate();
@@ -1080,7 +1055,6 @@ const ExpenseReport = () => {
     return s;
   };
 
-  // helper: week starting at provided date -> 7 consecutive days
   const sampleWeekly = (startDate) => {
     const s = [];
     for (let i = 0; i < 7; i++) {
@@ -1091,14 +1065,13 @@ const ExpenseReport = () => {
     return s;
   };
 
-  // compute trend series depending on timeframe and trendCursor
   const dailyTrendData = useMemo(() => {
-    const mapDateKey = (isoDate) => isoDate; // keys in analytics.dailyExpenses
+    const mapDateKey = (isoDate) => isoDate;
 
     let points = [];
 
     if (selectedTimeframe === "all") {
-      // year-wise sampling based on the year of trendCursor
+
       const y = trendCursor.getFullYear();
       const samples = sampleYearly(y);
       points = samples.map((iso) => {
@@ -1125,7 +1098,7 @@ const ExpenseReport = () => {
       const y = trendCursor.getFullYear();
       const m = trendCursor.getMonth();
       const samples = sampleMonthly(y, m);
-      // show day numbers only for month view (user already knows the month)
+
       points = samples.map((iso) => ({
         date: new Date(iso).toLocaleDateString("en-US", { day: "numeric" }),
         amount: analytics.dailyExpenses[iso] || 0,
@@ -1142,7 +1115,7 @@ const ExpenseReport = () => {
         amount: analytics.dailyExpenses[iso] || 0,
       }));
     } else {
-      // fallback: use all points sorted (small set)
+
       points = Object.entries(analytics.dailyExpenses)
         .sort(([a], [b]) => new Date(a) - new Date(b))
         .map(([date, amount]) => ({
@@ -1154,17 +1127,15 @@ const ExpenseReport = () => {
         }));
     }
 
-    // compute running average: at index i -> avg of amounts[0..i]
     let running = 0;
     return points.map((p, idx) => {
       running += Number(p.amount || 0);
       const avgRaw = running / (idx + 1);
-      const average = Math.round(avgRaw * 100) / 100; // keep only 2 decimals
+      const average = Math.round(avgRaw * 100) / 100;
       return { ...p, average };
     });
   }, [analytics.dailyExpenses, selectedTimeframe, trendCursor]);
 
-  // navigation handlers for trend cursor
   const handleTrendPrev = () => {
     const c = new Date(trendCursor);
     if (selectedTimeframe === "all" || selectedTimeframe === "year") {
@@ -1308,7 +1279,6 @@ const ExpenseReport = () => {
             currencySymbol={currencySymbol}
           />
 
-          {/* pagination controls for recent bills */}
           {filteredBills.length > itemsPerPage && (
             <div className="pagination-controls">
               <button
@@ -1321,7 +1291,7 @@ const ExpenseReport = () => {
 
               <div className="pages-list">
                 {(() => {
-                  const maxWindow = 2; // pages each side
+                  const maxWindow = 2;
                   const elems = [];
 
                   const push = (n) =>

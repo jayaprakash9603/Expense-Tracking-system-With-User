@@ -11,8 +11,3 @@ export {
   createBillHttpRepository,
   createBillMockRepository,
 } from "./adapters";
-
-/**
- * BillReport lives in the reports feature. Import from @features/reports
- * (or features/reports) — do not re-export here to avoid cross-feature coupling.
- */

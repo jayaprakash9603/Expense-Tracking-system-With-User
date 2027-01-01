@@ -26,7 +26,6 @@ public class ExpenseUtilityServiceImpl implements ExpenseUtilityService {
         this.expenseRepository = expenseRepository;
     }
 
-
     @Override
     public List<ExpenseDTO> validateAndProcessExpenses(List<ExpenseDTO> expenses) {
         for (ExpenseDTO expense : expenses) {
@@ -163,7 +162,7 @@ public class ExpenseUtilityServiceImpl implements ExpenseUtilityService {
 
     @Override
     public List<String> getUniqueTopExpensesByGain(Integer userId, int limit) {
-        Pageable pageable = PageRequest.of(0, limit);  
+        Pageable pageable = PageRequest.of(0, limit);
         return expenseRepository.findTopExpensesByGainForUser(userId, pageable);
     }
 
@@ -247,36 +246,6 @@ public class ExpenseUtilityServiceImpl implements ExpenseUtilityService {
         return sortedGroupedExpenses;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     private String capitalizeWords(String str) {
         String[] words = str.split(" ");
         StringBuilder capitalizedString = new StringBuilder();
@@ -289,7 +258,6 @@ public class ExpenseUtilityServiceImpl implements ExpenseUtilityService {
 
         return capitalizedString.toString().trim();
     }
-
 
     private List<String> getUniqueExpenseNames(List<String> expenseNames) {
         return expenseNames.stream().map(String::toLowerCase).distinct().collect(Collectors.toList());

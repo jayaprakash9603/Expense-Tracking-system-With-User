@@ -9,12 +9,6 @@ import { createStompRealtimeAdapter } from "./realtime/adapters/stompAdapter";
 import { createMockRealtimeAdapter } from "./realtime/adapters/mockRealtimeAdapter";
 import { createCatalogResolver } from "../api/resolveEndpoint";
 
-/**
- * Composition root — wires adapters based on AppConfig.
- * Call getContainer() once; subsequent calls return the same instance
- * unless rebuildContainer() is used (tests / runtime-config hot-swap).
- */
-
 let container = null;
 
 const buildResolvePath = (config, catalogResolver) => {
@@ -30,9 +24,6 @@ const buildResolvePath = (config, catalogResolver) => {
   };
 };
 
-/**
- * @param {{ catalogResolver?: Function, mockHandlers?: object }} [options]
- */
 export const createContainer = (options = {}) => {
   const config = options.config || getAppConfig();
   const storage =
@@ -125,7 +116,6 @@ export const rebuildContainer = (options) => {
   return container;
 };
 
-/** Test helper — wipe the singleton. */
 export const resetContainer = () => {
   container = null;
 };

@@ -10,7 +10,6 @@ import {
 import { EXCEL_ACCEPT, EXCEL_MAX_FILE_SIZE_MB } from "@/features/upload/utils/excelFile";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
-// Single-file Excel picker: drag-and-drop, click or keyboard to browse, and the chosen file listed below.
 export function UploadDropzone({ file, error = "", disabled = false, onChooseFile, onRemoveFile }) {
   const { t } = useLanguage();
   const files = file ? [file] : [];

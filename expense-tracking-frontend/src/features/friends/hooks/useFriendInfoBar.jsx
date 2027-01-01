@@ -24,7 +24,6 @@ export const useFriendInfoBar = (friendId, options = {}) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState(null);
 
-  // Fetch friends list on mount
   useEffect(() => {
     if (autoFetchFriends) {
       dispatch(fetchFriendsDetailed()).catch((err) => {
@@ -34,14 +33,12 @@ export const useFriendInfoBar = (friendId, options = {}) => {
     }
   }, [dispatch, autoFetchFriends]);
 
-  // Fetch specific friendship when friendId changes
   useEffect(() => {
     if (autoFetchFriendship && friendId && friendId !== "undefined") {
       dispatch(fetchFriendship(friendId)).catch((err) => {
         console.error("Error fetching friendship:", err);
         setError(err);
 
-        // Handle 403 errors
         if (redirectOnError && err.response && err.response.status === 403) {
           console.warn("Access denied for friend:", friendId);
           navigate(errorRedirectPath);
@@ -57,7 +54,6 @@ export const useFriendInfoBar = (friendId, options = {}) => {
     navigate,
   ]);
 
-  // Handle route change with error handling
   const handleRouteChange = useCallback(
     async (newFriendId) => {
       try {
@@ -74,7 +70,6 @@ export const useFriendInfoBar = (friendId, options = {}) => {
     [navigate, errorRedirectPath]
   );
 
-  // Refresh all friend data
   const refreshData = useCallback(
     async (newFriendId = friendId, additionalRefreshFn = null) => {
       try {
@@ -86,7 +81,6 @@ export const useFriendInfoBar = (friendId, options = {}) => {
           dispatch(fetchFriendsDetailed()),
         ];
 
-        // Add additional refresh function if provided
         if (additionalRefreshFn && typeof additionalRefreshFn === "function") {
           promises.push(additionalRefreshFn(newFriendId));
         }
@@ -108,7 +102,7 @@ export const useFriendInfoBar = (friendId, options = {}) => {
           navigate(errorRedirectPath);
         }
 
-        return error; // Re-throw so components can handle it
+        return error;
       } finally {
         setIsRefreshing(false);
       }
@@ -116,7 +110,6 @@ export const useFriendInfoBar = (friendId, options = {}) => {
     [dispatch, friendId, redirectOnError, errorRedirectPath, navigate]
   );
 
-  // Manual fetch functions for specific use cases
   const fetchFriends = useCallback(() => {
     return dispatch(fetchFriendsDetailed());
   }, [dispatch]);
@@ -131,27 +124,24 @@ export const useFriendInfoBar = (friendId, options = {}) => {
     [dispatch, friendId]
   );
 
-  // Clear error
   const clearError = useCallback(() => {
     setError(null);
   }, []);
 
   return {
-    // Data
+
     friendship,
     friends: friends || [],
     loading,
     isRefreshing,
     error,
 
-    // Actions
     handleRouteChange,
     refreshData,
     fetchFriends,
     fetchFriendshipData,
     clearError,
 
-    // Utils
     friendId,
     isValidFriendId: friendId && friendId !== "undefined",
   };

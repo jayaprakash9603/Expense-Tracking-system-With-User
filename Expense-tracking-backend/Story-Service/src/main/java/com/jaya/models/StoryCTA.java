@@ -6,10 +6,6 @@ import lombok.*;
 
 import java.util.UUID;
 
-
-
-
-
 @Entity
 @Table(name = "story_cta")
 @Getter
@@ -34,31 +30,25 @@ public class StoryCTA {
     @Column(name = "cta_type", nullable = false)
     private CTAType ctaType;
 
-    
     @Column(name = "action_url", length = 500)
     private String actionUrl;
 
-    
     @Column(name = "route_path", length = 200)
     private String routePath;
 
-    
     @Column(name = "action_data", columnDefinition = "JSON")
     private String actionData;
 
-    
     @Column(name = "button_color", length = 20)
     private String buttonColor;
 
     @Column(name = "text_color", length = 20)
     private String textColor;
 
-    
     @Column(name = "display_order", nullable = false)
     @Builder.Default
     private Integer displayOrder = 0;
 
-    
     @Column(name = "is_primary", nullable = false)
     @Builder.Default
     private Boolean isPrimary = false;

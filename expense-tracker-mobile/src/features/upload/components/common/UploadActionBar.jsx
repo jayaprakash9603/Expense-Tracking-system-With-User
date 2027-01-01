@@ -1,10 +1,6 @@
 import { AppButton } from "@/shared/components/form/AppButton";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
-/**
- * Cancel (red) and Save (blue) bar from the web upload preview.
- * Sticks to the bottom of the scroll area on phones and sits inline on larger screens.
- */
 export function UploadActionBar({ onCancel, onSave, isSaving, disabled }) {
   const { t } = useLanguage();
 

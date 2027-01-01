@@ -52,8 +52,6 @@ class AuditExpenseServiceTest {
         defaultPageable = PageRequest.of(0, 20);
     }
 
-    // ─── processAuditEvent ──────────────────────────────────────────
-
     @Nested
     @DisplayName("processAuditEvent")
     class ProcessAuditEventTests {
@@ -172,8 +170,6 @@ class AuditExpenseServiceTest {
         }
     }
 
-    // ─── getAllAuditLogs ────────────────────────────────────────────
-
     @Nested
     @DisplayName("getAllAuditLogs")
     class GetAllAuditLogsTests {
@@ -201,8 +197,6 @@ class AuditExpenseServiceTest {
         }
     }
 
-    // ─── getAuditTrailForEntity ─────────────────────────────────────
-
     @Nested
     @DisplayName("getAuditTrailForEntity")
     class GetAuditTrailForEntityTests {
@@ -221,8 +215,6 @@ class AuditExpenseServiceTest {
                     .findByEntityTypeAndEntityIdOrderByTimestampDesc("EXPENSE", "100");
         }
     }
-
-    // ─── getAuditTrailForUser ───────────────────────────────────────
 
     @Nested
     @DisplayName("getAuditTrailForUser")
@@ -253,8 +245,6 @@ class AuditExpenseServiceTest {
         }
     }
 
-    // ─── findByCorrelationId ────────────────────────────────────────
-
     @Nested
     @DisplayName("findByCorrelationId")
     class FindByCorrelationIdTests {
@@ -283,8 +273,6 @@ class AuditExpenseServiceTest {
         }
     }
 
-    // ─── getAuditsByDateRange ───────────────────────────────────────
-
     @Nested
     @DisplayName("getAuditsByDateRange")
     class GetAuditsByDateRangeTests {
@@ -303,8 +291,6 @@ class AuditExpenseServiceTest {
             assertThat(result).hasSize(1);
         }
     }
-
-    // ─── getFailedOperations ────────────────────────────────────────
 
     @Nested
     @DisplayName("getFailedOperations")
@@ -325,8 +311,6 @@ class AuditExpenseServiceTest {
             assertThat(result.get(0).getStatus()).isEqualTo("FAILURE");
         }
     }
-
-    // ─── Paginated query methods ────────────────────────────────────
 
     @Nested
     @DisplayName("Paginated query methods")
@@ -406,8 +390,6 @@ class AuditExpenseServiceTest {
             assertThat(result.getTotalElements()).isEqualTo(1);
         }
     }
-
-    // ─── Statistics and counts ──────────────────────────────────────
 
     @Nested
     @DisplayName("Statistics and counts")

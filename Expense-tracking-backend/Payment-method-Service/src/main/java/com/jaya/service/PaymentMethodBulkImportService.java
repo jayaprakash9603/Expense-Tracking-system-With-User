@@ -15,13 +15,6 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Creates payment methods from a bulk import in the background while the client polls progress.
- * Each row goes through {@link PaymentMethodService#createPaymentMethod}, so the duplicate check (same name and type)
- * still applies. A duplicate or invalid row is counted as skipped and the job moves on to the next row.
- *
- * <p>The worker pool is private to this service, the same as in the budget import.
- */
 @Service
 @Slf4j
 public class PaymentMethodBulkImportService {
@@ -43,12 +36,6 @@ public class PaymentMethodBulkImportService {
         this.progressTracker = progressTracker;
     }
 
-    /**
-     * Registers a job and processes the payment methods in the background.
-     *
-     * @return the job id the client polls for progress
-     * @throws IllegalStateException when too many jobs are already waiting
-     */
     public String startImport(List<PaymentMethod> paymentMethods, Integer ownerId, String authToken) {
         String jobId = progressTracker.start(ownerId, paymentMethods.size(),
                 "Bulk payment methods import started");
@@ -89,10 +76,6 @@ public class PaymentMethodBulkImportService {
         }
     }
 
-    /**
-     * Copies only the fields a client may set on create. Id and the user/expense link collections are never taken
-     * from the request.
-     */
     private static PaymentMethod toNewPaymentMethod(PaymentMethod incoming) {
         if (incoming == null || incoming.getName() == null || incoming.getName().isBlank()) {
             throw new IllegalArgumentException("Payment method name is required");

@@ -1,10 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
 
-/**
- * useSectionCustomization
- * Reusable hook for managing section visibility, selection, and reordering.
- * Follows Single Responsibility: Only handles state logic, no UI concerns.
- */
 const useSectionCustomization = ({
   sections,
   open,
@@ -16,7 +11,6 @@ const useSectionCustomization = ({
   const [selectedAvailable, setSelectedAvailable] = useState([]);
   const [selectedActive, setSelectedActive] = useState([]);
 
-  // Sync with parent sections when modal opens
   useEffect(() => {
     if (open) {
       setLocalSections(sections);

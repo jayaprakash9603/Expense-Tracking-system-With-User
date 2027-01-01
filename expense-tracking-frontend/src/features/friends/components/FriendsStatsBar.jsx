@@ -92,7 +92,7 @@ const FriendsStatsBar = ({ stats = {}, loading, onStatClick }) => {
               value={stats[statKey] ?? 0}
               icon={<Icon fontSize="small" />}
               variant={variant}
-              sparklineData={[3, 4, 3, 5, 8, 6, 7]} // Default dummy data for now
+              sparklineData={[3, 4, 3, 5, 8, 6, 7]}
             />
           )}
         </Box>

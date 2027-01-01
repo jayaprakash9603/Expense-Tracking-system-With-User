@@ -2,8 +2,6 @@ import React from "react";
 import { IconButton } from "@mui/material";
 import FilterListIcon from "@mui/icons-material/FilterList";
 
-// Search + filter toolbar for CashFlow-like pages
-// Props: search (string), setSearch (fn), onFilterClick (fn), filterRef (ref), isMobile (bool), isTablet (bool)
 const CashflowSearchToolbar = ({
   search,
   setSearch,

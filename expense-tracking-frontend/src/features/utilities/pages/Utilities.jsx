@@ -1,18 +1,3 @@
-/**
- * =============================================================================
- * Utilities - Central Hub for Share Management & Other Utilities
- * =============================================================================
- *
- * A dashboard page providing quick access to:
- * - My Shares: Manage your QR code shares
- * - Public Shares: Browse publicly available shares
- * - Shared With Me: View shares others have sent you
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -111,7 +96,7 @@ const Utilities = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header Section */}
+
       <Box
         sx={{
           display: "flex",
@@ -155,7 +140,6 @@ const Utilities = () => {
 
       <Divider sx={{ borderColor: "var(--color-border-color)", mb: 3 }} />
 
-      {/* Sharing Section */}
       {utilityItems.length > 0 && (
       <Box sx={{ mb: 3 }}>
         <Typography
@@ -213,7 +197,7 @@ const Utilities = () => {
                   }}
                 >
                   <CardContent sx={{ p: 3 }}>
-                    {/* Icon */}
+
                     <Box
                       className="icon-box"
                       sx={{
@@ -232,7 +216,6 @@ const Utilities = () => {
                       <IconComponent sx={{ fontSize: 28, color: "#fff" }} />
                     </Box>
 
-                    {/* Title with Arrow */}
                     <Box
                       sx={{
                         display: "flex",
@@ -262,7 +245,6 @@ const Utilities = () => {
                       />
                     </Box>
 
-                    {/* Description */}
                     <Typography
                       variant="body2"
                       sx={{

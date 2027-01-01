@@ -23,9 +23,6 @@ import org.springframework.web.context.request.WebRequest;
 
 import java.sql.SQLException;
 
-/**
- * JPA/Database exception handlers - only loaded when JPA is on the classpath.
- */
 @RestControllerAdvice
 @Slf4j
 @ConditionalOnClass(name = "jakarta.persistence.PersistenceException")
@@ -139,7 +136,7 @@ public class JpaExceptionHandler {
         log.error("Transaction error at path: {} - {}", path, rootCauseMessage, ex);
 
         if (rootCause instanceof ConstraintViolationException) {
-            // Delegate to GlobalExceptionHandler's constraint violation handler
+
             log.warn("Transaction failed due to constraint violation at path: {}", path);
         }
 

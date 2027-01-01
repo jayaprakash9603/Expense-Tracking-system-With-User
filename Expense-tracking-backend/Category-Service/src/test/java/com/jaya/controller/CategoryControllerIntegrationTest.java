@@ -47,7 +47,6 @@ class CategoryControllerIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    // Primary controller dependencies — mocked to isolate controller logic
     @MockBean
     private CategoryService categoryService;
 
@@ -63,8 +62,6 @@ class CategoryControllerIntegrationTest {
     @MockBean
     private CategoryMapper categoryMapper;
 
-    // Additional Spring beans that would fail context init without mocks
-    // (Kafka excluded, Eureka excluded — these beans use unavailable infrastructure)
     @MockBean
     private CategoryAsyncService categoryAsyncService;
 
@@ -86,10 +83,6 @@ class CategoryControllerIntegrationTest {
     void setUp() {
         reqUser = CategoryTestDataFactory.buildUser();
     }
-
-    // =========================================================================
-    // POST /api/categories
-    // =========================================================================
 
     @Nested
     @DisplayName("POST /api/categories - Create Category")
@@ -216,10 +209,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // GET /api/categories/{id}
-    // =========================================================================
-
     @Nested
     @DisplayName("GET /api/categories/{id} - Get Category By ID")
     class GetCategoryByIdTests {
@@ -272,10 +261,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // GET /api/categories/name/{name}
-    // =========================================================================
-
     @Nested
     @DisplayName("GET /api/categories/name/{name} - Get Category By Name")
     class GetCategoryByNameTests {
@@ -310,10 +295,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // GET /api/categories
-    // =========================================================================
-
     @Nested
     @DisplayName("GET /api/categories - Get All Categories")
     class GetAllCategoriesTests {
@@ -346,10 +327,6 @@ class CategoryControllerIntegrationTest {
                     .andExpect(status().isOk());
         }
     }
-
-    // =========================================================================
-    // PUT /api/categories/{id}
-    // =========================================================================
 
     @Nested
     @DisplayName("PUT /api/categories/{id} - Update Category")
@@ -418,10 +395,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // DELETE /api/categories/{id}
-    // =========================================================================
-
     @Nested
     @DisplayName("DELETE /api/categories/{id} - Delete Category")
     class DeleteCategoryTests {
@@ -451,10 +424,6 @@ class CategoryControllerIntegrationTest {
                     .andExpect(status().is5xxServerError());
         }
     }
-
-    // =========================================================================
-    // POST /api/categories/bulk
-    // =========================================================================
 
     @Nested
     @DisplayName("POST /api/categories/bulk - Create Multiple Categories")
@@ -498,10 +467,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // PUT /api/categories/bulk
-    // =========================================================================
-
     @Nested
     @DisplayName("PUT /api/categories/bulk - Update Multiple Categories")
     class UpdateMultipleCategoriesTests {
@@ -526,10 +491,6 @@ class CategoryControllerIntegrationTest {
         }
     }
 
-    // =========================================================================
-    // DELETE /api/categories/bulk
-    // =========================================================================
-
     @Nested
     @DisplayName("DELETE /api/categories/bulk - Delete Multiple Categories")
     class DeleteMultipleCategoriesTests {
@@ -549,10 +510,6 @@ class CategoryControllerIntegrationTest {
                     .andExpect(status().isNoContent());
         }
     }
-
-    // =========================================================================
-    // PATCH /api/categories/admin/global/{id}
-    // =========================================================================
 
     @Nested
     @DisplayName("PATCH /api/categories/admin/global/{id} - Admin Update Global Category")
@@ -586,7 +543,7 @@ class CategoryControllerIntegrationTest {
             UpdateCategoryRequest request = buildUpdateRequest();
             Category globalCategory = buildGlobalCategory();
 
-            when(IUserServiceClient.getUserProfile(TEST_JWT)).thenReturn(reqUser); // non-admin user
+            when(IUserServiceClient.getUserProfile(TEST_JWT)).thenReturn(reqUser);
             when(categoryService.getById(1, TEST_USER_ID)).thenReturn(globalCategory);
             when(categoryMapper.toEntityForUpdate(any(UpdateCategoryRequest.class), eq(TEST_USER_ID))).thenReturn(globalCategory);
             when(categoryService.adminUpdateGlobalCategory(eq(1), any(Category.class), eq(reqUser)))
@@ -599,10 +556,6 @@ class CategoryControllerIntegrationTest {
                     .andExpect(status().isForbidden());
         }
     }
-
-    // =========================================================================
-    // DELETE /api/categories/all/global
-    // =========================================================================
 
     @Nested
     @DisplayName("DELETE /api/categories/all/global - Delete All Global Categories")

@@ -6,10 +6,6 @@ import {
 } from "@mui/icons-material";
 import { getButtonStyles } from "./customizationStyles";
 
-/**
- * CustomizationModalFooter - Reusable modal footer with actions
- * Follows Single Responsibility: Only handles footer actions
- */
 const CustomizationModalFooter = ({
   onSave,
   onReset,
@@ -40,7 +36,7 @@ const CustomizationModalFooter = ({
         })(),
         }}
       >
-        {/* On mobile, primary actions first */}
+
         {isMobile ? (
           <>
             <Button

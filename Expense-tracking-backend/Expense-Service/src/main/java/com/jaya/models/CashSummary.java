@@ -11,7 +11,6 @@ public class CashSummary {
 	private BigDecimal loss = BigDecimal.ZERO;
 	private BigDecimal difference = BigDecimal.ZERO;
 
-	
 	public void calculateDifference() {
 		this.difference = gain.add(loss).setScale(2, RoundingMode.HALF_UP);
 	}

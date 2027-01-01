@@ -5,9 +5,6 @@ import jakarta.persistence.PostPersist;
 import jakarta.persistence.PostRemove;
 import jakarta.persistence.PostUpdate;
 
-/**
- * Invalidates cached profiles whenever a {@link User} is inserted, updated or removed.
- */
 public class UserCacheEntityListener {
 
     @PostPersist

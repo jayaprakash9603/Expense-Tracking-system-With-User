@@ -20,22 +20,6 @@ import { useTheme } from "../../hooks/useTheme";
 import dayjs from "dayjs";
 import PropTypes from "prop-types";
 
-/**
- * ReportHistoryCard - Individual report card component
- * 
- * Features:
- * - Modern card design with hover effects
- * - Action buttons (View, Download, Delete)
- * - Status indicator chip
- * - Date formatting with icons
- * - Theme-aware styling
- * - Responsive layout
- * 
- * @param {object} report - Report data object
- * @param {function} onView - View handler
- * @param {function} onDownload - Download handler
- * @param {function} onDelete - Delete handler
- */
 const ReportHistoryCard = ({ report, onView, onDownload, onDelete }) => {
   const { colors } = useTheme();
 
@@ -71,7 +55,7 @@ const ReportHistoryCard = ({ report, onView, onDownload, onDelete }) => {
     >
       <CardContent sx={{ p: 3 }}>
         <Stack spacing={2.5}>
-          {/* Header with Icon and Status */}
+
           <Box
             sx={{
               display: "flex",
@@ -128,7 +112,6 @@ const ReportHistoryCard = ({ report, onView, onDownload, onDelete }) => {
             />
           </Box>
 
-          {/* Report Name */}
           <Box>
             <Typography
               variant="h6"
@@ -156,7 +139,6 @@ const ReportHistoryCard = ({ report, onView, onDownload, onDelete }) => {
             )}
           </Box>
 
-          {/* Date and Type Info */}
           <Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
               <CalendarIcon
@@ -189,7 +171,6 @@ const ReportHistoryCard = ({ report, onView, onDownload, onDelete }) => {
             )}
           </Stack>
 
-          {/* Action Buttons */}
           <Box
             sx={{
               display: "flex",

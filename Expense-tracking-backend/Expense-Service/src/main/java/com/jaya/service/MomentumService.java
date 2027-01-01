@@ -24,8 +24,6 @@ public class MomentumService {
 
     private static final DateTimeFormatter ISO_DATE = DateTimeFormatter.ISO_LOCAL_DATE;
 
-    // ── Message variants (ported from spendingMomentum.js) ──
-
     private static final Map<String, List<String>> MESSAGES = new LinkedHashMap<>();
 
     static {
@@ -188,9 +186,6 @@ public class MomentumService {
         this.expenseRepository = expenseRepository;
     }
 
-    /**
-     * Returns cached insight for today if fresh, otherwise computes on-the-fly.
-     */
     public MomentumInsight getMomentumInsight(Integer userId, LocalDate date) {
         Optional<MomentumInsight> cached = insightRepository.findByUserIdAndComputedDate(userId, date);
         if (cached.isPresent()) {
@@ -199,9 +194,6 @@ public class MomentumService {
         return computeAndCacheMomentumInsight(userId, date);
     }
 
-    /**
-     * Computes spending momentum and caches the result.
-     */
     @Transactional
     public MomentumInsight computeAndCacheMomentumInsight(Integer userId, LocalDate date) {
         LocalDate from = date.minusDays(20);
@@ -229,9 +221,6 @@ public class MomentumService {
         return insightRepository.save(insight);
     }
 
-    /**
-     * Invalidates (recomputes) the insight for the given user for today. Runs async.
-     */
     @Async
     @Transactional
     public void invalidateAndRecompute(Integer userId) {
@@ -243,9 +232,6 @@ public class MomentumService {
         }
     }
 
-    /**
-     * Batch computation for cron job — processes all user IDs with expenses.
-     */
     @Transactional
     public void computeForAllUsers(LocalDate date) {
         List<Integer> userIds = expenseRepository.findDistinctUserIds();
@@ -259,16 +245,11 @@ public class MomentumService {
         }
     }
 
-    /**
-     * Cleans up insights older than the specified date.
-     */
     @Transactional
     public void cleanupOldInsights(LocalDate olderThan) {
         int deleted = insightRepository.deleteByComputedDateBefore(olderThan);
         log.info("Cleaned up {} old momentum insights", deleted);
     }
-
-    // ── Core computation logic (ported from spendingMomentum.js) ──
 
     private MomentumInsight computeInsight(List<Expense> expenses, LocalDate now) {
         LocalDate weekStart = getWeekStartMonday(now);
@@ -399,7 +380,6 @@ public class MomentumService {
                     .insightKey(seed).build();
         }
 
-        // Small change outside stable band (e.g. +4% or -4%)
         String seed = dateKey + "-minor-" + rounded;
         String direction = pct > 0 ? "up" : "down";
         return b.category("stable").tone("neutral").icon(direction)
@@ -408,8 +388,6 @@ public class MomentumService {
                 .insightKey(seed).build();
     }
 
-    // ── Deterministic hash-based variant picker (ported from JS) ──
-
     private static String pickVariant(List<String> variants, String seed) {
         if (variants == null || variants.isEmpty()) return "";
         return variants.get(hashToIndex(seed, variants.size()));
@@ -417,7 +395,7 @@ public class MomentumService {
 
     private static int hashToIndex(String seed, int length) {
         if (length == 0) return 0;
-        int hash = 0x811c9dc5; // 2166136261 as signed 32-bit
+        int hash = 0x811c9dc5;
         for (int i = 0; i < seed.length(); i++) {
             hash ^= seed.charAt(i);
             hash *= 16777619;
@@ -426,7 +404,7 @@ public class MomentumService {
     }
 
     private static LocalDate getWeekStartMonday(LocalDate date) {
-        int dayOfWeek = date.getDayOfWeek().getValue(); // 1=Mon ... 7=Sun
+        int dayOfWeek = date.getDayOfWeek().getValue();
         return date.minusDays(dayOfWeek - 1);
     }
 }

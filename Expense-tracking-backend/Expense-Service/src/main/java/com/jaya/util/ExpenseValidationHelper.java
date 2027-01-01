@@ -6,10 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-/**
- * Expense-service-specific validation helper. Named to avoid conflict with com.jaya.util.ServiceHelper
- * from other services in monolithic mode.
- */
 @Slf4j
 @Component("expenseValidationHelper")
 public class ExpenseValidationHelper {

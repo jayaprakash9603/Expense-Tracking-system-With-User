@@ -5,7 +5,6 @@ spring:
   application:
     name: SEARCH-SERVICE
 
-  # Database Configuration
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:5000/search_service?createDatabaseIfNotExist=true}
     username: ${SPRING_DATASOURCE_USERNAME:root}
@@ -21,25 +20,20 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
 
-  # Cache Configuration - defaults to simple (in-memory)
-  # Set to 'redis' if Redis is available
   cache:
     type: ${CACHE_TYPE:simple}
 
-  # Redis Configuration (Optional - only used when cache.type=redis)
   data:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
       timeout: 2000ms
 
-  # Disable Redis auto-config when not using Redis cache
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
 
-# Eureka Client Configuration
 eureka:
   instance:
     prefer-ip-address: true
@@ -50,7 +44,6 @@ eureka:
     serviceUrl:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
 
-# Service URLs for direct communication (fallback if Eureka unavailable)
 services:
   expense:
     url: ${EXPENSE_SERVICE_URL:http://localhost:6000}
@@ -67,7 +60,6 @@ services:
   user:
     url: ${USER_SERVICE_URL:http://localhost:6001}
 
-# Search Configuration
 search:
   default-limit: 5
   max-limit: 20
@@ -77,13 +69,11 @@ search:
     enabled: true
     ttl-seconds: 300
 
-# Logging
 logging:
   level:
     com.jaya: DEBUG
     org.springframework.web.reactive: DEBUG
 
-# OpenFeign Configuration
 feign:
   client:
     config:

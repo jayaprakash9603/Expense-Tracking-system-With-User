@@ -10,10 +10,6 @@ import {
 import SectionItem from "./SectionItem";
 import { getDroppableStyles } from "./customizationStyles";
 
-/**
- * StrictModeDroppable - Wrapper to fix react-beautiful-dnd with React 18 StrictMode
- * Delays rendering until after first animation frame to ensure proper mounting
- */
 const StrictModeDroppable = ({ children, ...props }) => {
   const [enabled, setEnabled] = useState(false);
 
@@ -32,10 +28,6 @@ const StrictModeDroppable = ({ children, ...props }) => {
   return <Droppable {...props}>{children}</Droppable>;
 };
 
-/**
- * DroppableColumn - Reusable droppable area for sections
- * Follows Open/Closed: Can be extended via props without modification
- */
 const DroppableColumn = ({
   droppableId,
   sections,

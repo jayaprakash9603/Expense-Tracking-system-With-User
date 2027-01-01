@@ -1,11 +1,6 @@
 import React from "react";
 import { Box, Typography, Paper, Divider, Chip } from "@mui/material";
 
-/**
- * SettingSection Component
- * Reusable component for grouping related settings
- * Follows Open/Closed Principle - can be extended without modification
- */
 const SettingSection = ({
   icon: Icon,
   title,
@@ -26,7 +21,7 @@ const SettingSection = ({
         boxShadow: "none",
       }}
     >
-      {/* Section Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -75,7 +70,6 @@ const SettingSection = ({
         )}
       </Box>
 
-      {/* Section Content */}
       <Box>
         {React.Children.map(children, (child, index) => (
           <React.Fragment key={index}>

@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "sharing".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const SHARING_ENDPOINTS = {
   "shares.access": { key: "shares.access", service: "sharing", method: "GET", path: "/api/shares/{token}", auth: false },
   "shares.access-paginated": { key: "shares.access-paginated", service: "sharing", method: "GET", path: "/api/shares/{token}/paginated", auth: false },

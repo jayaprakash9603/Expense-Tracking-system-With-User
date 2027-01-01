@@ -16,7 +16,6 @@ const OverviewTabContent = ({
 }) => {
   const { colors } = useTheme();
 
-  // Add null checks and default values
   const safeGroupData = groupData || {};
   const safeExpenses = expenses || [];
   const safeChatMessages = chatMessages || [];
@@ -28,10 +27,10 @@ const OverviewTabContent = ({
         scrollbarWidth: "thin",
         scrollbarColor: "#14b8a6 #2a2a2a",
         maxHeight: "560px",
-        paddingRight: "1rem", // Ensures space for scrollbar
+        paddingRight: "1rem",
       }}
     >
-      {/* Group Stats */}
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
           {
@@ -71,7 +70,6 @@ const OverviewTabContent = ({
         ))}
       </div>
 
-      {/* Quick Actions */}
       <div style={{ background: "#1b1b1b" }} className="p-6 rounded-xl">
         <h3 className="text-xl font-semibold text-white mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -129,7 +127,6 @@ const OverviewTabContent = ({
         </div>
       </div>
 
-      {/* Recent Activity - Sticky when scrolled to top */}
       <div
         style={{
           background: "#1b1b1b",

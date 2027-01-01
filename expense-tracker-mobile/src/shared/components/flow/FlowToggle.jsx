@@ -9,10 +9,6 @@ const FLOW_TABS = [
   { id: "inflow", labelKey: "dashboard.gain", activeClassName: "bg-[#10b981] text-white" },
 ];
 
-/**
- * All / Loss / Gain switch used by every flow page.
- * Controlled: pass `value` (all | outflow | inflow) and `onChange`.
- */
 export function FlowToggle({ value, onChange, compact = false, className }) {
   const { t } = useLanguage();
 

@@ -13,15 +13,6 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import dayjs from "dayjs";
 
-/**
- * Monthly Trend Chart showing spending trends over time.
- * Displays area chart with current vs previous period comparison.
- *
- * @param {Array} data - Array of monthly spending data
- * @param {string} title - Chart title
- * @param {string} currencySymbol - Currency symbol for formatting
- * @param {Object} comparison - Month comparison data { currentMonthAmount, previousMonthAmount, percentageChange }
- */
 const MonthlyTrendChart = ({
   data = [],
   title = "Monthly Trend",
@@ -164,7 +155,7 @@ const MonthlyTrendChart = ({
 
   return (
     <div style={containerStyle}>
-      {/* Header */}
+
       <div
         style={{
           display: "flex",
@@ -184,7 +175,6 @@ const MonthlyTrendChart = ({
           {title}
         </Typography>
 
-        {/* Comparison badge */}
         {comparison && (
           <div
             style={{
@@ -212,7 +202,6 @@ const MonthlyTrendChart = ({
         )}
       </div>
 
-      {/* Chart */}
       <ResponsiveContainer width="100%" height={height}>
         <AreaChart
           data={chartData}

@@ -2,9 +2,6 @@ import React from "react";
 import { Box } from "@mui/material";
 import AnalyticsMetricCard from "./AnalyticsMetricCard";
 
-/**
- * Responsive 2×4 metric grid for payment / category / expense analytics.
- */
 const AnalyticsMetricGrid = ({ items = [], sx = {} }) => (
   <Box
     sx={{

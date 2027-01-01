@@ -5,10 +5,6 @@ import { useMoneyFormatter } from "@/shared/hooks/settings/useMoneyFormatter";
 import { formatDate } from "@/shared/utils/format/dateUtils";
 import { isGainType } from "@/features/expenses/utils/detail/expenseDetailView";
 
-/**
- * Expense delete confirmation built on the shared SummaryConfirmDialog, so it
- * matches the web "Deletion Confirmation" modal.
- */
 export function ExpenseDeleteDialog({ expense, open, onOpenChange, onConfirm, loading = false }) {
   const { t } = useLanguage();
   const { format } = useMoneyFormatter();

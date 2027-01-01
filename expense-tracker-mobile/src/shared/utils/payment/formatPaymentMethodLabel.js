@@ -1,5 +1,3 @@
-// Display label for a payment method key, matching the web app's
-// formatPaymentMethodName (e.g. creditNeedToPaid -> "Credit Due").
 export function formatPaymentMethodLabel(value) {
   const key = String(value || "")
     .toLowerCase()

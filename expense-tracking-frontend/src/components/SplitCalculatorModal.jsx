@@ -1,7 +1,7 @@
 import React from "react";
 import { AttachMoney as AttachMoneyIcon } from "@mui/icons-material";
 import { useTheme } from "../hooks/useTheme";
-import { AppSelect } from "./ui";
+import { AppSelect, AppCheckbox } from "./ui";
 
 const SplitCalculatorModal = ({
   show,
@@ -78,8 +78,8 @@ const SplitCalculatorModal = ({
                   key={member.userId}
                   className="flex items-center space-x-2"
                 >
-                  <input
-                    type="checkbox"
+                  <AppCheckbox
+                    size="small"
                     checked={splitCalculator.participants.includes(
                       member.userId
                     )}
@@ -101,7 +101,6 @@ const SplitCalculatorModal = ({
                         });
                       }
                     }}
-                    className="w-4 h-4"
                   />
                   <span className="text-white">
                     {member.firstName} {member.lastName}

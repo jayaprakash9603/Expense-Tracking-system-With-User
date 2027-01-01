@@ -1,5 +1,3 @@
-# Human-reviewed endpoint annotations consumed by the discovery workflow.
-# Source scanning must never infer that a route is unused from frontend absence.
 endpoints: []
 
 rules:

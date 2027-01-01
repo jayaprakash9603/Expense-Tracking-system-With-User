@@ -55,9 +55,9 @@ const PersonalInfoTab = ({
   },
 }) => (
   <div className="w-full max-w-6xl mx-auto space-y-6">
-    {/* Header Section with Profile Overview */}
+
     <div className="relative bg-gradient-to-br from-[#1a1a1a] via-[#1f1f1f] to-[#0b0b0b] rounded-2xl p-8 border border-teal-500/20 shadow-2xl overflow-hidden">
-      {/* Edit Button */}
+
       <IconButton
         onClick={toggleEdit}
         sx={{
@@ -84,9 +84,9 @@ const PersonalInfoTab = ({
         )}
       </IconButton>
       {isEditing ? (
-        /* Edit Mode */
+
         <form onSubmit={handleSubmit} className="space-y-8 relative z-5">
-          {/* Profile Image Upload Section */}
+
           <div className="flex flex-col items-center space-y-6">
             <div className="relative group">
               <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-teal-500 bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:scale-105">
@@ -151,9 +151,8 @@ const PersonalInfoTab = ({
             )}
           </div>
 
-          {/* Form Fields */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Basic Information */}
+
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -365,7 +364,6 @@ const PersonalInfoTab = ({
               </Grid>
             </div>
 
-            {/* Professional Information */}
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -477,7 +475,6 @@ const PersonalInfoTab = ({
             </div>
           </div>
 
-          {/* Bio Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -513,7 +510,6 @@ const PersonalInfoTab = ({
             />
           </div>
 
-          {/* Financial Profile Section */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -606,7 +602,6 @@ const PersonalInfoTab = ({
             </Grid>
           </div>
 
-          {/* Interests Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -648,7 +643,6 @@ const PersonalInfoTab = ({
             </div>
           </div>
 
-          {/* Social Links Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
@@ -757,7 +751,6 @@ const PersonalInfoTab = ({
             </Grid>
           </div>
 
-          {/* Save Button */}
           <div className="flex justify-center pt-6">
             <Button
               type="submit"
@@ -798,9 +791,9 @@ const PersonalInfoTab = ({
           </div>
         </form>
       ) : (
-        /* Display Mode */
+
         <div className="relative z-5">
-          {/* Profile Header */}
+
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 mb-8">
             <div className="relative group">
               <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-teal-500 bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:scale-105">
@@ -888,9 +881,8 @@ const PersonalInfoTab = ({
             </div>
           </div>
 
-          {/* Information Cards Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            {/* Personal Information Card */}
+
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",
@@ -973,7 +965,6 @@ const PersonalInfoTab = ({
               </CardContent>
             </Card>
 
-            {/* Professional Information Card */}
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",
@@ -1056,7 +1047,6 @@ const PersonalInfoTab = ({
               </CardContent>
             </Card>
 
-            {/* Financial Profile Card */}
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",
@@ -1146,7 +1136,6 @@ const PersonalInfoTab = ({
               </CardContent>
             </Card>
 
-            {/* Interests Card */}
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",
@@ -1194,7 +1183,6 @@ const PersonalInfoTab = ({
               </CardContent>
             </Card>
 
-            {/* Social Links Card */}
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",
@@ -1265,7 +1253,6 @@ const PersonalInfoTab = ({
               </CardContent>
             </Card>
 
-            {/* Account Statistics Card */}
             <Card
               sx={{
                 backgroundColor: "rgba(26, 26, 26, 0.8)",

@@ -95,12 +95,11 @@ const CategoryBreakDown = ({ categories }) => {
         </Typography>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Donut Chart */}
+
           <div>
             <DonutChart data={chartData} height={300} />
           </div>
 
-          {/* Category Details */}
           <div className="space-y-4">
             {categoryData.map((category, index) => (
               <div key={index} className="space-y-2">

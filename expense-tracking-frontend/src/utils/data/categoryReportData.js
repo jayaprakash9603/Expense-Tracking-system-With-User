@@ -1,6 +1,3 @@
-// Utilities for assembling Category Report data
-// Extracts transformation logic from CategoryReport component.
-
 const MONTHS = [
   "Jan",
   "Feb",
@@ -43,7 +40,6 @@ export const assembleCategoryReport = (raw, flowType = "all") => {
   });
   categories.sort((a, b) => b.amount - a.amount);
 
-  // Daily spending map
   const dailyMap = new Map();
   categories.forEach((cat) => {
     (cat.expenses || []).forEach((e) => {
@@ -66,7 +62,6 @@ export const assembleCategoryReport = (raw, flowType = "all") => {
     a.day > b.day ? 1 : -1
   );
 
-  // Monthly trends
   const monthMap = new Map();
   categories.forEach((cat) => {
     (cat.expenses || []).forEach((e) => {

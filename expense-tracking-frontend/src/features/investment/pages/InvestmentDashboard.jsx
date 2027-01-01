@@ -18,7 +18,6 @@ const InvestmentDashboard = () => {
     description: "",
   });
 
-  // Mock data - replace with real API data later
   const mockData = {
     totalInvestments: 250000,
     categories: [
@@ -115,7 +114,7 @@ const InvestmentDashboard = () => {
 
   const handleAddInvestment = (e) => {
     e.preventDefault();
-    // Here you would typically make an API call to add the investment
+
     console.log("Adding investment:", newInvestment);
     setShowAddInvestment(false);
     setNewInvestment({ category: "", amount: "", description: "" });
@@ -123,7 +122,7 @@ const InvestmentDashboard = () => {
 
   return (
     <div className="investment-dashboard">
-      {/* Dashboard Header */}
+
       <div className="investment-dashboard-header">
         <div className="investment-header-left">
           <h1>My Investments</h1>
@@ -153,7 +152,6 @@ const InvestmentDashboard = () => {
         </div>
       </div>
 
-      {/* Total Investment Overview */}
       <div className="investment-total-overview">
         <div className="investment-total-card">
           <div className="investment-total-icon">
@@ -176,7 +174,6 @@ const InvestmentDashboard = () => {
         </div>
       </div>
 
-      {/* Investment Categories Grid */}
       <div className="investment-categories-section">
         <div className="investment-section-header">
           <h3>Investment Categories</h3>
@@ -216,9 +213,8 @@ const InvestmentDashboard = () => {
         </div>
       </div>
 
-      {/* Charts Section */}
       <div className="investment-charts-section">
-        {/* Allocation Pie Chart */}
+
         <div className="investment-allocation-container">
           <div className="investment-chart-header">
             <h3>Asset Allocation</h3>
@@ -258,7 +254,6 @@ const InvestmentDashboard = () => {
           </div>
         </div>
 
-        {/* Growth Chart */}
         <div className="investment-growth-container">
           <div className="investment-chart-header">
             <h3>Investment Growth</h3>
@@ -293,7 +288,6 @@ const InvestmentDashboard = () => {
         </div>
       </div>
 
-      {/* Recent Activities */}
       <div className="investment-activities-section">
         <div className="investment-section-header">
           <h3>Recent Activities</h3>
@@ -331,7 +325,6 @@ const InvestmentDashboard = () => {
         </div>
       </div>
 
-      {/* Add Investment Modal */}
       {showAddInvestment && (
         <div className="investment-modal-overlay">
           <div className="investment-modal">

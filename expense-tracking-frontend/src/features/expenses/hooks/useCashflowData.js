@@ -213,18 +213,16 @@ export default function useCashflowData({ friendId, isFriendView, search }) {
     hydratedStorageKeyRef.current = storageKey;
   }, [storageKey]);
 
-  // fetch
   useEffect(() => {
     dispatch(
       fetchCashflowExpenses({
         range: activeRange,
         offset,
         flowType: flowTab === "all" ? null : flowTab,
-        // category intentionally null for base cashflow screen filtering by text search only
-        // type left undefined to fetch both loss & gain unless flowTab narrows via flowType
+
         targetId: isFriendView ? friendId : undefined,
         ownerId,
-        groupBy: false, // flat list for timeline visualization
+        groupBy: false,
         search: searchQuery,
       }),
     );
@@ -238,7 +236,7 @@ export default function useCashflowData({ friendId, isFriendView, search }) {
     maskSensitiveData,
     ownerId,
     searchQuery,
-    lastExpenseMutationAt, // Refetch when expense is added, edited, or deleted
+    lastExpenseMutationAt,
   ]);
 
   const isMismatchedOwner =
@@ -441,14 +439,13 @@ export default function useCashflowData({ friendId, isFriendView, search }) {
     hideAxisLabels: false,
   };
 
-  // Extract unique expense names from raw API data for autocomplete (performance optimized)
   const expenseNames = useMemo(() => {
     if (!expenseList || expenseList.length === 0) return [];
 
     const uniqueNames = new Set();
 
     expenseList.forEach((item) => {
-      // Get name from expense object or direct property
+
       const name =
         item?.expense?.expenseName || item?.name || item?.expenseName;
       if (name && typeof name === "string") {
@@ -475,6 +472,6 @@ export default function useCashflowData({ friendId, isFriendView, search }) {
     barChartStyles,
     totals: resolvedTotals,
     rangeLabel,
-    expenseNames, // Unique expense names for autocomplete
+    expenseNames,
   };
 }

@@ -1,27 +1,11 @@
 package com.jaya.task.user.service.request;
 
-
-
-
-
-
-
-
 public class MfaEnableRequest {
-
-    
-
-
 
     private String tempSecret;
 
-    
-
-
-
     private String otp;
 
-    
     public MfaEnableRequest() {
     }
 
@@ -30,7 +14,6 @@ public class MfaEnableRequest {
         this.otp = otp;
     }
 
-    
     public String getTempSecret() {
         return tempSecret;
     }

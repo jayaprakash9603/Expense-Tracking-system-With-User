@@ -1,25 +1,10 @@
 import { useSelector } from "react-redux";
 
-/**
- * Custom Hook: useUserSettings
- *
- * Provides centralized access to user settings from Redux store
- * with default fallback values and helper methods.
- *
- * @returns {Object} User settings object with all preference values
- *
- * @example
- * const settings = useUserSettings();
- * console.log(settings.language); // "en"
- * console.log(settings.currency); // "USD"
- * if (settings.emailNotifications) { ... }
- */
 const useUserSettings = () => {
   const { settings, loading, error } = useSelector(
     (state) => state.userSettings || {},
   );
 
-  // Default values if settings not loaded
   const defaultSettings = {
     themeMode: "dark",
     emailNotifications: true,
@@ -34,22 +19,19 @@ const useUserSettings = () => {
     twoFactorEnabled: false,
   };
 
-  // Merge loaded settings with defaults
   const userSettings = settings
     ? { ...defaultSettings, ...settings }
     : defaultSettings;
 
   return {
-    // Settings values
+
     ...userSettings,
 
-    // Utility properties
     isLoading: loading,
     hasError: !!error,
     errorMessage: error,
     isLoaded: !!settings,
 
-    // Notification settings group
     notifications: {
       email: userSettings.emailNotifications,
       budget: userSettings.budgetAlerts,
@@ -58,7 +40,6 @@ const useUserSettings = () => {
       friendRequests: userSettings.friendRequestNotifications,
     },
 
-    // Preference settings group
     preferences: {
       language: userSettings.language,
       currency: userSettings.currency,
@@ -66,13 +47,11 @@ const useUserSettings = () => {
       theme: userSettings.themeMode,
     },
 
-    // Security settings group
     security: {
       profileVisibility: userSettings.profileVisibility,
       twoFactorEnabled: userSettings.twoFactorEnabled,
     },
 
-    // Helper methods
     getCurrency: () => {
       const currencySymbols = {
         USD: "$",

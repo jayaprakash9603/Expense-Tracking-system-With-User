@@ -8,12 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-
-
-
 public interface ExpenseQueryService {
 
-    
     List<Expense> getExpensesByDate(LocalDate date, Integer userId);
 
     List<Expense> getExpensesByDateString(String dateString, Integer userId) throws Exception;
@@ -34,13 +30,11 @@ public interface ExpenseQueryService {
 
     List<Expense> getExpensesByMonth(int year, int month);
 
-    
     List<Expense> searchExpensesByName(String expenseName, Integer userId);
 
     List<Expense> filterExpenses(String expenseName, LocalDate startDate, LocalDate endDate,
             String type, String paymentMethod, Double minAmount, Double maxAmount, Integer userId);
 
-    
     List<Expense> getExpensesByType(String type, Integer userId);
 
     List<Expense> getExpensesByPaymentMethod(String paymentMethod, Integer userId);
@@ -49,21 +43,18 @@ public interface ExpenseQueryService {
 
     List<Expense> getLossExpenses(Integer userId);
 
-    
     List<Expense> getTopNExpenses(int n, Integer userId);
 
     List<Expense> getTopGains(Integer userId);
 
     List<Expense> getTopLosses(Integer userId);
 
-    
     List<ExpenseDetails> getExpenseDetailsByAmount(double amount, Integer userId);
 
     List<Expense> getExpenseDetailsByAmountRange(double minAmount, double maxAmount, Integer userId);
 
     List<ExpenseDetails> getExpensesByName(String expenseName, Integer userId);
 
-    
     Expense getExpensesBeforeDate(Integer userId, String expenseName, LocalDate date);
 
     List<Expense> getExpensesWithinRange(Integer userId, LocalDate startDate, LocalDate endDate, String flowType);
@@ -73,7 +64,6 @@ public interface ExpenseQueryService {
     List<Expense> getExpensesInBudgetRangeWithIncludeFlag(LocalDate startDate, LocalDate endDate,
             Integer budgetId, Integer userId) throws Exception;
 
-    
     Map<String, Object> getFilteredExpensesByCategories(Integer userId, String rangeType, int offset, String flowType)
             throws Exception;
 
@@ -86,7 +76,6 @@ public interface ExpenseQueryService {
     Map<String, Object> getFilteredExpensesByPaymentMethod(Integer userId, String rangeType, int offset,
             String flowType);
 
-    
     Map<String, Object> getExpensesGroupedByDateWithValidation(Integer userId, int page, int size, String sortBy,
             String sortOrder) throws Exception;
 
@@ -96,16 +85,6 @@ public interface ExpenseQueryService {
     Map<String, Object> computeFieldFrequency(List<Expense> expenses, String fieldName);
 
     String getMostFrequentValue(List<Expense> expenses, String fieldName);
-
-    
-
-
-
-
-
-
-
-
 
     List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit);
 }

@@ -110,7 +110,7 @@ export default function BudgetFormPage({ mode }) {
         ),
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [budget, budgetId, dispatch, friendId, today, setFormData, setErrors]);
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export default function BudgetFormPage({ mode }) {
       });
       setSelectedExpenseIds(initialSelection);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [expenses]);
 
   const {

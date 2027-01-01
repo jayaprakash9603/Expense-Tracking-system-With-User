@@ -1,19 +1,3 @@
-/**
- * =============================================================================
- * SharedWithMePage - View QR-Code Shares Shared With Me
- * =============================================================================
- *
- * Production-grade Shared With Me page following the MySharesPage pattern:
- * 1. Display all QR-code shares that others have shared with the user
- * 2. Show share status (active, expired)
- * 3. Quick actions (view, copy link, save/bookmark)
- * 4. Statistics dashboard with SharedOverviewCards
- *
- * @author Expense Tracking System
- * @version 3.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -74,10 +58,6 @@ import {
 import QrDisplayScreen from "../../../components/sharing/QrDisplayScreen";
 import BackButton from "../../../components/common/BackButton";
 
-// =============================================================================
-// Constants
-// =============================================================================
-
 const STATUS_COLORS = {
   active: "#10b981",
   expired: "#f59e0b",
@@ -90,17 +70,12 @@ const RESOURCE_ICONS = {
   BUDGET: <BudgetIcon sx={{ fontSize: 20 }} />,
 };
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
 const SharedWithMePage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { colors } = useTheme();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
 
-  // Redux state
   const {
     sharedWithMe = [],
     sharedWithMeLoading,
@@ -108,7 +83,6 @@ const SharedWithMePage = () => {
     toggleSaveLoading,
   } = useSelector((state) => state.shares);
 
-  // Local state
   const [viewMode, setViewMode] = useState("grid");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedShare, setSelectedShare] = useState(null);
@@ -117,10 +91,6 @@ const SharedWithMePage = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [qrLoading, setQrLoading] = useState(false);
 
-  // ---------------------------------------------------------------------------
-  // Data Fetching
-  // ---------------------------------------------------------------------------
-
   const loadData = useCallback(() => {
     dispatch(fetchSharedWithMe());
   }, [dispatch]);
@@ -128,10 +98,6 @@ const SharedWithMePage = () => {
   useEffect(() => {
     loadData();
   }, [loadData]);
-
-  // ---------------------------------------------------------------------------
-  // Utility Functions
-  // ---------------------------------------------------------------------------
 
   const getShareStatus = (share) => {
     if (!share.isActive) return "revoked";
@@ -166,10 +132,6 @@ const SharedWithMePage = () => {
       toast.error("Failed to copy link");
     }
   };
-
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
 
   const handleViewQr = async (share) => {
     setQrLoading(true);
@@ -247,10 +209,6 @@ const SharedWithMePage = () => {
     setViewMode(viewMode === "grid" ? "list" : "grid");
   };
 
-  // ---------------------------------------------------------------------------
-  // Filtered Data & Statistics
-  // ---------------------------------------------------------------------------
-
   const activeCount = useMemo(
     () => sharedWithMe.filter((s) => getShareStatus(s) === "active").length,
     [sharedWithMe],
@@ -271,11 +229,9 @@ const SharedWithMePage = () => {
     [sharedWithMe],
   );
 
-  // Filter shares based on active tab and search term
   const filteredShares = useMemo(() => {
     let filtered = [...sharedWithMe];
 
-    // Filter by search term
     if (searchTerm) {
       const search = searchTerm.toLowerCase();
       filtered = filtered.filter(
@@ -289,7 +245,6 @@ const SharedWithMePage = () => {
       );
     }
 
-    // Filter by tab
     if (activeTab === 1) {
       filtered = filtered.filter((s) => getShareStatus(s) === "active");
     } else if (activeTab === 2) {
@@ -301,7 +256,6 @@ const SharedWithMePage = () => {
     return filtered;
   }, [sharedWithMe, searchTerm, activeTab]);
 
-  // Prepare data for SharedOverviewCards
   const overviewCardsData = useMemo(
     () => [
       {
@@ -316,10 +270,6 @@ const SharedWithMePage = () => {
     ],
     [sharedWithMe.length, activeCount, expiredCount],
   );
-
-  // ---------------------------------------------------------------------------
-  // Render Functions
-  // ---------------------------------------------------------------------------
 
   const renderShareCard = (share) => {
     const status = getShareStatus(share);
@@ -348,7 +298,7 @@ const SharedWithMePage = () => {
         onClick={() => !isDisabled && handleAccessShare(share)}
       >
         <CardContent sx={{ pb: 1, pt: 1.5, px: 2 }}>
-          {/* Header */}
+
           <Box
             sx={{
               display: "flex",
@@ -423,7 +373,6 @@ const SharedWithMePage = () => {
             </Tooltip>
           </Box>
 
-          {/* Owner Info */}
           {share.owner && (
             <Box
               sx={{
@@ -461,7 +410,6 @@ const SharedWithMePage = () => {
             </Box>
           )}
 
-          {/* Info Row */}
           <Box
             sx={{
               display: "flex",
@@ -499,7 +447,6 @@ const SharedWithMePage = () => {
             />
           </Box>
 
-          {/* Stats Row */}
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
               <TimeIcon sx={{ fontSize: 14, color: "var(--color-secondary-text)" }} />
@@ -521,7 +468,6 @@ const SharedWithMePage = () => {
             </Box>
           </Box>
 
-          {/* Share URL - Compact */}
           <Box
             sx={{
               display: "flex",
@@ -687,10 +633,6 @@ const SharedWithMePage = () => {
     </Box>
   );
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
-
   if (sharedWithMeLoading && sharedWithMe.length === 0) {
     return (
       <Box
@@ -755,7 +697,7 @@ const SharedWithMePage = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header Section */}
+
       <Box
         sx={{
           display: "flex",
@@ -781,7 +723,6 @@ const SharedWithMePage = () => {
           </Typography>
         </Box>
 
-        {/* Action Buttons */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <Tooltip title="Refresh">
             <IconButton
@@ -829,17 +770,14 @@ const SharedWithMePage = () => {
 
       <Divider sx={{ borderColor: "var(--color-border-color)", mb: 1.5 }} />
 
-      {/* Error Alert */}
       {sharedWithMeError && (
         <Alert severity="error" sx={{ mb: 1.5 }} onClose={() => {}}>
           {sharedWithMeError}
         </Alert>
       )}
 
-      {/* Statistics Cards */}
       <SharedOverviewCards data={overviewCardsData} mode="shares" />
 
-      {/* Tabs */}
       <Box
         sx={{
           mb: 1.5,
@@ -887,7 +825,6 @@ const SharedWithMePage = () => {
         </Tabs>
       </Box>
 
-      {/* Search & Filter Bar */}
       <Box
         sx={{
           background: `linear-gradient(135deg, ${colors.card_bg} 0%, ${colors.secondary_bg} 100%)`,
@@ -942,7 +879,6 @@ const SharedWithMePage = () => {
         />
       </Box>
 
-      {/* Shares Grid/List - Scrollable Area */}
       <Box
         sx={{
           flex: 1,
@@ -983,7 +919,6 @@ const SharedWithMePage = () => {
         )}
       </Box>
 
-      {/* QR Display Modal */}
       <QrDisplayScreen
         open={showQrModal}
         onClose={() => {

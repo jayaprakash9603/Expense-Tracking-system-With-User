@@ -27,17 +27,6 @@ import { useTheme } from "../../hooks/useTheme";
 import dayjs from "dayjs";
 import PropTypes from "prop-types";
 
-/**
- * ReportAccordionItem - Accordion-style report item with expandable details
- *
- * Features:
- * - Collapsible accordion layout
- * - Comprehensive report details
- * - Color-coded report types
- * - Action buttons
- * - Theme-aware styling
- * - Smooth expand/collapse animations
- */
 const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
   const { colors } = useTheme();
   const [expanded, setExpanded] = useState(false);
@@ -102,7 +91,7 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
         },
       }}
     >
-      {/* Accordion Summary - Always Visible */}
+
       <AccordionSummary
         expandIcon={
           <ExpandIcon
@@ -136,7 +125,7 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
         <Box
           sx={{ display: "flex", alignItems: "center", gap: 2, flex: 1, pr: 2 }}
         >
-          {/* Report Icon */}
+
           <Box
             sx={{
               width: 48,
@@ -157,7 +146,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
             />
           </Box>
 
-          {/* Report Info */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography
               variant="caption"
@@ -219,7 +207,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
             </Stack>
           </Box>
 
-          {/* Date */}
           <Box
             sx={{
               display: { xs: "none", md: "flex" },
@@ -247,7 +234,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
         </Box>
       </AccordionSummary>
 
-      {/* Accordion Details - Expandable Content */}
       <AccordionDetails
         sx={{
           backgroundColor: "var(--color-primary-bg)",
@@ -256,7 +242,7 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
         }}
       >
         <Stack spacing={3}>
-          {/* Description */}
+
           {report.description && (
             <Box>
               <Stack
@@ -295,7 +281,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
 
           <Divider sx={{ borderColor: "var(--color-border-color)" }} />
 
-          {/* Detailed Information Grid */}
           <Grid container spacing={3}>
             <Grid item xs={12} sm={6} md={3}>
               <Stack spacing={0.5}>
@@ -415,7 +400,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
               </Stack>
             </Grid>
 
-            {/* Additional backend fields */}
             {report.recipientEmail && (
               <Grid item xs={12} sm={6} md={4}>
                 <Stack spacing={0.5}>
@@ -537,7 +521,6 @@ const ReportAccordionItem = ({ report, onView, onDownload, onDelete }) => {
 
           <Divider sx={{ borderColor: "var(--color-border-color)" }} />
 
-          {/* Action Buttons */}
           <Stack direction="row" spacing={1.5}>
             <Tooltip title="View Report Details" arrow>
               <IconButton

@@ -1,11 +1,11 @@
 	package com.jaya.models;
-	
+
 	import java.math.BigDecimal;
 	import java.time.LocalDate;
 	import java.util.Map;
-	
+
 	import lombok.Data;
-	
+
 	@Data
 	public class DailySummary {
 	    private LocalDate date;
@@ -19,7 +19,6 @@
 	    private BigDecimal creditPaid;
 	    private BigDecimal creditDue;
 	    private String creditDueMessage;
-	
-	    
+
 	}
-	
+

@@ -1,17 +1,6 @@
 import React from "react";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * Reusable Stat Card Component for Admin Dashboards
- * Displays a metric with optional growth indicator
- * 
- * @param {Object} props
- * @param {string} props.label - Metric label
- * @param {string|number} props.value - Metric value
- * @param {string} props.growth - Optional growth percentage (e.g., "+12.5%")
- * @param {string} props.color - Optional custom color for the value
- * @param {React.ReactNode} props.icon - Optional icon component
- */
 const StatCard = ({ label, value, growth = null, color = null, icon = null }) => {
   const { colors } = useTheme();
 

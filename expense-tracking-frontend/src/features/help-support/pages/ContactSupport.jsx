@@ -34,11 +34,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 import { useSelector } from "react-redux";
 
-/**
- * Contact Support Page Component
- * Get help from our support team through various channels
- */
-
 const SUPPORT_CATEGORIES = [
   { value: "general", label: "General Inquiry", icon: QuestionIcon },
   { value: "bug", label: "Bug Report", icon: BugIcon },
@@ -106,7 +101,6 @@ const ContactSupport = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validation
     if (!formData.subject.trim() || !formData.message.trim()) {
       setError("Please fill in all required fields");
       return;
@@ -115,7 +109,6 @@ const ContactSupport = () => {
     setLoading(true);
     setError(null);
 
-    // Simulate API call
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setSubmitted(true);
@@ -151,7 +144,7 @@ const ContactSupport = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -179,7 +172,6 @@ const ContactSupport = () => {
         </Box>
       </Box>
 
-      {/* Content */}
       <Box
         sx={{
           flex: 1,
@@ -192,7 +184,7 @@ const ContactSupport = () => {
         }}
       >
         <Grid container spacing={3} sx={{ height: "100%" }}>
-          {/* Contact Methods - Left Column */}
+
           <Grid
             item
             xs={12}
@@ -284,7 +276,6 @@ const ContactSupport = () => {
             </Grid>
           </Grid>
 
-          {/* Support Form - Right Column */}
           <Grid item xs={12} md={8}>
             <Typography
               variant="h6"

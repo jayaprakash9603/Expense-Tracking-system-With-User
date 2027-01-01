@@ -18,24 +18,6 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import PropTypes from "prop-types";
 
-/**
- * ReportsHistoryHeader - Header component for Reports History
- * 
- * Features:
- * - Search functionality
- * - Filter and sort buttons
- * - Refresh button
- * - Total count display
- * - Theme-aware styling
- * - Responsive design
- * 
- * @param {number} totalCount - Total number of reports
- * @param {string} searchQuery - Current search query
- * @param {function} onSearchChange - Search change handler
- * @param {function} onFilter - Filter click handler
- * @param {function} onSort - Sort click handler
- * @param {function} onRefresh - Refresh handler
- */
 const ReportsHistoryHeader = ({
   totalCount = 0,
   searchQuery = "",
@@ -55,13 +37,13 @@ const ReportsHistoryHeader = ({
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Single Line: Search, Filters, Count, and Refresh */}
+
       <Stack
         direction="row"
         spacing={2}
         alignItems="center"
       >
-        {/* Search Field */}
+
         <TextField
           fullWidth
           size="small"
@@ -101,7 +83,6 @@ const ReportsHistoryHeader = ({
           }}
         />
 
-        {/* Filter Button */}
         <Tooltip title="Filter Reports" arrow>
           <IconButton
             onClick={onFilter}
@@ -121,7 +102,6 @@ const ReportsHistoryHeader = ({
           </IconButton>
         </Tooltip>
 
-        {/* Sort Button */}
         <Tooltip title="Sort Reports" arrow>
           <IconButton
             onClick={onSort}
@@ -141,7 +121,6 @@ const ReportsHistoryHeader = ({
           </IconButton>
         </Tooltip>
 
-        {/* Count Chip */}
         <Chip
           label={`${totalCount} ${totalCount === 1 ? "Report" : "Reports"}`}
           sx={{
@@ -154,7 +133,6 @@ const ReportsHistoryHeader = ({
           }}
         />
 
-        {/* Refresh Button */}
         <Tooltip title="Refresh" arrow>
           <IconButton
             onClick={onRefresh}

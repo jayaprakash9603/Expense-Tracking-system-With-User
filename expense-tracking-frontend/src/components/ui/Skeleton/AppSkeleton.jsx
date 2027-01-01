@@ -4,13 +4,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS } from "@shared/theme/tokens";
 
-/**
- * AppSkeleton — theme-aware loading placeholder.
- *
- * @example
- * <AppSkeleton variant="text" width="60%" />
- * <AppSkeleton variant="rounded" height={120} />
- */
 const AppSkeleton = React.forwardRef(
   (
     {

@@ -5,11 +5,11 @@ export const useBillFilters = (billsData, activeTab) => {
     const bills = Array.isArray(billsData) ? billsData : [];
 
     switch (activeTab) {
-      case 0: // All
+      case 0:
         return bills;
-      case 1: // Income
+      case 1:
         return bills.filter((bill) => bill.type === "gain");
-      case 2: // Expense
+      case 2:
         return bills.filter((bill) => bill.type === "loss");
       default:
         return bills;

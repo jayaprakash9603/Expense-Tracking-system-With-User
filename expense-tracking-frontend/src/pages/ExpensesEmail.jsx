@@ -52,9 +52,7 @@ const ExpensesEmail = () => {
 
   const fetchLogTypes = async () => {
     try {
-      // const response = await axios.get(
-      //   "http://localhost:3000/expenses/expenses-types"
-      // );
+
       setLogTypes(expensesTypesEmail);
       setFilteredLogTypes(expensesTypesEmail);
     } catch (error) {
@@ -152,7 +150,6 @@ const ExpensesEmail = () => {
     try {
       const response = await api.get(url, { params });
 
-      // setLoading(false);
       if (response.status === 204) {
         alert("No Expenses were found.");
         handleClearAll();

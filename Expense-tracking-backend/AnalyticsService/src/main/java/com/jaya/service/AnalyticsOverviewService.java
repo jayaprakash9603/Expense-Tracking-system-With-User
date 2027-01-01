@@ -25,7 +25,7 @@ public class AnalyticsOverviewService {
 
     public ApplicationOverviewDTO getOverview(String jwt, Integer targetId) {
         CompletableFuture<Map<String, Object>> summaryFuture = CompletableFuture.supplyAsync(() -> expenseService.getExpenseSummary(jwt, targetId));
-        
+
         CompletableFuture<List<Map<String, Object>>> budgetReportsFuture = CompletableFuture.supplyAsync(() -> {
             try {
                 return budgetAnalyticsClient.getAllBudgetReportsForUser(jwt, targetId);

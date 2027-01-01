@@ -49,7 +49,6 @@ public class UserMapper {
         user.setCurrentMode(dto.getCurrentMode());
         user.setCreatedAt(dto.getCreatedAt());
         user.setUpdatedAt(dto.getUpdatedAt());
-        // Do not set password or sensitive fields from DTO
 
         return user;
     }

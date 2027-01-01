@@ -43,36 +43,32 @@ public class ChatWebSocketController {
         if (userId == null) return;
 
         ChatResponse response = chatService.sendOneToOneChat(request, userId);
-        
-        // Check if recipient is online - if so, mark as delivered immediately
+
         boolean recipientOnline = presenceService.isUserOnline(request.getRecipientId());
         if (recipientOnline) {
             response.setIsDelivered(true);
             response.setDeliveredAt(java.time.LocalDateTime.now());
         }
-        
-        // Send to recipient
+
         messagingTemplate.convertAndSendToUser(
             request.getRecipientId().toString(),
             "/queue/chats",
             response
         );
-        
-        // Send to sender (with delivery status)
+
         messagingTemplate.convertAndSendToUser(
             userId.toString(),
             "/queue/chats",
             response
         );
-        
-        // If recipient is online, also send delivery receipt to sender
+
         if (recipientOnline && response.getId() != null) {
             Map<String, Object> deliveryReceipt = new HashMap<>();
             deliveryReceipt.put("messageId", response.getId());
             deliveryReceipt.put("conversationId", request.getRecipientId());
             deliveryReceipt.put("isDelivered", true);
             deliveryReceipt.put("deliveredAt", java.time.LocalDateTime.now().toString());
-            
+
             messagingTemplate.convertAndSendToUser(
                 userId.toString(),
                 "/queue/read-receipts",
@@ -97,26 +93,26 @@ public class ChatWebSocketController {
         Integer originalMessageId = Integer.parseInt(payload.get("messageId").toString());
         @SuppressWarnings("unchecked")
         java.util.List<Integer> recipientIds = (java.util.List<Integer>) payload.get("recipientIds");
-        
+
         if (recipientIds == null || recipientIds.isEmpty()) return;
-        
+
         for (Integer recipientId : recipientIds) {
             try {
                 ChatResponse response = chatService.forwardMessage(originalMessageId, recipientId, userId);
-                
+
                 messagingTemplate.convertAndSendToUser(
                     recipientId.toString(),
                     "/queue/chats",
                     response
                 );
-                
+
                 messagingTemplate.convertAndSendToUser(
                     userId.toString(),
                     "/queue/chats",
                     response
                 );
             } catch (Exception e) {
-                // Log error but continue with other recipients
+
             }
         }
     }
@@ -133,7 +129,7 @@ public class ChatWebSocketController {
             Map<String, Object> readReceipt = new HashMap<>();
             readReceipt.put("messageId", chatId);
             readReceipt.put("chatId", chatId);
-            readReceipt.put("conversationId", userId); // The reader's ID is the conversation ID for sender
+            readReceipt.put("conversationId", userId);
             readReceipt.put("readBy", userId);
             readReceipt.put("isRead", true);
             readReceipt.put("isDelivered", true);
@@ -161,30 +157,26 @@ public class ChatWebSocketController {
 
         if (chatIds.isEmpty()) return;
 
-        // Get sender-to-message mappings BEFORE marking as read (single query)
         Map<Integer, java.util.List<Integer>> senderToMessages = chatService.getSenderToMessageMapping(chatIds);
-        
-        // Use batch update - single DB query instead of N queries
+
         int updatedCount = chatService.markChatsAsReadBatch(chatIds, userId);
-        
+
         if (updatedCount > 0) {
             String readAtTime = java.time.LocalDateTime.now().toString();
-            
-            // Send individual read receipts to each sender via their user queue
-            // This ensures live updates work correctly
+
             senderToMessages.forEach((senderId, messageIds) -> {
-                // Don't send read receipt to self
+
                 if (!senderId.equals(userId)) {
                     for (Integer messageId : messageIds) {
                         Map<String, Object> readReceipt = new HashMap<>();
                         readReceipt.put("messageId", messageId);
-                        readReceipt.put("conversationId", userId); // Reader's ID is conversation for sender
+                        readReceipt.put("conversationId", userId);
                         readReceipt.put("readBy", userId);
                         readReceipt.put("isRead", true);
                         readReceipt.put("isDelivered", true);
                         readReceipt.put("readAt", readAtTime);
                         readReceipt.put("status", "READ");
-                        
+
                         messagingTemplate.convertAndSendToUser(
                             senderId.toString(),
                             "/queue/read-receipts",
@@ -202,7 +194,7 @@ public class ChatWebSocketController {
         if (userId == null) return;
 
         Integer chatId = Integer.parseInt(payload.get("chatId").toString());
-        
+
         Map<String, Object> deliveryReceipt = new HashMap<>();
         deliveryReceipt.put("chatId", chatId);
         deliveryReceipt.put("deliveredTo", userId);
@@ -248,7 +240,7 @@ public class ChatWebSocketController {
         if (userId == null && payload.containsKey("userId")) {
             userId = Integer.parseInt(payload.get("userId").toString());
         }
-        
+
         if (userId != null) {
             String sessionId = headerAccessor.getSessionId();
             webSocketConfig.registerUserSession(sessionId, userId);
@@ -259,13 +251,13 @@ public class ChatWebSocketController {
     private Integer extractUserId(SimpMessageHeaderAccessor headerAccessor) {
         String sessionId = headerAccessor.getSessionId();
         Integer userId = webSocketConfig.getUserIdBySession(sessionId);
-        
+
         if (userId != null) {
             return userId;
         }
 
         String jwt = null;
-        if (headerAccessor.getNativeHeader("Authorization") != null 
+        if (headerAccessor.getNativeHeader("Authorization") != null
             && !headerAccessor.getNativeHeader("Authorization").isEmpty()) {
             jwt = headerAccessor.getNativeHeader("Authorization").get(0);
         } else if (headerAccessor.getSessionAttributes() != null) {

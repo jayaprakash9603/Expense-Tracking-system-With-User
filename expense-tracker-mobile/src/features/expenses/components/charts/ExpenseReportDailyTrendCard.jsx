@@ -1,11 +1,15 @@
 import { AppAreaChart } from "@/shared/components/chart/AppAreaChart";
 import { ChartCard } from "@/shared/components/chart/ChartCard";
 import { TimeframeSelector, ChartTypeToggle } from "@/shared/components/chart/ChartControls";
-import { SPENDING_FLOW_OPTIONS, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
+import { SPENDING_FLOW_OPTIONS } from "@/config/chart/chartConfig";
+import {
+  SPENDING_TREND_CHART_HEIGHT,
+  SPENDING_TREND_CHART_MARGIN,
+} from "@/shared/constants/dashboardChartHeights";
 import { SpendingChartTooltip } from "@/shared/components/charts/dashboard/SpendingChartTooltip";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { cn } from "@/lib/utils";
-import { CONTROL_TF_CLASS, REPORT_AREA_MARGIN, reportFlowToLossGain } from "../reports/expenseReportContentConstants";
+import { CONTROL_TF_CLASS, reportFlowToLossGain } from "../reports/expenseReportContentConstants";
 
 export function ExpenseReportDailyTrendCard({
   displayDaily,
@@ -42,15 +46,15 @@ export function ExpenseReportDailyTrendCard({
         </>
       }
     >
-      <div className="pt-2 pb-4 pl-0 pr-1 sm:px-0.5">
+      <div className="pt-2 pb-0 pl-0 pr-1 sm:px-0.5">
         <AppAreaChart
           data={displayDaily.data}
           config={displayDaily.config}
           dataKeys={areaKeys}
           xAxisKey="date"
-          height={FLOW_PAGE_CHART_HEIGHT}
+          height={SPENDING_TREND_CHART_HEIGHT}
           showLegend={false}
-          margin={REPORT_AREA_MARGIN}
+          margin={SPENDING_TREND_CHART_MARGIN}
           customTooltip={<SpendingChartTooltip selectedType={tooltipSelectedType} />}
         />
       </div>

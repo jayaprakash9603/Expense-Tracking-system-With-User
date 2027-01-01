@@ -1,9 +1,3 @@
-/**
- * FriendActivityPage Component
- * Full page view for friend activities with filtering and grouping.
- * Follows the same layout pattern as FriendshipReport and other report pages.
- */
-
 import React, { useState, useCallback, useMemo } from "react";
 import {
   Box,
@@ -55,7 +49,6 @@ const FriendActivityPage = () => {
   const { colors, mode } = useTheme();
   const navigate = useNavigate();
 
-  // Data hook
   const {
     activities,
     unreadCount,
@@ -66,7 +59,6 @@ const FriendActivityPage = () => {
     refreshAll,
   } = useFriendActivityData({});
 
-  // Filter hook
   const {
     filters,
     filteredActivities,
@@ -77,7 +69,6 @@ const FriendActivityPage = () => {
     resetFilters,
   } = useFriendActivityFilters(activities);
 
-  // View state
   const [groupView, setGroupView] = useState(GROUP_VIEWS.DATE);
   const [snackbar, setSnackbar] = useState({
     open: false,
@@ -87,7 +78,6 @@ const FriendActivityPage = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
 
-  // Pagination for list view
   const {
     paginatedData,
     currentPage,
@@ -97,7 +87,6 @@ const FriendActivityPage = () => {
     changePageSize,
   } = usePagination(filteredActivities, PAGINATION.DEFAULT_PAGE_SIZE);
 
-  // Group activities based on view
   const groupedActivities = useMemo(() => {
     switch (groupView) {
       case GROUP_VIEWS.DATE:
@@ -111,7 +100,6 @@ const FriendActivityPage = () => {
     }
   }, [filteredActivities, groupView]);
 
-  // Pagination for grouped view (accordion groups) - must be after groupedActivities
   const {
     paginatedData: paginatedGroups,
     currentPage: groupPage,
@@ -121,7 +109,6 @@ const FriendActivityPage = () => {
     changePageSize: changeGroupPageSize,
   } = usePagination(groupedActivities, PAGINATION.DEFAULT_PAGE_SIZE);
 
-  // Handle mark as read
   const handleMarkAsRead = useCallback(
     async (activityId) => {
       const result = await markAsRead(activityId);
@@ -136,7 +123,6 @@ const FriendActivityPage = () => {
     [markAsRead],
   );
 
-  // Handle mark all as read
   const handleMarkAllAsRead = useCallback(async () => {
     const result = await markAllAsRead();
     if (result.success) {
@@ -148,24 +134,20 @@ const FriendActivityPage = () => {
     }
   }, [markAllAsRead]);
 
-  // Handle view details
   const handleViewDetails = useCallback((activity) => {
     setSelectedActivity(activity);
     setDetailModalOpen(true);
   }, []);
 
-  // Handle close detail modal
   const handleCloseDetailModal = useCallback(() => {
     setDetailModalOpen(false);
     setSelectedActivity(null);
   }, []);
 
-  // Handle snackbar close
   const handleSnackbarClose = useCallback(() => {
     setSnackbar((prev) => ({ ...prev, open: false }));
   }, []);
 
-  // Handle back navigation
   const handleBack = useCallback(() => {
     navigate("/friends");
   }, [navigate]);
@@ -181,7 +163,7 @@ const FriendActivityPage = () => {
         borderColor: "var(--color-border-color)",
       }}
     >
-      {/* Header */}
+
       <div
         className="activity-page-header"
         style={{
@@ -272,9 +254,8 @@ const FriendActivityPage = () => {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="activity-page-content">
-        {/* Stats Section - Show skeleton during loading, actual stats when loaded */}
+
         <div className="stats-section">
           {loading ? (
             <ActivitySkeleton variant="stats" />
@@ -283,7 +264,6 @@ const FriendActivityPage = () => {
           )}
         </div>
 
-        {/* Filters Section - Single Row with View Selector */}
         <div className="filters-section">
           <ActivityFilters
             filters={filters}
@@ -301,7 +281,6 @@ const FriendActivityPage = () => {
           />
         </div>
 
-        {/* Loading State - Show appropriate skeleton based on view */}
         {loading && (
           <>
             <ActivitySkeleton
@@ -314,12 +293,11 @@ const FriendActivityPage = () => {
               }
               count={5}
             />
-            {/* Pagination skeleton */}
+
             <ActivitySkeleton variant="pagination" />
           </>
         )}
 
-        {/* Empty State */}
         {!loading && filteredActivities.length === 0 && (
           <ActivityEmptyState
             hasFilters={hasActiveFilters}
@@ -328,7 +306,6 @@ const FriendActivityPage = () => {
           />
         )}
 
-        {/* Activities Content */}
         {!loading && filteredActivities.length > 0 && (
           <div
             className="activities-container"
@@ -338,9 +315,9 @@ const FriendActivityPage = () => {
             }}
           >
             {groupView === GROUP_VIEWS.LIST ? (
-              // List View
+
               <>
-                {/* Scrollable List Container */}
+
                 <Box
                   sx={{
                     flex: 1,
@@ -377,7 +354,6 @@ const FriendActivityPage = () => {
                   </Box>
                 </Box>
 
-                {/* List Pagination - Fixed at bottom, outside scroll area */}
                 {totalPages > 1 && (
                   <Box
                     sx={{
@@ -410,9 +386,9 @@ const FriendActivityPage = () => {
                 )}
               </>
             ) : (
-              // Grouped Views (Date, Service, Friend)
+
               <>
-                {/* Scrollable Accordion Container */}
+
                 <Box
                   sx={{
                     flex: 1,
@@ -443,7 +419,6 @@ const FriendActivityPage = () => {
                   />
                 </Box>
 
-                {/* Group-level Pagination - Fixed at bottom, outside scroll area */}
                 {groupTotalPages > 1 && (
                   <Box
                     sx={{
@@ -480,7 +455,6 @@ const FriendActivityPage = () => {
         )}
       </div>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}
@@ -489,7 +463,6 @@ const FriendActivityPage = () => {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       />
 
-      {/* Activity Detail Modal */}
       <ActivityDetailModal
         open={detailModalOpen}
         onClose={handleCloseDetailModal}

@@ -38,14 +38,13 @@ function ChatMessage({
   onReaction,
   onForward,
   onDelete,
-  isOneToOneChat = true, // Default to true since most chats are one-to-one
+  isOneToOneChat = true,
 }) {
   const { mode, colors } = useTheme();
   const [hovered, setHovered] = useState(false);
   const [reactionAnchor, setReactionAnchor] = useState(null);
   const [menuAnchor, setMenuAnchor] = useState(null);
 
-  // Theme-aware message bubble colors
   const ownMessageBg = mode === "dark" ? "#005c4b" : colors.primary_accent;
   const otherMessageBg = colors.primary_bg;
   const replyBgOwn = mode === "dark" ? "#025144" : `${colors.primary_accent}CC`;
@@ -66,7 +65,7 @@ function ChatMessage({
   } = message;
 
   const messageTime = timestamp || createdAt;
-  // Check both the boolean fields from backend AND the status string
+
   const isDelivered =
     msgIsDelivered === true || status === "DELIVERED" || status === "READ";
   const isRead =
@@ -126,7 +125,7 @@ function ChatMessage({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Only show avatar in group chats, not in one-to-one chats */}
+
       {!isOneToOneChat && !isOwn && showAvatar && (
         <Avatar
           src={senderImage}
@@ -143,7 +142,6 @@ function ChatMessage({
         </Avatar>
       )}
 
-      {/* Spacer for consistent alignment in group chats */}
       {!isOneToOneChat && !isOwn && !showAvatar && <Box sx={{ width: 36 }} />}
 
       <Box sx={{ maxWidth: "65%", position: "relative" }}>

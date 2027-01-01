@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { expenseApi } from "@/infrastructure/api/expenseApi";
 
-/**
- * Loads the detailed expense view (category/payment stats, occurrences, linked budgets).
- * Kept local to the page so the shared expenses reducer (used by the edit form) is untouched.
- */
 export function useExpenseDetailView(id) {
   const [state, setState] = useState({ data: null, loading: true, error: null });
 

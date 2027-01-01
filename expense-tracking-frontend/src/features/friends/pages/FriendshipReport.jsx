@@ -48,7 +48,6 @@ import {
   PieChartSkeleton,
 } from "../../../components/skeletons/CommonSkeletons";
 
-// Skeleton Components with theme support
 const BarChartSkeletonInner = ({ mode }) => (
   <div className={`skeleton-chart ${mode}`}>
     <div className="skeleton-bars">
@@ -104,9 +103,8 @@ const TableSkeleton = ({ mode }) => (
   </div>
 );
 
-// Layout-aware Loading Skeleton - All sections customizable
 const LoadingSkeleton = ({ mode, visibleSections = [] }) => {
-  // Render skeleton for any section type
+
   const renderSectionSkeleton = (section) => {
     switch (section.id) {
       case "overview-cards":
@@ -160,7 +158,6 @@ const LoadingSkeleton = ({ mode, visibleSections = [] }) => {
     }
   };
 
-  // Group consecutive chart sections for grid layout
   const renderSectionsWithLayout = () => {
     const result = [];
     let chartBuffer = [];
@@ -212,7 +209,7 @@ const LoadingSkeleton = ({ mode, visibleSections = [] }) => {
           {visibleSections.length > 0 ? (
             renderSectionsWithLayout()
           ) : (
-            // Default skeleton if no sections defined yet
+
             <>
               <div
                 className="overview-cards-skeleton"
@@ -253,7 +250,6 @@ const LoadingSkeleton = ({ mode, visibleSections = [] }) => {
   );
 };
 
-// Access Level Distribution Chart
 const AccessLevelChart = ({ data, COLORS, colors }) => {
   const hasData = Array.isArray(data) && data.length > 0;
   return (
@@ -313,7 +309,6 @@ const AccessLevelChart = ({ data, COLORS, colors }) => {
   );
 };
 
-// Friendship Activity Chart
 const FriendshipActivityChart = ({ data, colors }) => {
   const hasData = Array.isArray(data) && data.length > 0;
   return (
@@ -381,7 +376,6 @@ const FriendshipActivityChart = ({ data, colors }) => {
   );
 };
 
-// Sharing Status Chart
 const SharingStatusChart = ({ data, colors }) => {
   const hasData = Array.isArray(data) && data.length > 0;
   return (
@@ -433,7 +427,6 @@ const SharingStatusChart = ({ data, colors }) => {
   );
 };
 
-// Top Friends Radial Chart
 const TopFriendsChart = ({ data, colors }) => {
   const hasData = Array.isArray(data) && data.length > 0;
   return (
@@ -488,7 +481,6 @@ const TopFriendsChart = ({ data, colors }) => {
   );
 };
 
-// Friends List Table
 const FriendsTable = ({ friends, colors }) => (
   <div className="chart-container full-width friends-table-container">
     <div className="table-header">
@@ -592,16 +584,12 @@ const FriendshipReport = () => {
   const { colors, mode } = useTheme();
   const settings = useUserSettings();
 
-  // Layout configuration for section customization
   const layoutConfig = useFriendshipReportLayout();
 
-  // Check if all sections are hidden early
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
 
-  // State for customization modal
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
-  // Use the filters hook
   const {
     friendshipReport,
     loading,
@@ -628,7 +616,6 @@ const FriendshipReport = () => {
     isCustomRange,
   } = useFriendshipReportFilters();
 
-  // COLORS for charts
   const COLORS = [
     "#14b8a6",
     "#f59e0b",
@@ -638,7 +625,6 @@ const FriendshipReport = () => {
     "#10b981",
   ];
 
-  // Prepare chart data from report
   const accessLevelData = useMemo(() => {
     if (!friendshipReport?.accessLevelDistribution) return [];
     return [
@@ -677,11 +663,9 @@ const FriendshipReport = () => {
     return friendshipReport?.friendships || [];
   }, [friendshipReport]);
 
-  // Overview cards data - extract from sharingStatus array
   const overviewCardsData = useMemo(() => {
     const sharingStatus = friendshipReport?.sharingStatus || [];
 
-    // Helper to find value by name in sharingStatus array
     const getCountByName = (name) => {
       const item = sharingStatus.find((s) => s.name === name);
       return item?.count || 0;
@@ -703,12 +687,12 @@ const FriendshipReport = () => {
 
   const handleExport = () => {
     console.log("Export CSV requested");
-    // TODO: Implement CSV export
+
   };
 
   const handlePdfDownload = () => {
     console.log("Download PDF requested");
-    // TODO: Implement PDF download
+
   };
 
   const handleApplyFilters = useCallback(
@@ -722,7 +706,6 @@ const FriendshipReport = () => {
     resetFilters();
   }, [resetFilters]);
 
-  // Report actions menu configuration
   const reportHeaderActions = (
     <ReportActionsMenu
       menuItems={createDefaultReportMenuItems({
@@ -735,7 +718,6 @@ const FriendshipReport = () => {
     />
   );
 
-  // If all sections hidden, show card immediately
   if (allSectionsHidden) {
     return (
       <div className={`friendship-report ${mode}`}>
@@ -780,7 +762,6 @@ const FriendshipReport = () => {
   const totalFriends = friendshipReport?.totalFriends || 0;
   const pendingRequests = friendshipReport?.pendingRequests || 0;
 
-  // Helper function to check if a section is visible
   const isSectionVisible = (sectionId) =>
     layoutConfig.visibleSections.some((s) => s.id === sectionId);
 
@@ -813,7 +794,6 @@ const FriendshipReport = () => {
         }}
       />
 
-      {/* Filter Drawer */}
       <ReportFilterDrawer
         open={isFilterOpen}
         onClose={closeFilters}
@@ -831,7 +811,7 @@ const FriendshipReport = () => {
         <NoDataMessage />
       ) : (
         <>
-          {/* Render ALL sections dynamically based on layoutConfig order */}
+
           {(() => {
             const result = [];
             let chartBuffer = [];
@@ -876,7 +856,7 @@ const FriendshipReport = () => {
                   />
                 );
               } else if (chartIds.includes(section.id)) {
-                // Buffer chart sections to group them in a grid
+
                 let chartComponent = null;
                 switch (section.id) {
                   case "access-level-chart":
@@ -925,7 +905,6 @@ const FriendshipReport = () => {
               }
             });
 
-            // Flush any remaining charts
             flushChartBuffer();
 
             return result;
@@ -933,7 +912,6 @@ const FriendshipReport = () => {
         </>
       )}
 
-      {/* Customization Modal */}
       <FriendshipReportCustomizationModal
         open={customizationOpen}
         onClose={() => setCustomizationOpen(false)}

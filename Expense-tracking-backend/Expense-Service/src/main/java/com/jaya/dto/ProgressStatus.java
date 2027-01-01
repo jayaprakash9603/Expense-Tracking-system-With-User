@@ -9,25 +9,24 @@ public class ProgressStatus {
     private String jobId;
     private int total;
     private int processed;
-    private int percent; 
-    private String status; 
+    private int percent;
+    private String status;
     private String message;
     private Integer userId;
     private LocalDateTime startedAt;
     private LocalDateTime updatedAt;
-    
-    
-    private String currentStage;        
-    private int budgetsProcessed;       
-    private int expensesProcessed;      
-    private Double itemsPerSecond;      
-    private Long elapsedSeconds;        
-    private Long estimatedSecondsRemaining; 
-    private List<String> recentItems;   
-    private int successCount;           
-    private int failureCount;           
-    private int currentBatch;           
-    private int totalBatches;           
+
+    private String currentStage;
+    private int budgetsProcessed;
+    private int expensesProcessed;
+    private Double itemsPerSecond;
+    private Long elapsedSeconds;
+    private Long estimatedSecondsRemaining;
+    private List<String> recentItems;
+    private int successCount;
+    private int failureCount;
+    private int currentBatch;
+    private int totalBatches;
 
     public ProgressStatus() {
         this.recentItems = new ArrayList<>();
@@ -51,16 +50,15 @@ public class ProgressStatus {
         this.currentBatch = 0;
         this.totalBatches = 0;
     }
-    
-    
+
     public void updateMetrics() {
         if (this.startedAt != null) {
             Duration elapsed = Duration.between(this.startedAt, LocalDateTime.now());
             this.elapsedSeconds = elapsed.getSeconds();
-            
+
             if (this.elapsedSeconds > 0 && this.processed > 0) {
                 this.itemsPerSecond = (double) this.processed / this.elapsedSeconds;
-                
+
                 if (this.itemsPerSecond > 0) {
                     int remaining = this.total - this.processed;
                     this.estimatedSecondsRemaining = (long) (remaining / this.itemsPerSecond);
@@ -95,40 +93,39 @@ public class ProgressStatus {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
-    
-    
+
     public String getCurrentStage() { return currentStage; }
     public void setCurrentStage(String currentStage) { this.currentStage = currentStage; }
-    
+
     public int getBudgetsProcessed() { return budgetsProcessed; }
     public void setBudgetsProcessed(int budgetsProcessed) { this.budgetsProcessed = budgetsProcessed; }
-    
+
     public int getExpensesProcessed() { return expensesProcessed; }
     public void setExpensesProcessed(int expensesProcessed) { this.expensesProcessed = expensesProcessed; }
-    
+
     public Double getItemsPerSecond() { return itemsPerSecond; }
     public void setItemsPerSecond(Double itemsPerSecond) { this.itemsPerSecond = itemsPerSecond; }
-    
+
     public Long getElapsedSeconds() { return elapsedSeconds; }
     public void setElapsedSeconds(Long elapsedSeconds) { this.elapsedSeconds = elapsedSeconds; }
-    
+
     public Long getEstimatedSecondsRemaining() { return estimatedSecondsRemaining; }
-    public void setEstimatedSecondsRemaining(Long estimatedSecondsRemaining) { 
-        this.estimatedSecondsRemaining = estimatedSecondsRemaining; 
+    public void setEstimatedSecondsRemaining(Long estimatedSecondsRemaining) {
+        this.estimatedSecondsRemaining = estimatedSecondsRemaining;
     }
-    
+
     public List<String> getRecentItems() { return recentItems; }
     public void setRecentItems(List<String> recentItems) { this.recentItems = recentItems; }
-    
+
     public int getSuccessCount() { return successCount; }
     public void setSuccessCount(int successCount) { this.successCount = successCount; }
-    
+
     public int getFailureCount() { return failureCount; }
     public void setFailureCount(int failureCount) { this.failureCount = failureCount; }
-    
+
     public int getCurrentBatch() { return currentBatch; }
     public void setCurrentBatch(int currentBatch) { this.currentBatch = currentBatch; }
-    
+
     public int getTotalBatches() { return totalBatches; }
     public void setTotalBatches(int totalBatches) { this.totalBatches = totalBatches; }
 }

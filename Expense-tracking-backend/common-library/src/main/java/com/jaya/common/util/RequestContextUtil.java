@@ -7,18 +7,11 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import java.util.Optional;
 import java.util.UUID;
 
-
-
-
-
 public final class RequestContextUtil {
 
     private RequestContextUtil() {
-        
+
     }
-
-    
-
 
     public static Optional<HttpServletRequest> getCurrentRequest() {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
@@ -27,10 +20,6 @@ public final class RequestContextUtil {
         }
         return Optional.empty();
     }
-
-    
-
-
 
     public static String getClientIpAddress() {
         return getCurrentRequest()
@@ -48,17 +37,11 @@ public final class RequestContextUtil {
                 .orElse("unknown");
     }
 
-    
-
-
     public static String getUserAgent() {
         return getCurrentRequest()
                 .map(request -> request.getHeader("User-Agent"))
                 .orElse("unknown");
     }
-
-    
-
 
     public static String getCorrelationId() {
         return getCurrentRequest()
@@ -69,9 +52,6 @@ public final class RequestContextUtil {
                 .orElse(generateCorrelationId());
     }
 
-    
-
-
     public static String getRequestId() {
         return getCurrentRequest()
                 .map(request -> {
@@ -81,17 +61,11 @@ public final class RequestContextUtil {
                 .orElse(generateRequestId());
     }
 
-    
-
-
     public static String getTraceId() {
         return getCurrentRequest()
                 .map(request -> request.getHeader(CommonConstants.Headers.X_TRACE_ID))
                 .orElse(null);
     }
-
-    
-
 
     public static Optional<String> getAuthorizationToken() {
         return getCurrentRequest()
@@ -103,9 +77,6 @@ public final class RequestContextUtil {
                     return null;
                 });
     }
-
-    
-
 
     public static Optional<Integer> getUserIdFromHeader() {
         return getCurrentRequest()
@@ -122,16 +93,10 @@ public final class RequestContextUtil {
                 });
     }
 
-    
-
-
     public static Optional<String> getUserEmailFromHeader() {
         return getCurrentRequest()
                 .map(request -> request.getHeader(CommonConstants.Headers.X_USER_EMAIL));
     }
-
-    
-
 
     public static String getRequestUri() {
         return getCurrentRequest()
@@ -139,26 +104,17 @@ public final class RequestContextUtil {
                 .orElse("unknown");
     }
 
-    
-
-
     public static String getHttpMethod() {
         return getCurrentRequest()
                 .map(HttpServletRequest::getMethod)
                 .orElse("unknown");
     }
 
-    
-
-
     public static String getQueryString() {
         return getCurrentRequest()
                 .map(HttpServletRequest::getQueryString)
                 .orElse("");
     }
-
-    
-
 
     public static String getFullRequestUrl() {
         return getCurrentRequest()
@@ -173,15 +129,9 @@ public final class RequestContextUtil {
                 .orElse("unknown");
     }
 
-    
-
-
     public static String generateCorrelationId() {
         return UUID.randomUUID().toString();
     }
-
-    
-
 
     public static String generateRequestId() {
         return UUID.randomUUID().toString().replace("-", "").substring(0, 16);

@@ -1,6 +1,3 @@
-/**
- * @param {import('../../../platform/http/httpPort').HttpPort} http
- */
 export const createBillHttpRepository = (http) => {
   const request = (endpointId, opts = {}) =>
     http.request({ endpointId, ...opts });

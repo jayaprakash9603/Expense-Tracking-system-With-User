@@ -11,13 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Local implementation for User Service client in monolithic mode.
- * Calls the local UserService bean directly instead of making HTTP calls.
- * 
- * Uses ApplicationContext to lazily resolve the service bean to avoid
- * circular dependency issues during startup.
- */
 @Component
 @Profile("monolithic")
 @Slf4j
@@ -32,14 +25,10 @@ public class LocalUserServiceClient implements IUserServiceClient {
         this.applicationContext = applicationContext;
     }
 
-    /**
-     * Lazily resolve the actual UserService bean.
-     * The bean is from user-service module: com.jaya.task.user.service.service.UserService
-     */
     private Object getUserService() {
         if (userService == null) {
             try {
-                // Try to get UserService from user-service module
+
                 userService = applicationContext.getBean("userServiceImpl");
             } catch (Exception e) {
                 log.warn("Could not find userServiceImpl, trying UserService class", e);
@@ -55,9 +44,6 @@ public class LocalUserServiceClient implements IUserServiceClient {
         return userService;
     }
 
-    /**
-     * Lazily resolve the UserRepository bean for direct DB lookups (e.g. getUserById).
-     */
     private Object getUserRepository() {
         if (userRepository == null) {
             try {
@@ -73,8 +59,7 @@ public class LocalUserServiceClient implements IUserServiceClient {
     @Override
     public UserDTO getUserProfile(String jwt) {
         log.debug("LocalUserServiceClient: Getting user profile from JWT");
-        // In monolithic mode, the JwtTokenValidator has already set the email
-        // in the SecurityContext, so we can resolve the user from there
+
         try {
             org.springframework.security.core.Authentication auth =
                     org.springframework.security.core.context.SecurityContextHolder
@@ -94,13 +79,13 @@ public class LocalUserServiceClient implements IUserServiceClient {
     public UserDTO getUserById(Integer userId) {
         log.debug("LocalUserServiceClient: Getting user by ID: {}", userId);
         try {
-            // Strategy 1: Try service-level methods via reflection
+
             Object service = getUserService();
             for (String methodName : new String[]{"getUserById", "findById"}) {
                 try {
                     var method = service.getClass().getMethod(methodName, Integer.class);
                     Object result = method.invoke(service, userId);
-                    // Handle Optional return type
+
                     if (result instanceof java.util.Optional) {
                         result = ((java.util.Optional<?>) result).orElse(null);
                     }
@@ -108,11 +93,10 @@ public class LocalUserServiceClient implements IUserServiceClient {
                         return convertToUserDTO(result);
                     }
                 } catch (NoSuchMethodException ignored) {
-                    // Try next method name
+
                 }
             }
 
-            // Strategy 2: Fall back to UserRepository.findById(Object)
             Object repo = getUserRepository();
             if (repo != null) {
                 var method = repo.getClass().getMethod("findById", Object.class);
@@ -156,7 +140,7 @@ public class LocalUserServiceClient implements IUserServiceClient {
         log.debug("LocalUserServiceClient: Finding user by email: {}", email);
         try {
             Object service = getUserService();
-            // UserServiceImplementation has findByEmail(String), not findUserByEmail
+
             Object result = null;
             for (String methodName : new String[]{"findByEmail", "getUserByEmail", "findUserByEmail"}) {
                 try {
@@ -164,7 +148,7 @@ public class LocalUserServiceClient implements IUserServiceClient {
                     result = method.invoke(service, email);
                     break;
                 } catch (NoSuchMethodException ignored) {
-                    // Try next method name
+
                 }
             }
             if (result == null) {
@@ -178,10 +162,6 @@ public class LocalUserServiceClient implements IUserServiceClient {
         }
     }
 
-    /**
-     * Convert the User entity to UserDTO.
-     * Uses reflection to handle different User classes from different modules.
-     */
     private UserDTO convertToUserDTO(Object user) {
         if (user == null) return null;
         try {
@@ -210,7 +190,7 @@ public class LocalUserServiceClient implements IUserServiceClient {
             try {
                 return getProperty(obj, propertyName);
             } catch (Exception ignored) {
-                // Try next property name
+
             }
         }
         return null;

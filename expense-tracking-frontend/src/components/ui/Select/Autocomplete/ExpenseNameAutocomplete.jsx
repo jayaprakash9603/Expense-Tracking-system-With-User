@@ -14,37 +14,6 @@ import HighlightedText from "../../../common/HighlightedText";
 const isNoDataOption = (option) =>
   Boolean(option && typeof option === "object" && option.__isNoDataOption);
 
-/**
- * ExpenseNameAutocomplete - A reusable expense/bill name selection component
- *
- * Features:
- * - Automatic expense name fetching from API
- * - FreeSolo support for custom entries
- * - Smart normalization and formatting
- * - Customizable styling and behavior
- * - Loading and error states
- * - Fuzzy search filtering
- *
- * @param {string} value - The selected expense name value
- * @param {function} onChange - Callback when expense name selection changes (value)
- * @param {string} friendId - Optional friend ID for fetching friend-specific names
- * @param {string} label - Label for the autocomplete
- * @param {string} placeholder - Placeholder text for the input
- * @param {boolean} error - Whether to show error state
- * @param {string} helperText - Helper text to display below the input
- * @param {boolean} disabled - Whether the input is disabled
- * @param {boolean} required - Whether the field is required
- * @param {object} sx - Additional MUI sx styles
- * @param {string} size - Input size: "small", "medium"
- * @param {function} onNameSelect - Callback with full name when selected
- * @param {boolean} autoFocus - Whether to auto-focus the input
- * @param {boolean} showLabel - Whether to show the label
- * @param {boolean} freeSolo - Whether to allow free text input (default: true)
- * @param {boolean} autofetch - Whether to automatically fetch expense names (default: true)
- * @param {number} maxSuggestions - Maximum number of suggestions (default: 50)
- * @param {boolean} autoHighlight - Auto-highlight first option (default: true)
- * @param {boolean} clearOnEscape - Clear on Escape key (default: true)
- */
 const ExpenseNameAutocomplete = ({
   value = "",
   onChange,
@@ -70,7 +39,6 @@ const ExpenseNameAutocomplete = ({
   const { colors } = useTheme();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  // Use custom hook for name management
   const {
     suggestions,
     loading: namesLoading,
@@ -79,32 +47,23 @@ const ExpenseNameAutocomplete = ({
     fetchNames,
   } = useExpenseNames(friendId, autofetch, maxSuggestions);
 
-  /**
-   * Handle name selection change
-   */
   const handleChange = (event, newValue) => {
     const nameValue = sanitizeName(newValue || "");
     onChange(nameValue);
 
-    // Call optional callback with the name
     if (onNameSelect) {
       onNameSelect(nameValue);
     }
   };
 
-  /**
-   * Handle input change for filtering
-   */
   const handleInputChange = (event, inputValue, reason) => {
     setInputValue(inputValue);
 
-    // Update parent if typing (freeSolo mode)
     if (reason === "input" && freeSolo) {
       const sanitized = sanitizeName(inputValue);
       onChange(sanitized);
     }
 
-    // Auto-select exact match if found
     if (reason === "input" && inputValue) {
       const exactMatch = findExactNameMatch(suggestions, inputValue);
       if (exactMatch && !areNamesEqual(exactMatch, value)) {
@@ -116,9 +75,6 @@ const ExpenseNameAutocomplete = ({
     }
   };
 
-  /**
-   * Custom render option with highlighting
-   */
   const renderOption = (props, option, { inputValue }) => (
     <li
       {...props}

@@ -53,7 +53,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
   const currencySymbol = settings.getCurrency().symbol;
   const dateFormat = settings.dateFormat || "DD/MM/YYYY";
 
-  // State Management
   const [selectedFile, setSelectedFile] = useState(null);
   const [importedBills, setImportedBills] = useState([]);
   const [isUploading, setIsUploading] = useState(false);
@@ -70,24 +69,20 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
   const [progress, setProgress] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
 
-  // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
-  // Items per page (default 5) – user can adjust via dropdown
+
   const [itemsPerPage, setItemsPerPage] = useState(5);
-  // MUI-style accordion expansion state (single expand at a time)
+
   const [expandedAccordion, setExpandedAccordion] = useState(null);
 
-  // Filter and Search State
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("");
   const [sortBy, setSortBy] = useState("name");
   const [sortOrder, setSortOrder] = useState("asc");
 
-  // Routing hooks (used in callbacks and UI)
   const { friendId } = useParams();
   const { navigateWithState } = usePreserveNavigationState();
 
-  // Memoized filtered and sorted bills
   const filteredAndSortedBills = useMemo(() => {
     let filtered = importedBills.filter((bill) => {
       const matchesSearch =
@@ -117,13 +112,11 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     return filtered;
   }, [importedBills, searchTerm, filterCategory, sortBy, sortOrder]);
 
-  // Pagination calculations
   const totalPages = Math.ceil(filteredAndSortedBills.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentBills = filteredAndSortedBills.slice(startIndex, endIndex);
 
-  // Get unique categories for filter
   const categories = useMemo(() => {
     const cats = [
       ...new Set(importedBills.map((bill) => bill.category).filter(Boolean)),
@@ -131,7 +124,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     return cats.sort();
   }, [importedBills]);
 
-  // File selection handler
   const handleFileSelect = useCallback((event) => {
     const file = event.target.files[0];
     if (file) {
@@ -149,7 +141,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     }
   }, []);
 
-  // Reset import state
   const resetImportState = useCallback(() => {
     setImportedBills([]);
     setShowPreview(false);
@@ -162,7 +153,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     setJobId(null);
   }, []);
 
-  // Upload and import Excel file
   const handleUploadExcel = useCallback(async () => {
     if (!selectedFile) {
       setUploadFeedback({
@@ -217,7 +207,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     }
   }, [selectedFile, targetId, resetImportState]);
 
-  // Save bills using tracked bulk import
   const handleSaveBills = useCallback(async () => {
     if (importedBills.length === 0) {
       setSaveFeedback({
@@ -279,8 +268,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     }
   }, [importedBills, targetId]);
 
-  // Poll progress for tracked bulk import
-  // Poll progress for tracked bulk import
   const pollProgress = useCallback(
     async (currentJobId) => {
       try {
@@ -301,7 +288,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
             if (onImportComplete) {
               onImportComplete(currentJobId, importedBills.length);
             }
-            // Briefly show final count, then redirect to bill route
+
             setTimeout(() => {
               if (friendId && friendId !== "undefined") {
                 navigateWithState(`/bill/${friendId}`);
@@ -356,12 +343,11 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     setSaving(false);
     setIsUploading(false);
     resetImportState();
-    // Reset file input
+
     const fileInput = document.getElementById("excel-upload");
     if (fileInput) fileInput.value = "";
   }, [resetImportState]);
 
-  // Accordion expand/collapse handler
   const handleAccordionChange = useCallback(
     (panel) => (event, isExpanded) => {
       setExpandedAccordion(isExpanded ? panel : null);
@@ -369,7 +355,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     []
   );
 
-  // Pagination handlers
   const handlePageChange = useCallback(
     (newPage) => {
       setCurrentPage(Math.max(1, Math.min(newPage, totalPages)));
@@ -377,7 +362,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     [totalPages]
   );
 
-  // Change items per page (reset page & collapse accordions)
   const handleItemsPerPageChange = useCallback((e) => {
     const value = parseInt(e.target.value, 10);
     if (!isNaN(value)) {
@@ -387,7 +371,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     }
   }, []);
 
-  // Format currency using user settings
   const formatCurrency = useCallback(
     (amount) => {
       return `${currencySymbol}${(amount || 0).toFixed(2)}`;
@@ -395,7 +378,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     [currencySymbol]
   );
 
-  // Format date using user settings
   const formatDateDisplay = useCallback(
     (dateString) => {
       if (!dateString) return "N/A";
@@ -408,7 +390,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     [dateFormat]
   );
 
-  // UI helpers to match Bill component styling
   const getPaymentMethodColor = useCallback((method) => {
     if (!method) return "#757575";
     switch (String(method).toLowerCase()) {
@@ -450,7 +431,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     }
   }, []);
 
-  // Calculate total amount
   const totalAmount = useMemo(() => {
     return filteredAndSortedBills.reduce(
       (sum, bill) => sum + (bill.amount || 0),
@@ -470,12 +450,12 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Local scrollbar styles for the bills list */}
+
       <style>
         {`
           .custom-scrollbar {
-    scrollbar-width: thin; /* Firefox */
-    scrollbar-color: ${colors.primary_accent} transparent; /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: ${colors.primary_accent} transparent;
           }
           .custom-scrollbar::-webkit-scrollbar {
             width: 8px;
@@ -491,7 +471,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
     background-color: ${colors.primary_accent}dd;
           }
 
-          /* Animated progress styles */
           .progress-container { position: relative; width: 100%; height: 8px; border-radius: 9999px; background-color: ${colors.hover_bg}; overflow: hidden; }
           .progress-bar { height: 100%; border-radius: 9999px; position: relative; background: linear-gradient(90deg, ${colors.primary_accent}, ${colors.primary_accent}dd, ${colors.primary_accent}); box-shadow: 0 0 12px ${colors.primary_accent}45; transition: width 300ms ease; }
           .progress-bar::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(45deg, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.25) 75%, rgba(255,255,255,0) 75%, rgba(255,255,255,0)); background-size: 1rem 1rem; animation: stripes 1s linear infinite; pointer-events: none; }
@@ -501,7 +480,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
           .progress-meta { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; font-size: 0.75rem; color: ${colors.secondary_text}; }
         `}
       </style>
-      {/* Back Button (matches Bill component styling) */}
+
       <div style={{ position: "absolute", top: 16, left: 16, zIndex: 10 }}>
         <button
           aria-label="Back"
@@ -542,7 +521,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
           </svg>
         </button>
       </div>
-      {/* Header */}
+
       <div
         className="py-1 px-3 flex-shrink-0 text-center"
         style={{
@@ -559,9 +538,8 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
         </h2>
       </div>
 
-      {/* Content Area */}
       <div className="flex-1 overflow-hidden flex flex-col">
-        {/* File Upload Section */}
+
         <div
           className="py-1.5 px-3 flex-shrink-0"
           style={{
@@ -638,7 +616,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
             </button>
           </div>
 
-          {/* Messages / Progress: fixed-height container for consistent layout */}
           {(progress ||
             isSaving ||
             uploadFeedback.status !== FEEDBACK_STATUS.IDLE) && (
@@ -701,16 +678,15 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
           )}
         </div>
 
-        {/* Preview Section */}
         {showPreview && importedBills.length > 0 && (
           <>
-            {/* Controls Bar */}
+
             <div
               className="p-3 flex-shrink-0"
               style={{ backgroundColor: "var(--color-secondary-bg)" }}
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
-                {/* Search and Filters */}
+
                 <div className="flex items-center space-x-3">
                   <input
                     type="text"
@@ -766,7 +742,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
                   />
                 </div>
 
-                {/* Summary */}
                 <div className="flex items-center space-x-4">
                   <span
                     className="text-sm font-medium"
@@ -783,10 +758,8 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
                 </div>
               </div>
 
-              {/* Progress Display removed from here to avoid duplication */}
             </div>
 
-            {/* Bills List (always scrollable) */}
             <div
               className="flex-1 custom-scrollbar"
               style={{
@@ -951,7 +924,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
                             }}
                           >
                             <Grid container spacing={3}>
-                              {/* Bill Summary */}
+
                               <Grid item xs={12} md={6} sx={{ pb: 1 }}>
                                 <Paper
                                   sx={{
@@ -1104,7 +1077,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
                                 </Paper>
                               </Grid>
 
-                              {/* Detailed Expenses */}
                               <Grid item xs={12} md={6}>
                                 <Paper
                                   sx={{
@@ -1233,7 +1205,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
               </div>
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div
                 className="py-2 px-2 flex-shrink-0"
@@ -1274,7 +1245,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
 
                 <div style={{ display: "flex", gap: "6px" }}>
                   {(() => {
-                    const maxWindow = 2; // pages each side
+                    const maxWindow = 2;
                     const elems = [];
 
                     const push = (n) =>
@@ -1400,7 +1371,6 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
         )}
       </div>
 
-      {/* Instructions Footer */}
       <div
         className="px-3 py-1.5 flex items-center justify-between gap-3"
         style={{
@@ -1416,7 +1386,7 @@ const UploadBills = ({ targetId = null, onImportComplete }) => {
           Review bills → Save All Bills → Monitor progress
         </div>
         <div className="flex-1 flex justify-end">
-          {/* Save Button */}
+
           <button
             onClick={handleSaveBills}
             disabled={isSaving}

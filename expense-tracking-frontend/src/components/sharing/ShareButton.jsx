@@ -5,23 +5,6 @@ import ShareModal from "./ShareModal";
 import QrDisplayScreen from "./QrDisplayScreen";
 import { useSelector } from "react-redux";
 
-/**
- * Reusable Share Button Component
- *
- * Usage Examples:
- *
- * 1. Icon button (for cards/lists):
- *    <ShareButton variant="icon" />
- *
- * 2. Full button:
- *    <ShareButton variant="button" label="Share Data" />
- *
- * 3. Pre-selected items:
- *    <ShareButton
- *      preSelectedType="EXPENSE"
- *      preSelectedItems={[{ id: 1, externalRef: 'EXP-001' }]}
- *    />
- */
 const ShareButton = ({
   variant = "button",
   label = "Share",
@@ -72,7 +55,6 @@ const ShareButton = ({
         </Button>
       )}
 
-      {/* Share Creation Modal */}
       <ShareModal
         open={shareModalOpen}
         onClose={handleCloseShareModal}
@@ -81,7 +63,6 @@ const ShareButton = ({
         preSelectedItems={preSelectedItems}
       />
 
-      {/* QR Code Display */}
       <QrDisplayScreen
         open={qrDisplayOpen}
         onClose={handleCloseQrDisplay}

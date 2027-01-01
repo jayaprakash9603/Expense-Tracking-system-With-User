@@ -1,4 +1,3 @@
-
 package com.jaya.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -8,15 +7,14 @@ import lombok.Data;
 public class ExpenseDetailsDTO {
     private Integer id;
     private String expenseName;
-    private Object amount; 
+    private Object amount;
     private String type;
     private String paymentMethod;
-    private Object netAmount; 
+    private Object netAmount;
     private String comments;
-    private Object creditDue; 
-    private boolean masked = false; 
-    
-    
+    private Object creditDue;
+    private boolean masked = false;
+
     @JsonIgnore
     public double getAmountAsDouble() {
         if (amount instanceof Number) {
@@ -24,7 +22,7 @@ public class ExpenseDetailsDTO {
         }
         return 0.0;
     }
-    
+
     @JsonIgnore
     public double getNetAmountAsDouble() {
         if (netAmount instanceof Number) {
@@ -32,7 +30,7 @@ public class ExpenseDetailsDTO {
         }
         return 0.0;
     }
-    
+
     @JsonIgnore
     public double getCreditDueAsDouble() {
         if (creditDue instanceof Number) {
@@ -40,9 +38,7 @@ public class ExpenseDetailsDTO {
         }
         return 0.0;
     }
-    
-    
-    
+
     @Override
     public String toString() {
         return "ExpenseDetailsDTO{" +

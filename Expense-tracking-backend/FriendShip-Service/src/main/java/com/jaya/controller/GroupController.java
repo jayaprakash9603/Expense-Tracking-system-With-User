@@ -1,4 +1,3 @@
-
 package com.jaya.controller;
 
 import com.jaya.dto.*;
@@ -281,11 +280,6 @@ public class GroupController {
         }
     }
 
-    /**
-     * Consolidated membership/permission facts for the current user in a group.
-     * Supersedes the separate is-member, is-owner, role, permissions and
-     * check-permission endpoints.
-     */
     @GetMapping("/{groupId}/me")
     public ResponseEntity<?> getMyGroupContext(
             @RequestHeader("Authorization") String jwt,
@@ -536,9 +530,6 @@ public class GroupController {
         }
     }
 
-    /**
-     * @deprecated Duplicate of {@code PUT /api/groups/invitations/{invitationId}/cancel}. Use the PUT variant.
-     */
     @Deprecated
     @DeleteMapping("/invitations/{invitationId}/cancel")
     public ResponseEntity<?> cancelInvitation(
@@ -590,10 +581,6 @@ public class GroupController {
         }
     }
 
-    /**
-     * Consolidated group lifecycle state transition (archive/restore).
-     * Body: { "state": "ARCHIVED" | "ACTIVE" }.
-     */
     @PatchMapping("/{groupId}/state")
     public ResponseEntity<?> updateGroupState(
             @RequestHeader("Authorization") String jwt,
@@ -618,9 +605,6 @@ public class GroupController {
         }
     }
 
-    /**
-     * @deprecated Use {@code PATCH /api/groups/{groupId}/state} with body {"state":"ARCHIVED"}.
-     */
     @Deprecated
     @PutMapping("/{groupId}/archive")
     public ResponseEntity<?> archiveGroup(
@@ -635,9 +619,6 @@ public class GroupController {
         }
     }
 
-    /**
-     * @deprecated Use {@code PATCH /api/groups/{groupId}/state} with body {"state":"ACTIVE"}.
-     */
     @Deprecated
     @PutMapping("/{groupId}/restore")
     public ResponseEntity<?> restoreGroup(

@@ -50,7 +50,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/test/setupTests.js",
     globals: true,
-    include: ["src/**/*.test.{js,jsx}"],
+    include: ["src*.test.{js,jsx}"],
     exclude: ["e2e/**", "node_modules/**", "dist/**"],
   },
 });

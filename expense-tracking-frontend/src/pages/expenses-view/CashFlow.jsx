@@ -41,14 +41,12 @@ import {
   isActionEnabledInState,
 } from "../../config/featureCatalog";
 
-// Memoized CashFlowChart to prevent re-renders when only cards change
 const MemoizedCashFlowChart = React.memo(CashFlowChart);
 
-// Memoized CashFlowExpenseCards to prevent re-renders when only chart hover changes
 const MemoizedCashFlowExpenseCards = React.memo(
   CashFlowExpenseCards,
   (prevProps, nextProps) => {
-    // Custom comparison - only re-render when these props actually change
+
     return (
       prevProps.data === nextProps.data &&
       prevProps.loading === nextProps.loading &&
@@ -65,9 +63,8 @@ const MemoizedCashFlowExpenseCards = React.memo(
   },
 );
 
-// Relocated Cashflow component (was in pages/Landingpage). Functionality unchanged.
 const Cashflow = () => {
-  // Use debounced search - inputValue for immediate UI, debouncedValue for expensive operations
+
   const {
     inputValue: searchInput,
     debouncedValue: search,
@@ -99,7 +96,7 @@ const Cashflow = () => {
     barChartStyles,
     totals,
     rangeLabel,
-    expenseNames, // Pre-extracted unique names from API for autocomplete
+    expenseNames,
   } = useCashflowData({ friendId, isFriendView, search });
   const {
     selectedBar,
@@ -144,7 +141,7 @@ const Cashflow = () => {
   const filterBtnRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
-  // Back button logic aligned with CategoryFlow: show only if friend view OR came from another flow.
+
   const originFlow = location?.state?.fromFlow;
   const navigatedThroughTabs = location?.state?.navigatedThroughTabs === true;
   const showBackButton =
@@ -154,7 +151,7 @@ const Cashflow = () => {
       navigate(`/${originFlow}`);
       return;
     }
-    // In friend view with no origin flow, go to friends list root
+
     if (isFriendView) {
       navigate("/friends");
       return;
@@ -172,13 +169,11 @@ const Cashflow = () => {
 
   const selectedExpensesRedux = useSelector((state) => state.sharedSelection?.selectedExpenses || []);
 
-  // Wrapped clearSelection: clears both local state AND Redux so Redux->Local sync doesn't re-populate
   const handleClearSelection = useCallback(() => {
     clearSelection();
     dispatch(clearAllSelections());
   }, [clearSelection, dispatch]);
 
-  // Sync Redux -> Local
   useEffect(() => {
     if (sortedCardData.length > 0 && selectedExpensesRedux.length > 0 && selectedCardIdx.length === 0) {
       const initialIndices = [];
@@ -194,14 +189,13 @@ const Cashflow = () => {
     }
   }, [sortedCardData, selectedExpensesRedux, selectedCardIdx.length, setSelectedCardIdx]);
 
-  // Sync Local -> Redux
   useEffect(() => {
     if (sortedCardData.length > 0) {
       const selectedIds = selectedCardIdx.map(idx => {
         const card = sortedCardData[idx];
         return card?.id || card?.expenseId;
       }).filter(Boolean);
-      
+
       const currentReduxStr = [...selectedExpensesRedux].sort().join(',');
       const newStr = [...selectedIds].sort().join(',');
       if (currentReduxStr !== newStr) {
@@ -217,8 +211,6 @@ const Cashflow = () => {
     }
   }, [dispatch, friendId, isFriendView]);
 
-  // (Removed month-forcing effect; hook now defaults to 'month' directly.)
-
   useEffect(() => {
     if (location.state && location.state.selectedCategory) {
       console.log(
@@ -231,7 +223,7 @@ const Cashflow = () => {
 
   useEffect(() => {
     clearSelection();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [activeRange, offset, flowTab]);
 
   useEffect(() => {
@@ -366,7 +358,7 @@ const Cashflow = () => {
         hasWriteAccess,
         shrinkFlowBtn,
         setShrinkFlowBtn,
-        search: searchInput, // Use immediate value for input display
+        search: searchInput,
         setSearch,
         sortType,
         setSortType,
@@ -376,7 +368,7 @@ const Cashflow = () => {
         navigate,
         friendId,
         isFriendView,
-        autocompleteOptions: expenseNames, // Pre-extracted unique names from API (performance optimized)
+        autocompleteOptions: expenseNames,
         addNewOptions: [
           {
             label: t("expenses.addExpense"),
@@ -435,7 +427,7 @@ const Cashflow = () => {
         DeleteSelectedButton: DeleteSelectedButton,
         ShareSelectedButton: null,
       }}
-      // Extra props for CardsComponent (passed through GenericFlowLayout)
+
       cardsExtraProps={{
         dispatch,
         navigate,
@@ -446,12 +438,12 @@ const Cashflow = () => {
         getExpenseAction,
         getBillByExpenseId,
       }}
-      // Extra props for SummaryBar
+
       summaryExtraProps={{
         summaryExpanded,
         setSummaryExpanded,
       }}
-      // Extra props for DeleteSelectedButton
+
       deleteButtonExtraProps={{
         count: selectedCardIdx.length,
         hasWriteAccess,

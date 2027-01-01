@@ -15,16 +15,11 @@ import {
 } from "../utils/adminUtils";
 import { fetchDashboardAnalytics } from "../../../Redux/Admin/admin.action";
 
-/**
- * System Analytics Component
- * Displays comprehensive system metrics, user statistics, and activity trends
- */
 const SystemAnalytics = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { colors } = useTheme();
 
-  // Safely access admin state with fallbacks
   const adminState = useSelector((state) => state.admin) || {};
   const analytics = adminState.analytics || {
     overview: null,
@@ -40,12 +35,10 @@ const SystemAnalytics = () => {
   const [timeRange, setTimeRange] = useState("7d");
   const [flowType, setFlowType] = useState("all");
 
-  // Fetch analytics data when component mounts or time range changes
   useEffect(() => {
     dispatch(fetchDashboardAnalytics(timeRange));
   }, [dispatch, timeRange]);
 
-  // Derive stats from Redux state with fallbacks
   const stats = {
     totalUsers: analytics.overview?.totalUsers || 0,
     activeUsers: analytics.overview?.activeUsers || 0,
@@ -59,7 +52,6 @@ const SystemAnalytics = () => {
     activeGrowth: analytics.overview?.activeGrowthPercentage || 0,
   };
 
-  // Top categories from Redux with fallbacks
   const topCategories = (analytics.topCategories || []).map((cat, index) => ({
     name: cat.name,
     count: cat.count,
@@ -67,7 +59,6 @@ const SystemAnalytics = () => {
     color: ["#4caf50", "#2196f3", "#ff9800", "#e91e63", "#9c27b0"][index % 5],
   }));
 
-  // Recent activity from Redux with fallbacks
   const recentActivity = (analytics.recentActivity || []).map((activity) => ({
     type: activity.title || activity.type,
     count: activity.count,
@@ -75,7 +66,6 @@ const SystemAnalytics = () => {
     icon: getActivityIcon(activity.type || activity.icon),
   }));
 
-  // Top users from Redux with fallbacks
   const topUsers = (analytics.topUsers || []).map((user) => ({
     name: user.name,
     expenses: user.expenseCount,
@@ -97,7 +87,6 @@ const SystemAnalytics = () => {
     return icons[type] || "bill";
   }
 
-  // Prepare data for SharedOverviewCards
   const overviewData = [
     {
       totalUsers: stats.totalUsers,
@@ -124,7 +113,7 @@ const SystemAnalytics = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Report Header */}
+
       <ReportHeader
         title="System Analytics"
         subtitle="Monitor system performance and user activity"
@@ -141,26 +130,22 @@ const SystemAnalytics = () => {
         stickyBackground="inherit"
       />
 
-      {/* Loading State */}
       {loading && (
         <div className="flex justify-center p-8">
           <CircularProgress />
         </div>
       )}
 
-      {/* Error State */}
       {error && (
         <div className="text-red-500 p-4 text-center mb-4">
           Error loading analytics: {error}
         </div>
       )}
 
-      {/* Key Metrics using SharedOverviewCards */}
       <SharedOverviewCards data={overviewData} mode="admin-analytics" />
 
-      {/* Activity & Categories Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        {/* Recent Activity Section */}
+
         <SectionCard title="Recent Activity">
           <div className="space-y-3">
             {recentActivity.length > 0 ? (
@@ -195,7 +180,6 @@ const SystemAnalytics = () => {
           </div>
         </SectionCard>
 
-        {/* Top Categories Section */}
         <SectionCard title="Top Categories">
           <div className="space-y-4">
             {topCategories.length > 0 ? (
@@ -228,7 +212,6 @@ const SystemAnalytics = () => {
         </SectionCard>
       </div>
 
-      {/* Top Users Table */}
       <SectionCard title="Top Active Users">
         <div className="overflow-x-auto">
           <table className="w-full">

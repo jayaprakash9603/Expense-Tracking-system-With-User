@@ -3,10 +3,6 @@ package com.jaya.task.user.service.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-
-
-
-
 @Entity
 @Table(name = "budget_report_preferences")
 public class BudgetReportPreference {
@@ -48,7 +44,6 @@ public class BudgetReportPreference {
         updatedAt = LocalDateTime.now();
     }
 
-    
     public Long getId() {
         return id;
     }

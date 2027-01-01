@@ -7,7 +7,6 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useMoneyFormatter } from "@/shared/hooks/settings/useMoneyFormatter";
 import { ExpenseDetailStat } from "./ExpenseDetailStat";
 
-/** Category or payment-method breakdown, shown as a colour-accented card with four stats. */
 export function ExpenseDetailBreakdownCard({ title, icon, name, color, percentage, stats }) {
   const { t } = useLanguage();
   const { format } = useMoneyFormatter();

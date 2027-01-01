@@ -1,15 +1,9 @@
 import React, { useEffect } from "react";
 import { Box, CircularProgress, Typography } from "@mui/material";
 
-/**
- * OAuth Callback Page
- * This page handles the redirect from Google OAuth.
- * It extracts the access token from the URL hash and sends it to the parent window.
- */
 const OAuthCallback = () => {
   useEffect(() => {
-    // Parse the URL hash to get the access token
-    // Google returns: #access_token=xxx&token_type=Bearer&expires_in=3599&scope=...
+
     const hash = window.location.hash.substring(1);
     const params = new URLSearchParams(hash);
 
@@ -18,7 +12,7 @@ const OAuthCallback = () => {
     const errorDescription = params.get("error_description");
 
     if (accessToken) {
-      // Send token to parent window (the opener)
+
       if (window.opener) {
         window.opener.postMessage(
           {
@@ -28,18 +22,16 @@ const OAuthCallback = () => {
           window.location.origin,
         );
 
-        // Close this popup after a short delay
         setTimeout(() => {
           window.close();
         }, 500);
       } else {
-        // If opened directly (not as popup), redirect to login with token
-        // Store token temporarily and redirect
+
         sessionStorage.setItem("google_oauth_token", accessToken);
         window.location.href = "/login?oauth=google";
       }
     } else if (error) {
-      // Handle error
+
       const errorMsg = errorDescription || error || "Authentication failed";
 
       if (window.opener) {

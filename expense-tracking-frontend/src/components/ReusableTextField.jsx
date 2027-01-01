@@ -3,58 +3,6 @@ import { TextField as MuiTextField } from "@mui/material";
 import PropTypes from "prop-types";
 import { useTheme } from "../hooks/useTheme";
 
-/**
- * @deprecated Use `AppTextField` from `components/ui` instead.
- * This component is kept for backward compatibility.
- *
- * Migration:
- * ```jsx
- * // Old
- * import ReusableTextField from './ReusableTextField';
- *
- * // New
- * import { AppTextField } from './ui';
- * ```
- */
-
-/**
- * ReusableTextField - A robust, reusable TextField component
- *
- * Features:
- * - Consistent dark theme styling
- * - Customizable sizes and colors
- * - Error state handling
- * - Helper text support
- * - Fully extensible with sx prop
- *
- * @param {string} value - Input value
- * @param {function} onChange - Change handler
- * @param {string} placeholder - Placeholder text
- * @param {boolean} error - Error state
- * @param {string} helperText - Helper text below input
- * @param {boolean} disabled - Disabled state
- * @param {string} size - Size: "small", "medium"
- * @param {string} variant - MUI variant: "outlined", "filled", "standard"
- * @param {object} sx - Additional MUI sx styles
- * @param {string} backgroundColor - Background color
- * @param {string} textColor - Text color
- * @param {string} borderColor - Border color
- * @param {string} focusBorderColor - Focus border color
- * @param {string} errorBorderColor - Error border color
- * @param {string} placeholderColor - Placeholder text color
- * @param {object} InputProps - Additional InputProps
- * @param {object} inputProps - Additional native input props
- * @param {boolean} multiline - Multiline text area
- * @param {number} rows - Number of rows for multiline
- * @param {number} maxRows - Max rows for multiline
- * @param {string} type - Input type (text, number, email, etc.)
- * @param {boolean} fullWidth - Full width
- * @param {string} id - Input ID
- * @param {string} name - Input name
- * @param {boolean} autoFocus - Auto focus on mount
- * @param {boolean} required - Required field
- * @param {string} label - Input label
- */
 const ReusableTextField = ({
   value,
   onChange,
@@ -87,7 +35,6 @@ const ReusableTextField = ({
 }) => {
   const { colors } = useTheme();
 
-  // Use theme colors as defaults if no custom colors provided (check against hardcoded defaults)
   const effectiveBgColor =
     backgroundColor === "#29282b" ? colors.active_bg : backgroundColor;
   const effectiveTextColor =

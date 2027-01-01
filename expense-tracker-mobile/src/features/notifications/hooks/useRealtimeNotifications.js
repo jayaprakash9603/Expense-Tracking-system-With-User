@@ -7,9 +7,6 @@ import {
   dismissFloatingNotificationAction,
 } from "@/redux/notifications/notifications.actions";
 
-/**
- * Handles websocket lifecycle and notification events.
- */
 export function useRealtimeNotifications() {
   const dispatch = useDispatch();
   const jwt = useSelector((state) => state.auth?.jwt);

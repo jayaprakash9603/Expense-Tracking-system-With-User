@@ -8,10 +8,6 @@ const MODES = [
   { id: "details", icon: LayoutList },
 ];
 
-/**
- * Chart / Details segmented switch shared by every flow page
- * (expenses, bills, budgets, categories, payment methods).
- */
 export function FlowViewModeToggle({ value, onChange, className }) {
   const { t } = useLanguage();
 

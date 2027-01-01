@@ -11,14 +11,6 @@ import { useStandardExpenseColumns } from "../features/expenses/hooks/useStandar
 import { useTranslation } from "../hooks/useTranslation";
 import { setExpenseSelection } from "../Redux/SharedSelection/sharedSelection.action";
 
-/**
- * GroupedExpensesAccordion
- * Displays expenses grouped by payment method using grouped /cashflow API response.
- * Accepts either:
- *    - methods array already normalized: [{ method, totalAmount, transactions, expenses }]
- *    - rawData: original grouped API object with keys for payment methods and a summary key
- * Computes: percentage of total, average per transaction, total credit due per group.
- */
 const GroupedExpensesAccordion = ({
   methods = [],
   rawData,
@@ -30,7 +22,6 @@ const GroupedExpensesAccordion = ({
   const dispatch = useDispatch();
   const selectedGlobalIds = useSelector(state => state.sharedSelection?.selectedExpenses || []);
 
-  // Clear selections on unmount
   useEffect(() => {
     return () => {
       dispatch(setExpenseSelection([]));
@@ -49,7 +40,6 @@ const GroupedExpensesAccordion = ({
     [dispatch]
   );
 
-  // Navigate to view expense page
   const handleNameClick = useCallback(
     (e, expenseId) => {
       e.preventDefault();
@@ -61,12 +51,10 @@ const GroupedExpensesAccordion = ({
     [navigate],
   );
 
-  // Generate full URL for tooltip
   const getViewExpenseUrl = useCallback((expenseId) => {
     return `${window.location.origin}/expenses/view/${expenseId}`;
   }, []);
 
-  // Normalize source: prefer explicit methods array, else derive from rawData
   const sourceMethods = useMemo(() => {
     if (Array.isArray(methods) && methods.length) return methods;
     if (rawData && typeof rawData === "object") {
@@ -92,13 +80,13 @@ const GroupedExpensesAccordion = ({
       .map((m) => {
         const total = Number(m.totalAmount || 0);
         const rawItems = Array.isArray(m.expenses) ? m.expenses : [];
-        // Sort individual expenses descending by their primary amount (amount or netAmount fallback)
+
         const items = [...rawItems].sort((a, b) => {
           const detA = a?.details || a?.expense || {};
           const detB = b?.details || b?.expense || {};
           const aAmt = Number(detA?.amount ?? detA?.netAmount ?? 0);
           const bAmt = Number(detB?.amount ?? detB?.netAmount ?? 0);
-          return bAmt - aAmt; // descending
+          return bAmt - aAmt;
         });
         const count = Number(m.transactions || items.length);
         const percentage =
@@ -119,12 +107,11 @@ const GroupedExpensesAccordion = ({
           creditDueTotal,
         };
       })
-      .sort((a, b) => Number(b.totalAmount) - Number(a.totalAmount)); // groups descending by totalAmount
+      .sort((a, b) => Number(b.totalAmount) - Number(a.totalAmount));
   }, [sourceMethods, grandTotal]);
 
   const { t } = useTranslation();
 
-  // Use shared hook for consistent column definitions across reports
   const columns = useStandardExpenseColumns(t, navigate, {
     includeNet: true,
     includeCredit: true,

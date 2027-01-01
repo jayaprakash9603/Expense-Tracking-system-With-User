@@ -26,11 +26,6 @@ import {
 } from "../../utils/ui/selectableSurface";
 import { isActionEnabledInState } from "../../config/featureCatalog";
 
-/**
- * FlowEntityCards
- * Generic card list component for CategoryFlow & PaymentMethodFlow (and future flows).
- * Expects each entity to have: categoryName, categoryId, totalAmount, expenseCount, color.
- */
 const FlowEntityCards = ({
   entities = [],
   loading = false,
@@ -40,14 +35,14 @@ const FlowEntityCards = ({
   flowTab,
   selectedEntityId,
   hasWriteAccess,
-  onSelect, // (entity) => void
-  onDouble, // (entity, event) => void
-  onEdit, // (entity) => void
-  onDelete, // (entity) => void
-  onViewAnalytics, // (entity) => void - NEW: navigate to view/analytics page
-  friendId, // NEW: for friend view routing
-  isFriendView, // NEW: for friend view routing
-  selectedIds = [], // NEW: for multi-selection
+  onSelect,
+  onDouble,
+  onEdit,
+  onDelete,
+  onViewAnalytics,
+  friendId,
+  isFriendView,
+  selectedIds = [],
   onSelectionChange,
   moduleKey = "categories",
 }) => {

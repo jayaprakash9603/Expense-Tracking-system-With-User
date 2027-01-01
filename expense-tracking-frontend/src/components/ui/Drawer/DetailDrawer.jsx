@@ -1,24 +1,3 @@
-/**
- * DetailDrawer - Theme-aware right-side detail/drilldown drawer
- *
- * Usage:
- *   <DetailDrawer
- *     open={isOpen}
- *     onClose={handleClose}
- *     title="Transaction Details"
- *     subtitle="Jan 15, 2024"
- *     onCopy={handleCopy}
- *     onExport={handleExport}
- *   >
- *     <DetailSection>...</DetailSection>
- *   </DetailDrawer>
- *
- * Features:
- * - Right anchor by default (detail panel pattern)
- * - Copy/Export actions in header
- * - Loading state support
- * - Empty state handling
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import {
@@ -36,41 +15,35 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const DetailDrawer = forwardRef(function DetailDrawer(
   {
-    // Core
+
     open = false,
     onClose,
     children,
 
-    // Header
     title,
     subtitle,
-    icon, // Icon element next to title
+    icon,
 
-    // Actions
     onCopy,
     onExport,
     copyTooltip = "Copy to clipboard",
     exportTooltip = "Export data",
-    customActions, // Additional custom action buttons
+    customActions,
 
-    // States
     loading = false,
     loadingRows = 5,
     empty = false,
     emptyTitle = "No data available",
     emptyMessage = "There's nothing to display here.",
 
-    // Styling
     width = 440,
 
-    // Pass-through
     ...rest
   },
   ref,
 ) {
   const { colors } = useTheme();
 
-  // Header actions (copy, export, custom)
   const headerActions = (
     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
       {onCopy && (
@@ -111,7 +84,6 @@ const DetailDrawer = forwardRef(function DetailDrawer(
     </Box>
   );
 
-  // Custom header with icon
   const headerContent = icon ? (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flex: 1 }}>
       <Box
@@ -155,7 +127,6 @@ const DetailDrawer = forwardRef(function DetailDrawer(
     </Box>
   ) : undefined;
 
-  // Loading state
   if (loading) {
     return (
       <AppDrawer
@@ -185,7 +156,6 @@ const DetailDrawer = forwardRef(function DetailDrawer(
     );
   }
 
-  // Empty state
   if (empty) {
     return (
       <AppDrawer
@@ -253,9 +223,6 @@ const DetailDrawer = forwardRef(function DetailDrawer(
   );
 });
 
-/**
- * DetailSection - Section component for organizing detail content
- */
 export const DetailSection = ({
   title,
   children,
@@ -290,19 +257,16 @@ export const DetailSection = ({
 };
 
 DetailSection.propTypes = {
-  /** Section title */
+
   title: PropTypes.string,
-  /** Section content */
+
   children: PropTypes.node,
-  /** Apply padding */
+
   padding: PropTypes.bool,
-  /** Show divider after section */
+
   divider: PropTypes.bool,
 };
 
-/**
- * DetailItem - Key-value pair for detail display
- */
 export const DetailItem = ({ label, value, valueColor, bold = false }) => {
   const { colors } = useTheme();
 
@@ -339,58 +303,50 @@ export const DetailItem = ({ label, value, valueColor, bold = false }) => {
 };
 
 DetailItem.propTypes = {
-  /** Label text */
+
   label: PropTypes.string.isRequired,
-  /** Value to display */
+
   value: PropTypes.node.isRequired,
-  /** Custom color for value */
+
   valueColor: PropTypes.string,
-  /** Bold value text */
+
   bold: PropTypes.bool,
 };
 
 DetailDrawer.propTypes = {
-  /** Whether drawer is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Drawer content */
+
   children: PropTypes.node,
 
-  // Header
-  /** Header title */
   title: PropTypes.node,
-  /** Header subtitle */
+
   subtitle: PropTypes.node,
-  /** Icon next to title */
+
   icon: PropTypes.node,
 
-  // Actions
-  /** Copy handler */
   onCopy: PropTypes.func,
-  /** Export handler */
+
   onExport: PropTypes.func,
-  /** Copy tooltip */
+
   copyTooltip: PropTypes.string,
-  /** Export tooltip */
+
   exportTooltip: PropTypes.string,
-  /** Additional custom action buttons */
+
   customActions: PropTypes.node,
 
-  // States
-  /** Show loading skeleton */
   loading: PropTypes.bool,
-  /** Number of loading skeleton rows */
+
   loadingRows: PropTypes.number,
-  /** Show empty state */
+
   empty: PropTypes.bool,
-  /** Empty state title */
+
   emptyTitle: PropTypes.string,
-  /** Empty state message */
+
   emptyMessage: PropTypes.string,
 
-  // Styling
-  /** Width on desktop */
   width: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 };
 

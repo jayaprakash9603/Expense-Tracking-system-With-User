@@ -49,8 +49,6 @@ class AdminAuditControllerIntegrationTest {
         testAuditExpense = AuditTestDataFactory.buildAuditExpense();
     }
 
-    // ─── GET /api/admin/audit-logs ──────────────────────────────────
-
     @Nested
     @DisplayName("GET /api/admin/audit-logs")
     class GetAllAuditLogsTests {
@@ -183,8 +181,6 @@ class AdminAuditControllerIntegrationTest {
         }
     }
 
-    // ─── GET /api/admin/audit-logs/stats ────────────────────────────
-
     @Nested
     @DisplayName("GET /api/admin/audit-logs/stats")
     class GetAuditStatsTests {
@@ -250,8 +246,6 @@ class AdminAuditControllerIntegrationTest {
         }
     }
 
-    // ─── GET /api/admin/audit-logs/user/{userId} ────────────────────
-
     @Nested
     @DisplayName("GET /api/admin/audit-logs/user/{userId}")
     class GetUserAuditLogsTests {
@@ -280,8 +274,6 @@ class AdminAuditControllerIntegrationTest {
                     .andExpect(jsonPath("$.error").value("Failed to fetch user audit logs"));
         }
     }
-
-    // ─── GET /api/admin/audit-logs/entity ───────────────────────────
 
     @Nested
     @DisplayName("GET /api/admin/audit-logs/entity")

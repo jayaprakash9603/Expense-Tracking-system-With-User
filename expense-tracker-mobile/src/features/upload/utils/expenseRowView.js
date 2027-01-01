@@ -1,7 +1,3 @@
-/**
- * Turns a parsed expense row into display strings. Pure so the card and table
- * layouts share the same formatting rules.
- */
 export function buildExpenseRowView(entry, { formatMoney, formatDate }) {
   const details = entry.expense ?? {};
   const type = String(details.type ?? "").trim().toLowerCase();

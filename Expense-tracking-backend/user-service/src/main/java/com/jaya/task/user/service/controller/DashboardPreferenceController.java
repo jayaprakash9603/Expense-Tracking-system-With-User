@@ -28,10 +28,6 @@ public class DashboardPreferenceController {
 
     private final DashboardPreferenceService dashboardPreferenceService;
 
-    
-
-
-
     @GetMapping
     public ResponseEntity<Object> getDashboardPreference(
             @RequestHeader("Authorization") String jwt) {
@@ -47,9 +43,6 @@ public class DashboardPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to fetch dashboard preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @PostMapping
     public ResponseEntity<Object> saveDashboardPreference(
@@ -70,9 +63,6 @@ public class DashboardPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to save dashboard preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @DeleteMapping
     public ResponseEntity<Object> resetDashboardPreference(

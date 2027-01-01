@@ -5,18 +5,6 @@ import HighlightedText from "./common/HighlightedText";
 import { createFuzzyFilterOptions } from "../utils/data/fuzzyMatchUtils";
 import { useTheme } from "../hooks/useTheme";
 
-/**
- * Generic NameAutocomplete component
- * Props:
- *  value: current string value
- *  onChange: (newValue) => void
- *  label: optional label text (rendered externally by parent usually)
- *  placeholder: input placeholder
- *  error: boolean to show error style
- *  disabled: disable input
- *  autoFetch: auto trigger fetch on mount
- *  sx: MUI style overrides for Autocomplete root
- */
 const NameAutocomplete = ({
   value = "",
   onChange,

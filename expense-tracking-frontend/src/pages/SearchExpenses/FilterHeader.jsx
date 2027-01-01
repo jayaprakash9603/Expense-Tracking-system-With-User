@@ -1,5 +1,3 @@
-// components/FiltersHeader.js
-
 import React from "react";
 
 const FiltersHeader = ({ handleClearAllClick }) => {

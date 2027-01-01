@@ -1,28 +1,7 @@
-/**
- * =============================================================================
- * SharesPageSkeleton - Loading Skeleton for Share Pages
- * =============================================================================
- *
- * Reusable skeleton component for share listing pages.
- * Provides consistent loading states across MyShares, PublicShares,
- * and SharedWithMe pages.
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import { Box, Grid, Skeleton, Card, CardContent } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Skeleton Components
-// =============================================================================
-
-/**
- * Skeleton for statistics cards
- */
 export const StatCardSkeleton = ({ count = 4 }) => {
   const { colors } = useTheme();
 
@@ -58,9 +37,6 @@ export const StatCardSkeleton = ({ count = 4 }) => {
   );
 };
 
-/**
- * Skeleton for a single share card
- */
 export const ShareCardSkeleton = ({ variant = "default" }) => {
   const { colors } = useTheme();
 
@@ -74,7 +50,7 @@ export const ShareCardSkeleton = ({ variant = "default" }) => {
       }}
     >
       <CardContent>
-        {/* Header */}
+
         <Box sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Skeleton
@@ -106,7 +82,6 @@ export const ShareCardSkeleton = ({ variant = "default" }) => {
           />
         </Box>
 
-        {/* Body */}
         <Box
           sx={{
             p: 2,
@@ -129,7 +104,6 @@ export const ShareCardSkeleton = ({ variant = "default" }) => {
           />
         </Box>
 
-        {/* Footer */}
         {variant === "with-actions" && (
           <Box sx={{ display: "flex", gap: 1, mt: 2 }}>
             <Skeleton
@@ -145,9 +119,6 @@ export const ShareCardSkeleton = ({ variant = "default" }) => {
   );
 };
 
-/**
- * Skeleton for toolbar (tabs, search, etc.)
- */
 export const ToolbarSkeleton = () => {
   const { colors } = useTheme();
 
@@ -162,7 +133,7 @@ export const ToolbarSkeleton = () => {
         gap: 2,
       }}
     >
-      {/* Tabs skeleton */}
+
       <Box sx={{ display: "flex", gap: 1 }}>
         {[1, 2, 3].map((i) => (
           <Skeleton
@@ -175,7 +146,6 @@ export const ToolbarSkeleton = () => {
         ))}
       </Box>
 
-      {/* Search & actions skeleton */}
       <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
         <Skeleton
           variant="rounded"
@@ -200,9 +170,6 @@ export const ToolbarSkeleton = () => {
   );
 };
 
-/**
- * Skeleton for page header
- */
 export const HeaderSkeleton = () => {
   const { colors } = useTheme();
 
@@ -224,21 +191,6 @@ export const HeaderSkeleton = () => {
   );
 };
 
-// =============================================================================
-// Main Skeleton Component
-// =============================================================================
-
-/**
- * Full page skeleton for shares pages
- * @param {Object} props
- * @param {number} props.cardCount - Number of card skeletons to show
- * @param {number} props.statCount - Number of stat card skeletons
- * @param {string} props.cardVariant - Card skeleton variant
- * @param {boolean} props.showHeader - Whether to show header skeleton
- * @param {boolean} props.showStats - Whether to show stats skeleton
- * @param {boolean} props.showToolbar - Whether to show toolbar skeleton
- * @param {string} props.viewMode - 'grid' or 'list'
- */
 const SharesPageSkeleton = ({
   cardCount = 8,
   statCount = 4,
@@ -258,20 +210,17 @@ const SharesPageSkeleton = ({
         p: 3,
       }}
     >
-      {/* Header */}
+
       {showHeader && <HeaderSkeleton />}
 
-      {/* Statistics */}
       {showStats && (
         <Box sx={{ mb: 4 }}>
           <StatCardSkeleton count={statCount} />
         </Box>
       )}
 
-      {/* Toolbar */}
       {showToolbar && <ToolbarSkeleton />}
 
-      {/* Cards Grid */}
       <Grid container spacing={3}>
         {Array.from({ length: cardCount }).map((_, index) => (
           <Grid

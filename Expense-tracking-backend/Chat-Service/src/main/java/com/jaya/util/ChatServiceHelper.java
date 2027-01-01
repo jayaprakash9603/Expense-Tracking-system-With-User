@@ -10,7 +10,6 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/** Chat-service-specific helper; unique name to avoid conflict in monolithic mode. */
 @Component("chatServiceHelper")
 public class ChatServiceHelper {
 

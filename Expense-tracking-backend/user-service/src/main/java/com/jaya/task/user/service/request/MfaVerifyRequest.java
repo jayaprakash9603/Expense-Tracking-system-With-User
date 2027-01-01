@@ -2,35 +2,15 @@ package com.jaya.task.user.service.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-
-
-
-
-
-
-
 public class MfaVerifyRequest {
-
-    
-
-
-
 
     private String mfaToken;
 
-    
-
-
     private String otp;
-
-    
-
-
 
     @JsonProperty("isBackupCode")
     private boolean backupCode;
 
-    
     public MfaVerifyRequest() {
     }
 
@@ -40,7 +20,6 @@ public class MfaVerifyRequest {
         this.backupCode = backupCode;
     }
 
-    
     public String getMfaToken() {
         return mfaToken;
     }

@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "friendship".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const FRIENDSHIP_ENDPOINTS = {
   "friendships.block": { key: "friendships.block", service: "friendship", method: "POST", path: "/api/friendships/block/{userId}", auth: true },
   "friendships.by-id": { key: "friendships.by-id", service: "friendship", method: "GET", path: "/api/friendships/{friendshipId}", auth: true },

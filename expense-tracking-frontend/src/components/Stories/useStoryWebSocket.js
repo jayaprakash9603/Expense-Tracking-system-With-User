@@ -1,7 +1,3 @@
-/**
- * useStoryWebSocket Hook
- * Manages WebSocket connection for real-time story updates
- */
 import { useEffect, useRef, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import SockJS from "sockjs-client";
@@ -21,12 +17,10 @@ const useStoryWebSocket = (userId, enabled = true) => {
   const clientRef = useRef(null);
   const dispatchRef = useRef(dispatch);
 
-  // Keep dispatch ref updated
   useEffect(() => {
     dispatchRef.current = dispatch;
   }, [dispatch]);
 
-  // Handle story events - defined inside hook to use dispatchRef
   const handleStoryEvent = useCallback((event) => {
     const eventType = event.type || event.eventType;
     const { story, storyId } = event;
@@ -57,7 +51,7 @@ const useStoryWebSocket = (userId, enabled = true) => {
         break;
 
       case "REFRESH_STORIES":
-        // Signal components to refetch all stories
+
         dispatchRef.current(refreshStories());
         break;
 
@@ -82,7 +76,6 @@ const useStoryWebSocket = (userId, enabled = true) => {
     client.onConnect = () => {
       dispatchRef.current(wsConnected());
 
-      // Subscribe to global stories
       client.subscribe("/topic/stories/global", (message) => {
         try {
           const event = JSON.parse(message.body);
@@ -92,7 +85,6 @@ const useStoryWebSocket = (userId, enabled = true) => {
         }
       });
 
-      // Subscribe to user-specific stories
       if (userId) {
         client.subscribe(`/topic/stories/user/${userId}`, (message) => {
           try {

@@ -4,7 +4,6 @@ public class ReportRequest {
     private String toEmail;
     private String reportType;
 
-    
     public String getToEmail() {
         return toEmail;
     }

@@ -13,11 +13,6 @@ const buildDateRangeValue = (dateRange, isCustomRange) => {
   };
 };
 
-/**
- * Shared state manager for analytics report filters. Handles drawer visibility,
- * default values, timeframe/flow/date synchronization, and exposes helpers for
- * apply/reset flows so individual report hooks stay lean.
- */
 const useReportFilterState = ({
   reportType,
   timeframe,

@@ -15,18 +15,6 @@ import {
   Info as InfoIcon,
 } from "@mui/icons-material";
 
-/**
- * ProfileFormFields Component
- * Renders all profile form fields with consistent styling
- *
- * @param {Object} props
- * @param {Object} props.formData - Form data object
- * @param {Function} props.setFormData - Function to update form data
- * @param {Function} props.handleInputChange - Handle input changes
- * @param {boolean} props.isEditMode - Edit mode flag
- * @param {Object} props.colors - Theme colors
- * @param {boolean} props.isSmallScreen - Responsive flag
- */
 const ProfileFormFields = ({
   formData,
   setFormData,
@@ -35,11 +23,10 @@ const ProfileFormFields = ({
   colors,
   isSmallScreen,
 }) => {
-  // Get user settings for date format
+
   const settings = useUserSettings();
   const dateFormat = settings.dateFormat || "DD/MM/YYYY";
 
-  // Common text field styles
   const getTextFieldStyles = (isDisabled = false, isDashed = false) => {
     const isActuallyDisabled = isDisabled || !isEditMode;
     const isDark = colors._mode === "dark";
@@ -79,8 +66,8 @@ const ProfileFormFields = ({
         color: "var(--color-primary-text)",
         "&.Mui-disabled": {
           color: "var(--color-primary-text)",
-          WebkitTextFillColor: colors.primary_text, // Force text color override in Webkit browsers
-          opacity: 0.95, // High contrast and readability
+          WebkitTextFillColor: colors.primary_text,
+          opacity: 0.95,
           cursor: isActuallyDisabled ? "default" : "text",
         },
       },
@@ -145,7 +132,7 @@ const ProfileFormFields = ({
 
   return (
     <Grid container spacing={2.5}>
-      {/* Standard Text Fields */}
+
       {fields.map((field) => (
         <Grid item key={field.id} {...field.gridSize}>
           <Box>
@@ -188,7 +175,6 @@ const ProfileFormFields = ({
         </Grid>
       ))}
 
-      {/* Date of Birth Field */}
       <Grid item xs={12} sm={6}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
@@ -230,7 +216,6 @@ const ProfileFormFields = ({
         </LocalizationProvider>
       </Grid>
 
-      {/* Location Field */}
       <Grid item xs={12}>
         <TextField
           fullWidth
@@ -255,7 +240,6 @@ const ProfileFormFields = ({
         />
       </Grid>
 
-      {/* Bio Field */}
       <Grid item xs={12}>
         <TextField
           fullWidth

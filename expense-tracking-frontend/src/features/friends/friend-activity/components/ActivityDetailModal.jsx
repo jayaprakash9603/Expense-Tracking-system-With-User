@@ -1,8 +1,3 @@
-/**
- * ActivityDetailModal Component
- * Modal to display detailed information about a friend activity.
- */
-
 import React, { useMemo } from "react";
 import {
   Dialog,
@@ -55,9 +50,6 @@ import {
   parseMetadata,
 } from "../utils";
 
-/**
- * Get icon component based on entity type
- */
 const getEntityIcon = (entityType) => {
   const icons = {
     EXPENSE: ReceiptIcon,
@@ -70,9 +62,6 @@ const getEntityIcon = (entityType) => {
   return icons[entityType] || ReceiptIcon;
 };
 
-/**
- * Get action icon component
- */
 const getActionIcon = (action) => {
   const icons = {
     CREATE: CreateIcon,
@@ -82,9 +71,6 @@ const getActionIcon = (action) => {
   return icons[action] || UpdateIcon;
 };
 
-/**
- * Detail field configuration by entity type (matching ActivityCard)
- */
 const ENTITY_FIELD_CONFIG = {
   EXPENSE: [
     {
@@ -283,9 +269,6 @@ const ENTITY_FIELD_CONFIG = {
   ],
 };
 
-/**
- * Format payment method display value
- */
 const formatPaymentMethod = (value) => {
   const paymentMethodLabels = {
     creditNeedToPaid: "Credit (Pending)",
@@ -304,7 +287,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Extract activity data (with defaults for when activity is null)
   const {
     actorUser = null,
     actorUserName = "",
@@ -324,16 +306,13 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
   const EntityIconComponent = getEntityIcon(entityType);
   const ActionIconComponent = getActionIcon(action);
 
-  // Get field configuration for this entity type
   const fieldConfig = ENTITY_FIELD_CONFIG[entityType] || [];
 
-  // Merge entityPayload with metadata for complete data
   const mergedData = useMemo(
     () => ({ ...metadata, ...entityPayload }),
     [metadata, entityPayload],
   );
 
-  // Filter out fields that have values
   const fieldsToShow = useMemo(
     () =>
       fieldConfig.filter((field) => {
@@ -343,7 +322,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
     [fieldConfig, mergedData],
   );
 
-  // Format value based on field configuration
   const formatFieldValue = (field, value) => {
     if (field.isAmount) {
       return `${currencySymbol}${Math.abs(value).toFixed(2)}`;
@@ -366,7 +344,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
     return String(value);
   };
 
-  // Get avatar initials
   const avatarInitials = useMemo(() => {
     if (actorUser?.firstName && actorUser?.lastName) {
       return `${actorUser.firstName[0]}${actorUser.lastName[0]}`.toUpperCase();
@@ -381,7 +358,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
     return "??";
   }, [actorUser, actorUserName]);
 
-  // Early return after all hooks
   if (!activity) return null;
 
   return (
@@ -453,7 +429,7 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
       </DialogTitle>
 
       <DialogContent sx={{ pt: 2 }}>
-        {/* Actor Info */}
+
         <Box
           sx={{
             display: "flex",
@@ -516,7 +492,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
 
         <Divider sx={{ mb: 2 }} />
 
-        {/* Entity Details Grid */}
         {fieldsToShow.length > 0 ? (
           <Grid container spacing={1.5}>
             {fieldsToShow.map((field) => {
@@ -526,7 +501,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
               const isTypeField = field.isType;
               const gridSize = field.fullWidth ? 12 : 6;
 
-              // Determine value color
               let valueColor = colors.primary_text;
               if (isTypeField) {
                 valueColor = value === "gain" ? "#22c55e" : "#ef4444";
@@ -544,7 +518,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
                 valueColor = value ? "#22c55e" : colors.tertiary_text;
               }
 
-              // Handle color field rendering
               const renderValue = () => {
                 if (field.isColor && value) {
                   return (
@@ -645,7 +618,7 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
               );
             })}
           </Grid>
-        ) : /* Show all available data from mergedData when no configured fields match */
+        ) :
         Object.keys(mergedData).length > 0 ? (
           <Grid container spacing={1.5}>
             {Object.entries(mergedData)
@@ -748,7 +721,6 @@ const ActivityDetailModal = ({ open, onClose, activity }) => {
           </Box>
         )}
 
-        {/* Show additional fields not in config */}
         {fieldsToShow.length > 0 &&
           Object.keys(mergedData).length > fieldsToShow.length && (
             <>

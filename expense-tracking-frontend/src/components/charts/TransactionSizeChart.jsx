@@ -14,9 +14,6 @@ import useUserSettings from "../../hooks/useUserSettings";
 import { useTheme } from "../../hooks/useTheme";
 import NoDataPlaceholder from "../NoDataPlaceholder";
 
-// Transaction Size Distribution Chart
-// Data shape: [{ range: '₹0-100', MethodA: count, MethodB: count, ... }]
-// methodsColors: [{ method, color }]
 const COLORS_FALLBACK = [
   "#14b8a6",
   "#06d6a0",

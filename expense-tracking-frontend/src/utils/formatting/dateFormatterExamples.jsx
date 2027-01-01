@@ -1,10 +1,3 @@
-/**
- * Date Formatter Usage Examples
- *
- * This file demonstrates practical examples of using the date formatter utility
- * in various React components throughout the application.
- */
-
 import React from "react";
 import {
   formatDate,
@@ -16,10 +9,6 @@ import {
   isValidDateFormat,
 } from "./dateFormatter";
 import useUserSettings from "../../hooks/useUserSettings";
-
-// ============================================================================
-// EXAMPLE 1: Basic Date Formatting in a Table
-// ============================================================================
 
 export const BillsTableExample = ({ bills }) => {
   const settings = useUserSettings();
@@ -46,10 +35,6 @@ export const BillsTableExample = ({ bills }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 2: Date with Time
-// ============================================================================
-
 export const ActivityLogExample = ({ activities }) => {
   const settings = useUserSettings();
 
@@ -71,10 +56,6 @@ export const ActivityLogExample = ({ activities }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 3: Relative Dates (Today, Yesterday, etc.)
-// ============================================================================
-
 export const NotificationsExample = ({ notifications }) => {
   const settings = useUserSettings();
 
@@ -91,10 +72,6 @@ export const NotificationsExample = ({ notifications }) => {
     </div>
   );
 };
-
-// ============================================================================
-// EXAMPLE 4: Month and Day Names (Localized)
-// ============================================================================
 
 export const CalendarHeaderExample = () => {
   const settings = useUserSettings();
@@ -113,10 +90,6 @@ export const CalendarHeaderExample = () => {
     </div>
   );
 };
-
-// ============================================================================
-// EXAMPLE 5: Chart Tooltip with Formatted Dates
-// ============================================================================
 
 export const CustomChartTooltipExample = ({ active, payload }) => {
   const settings = useUserSettings();
@@ -138,10 +111,6 @@ export const CustomChartTooltipExample = ({ active, payload }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 6: Date Input with Parsing
-// ============================================================================
-
 export const DateInputExample = ({ value, onChange, label }) => {
   const settings = useUserSettings();
   const [error, setError] = React.useState("");
@@ -149,13 +118,11 @@ export const DateInputExample = ({ value, onChange, label }) => {
   const handleChange = (e) => {
     const inputValue = e.target.value;
 
-    // Validate format
     if (!isValidDateFormat(inputValue, settings.dateFormat)) {
       setError(`Please use format: ${settings.dateFormat}`);
       return;
     }
 
-    // Parse to Date object
     const parsedDate = parseDate(inputValue, settings.dateFormat);
     if (parsedDate) {
       setError("");
@@ -180,10 +147,6 @@ export const DateInputExample = ({ value, onChange, label }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 7: Date Range Display
-// ============================================================================
-
 export const DateRangeDisplayExample = ({ startDate, endDate }) => {
   const settings = useUserSettings();
 
@@ -199,13 +162,9 @@ export const DateRangeDisplayExample = ({ startDate, endDate }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 8: Passing Format to Child Component
-// ============================================================================
-
 export const ParentComponentExample = () => {
   const settings = useUserSettings();
-  const bills = []; // Your data here
+  const bills = [];
 
   return (
     <div>
@@ -236,10 +195,6 @@ const BillsListChild = ({ bills, dateFormat, currencySymbol }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 9: Summary Card with Multiple Date Formats
-// ============================================================================
-
 export const SummaryCardExample = ({ bill }) => {
   const settings = useUserSettings();
 
@@ -247,17 +202,14 @@ export const SummaryCardExample = ({ bill }) => {
     <div className="bill-summary-card">
       <h3>{bill.name}</h3>
 
-      {/* Full formatted date */}
       <p className="bill-date">
         Date: {formatDate(bill.date, settings.dateFormat)}
       </p>
 
-      {/* Relative date */}
       <p className="bill-relative-date">
         {formatRelativeDate(bill.date, settings.dateFormat)}
       </p>
 
-      {/* With time */}
       <p className="bill-created">
         Created: {formatDateTime(bill.createdAt, settings.dateFormat, "12h")}
       </p>
@@ -270,10 +222,6 @@ export const SummaryCardExample = ({ bill }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 10: Filter by Date Range
-// ============================================================================
-
 export const DateRangeFilterExample = () => {
   const settings = useUserSettings();
   const [startDate, setStartDate] = React.useState(null);
@@ -282,7 +230,7 @@ export const DateRangeFilterExample = () => {
   const handleFilter = () => {
     if (startDate && endDate) {
       console.log("Filtering from", startDate, "to", endDate);
-      // Apply filter logic here
+
     }
   };
 
@@ -303,10 +251,6 @@ export const DateRangeFilterExample = () => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 11: Month Selector
-// ============================================================================
-
 export const MonthSelectorExample = ({ selectedMonth, onMonthChange }) => {
   const settings = useUserSettings();
 
@@ -324,14 +268,9 @@ export const MonthSelectorExample = ({ selectedMonth, onMonthChange }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 12: Expense Timeline
-// ============================================================================
-
 export const ExpenseTimelineExample = ({ expenses }) => {
   const settings = useUserSettings();
 
-  // Group expenses by date
   const groupedExpenses = expenses.reduce((acc, expense) => {
     const dateKey = formatDate(expense.date, settings.dateFormat);
     if (!acc[dateKey]) acc[dateKey] = [];
@@ -363,10 +302,6 @@ export const ExpenseTimelineExample = ({ expenses }) => {
   );
 };
 
-// ============================================================================
-// EXAMPLE 13: Export Data with Formatted Dates
-// ============================================================================
-
 export const ExportToCSVExample = ({ data }) => {
   const settings = useUserSettings();
 
@@ -378,7 +313,6 @@ export const ExportToCSVExample = ({ data }) => {
       category: row.category,
     }));
 
-    // Convert to CSV and download
     const csv = [
       ["Date", "Description", "Amount", "Category"],
       ...csvData.map((row) => [
@@ -401,25 +335,6 @@ export const ExportToCSVExample = ({ data }) => {
 
   return <button onClick={handleExport}>Export to CSV</button>;
 };
-
-// ============================================================================
-// BEST PRACTICES SUMMARY
-// ============================================================================
-
-/**
- * BEST PRACTICES:
- *
- * 1. Always import formatDate from utils/formatting/dateFormatter
- * 2. Always use settings.dateFormat from useUserSettings hook
- * 3. Pass dateFormat as prop to child components
- * 4. Use formatRelativeDate for recent dates in activity feeds
- * 5. Use formatDateTime when you need both date and time
- * 6. Use parseDate for validating user input
- * 7. Use getMonthName and getDayName for localized calendar displays
- * 8. Handle null/undefined dates gracefully
- * 9. Show format example in date input placeholders
- * 10. Use isValidDateFormat before parsing user input
- */
 
 export default {
   BillsTableExample,

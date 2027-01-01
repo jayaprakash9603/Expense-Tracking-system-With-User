@@ -45,8 +45,6 @@ class AdminReportServiceTest {
         defaultPageable = PageRequest.of(0, 20);
     }
 
-    // ─── getAllReports ──────────────────────────────────────────────
-
     @Nested
     @DisplayName("getAllReports")
     class GetAllReportsTests {
@@ -76,8 +74,6 @@ class AdminReportServiceTest {
         }
     }
 
-    // ─── getReportsByType ──────────────────────────────────────────
-
     @Nested
     @DisplayName("getReportsByType")
     class GetReportsByTypeTests {
@@ -96,8 +92,6 @@ class AdminReportServiceTest {
             assertThat(result.getContent().get(0).getType()).isEqualTo("expense-summary");
         }
     }
-
-    // ─── generateReport ────────────────────────────────────────────
 
     @Nested
     @DisplayName("generateReport")
@@ -193,8 +187,6 @@ class AdminReportServiceTest {
         }
     }
 
-    // ─── generateReportAsync ────────────────────────────────────────
-
     @Nested
     @DisplayName("generateReportAsync")
     class GenerateReportAsyncTests {
@@ -227,8 +219,6 @@ class AdminReportServiceTest {
         }
     }
 
-    // ─── deleteReport ──────────────────────────────────────────────
-
     @Nested
     @DisplayName("deleteReport")
     class DeleteReportTests {
@@ -253,8 +243,6 @@ class AdminReportServiceTest {
                     .hasMessageContaining("Report not found");
         }
     }
-
-    // ─── getReportById ─────────────────────────────────────────────
 
     @Nested
     @DisplayName("getReportById")
@@ -283,8 +271,6 @@ class AdminReportServiceTest {
         }
     }
 
-    // ─── getTotalReportCount / getReportsCountSince ─────────────────
-
     @Nested
     @DisplayName("Count methods")
     class CountMethodsTests {
@@ -310,8 +296,6 @@ class AdminReportServiceTest {
             assertThat(result).isEqualTo(10L);
         }
     }
-
-    // ─── mapToDTO verification ──────────────────────────────────────
 
     @Nested
     @DisplayName("DTO mapping")

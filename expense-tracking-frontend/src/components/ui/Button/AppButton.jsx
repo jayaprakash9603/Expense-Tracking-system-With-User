@@ -3,19 +3,6 @@ import { Button as MuiButton } from "@mui/material";
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppButton - Base wrapper for MUI Button component
- *
- * Provides consistent theming and standardized sizing across the application.
- * Use semantic variants (PrimaryButton, SecondaryButton, etc.) for common use cases.
- *
- * @example
- * // Basic usage
- * <AppButton onClick={handleClick}>Click Me</AppButton>
- *
- * // With variant and size
- * <AppButton variant="contained" size="small">Submit</AppButton>
- */
 const AppButton = React.forwardRef(
   (
     {
@@ -36,7 +23,6 @@ const AppButton = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Standardized size configurations
     const sizeConfig = {
       small: {
         height: "32px",
@@ -57,7 +43,6 @@ const AppButton = React.forwardRef(
 
     const currentSize = sizeConfig[size] || sizeConfig.medium;
 
-    // Base styles that apply to all variants
     const baseStyles = {
       height: currentSize.height,
       fontSize: currentSize.fontSize,
@@ -68,7 +53,6 @@ const AppButton = React.forwardRef(
       transition: "all 0.2s ease-in-out",
     };
 
-    // Variant-specific styles
     const variantStyles = {
       contained: {
         backgroundColor: colors.primary_accent || "#00DAC6",
@@ -108,7 +92,6 @@ const AppButton = React.forwardRef(
       },
     };
 
-    // Color overrides for error/danger buttons
     const colorOverrides =
       color === "error"
         ? {
@@ -166,27 +149,27 @@ const AppButton = React.forwardRef(
 AppButton.displayName = "AppButton";
 
 AppButton.propTypes = {
-  /** Button content */
+
   children: PropTypes.node.isRequired,
-  /** MUI button variant */
+
   variant: PropTypes.oneOf(["contained", "outlined", "text"]),
-  /** Button size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Button color */
+
   color: PropTypes.oneOf(["primary", "secondary", "error", "inherit"]),
-  /** Disabled state */
+
   disabled: PropTypes.bool,
-  /** Full width button */
+
   fullWidth: PropTypes.bool,
-  /** Icon before text */
+
   startIcon: PropTypes.node,
-  /** Icon after text */
+
   endIcon: PropTypes.node,
-  /** Click handler */
+
   onClick: PropTypes.func,
-  /** Button type */
+
   type: PropTypes.oneOf(["button", "submit", "reset"]),
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

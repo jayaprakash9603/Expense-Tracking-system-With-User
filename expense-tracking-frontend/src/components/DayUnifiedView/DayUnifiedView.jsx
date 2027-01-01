@@ -22,24 +22,6 @@ import useUserSettings from "../../hooks/useUserSettings";
 import { getFinanceCalendarColors } from "../../config/financeColorTokens";
 import "./DayUnifiedView.css";
 
-/**
- * Generic unified day view for expenses or bills.
- * Props:
- *  type: 'expense' | 'bill'
- *  dateParam: string (YYYY-MM-DD)
- *  friendId: string | undefined
- *  hasWriteAccess: boolean
- *  loading: boolean
- *  items: array of entries (must have expense or bill-like structure)
- *  fetchAction(date, friendId)
- *  deleteAction(id, friendId)
- *  navigate: react-router navigate function
- *  routes: { calendarBase, dayBase, editBase, createBase }
- *  getEditTargetId(item): id (or Promise resolving to id) for editing (may differ for bills)
- *  getDeleteTargetId(item): id (or Promise resolving to id) for deletion
- *  fetchAfterDelete(date, friendId) (optional)
- *  emptyTitle: string
- */
 const DayUnifiedView = ({
   type,
   dateParam,
@@ -72,14 +54,11 @@ const DayUnifiedView = ({
 
   const currentDay = dayjs(dateParam);
 
-  // Fetch items when date or friend changes.
-  // Note: we intentionally DO NOT include fetchAction in deps to avoid infinite loops
-  // when parent passes a new inline function each render.
   useEffect(() => {
     if (dateParam) {
       fetchAction(dateParam, friendId || "");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [dateParam, friendId]);
 
   const transactions = useMemo(
@@ -87,7 +66,6 @@ const DayUnifiedView = ({
     [items]
   );
 
-  // Aggregate totals
   const { totalGains, totalLosses } = useMemo(() => {
     let gains = 0,
       losses = 0;
@@ -132,12 +110,10 @@ const DayUnifiedView = ({
   const handlePrevDay = () => goToDay(currentDay.subtract(1, "day"));
   const handleNextDay = () => goToDay(currentDay.add(1, "day"));
 
-  // Jump to today's date
   const handleJumpToToday = () => {
     goToDay(dayjs());
   };
 
-  // Check if currently viewing today's date
   const isViewingToday = useMemo(() => {
     return currentDay.isSame(dayjs(), "day");
   }, [currentDay]);
@@ -145,7 +121,7 @@ const DayUnifiedView = ({
   const handleEdit = async (item) => {
     if (!getEditTargetId) return;
     let id = getEditTargetId(item);
-    // Support async function returning a promise
+
     if (id && typeof id.then === "function") {
       id = await id;
     }
@@ -202,10 +178,9 @@ const DayUnifiedView = ({
     }
   };
 
-  // Container style extracted to avoid any malformed inline object issues
   const containerStyle = {
     width: isSmallScreen ? "100%" : "calc(100vw - 370px)",
-    // Revert to original height: viewport height minus 100px as requested
+
     height: isSmallScreen ? "auto" : "calc(100vh - 100px)",
     maxHeight: isSmallScreen ? "none" : "calc(100vh - 100px)",
     minHeight: isSmallScreen ? "auto" : "calc(100vh - 100px)",
@@ -222,7 +197,6 @@ const DayUnifiedView = ({
   const incomeLabel = t("calendarPage.summary.income", "Income");
   const summaryAmount = loading ? "loading" : null;
 
-  // Helper to classify a transaction type
   const classifyType = (t) => {
     if (t === "inflow" || t === "gain") return "gain";
     if (t === "outflow" || t === "loss") return "loss";
@@ -283,7 +257,7 @@ const DayUnifiedView = ({
       className="p-4 rounded-lg"
       style={{ ...containerStyle, backgroundColor: "var(--color-secondary-bg)" }}
     >
-      {/* Back to calendar button */}
+
       <IconButton
         sx={{
           position: "absolute",
@@ -389,7 +363,7 @@ const DayUnifiedView = ({
           />
         </Box>
       </Box>
-      {/* Scrollable content */}
+
       <Box
         className="day-unified-scroll"
         sx={{
@@ -655,7 +629,6 @@ const DayUnifiedView = ({
         />
       </Box>
 
-      {/* Jump to Today Button */}
       <JumpToTodayButton
         onClick={handleJumpToToday}
         isToday={isViewingToday}

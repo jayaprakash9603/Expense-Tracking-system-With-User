@@ -27,11 +27,6 @@ const formatNumber0 = (v) =>
     minimumFractionDigits: 0,
   });
 
-/**
- * MonthlyTrendChart
- * Displays monthly expense bars + average line for a given year.
- * Compact header on small screens: title left, year controls right.
- */
 const MonthlyTrendChart = ({
   data,
   year,
@@ -110,7 +105,7 @@ const MonthlyTrendChart = ({
         boxSizing: "border-box",
       }}
     >
-      {/* Row 1: title + year controls aligned */}
+
       <div
         className="chart-header dashboard-chart-header monthly-trend-header"
         style={{
@@ -222,7 +217,6 @@ const MonthlyTrendChart = ({
         </div>
       </div>
 
-      {/* Row 2: YoY badge — full width under header, not stacked into title column */}
       {hasYoyComparison && (
         <div
           className="trend-stats monthly-trend-yoy"

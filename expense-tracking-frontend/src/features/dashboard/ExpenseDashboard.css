@@ -2,17 +2,14 @@
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
   margin: 0 20px 0 0;
-  /* background removed - using inline style from component */
-  /* color removed - using inline style from component */
+
   padding: 24px;
   overflow-y: auto;
   border-radius: 16px;
-  /* border removed - using inline style from component */
-  /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); */
+
   position: relative;
 }
 
-/* Custom Scrollbar */
 .expense-dashboard::-webkit-scrollbar {
   width: 8px;
 }
@@ -31,16 +28,14 @@
   background: linear-gradient(135deg, #06d6a0, #14b8a6);
 }
 
-/* Hide native scrollbars visually but keep scrolling functionality */
 .expense-dashboard {
-  -ms-overflow-style: none; /* Internet Explorer 10+ */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .expense-dashboard::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
+  display: none;
 }
 
-/* Also hide scrollbar in the transactions list while preserving scroll */
 .transactions-list {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -49,7 +44,6 @@
   display: none;
 }
 
-/* Header Styles */
 .dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -113,7 +107,6 @@
   border-color: rgba(20, 184, 166, 0.5) !important;
 }
 
-/* Disable lift effect for buttons explicitly marked */
 .action-btn.no-lift:hover {
   transform: none;
   box-shadow: none;
@@ -123,7 +116,6 @@
   transform: translateY(0) scale(0.98);
 }
 
-/* Metrics Grid */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -131,12 +123,11 @@
   margin-bottom: 32px;
 }
 
-/* When metrics-grid is in a half-width section alongside other sections */
 .chart-row .metrics-grid {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 0; /* Remove bottom margin in grid layout */
+  margin-bottom: 0;
 }
 
 .metric-card {
@@ -283,7 +274,6 @@
   transition: all 0.3s ease;
 }
 
-/* Charts Grid */
 .charts-grid {
   display: flex;
   flex-direction: column;
@@ -295,30 +285,28 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: stretch; /* Ensure equal heights */
+  align-items: stretch;
 }
 
 .chart-row > div {
   display: flex;
   flex-direction: column;
-  min-height: 0; /* Allow flex items to shrink below content size */
+  min-height: 0;
 }
 
-/* All chart containers should fill parent height and have equal heights in same row */
 .expense-dashboard .chart-row > div > *,
 .expense-dashboard .chart-row > div > .chart-container,
 .expense-dashboard .chart-row > div > .summary-overview,
 .expense-dashboard .chart-row > div > .category-breakdown,
 .expense-dashboard .chart-row > div > .metrics-grid {
-  flex: 1; /* Fill available space */
+  flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 450px; /* Minimum height for consistency */
+  min-height: 450px;
 }
 
 .expense-dashboard .chart-container {
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 16px;
   padding: 24px;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -334,7 +322,6 @@
   flex: 1;
 }
 
-/* Fade-in utility for dynamic chart remount */
 .fade-in {
   animation: fadeInScale 0.6s ease both;
 }
@@ -370,12 +357,8 @@
   color: #14b8a6;
 }
 
-/* Ensure the two side-by-side panels align and share height */
-/* Removed - now handled by flex: 1 on all chart-row children */
-
-/* Match Category Breakdown height to Application Overview (metrics-grid) */
 .expense-dashboard .chart-row > div > .category-breakdown {
-  position: relative; /* For absolute positioned total badge */
+  position: relative;
 }
 
 .expense-dashboard .expense-dashboard .summary-overview .recharts-wrapper {
@@ -383,7 +366,6 @@
   height: 110px !important;
 }
 
-/* Overview card styling */
 .expense-dashboard .summary-overview .overview-content {
   display: flex;
   gap: 18px;
@@ -391,7 +373,6 @@
   justify-content: space-between;
 }
 
-/* Top Expenses: 2-up on tablet/desktop; phones stay single column via media query */
 .expense-dashboard .summary-overview .summary-top-expenses-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -453,7 +434,6 @@
   justify-content: center;
 }
 
-/* New overview extra content */
 .expense-dashboard .overview-extra {
   margin-top: 16px;
   display: flex;
@@ -594,21 +574,20 @@
   background: rgba(255, 255, 255, 0.03);
 }
 
-/* Top Expenses - same responsive grid but with date shown */
 .expense-dashboard .top-expenses.full-width ul {
   display: grid;
-  /* larger minimum width per card so cards appear wider on large screens */
+
   grid-template-columns: repeat(
     2,
     minmax(320px, 1fr)
-  ); /* two items per row with 320px min */
+  );
   gap: 16px;
 }
 
 .expense-dashboard .top-expense-item {
   background: rgba(20, 184, 166, 0.03);
   border: 1px solid rgba(20, 184, 166, 0.06);
-  padding: 14px 18px; /* increased padding for larger feel */
+  padding: 14px 18px;
   border-radius: 10px;
   position: relative;
   display: flex;
@@ -621,45 +600,41 @@
   font-weight: 700;
   color: #fff;
   flex: 1 1 auto;
-  min-width: 0; /* allows proper truncation inside flex */
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap; /* keep name on a single line with ellipsis */
+  white-space: nowrap;
 }
 .expense-dashboard .top-expense-item .cat-sub {
   color: #888;
   font-size: 0.85rem;
   margin-top: 4px;
-  white-space: normal; /* allow full date visibility and wrapping if needed */
+  white-space: normal;
   overflow: visible;
 }
 .top-expense-item .cat-value {
   color: #14b8a6;
   font-weight: 700;
   text-align: left;
-  white-space: nowrap; /* keep amount on one line */
+  white-space: nowrap;
   margin-right: 8px;
 }
 
-/* new 30/70 layout: amount on left inside the card */
-
-/* 70/30 layout: name/date on left (70%), amount on right (30%) */
 .expense-left {
   flex: 1 1 70%;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 0; /* allows truncation to work on the name */
+  min-width: 0;
 }
 .expense-right {
   flex: 0 0 30%;
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* align amount to the right side of the card */
-  min-width: 90px; /* ensure room for amount */
+  justify-content: flex-end;
+  min-width: 90px;
 }
 
-/* ensure amount stays inside left column and doesn't push layout */
 .expense-right .cat-value {
   font-weight: 700;
   color: #14b8a6;
@@ -669,7 +644,7 @@
 
 @media (max-width: 768px) {
   .top-expenses.full-width ul {
-    grid-template-columns: 1fr; /* stack on small screens */
+    grid-template-columns: 1fr;
   }
   .expense-left,
   .expense-right {
@@ -679,14 +654,14 @@
     justify-content: flex-start;
   }
 }
-/* keep the small progress markup but hide it so items stay single-line */
+
 .top-expense-item .category-progress {
   display: none;
 }
 
 @media (max-width: 768px) {
   .top-expenses.full-width ul {
-    grid-template-columns: 1fr; /* stack on small screens */
+    grid-template-columns: 1fr;
   }
 }
 
@@ -732,10 +707,9 @@
   font-size: 14px;
   cursor: pointer;
   transition: all 0.3s ease;
-  /* Remove hardcoded colors - let theme system handle them */
+
 }
 
-/* Theme-aware styles for time selector */
 .light .time-selector {
   border: 2px solid #d0d0d0;
   background: #ffffff;
@@ -782,7 +756,6 @@
   color: #ffffff;
 }
 
-/* Compact toggle for loss/gain beside timeframe selector */
 .type-toggle {
   margin-left: 12px;
   padding: 8px 12px;
@@ -797,7 +770,6 @@
   background: rgba(20, 184, 166, 0.12);
 }
 
-/* segmented toggle buttons */
 .type-toggle {
   display: inline-flex;
   align-items: center;
@@ -818,7 +790,7 @@
   background: rgba(255, 255, 255, 0.03);
 }
 .type-toggle .toggle-btn.active {
-  /* default active style (overridden by specific loss/gain rules below) */
+
   background: rgba(20, 184, 166, 0.16);
   color: #fff;
   box-shadow: 0 6px 18px rgba(20, 184, 166, 0.12);
@@ -827,7 +799,6 @@
   outline: 2px solid rgba(20, 184, 166, 0.18);
 }
 
-/* Generic loss/gain active and hover colors (apply everywhere) */
 .type-toggle .toggle-btn.loss.active {
   background: #ef4444;
   color: #ffffff;
@@ -841,11 +812,11 @@
   box-shadow: 0 6px 18px rgba(34, 197, 94, 0.12);
 }
 .type-toggle .toggle-btn.loss:hover {
-  background: #dc2626; /* deeper red */
+  background: #dc2626;
   color: #ffffff;
 }
 .type-toggle .toggle-btn.gain:hover {
-  background: #16a34a; /* deeper green */
+  background: #16a34a;
   color: #ffffff;
 }
 
@@ -857,13 +828,12 @@
   padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid rgba(20, 184, 166, 0.2);
-  display: inline-flex; /* shrink to content */
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
 }
 
-/* Bottom-right badge for totals inside chart containers */
 .category-breakdown {
   position: relative;
 }
@@ -875,18 +845,16 @@
   bottom: 16px;
   display: inline-flex;
   justify-content: flex-end;
-  width: auto; /* prevent full width stretch */
+  width: auto;
   max-width: 60%;
 }
 
-/* Match Payment Methods total placement to Category Breakdown */
 .payment-methods .total-amount-bottom {
   position: absolute;
   right: 16px;
   bottom: 16px;
 }
 
-/* Enhanced Pie Chart Styles for Better UX with Small Segments */
 .reusable-pie-chart {
   position: relative;
   overflow: visible !important;
@@ -900,20 +868,17 @@
   flex: 1;
 }
 
-/* Ensure pie chart wrapper fills available space */
 .reusable-pie-chart .recharts-responsive-container {
   flex: 1;
   min-height: 300px;
 }
 
-/* Ensure pie chart labels are visible */
 .reusable-pie-chart .recharts-pie-label-text {
   font-weight: 600;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
   pointer-events: none;
 }
 
-/* Legend hover effect */
 .reusable-pie-chart .recharts-legend-item {
   cursor: pointer !important;
   transition: all 0.3s ease;
@@ -932,7 +897,6 @@
   font-weight: 700;
 }
 
-/* Pie segment hover effects */
 .reusable-pie-chart .recharts-sector {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -943,7 +907,6 @@
   transform-origin: center;
 }
 
-/* Enhanced skeleton styles - Theme Aware */
 .chart-skeleton {
   position: relative;
   display: flex;
@@ -951,10 +914,9 @@
   padding: 12px;
   border-radius: 12px;
   overflow: hidden;
-  border: none; /* Remove border as requested */
+  border: none;
 }
 
-/* Light theme skeleton styles */
 .light .chart-skeleton {
   background: rgba(0, 0, 0, 0.02);
 }
@@ -989,7 +951,6 @@
   background: rgba(0, 0, 0, 0.08);
 }
 
-/* Dark theme skeleton styles */
 .dark .chart-skeleton {
   background: rgba(255, 255, 255, 0.03);
 }
@@ -1035,7 +996,7 @@
   height: 16px;
   border-radius: 4px;
   animation: pulse 1.6s ease-in-out infinite;
-  /* Background color handled by theme-specific rules above */
+
 }
 
 .skeleton-actions {
@@ -1043,7 +1004,7 @@
   height: 16px;
   border-radius: 4px;
   animation: pulse 1.6s ease-in-out infinite;
-  /* Background color handled by theme-specific rules above */
+
 }
 
 .skeleton-chart-body {
@@ -1055,7 +1016,7 @@
 .skeleton-axis-y {
   position: absolute;
   animation: pulse 2s linear infinite;
-  /* Background color handled by theme-specific rules above */
+
 }
 .skeleton-axis-x {
   left: 0;
@@ -1081,10 +1042,9 @@
   flex: 1;
   border-radius: 4px;
   animation: rise 1.8s ease-in-out infinite;
-  /* Background color handled by theme-specific rules above */
+
 }
 
-/* Theme-aware gradients for skeleton bars */
 .light .skeleton-bar {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05));
 }
@@ -1162,14 +1122,14 @@
   width: 14px;
   height: 14px;
   border-radius: 4px;
-  /* background removed - using inline style from component */
+
   animation: pulse 1.6s ease-in-out infinite;
 }
 .skeleton-legend-item .legend-text {
   width: 70px;
   height: 12px;
   border-radius: 4px;
-  /* background removed - using inline style from component */
+
   animation: pulse 1.6s ease-in-out infinite;
 }
 .skeleton-total-pill {
@@ -1178,7 +1138,7 @@
   right: 14px;
   width: 120px;
   height: 22px;
-  /* background removed - using inline style from component */
+
   border-radius: 6px;
   animation: pulse 1.8s ease-in-out infinite;
 }
@@ -1194,7 +1154,6 @@
   }
 }
 
-/* Skeleton pill styles - theme aware */
 .skeleton-pill {
   border: none !important;
   animation: pulse 1.6s ease-in-out infinite;
@@ -1208,7 +1167,6 @@
   background: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Daily Spending Skeleton specific styles */
 .daily-spending-chart .time-selector.skeleton-pill {
   width: 110px;
   height: 28px;
@@ -1221,7 +1179,6 @@
   border-radius: 6px;
 }
 
-/* Line chart skeleton specific styles */
 .skeleton-line-svg {
   width: 100%;
   height: 100%;
@@ -1240,7 +1197,6 @@
   fill: rgba(255, 255, 255, 0.05);
 }
 
-/* SVG gradient stops for skeleton line */
 .light .skeleton-gradient-start {
   stop-color: rgba(0, 0, 0, 0.1);
 }
@@ -1265,7 +1221,6 @@
   stop-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Pie chart skeleton styles */
 .skeleton-pie-bg {
   opacity: 0.3;
 }
@@ -1291,7 +1246,6 @@
   gap: 16px;
 }
 
-/* Monthly trend header: right-aligned controls with nav buttons */
 .monthly-trend .chart-header .chart-right-controls {
   display: flex;
   align-items: center;
@@ -1325,13 +1279,12 @@
   opacity: 0.4;
 }
 
-/* Full-width nav bar with year centered between buttons */
 .monthly-trend .chart-nav-bar {
   display: grid;
   grid-template-columns: 40px 1fr 40px;
   align-items: center;
   gap: 8px;
-  margin: -8px 0 8px; /* tuck closer to header */
+  margin: -8px 0 8px;
 }
 .monthly-trend .chart-nav-bar .nav-btn {
   background: rgba(20, 184, 166, 0.08) !important;
@@ -1352,7 +1305,7 @@
   cursor: not-allowed !important;
   background: rgba(255, 255, 255, 0.04) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  color: #808e95 !important; /* muted */
+  color: #808e95 !important;
   box-shadow: none !important;
 }
 .monthly-trend .chart-nav-bar .nav-btn.is-disabled:hover,
@@ -1416,12 +1369,10 @@
   border-radius: 999px;
 }
 
-/* Daily Spending Chart (unique class to prevent collisions) */
 .daily-spending-chart {
   grid-column: 1 / -1;
 }
 
-/* Section Row - groups consecutive non-full sections */
 .section-row {
   display: grid;
   gap: 24px;
@@ -1438,7 +1389,6 @@
   flex-direction: column;
 }
 
-/* Dashboard sections should fill their container height */
 .section-row > .dashboard-section {
   height: 100%;
 }
@@ -1449,7 +1399,6 @@
   flex-direction: column;
 }
 
-/* Chart containers in rows should match heights */
 .section-row .chart-container,
 .section-row .summary-overview,
 .section-row .recent-transactions,
@@ -1472,7 +1421,6 @@
   }
 }
 
-/* Full-width dashboard sections */
 .dashboard-section.section-type-full {
   margin-bottom: 24px;
 }
@@ -1493,34 +1441,31 @@
   }
 }
 
-/* Bottom Section (legacy - kept for compatibility) */
 .bottom-section {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
-  align-items: stretch; /* Equal heights for all bottom section items */
+  align-items: stretch;
 }
 
 .bottom-section > * {
   display: flex;
   flex-direction: column;
-  min-height: 450px; /* Consistent minimum height */
+  min-height: 450px;
 }
 
-/* Recent Transactions */
 .recent-transactions {
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 16px;
   padding: 24px;
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
-  height: 100%; /* Fill parent height to match budget-overview */
+  height: 100%;
 }
 
 .recent-transactions:hover {
-  /* border-color removed - inline style handles it */
+
   box-shadow: 0 8px 24px rgba(20, 184, 166, 0.1);
 }
 
@@ -1534,7 +1479,7 @@
 .section-header h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  /* color removed - using inline style from component */
+
   margin: 0;
   display: flex;
   align-items: center;
@@ -1564,13 +1509,12 @@
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr;
   gap: 10px 12px;
-  /* show all cards without scroll */
+
   max-height: none;
   overflow: visible;
   padding-right: 0;
 }
 
-/* Single column layout only for half-width sections */
 .recent-transactions.section-layout-half .transactions-list {
   display: flex;
   flex-direction: column;
@@ -1596,17 +1540,15 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 10px;
   transition: all 0.3s ease;
   cursor: pointer;
-  min-height: 64px; /* keep a consistent row height */
+  min-height: 64px;
 }
 
 .transaction-item:hover {
-  /* background removed - inline style handles it */
-  /* border-color removed - inline style handles it */
+
   transform: translateX(4px);
 }
 
@@ -1655,14 +1597,12 @@
   transition: all 0.3s ease;
 }
 
-/* Ensure two columns on medium+ screens, stack to one on very small screens */
 @media (max-width: 640px) {
   .transactions-list {
     grid-template-columns: 1fr;
   }
 }
 
-/* Compact header spacing for Recent Transactions only to help fit 5 items */
 .recent-transactions .section-header {
   margin-bottom: 12px;
 }
@@ -1679,18 +1619,16 @@
   transform: scale(1.05);
 }
 
-/* Budget Overview */
 .budget-overview {
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 16px;
   padding: 24px;
   text-align: center;
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Distribute content evenly */
-  height: 100%; /* Fill parent height */
+  justify-content: space-between;
+  height: 100%;
 }
 
 .budget-circle {
@@ -1703,7 +1641,7 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  /* background removed - using inline style from component for dynamic theme colors */
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1719,19 +1657,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* border removed - using inline style from component */
+
 }
 
 .budget-percentage {
   font-size: 2rem;
   font-weight: 700;
-  /* color removed - using inline style from component */
-  /* text-shadow removed - using inline style from component */
+
 }
 
 .budget-label {
   font-size: 0.875rem;
-  /* color removed - using inline style from component */
+
   margin-top: 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1748,27 +1685,26 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  /* background removed - using inline style from component */
+
   border-radius: 8px;
-  /* border removed - using inline style from component */
+
   transition: all 0.3s ease;
 }
 
 .budget-item:hover {
-  /* background removed - inline style handles it */
-  /* border-color removed - inline style handles it */
+
   transform: translateX(2px);
 }
 
 .budget-item span:first-child {
-  /* color removed - using inline style from component */
+
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .budget-item span:last-child {
   font-weight: 600;
-  /* color removed - using inline style from component */
+
 }
 
 .budget-item .positive {
@@ -1779,10 +1715,8 @@
   color: #ef4444;
 }
 
-/* Budget Card Styling for Enhanced Design */
 .budget-card {
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 12px;
   padding: 16px;
   transition: all 0.3s ease;
@@ -1817,7 +1751,7 @@
 .budget-card-label {
   font-size: 0.813rem;
   font-weight: 500;
-  /* color removed - using inline style from component */
+
   text-transform: capitalize;
   letter-spacing: 0.02em;
 }
@@ -1825,29 +1759,25 @@
 .budget-card-value {
   font-size: 1.25rem;
   font-weight: 700;
-  /* color removed - using inline style from component */
+
   letter-spacing: -0.02em;
 }
 
-/* Skeleton Styles (improved shimmer + staggered animations) */
-/* Height normalization + design tokens */
 :root {
-  --metric-skeleton-height: 120px; /* unified metric card skeleton height */
-  --chart-skeleton-height: 420px; /* default chart skeleton height */
+  --metric-skeleton-height: 120px;
+  --chart-skeleton-height: 420px;
   --skeleton-gap: 12px;
 }
 
-/* Base shimmer background used by most skeleton elements */
 .skeleton-bg {
-  /* background removed - using inline style from component */
+
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
 
 .metric-card-skeleton,
 .chart-skeleton {
-  /* background removed - using inline style from component */
-  /* border removed - using inline style from component */
+
   border-radius: 16px;
   padding: 20px;
   position: relative;
@@ -1872,7 +1802,7 @@
   height: 48px;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-  /* background removed - using inline style from component */
+
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
@@ -1889,27 +1819,26 @@
 .skeleton-change,
 .skeleton-actions {
   border-radius: 6px;
-  /* background removed - using inline style from component */
+
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
 
-/* Line chart skeleton variant and control pills */
 .chart-skeleton .skeleton-line-body {
   width: 100%;
-  height: 100%; /* fill parent height so inline height prop drives size */
+  height: 100%;
   display: flex;
   align-items: center;
 }
 .skeleton-line-svg {
   width: 100%;
-  height: 100%; /* inherit from container for adjustable heights */
+  height: 100%;
 }
 .skeleton-pill {
   width: 110px;
   height: 28px;
   border-radius: 999px;
-  /* background removed - using inline style from component */
+
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -1920,13 +1849,12 @@
 .daily-spending-chart .chart-skeleton {
   border: none;
   padding: 0;
-  min-height: auto; /* inherit real chart natural height */
+  min-height: auto;
 }
 
-/* Constrain skeleton internals for daily spending chart to mirror real chart height */
 .daily-spending-chart .chart-skeleton .skeleton-line-svg,
 .daily-spending-chart .chart-skeleton .skeleton-chart-body {
-  height: 100%; /* use dynamic height from inline style */
+  height: 100%;
   max-height: 100%;
 }
 .skeleton-pie-wrap {
@@ -1974,7 +1902,7 @@
 }
 
 .skeleton-chart-body {
-  height: 100%; /* allow container inline height to control sizing */
+  height: 100%;
   display: flex;
   align-items: end;
   gap: 8px;
@@ -1987,14 +1915,13 @@
 }
 .skeleton-bar {
   flex: 1;
-  height: 40%; /* initial visual height, individual bars will override */
+  height: 40%;
   border-radius: 6px 6px 0 0;
-  /* background removed - using inline style from component */
+
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
 
-/* Staggered heights and delays for a lively skeleton chart */
 .skeleton-bar:nth-child(1) {
   height: 40%;
   animation-delay: 0s;
@@ -2020,7 +1947,6 @@
   animation-delay: 0.4s;
 }
 
-/* Subtle shimmer animation */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -2030,24 +1956,22 @@
   }
 }
 
-/* Ensure skeleton elements keep the same spacing as the real dashboard components */
 .metrics-grid .metric-card-skeleton {
   min-height: var(--metric-skeleton-height);
-  justify-content: center; /* center inner vertical content */
+  justify-content: center;
 }
 
 .metrics-grid {
-  gap: 24px; /* match real metrics grid gap */
+  gap: 24px;
 }
 
-/* Chart skeleton sizing to match .chart-container and summary layouts */
 .charts-grid .chart-skeleton,
 .chart-row .chart-skeleton,
 .chart-container.chart-skeleton {
   min-height: var(
     --chart-skeleton-height
-  ); /* consistent chart skeleton height */
-  padding: 24px; /* match chart container padding */
+  );
+  padding: 24px;
   gap: 16px;
 }
 
@@ -2058,14 +1982,12 @@
   gap: 12px;
 }
 
-/* Make skeletons responsive like the real components */
 @media (max-width: 1200px) {
   .charts-grid .chart-skeleton {
     min-height: calc(var(--chart-skeleton-height) - 60px);
   }
 }
 
-/* Tablet <= 1024px: stack columns, adjust gaps and paddings */
 @media (max-width: 1024px) {
   .charts-grid {
     display: grid;
@@ -2085,7 +2007,6 @@
   }
 }
 
-/* Mobile <= 600px: single column, compact headers and controls */
 @media (max-width: 600px) {
   .dashboard-header {
     flex-direction: row;
@@ -2131,7 +2052,6 @@
     gap: 16px;
   }
 
-  /* Application Overview: natural height, individual cards */
   .summary-overview,
   .category-breakdown {
     min-height: 0;
@@ -2162,7 +2082,6 @@
   }
 }
 
-/* Loading State: subtle overlay so skeletons are clearly visible */
 .expense-dashboard.loading {
   pointer-events: none;
 }
@@ -2174,28 +2093,24 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(11, 11, 11, 0.28); /* softened so skeletons show through */
-  z-index: 0; /* place behind skeleton elements */
+  background: rgba(11, 11, 11, 0.28);
+  z-index: 0;
   border-radius: 16px;
   pointer-events: none;
 }
 
-/* Ensure skeletons render above the loading overlay */
 .expense-dashboard.loading .metric-card-skeleton,
 .expense-dashboard.loading .chart-skeleton {
   position: relative;
   z-index: 2;
 }
 
-/* Slight boost in contrast for chart skeleton bars so they remain visible under overlay */
 .expense-dashboard.loading .skeleton-bar,
 .expense-dashboard.loading .skeleton-title,
 .expense-dashboard.loading .skeleton-value {
   filter: brightness(1.05);
 }
 
-/* Respect reduced motion preferences */
-/* Utility: fade transition for replacing skeleton with real content */
 .fade-in-enter {
   opacity: 0;
 }
@@ -2224,7 +2139,6 @@
   }
 }
 
-/* Responsive Design */
 @media (max-width: 1400px) {
   .chart-row {
     grid-template-columns: 1fr;
@@ -2292,7 +2206,6 @@
     padding: 20px;
   }
 
-  /* Recent Transactions: tighter fonts and compact button on small screens */
   .recent-transactions .section-header {
     margin-bottom: 10px;
   }
@@ -2326,7 +2239,6 @@
     font-size: 0.85rem;
   }
 
-  /* Payment Methods + Category: compact single-row header */
   .payment-methods .chart-header,
   .category-breakdown .chart-header,
   .reusable-pie-chart .chart-header,
@@ -2436,7 +2348,6 @@
   }
 }
 
-/* Dark mode enhancements */
 @media (prefers-color-scheme: dark) {
   .expense-dashboard {
     background: #0a0a0a;
@@ -2450,7 +2361,6 @@
   }
 }
 
-/* High contrast mode */
 @media (prefers-contrast: high) {
   .expense-dashboard {
     border: 2px solid #14b8a6;
@@ -2468,7 +2378,6 @@
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .metric-card,
   .chart-container,
@@ -2483,15 +2392,8 @@
     transform: none;
   }
 
-  /* @keyframes pulse,
-  @keyframes sparkle,
-  @keyframes skeletonWave {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  } */
 }
 
-/* Print styles */
 @media print {
   .expense-dashboard {
     width: 100%;
@@ -2536,7 +2438,6 @@
   }
 }
 
-/* Extra small screen adjustments */
 @media (max-width: 480px) {
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2590,21 +2491,19 @@
   }
 }
 
-/* ===================== Font Size Overrides (Top Metrics Only) ===================== */
-/* Increase title and value font sizes ONLY for the primary metric cards in the top metrics grid */
 .metrics-grid .metric-card.primary .metric-content h3,
 .metrics-grid .metric-card.expense .metric-content h3,
 .metrics-grid .metric-card.credit .metric-content h3,
 .metrics-grid .metric-card.budget .metric-content h3 {
-  font-size: 0.95rem; /* previously 0.8rem default */
-  letter-spacing: 0.04em; /* slight adjust for readability */
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
 }
 
 .metrics-grid .metric-card.primary .metric-value,
 .metrics-grid .metric-card.expense .metric-value,
 .metrics-grid .metric-card.credit .metric-value,
 .metrics-grid .metric-card.budget .metric-value {
-  font-size: 2.05rem; /* previously 1.75rem */
+  font-size: 2.05rem;
 }
 
 @media (max-width: 640px) {
@@ -2622,27 +2521,22 @@
   }
 }
 
-/* ===================== Dashboard Customization Styles ===================== */
-/* Section wrapper for identifying and styling each dashboard section */
 .dashboard-section {
   position: relative;
   transition: all 0.3s ease;
 }
 
-/* Add subtle border to sections when customization is active */
 .expense-dashboard.customization-active .dashboard-section {
   border: 2px dashed rgba(128, 128, 128, 0.3);
   border-radius: 12px;
   padding: 8px;
 }
 
-/* Highlight section on hover during customization */
 .expense-dashboard.customization-active .dashboard-section:hover {
   border-color: var(--primary-color, #14b8a6);
   background-color: rgba(20, 184, 166, 0.05);
 }
 
-/* Section drag indicator */
 .dashboard-section-drag-handle {
   position: absolute;
   top: 8px;
@@ -2667,13 +2561,11 @@
   cursor: grabbing;
 }
 
-/* Smooth transitions for layout changes */
 .charts-grid,
 .bottom-section {
   transition: all 0.3s ease;
 }
 
-/* Empty state for when all sections are hidden */
 .dashboard-empty-state {
   display: flex;
   flex-direction: column;
@@ -2701,7 +2593,6 @@
   margin-bottom: 20px;
 }
 
-/* Animation for sections appearing/disappearing */
 @keyframes sectionFadeIn {
   from {
     opacity: 0;
@@ -2717,7 +2608,6 @@
   animation: sectionFadeIn 0.3s ease;
 }
 
-/* Mobile responsive customization */
 @media (max-width: 768px) {
   .dashboard-section-drag-handle {
     opacity: 1;
@@ -2730,31 +2620,23 @@
   }
 }
 
-/* ========================================
-   Section Layout Type Styles
-   ======================================== */
-
-/* Full-width sections take entire width */
 .section-layout-full,
 .section-type-full {
   width: 100%;
 }
 
-/* Half-width sections flex to fill container equally */
 .section-layout-half,
 .section-type-half {
   width: 100%;
   flex: 1 1 0%;
 }
 
-/* Bottom sections flexible layout */
 .section-layout-bottom,
 .section-type-bottom {
   width: 100%;
   height: 100%;
 }
 
-/* Compact mode styles for components */
 .recent-transactions.compact,
 .budget-overview.compact {
   padding: 16px;
@@ -2794,23 +2676,16 @@
   font-size: 1rem;
 }
 
-/* Skeleton compact styles */
 .recent-transactions.skeleton.compact,
 .budget-overview.skeleton.compact {
   padding: 16px;
 }
 
-/* ========================================
-   Section-specific layout adjustments
-   ======================================== */
-
-/* When Recent Transactions is in half layout */
 .recent-transactions.section-layout-half {
   max-height: 500px;
   overflow-y: auto;
 }
 
-/* When Budget Overview is in half layout */
 .budget-overview.section-layout-half {
   max-height: 500px;
 }
@@ -2823,10 +2698,6 @@
 .budget-overview.section-layout-half .budget-percentage {
   font-size: 1.3rem;
 }
-
-/* ========================================
-   Responsive layout adjustments
-   ======================================== */
 
 @media (max-width: 900px) {
   .section-layout-half,
@@ -2858,16 +2729,6 @@
   }
 }
 
-/* ========================================
-   COMPREHENSIVE RESPONSIVE DESIGN
-   Breakpoints: Large (1200px+), Tablet (900px), Mobile (600px)
-   ======================================== */
-
-/* ========================================
-   LARGE SCREENS (1200px+) - Base styles
-   ======================================== */
-
-/* Section rows on large screens - side by side */
 .section-row {
   display: grid;
   gap: 24px;
@@ -2875,11 +2736,8 @@
   margin-bottom: 24px;
 }
 
-/* ========================================
-   TABLET SCREENS (600px - 900px)
-   ======================================== */
 @media (max-width: 900px) {
-  /* Stack all section rows vertically on tablets */
+
   .section-row {
     grid-template-columns: 1fr !important;
     gap: 16px;
@@ -2890,18 +2748,15 @@
     gap: 16px;
   }
 
-  /* Full-width sections adjust margin */
   .dashboard-section.section-type-full {
     margin-bottom: 16px;
   }
 
-  /* Charts - reduce height and padding */
   .chart-container {
     padding: 16px;
     min-height: 320px;
   }
 
-  /* Monthly Trend — keep title + year controls on one row */
   .monthly-trend .chart-header,
   .monthly-trend .monthly-trend-header,
   .monthly-trend .dashboard-chart-header {
@@ -2919,7 +2774,6 @@
     flex-shrink: 0;
   }
 
-  /* Category Breakdown + Payment Methods — keep header on one row */
   .category-breakdown .chart-header,
   .payment-methods .chart-header,
   .reusable-pie-chart .chart-header,
@@ -2942,7 +2796,6 @@
     justify-content: flex-end !important;
   }
 
-  /* Summary Overview - stack chart and metrics */
   .summary-overview .overview-content {
     flex-direction: column;
     gap: 16px;
@@ -2964,7 +2817,6 @@
     grid-template-columns: 1fr !important;
   }
 
-  /* Recent Transactions - maintain grid but adjust */
   .recent-transactions .transactions-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -2974,7 +2826,6 @@
     padding: 12px;
   }
 
-  /* Budget Overview adjustments */
   .budget-overview .budget-circle {
     margin: 16px auto;
   }
@@ -2987,14 +2838,12 @@
     padding: 12px;
   }
 
-  /* Daily Spending chart */
   .daily-spending .chart-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
 
-  /* Metrics Grid adjustments */
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -3009,11 +2858,8 @@
   }
 }
 
-/* ========================================
-   MOBILE SCREENS (< 600px)
-   ======================================== */
 @media (max-width: 600px) {
-  /* Stack all section rows vertically */
+
   .section-row {
     grid-template-columns: 1fr !important;
     gap: 12px;
@@ -3024,19 +2870,16 @@
     gap: 12px;
   }
 
-  /* Full-width sections adjust margin */
   .dashboard-section.section-type-full {
     margin-bottom: 12px;
   }
 
-  /* Dashboard container adjustments */
   .expense-dashboard {
     padding: 12px;
     margin: 8px;
     width: calc(100vw - 16px);
   }
 
-  /* Dashboard header responsive — keep title + menu on one row */
   .dashboard-header {
     flex-direction: row;
     gap: 8px;
@@ -3060,7 +2903,6 @@
     font-size: 0.85rem;
   }
 
-  /* Charts - mobile specific */
   .chart-container {
     padding: 12px;
     min-height: 280px;
@@ -3085,7 +2927,6 @@
     font-size: 11px;
   }
 
-  /* Monthly Trend mobile — compact single-row header */
   .monthly-trend .chart-header,
   .monthly-trend .monthly-trend-header {
     flex-direction: row !important;
@@ -3110,12 +2951,10 @@
     height: 40px !important;
   }
 
-  /* Category Breakdown mobile */
   .category-breakdown .chart-header {
     padding-bottom: 8px;
   }
 
-  /* Summary Overview - mobile: individual full-width cards, no double padding */
   .summary-overview {
     padding: 0 !important;
     width: 100%;
@@ -3160,7 +2999,6 @@
     min-width: unset;
   }
 
-  /* KPI cards in summary — stacked individuals */
   .kpi-row,
   .summary-overview .summary-kpi-grid {
     flex-direction: column;
@@ -3191,7 +3029,6 @@
     min-height: 52px;
   }
 
-  /* Recent Transactions - single column on mobile */
   .recent-transactions {
     padding: 14px;
   }
@@ -3241,7 +3078,6 @@
     font-size: 0.9rem;
   }
 
-  /* Budget Overview - mobile */
   .budget-overview {
     padding: 14px;
   }
@@ -3290,7 +3126,6 @@
     font-size: 1rem;
   }
 
-  /* Metrics Grid - single column on mobile */
   .metrics-grid {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -3317,7 +3152,6 @@
     font-size: 0.75rem;
   }
 
-  /* Quick Access mobile */
   .quick-access-buttons {
     flex-direction: column;
     gap: 8px;
@@ -3328,7 +3162,6 @@
     padding: 12px;
   }
 
-  /* Daily Spending mobile */
   .daily-spending {
     padding: 14px;
   }
@@ -3337,7 +3170,6 @@
     font-size: 1rem;
   }
 
-  /* Payment Methods / Category — compact single-row header on phones */
   .payment-methods .chart-header,
   .category-breakdown .chart-header,
   .reusable-pie-chart .chart-header {
@@ -3375,9 +3207,6 @@
   }
 }
 
-/* ========================================
-   VERY SMALL SCREENS (< 400px)
-   ======================================== */
 @media (max-width: 400px) {
   .expense-dashboard {
     padding: 8px;
@@ -3438,12 +3267,7 @@
     font-size: 1.25rem;
   }
 }
-/* ========================================
-   COMPONENT-SPECIFIC MOBILE/TABLET CLASSES
-   Applied via JavaScript for targeted responsive behavior
-   ======================================== */
 
-/* Recent Transactions - Mobile specific */
 .recent-transactions.mobile {
   padding: 12px;
 }
@@ -3488,7 +3312,6 @@
   font-size: 0.85rem;
 }
 
-/* Recent Transactions - Tablet specific */
 .recent-transactions.tablet {
   padding: 16px;
 }
@@ -3502,7 +3325,6 @@
   padding: 12px;
 }
 
-/* Budget Overview - Mobile specific */
 .budget-overview.mobile {
   padding: 12px;
 }
@@ -3543,7 +3365,6 @@
   font-size: 0.95rem;
 }
 
-/* Budget Overview - Tablet specific */
 .budget-overview.tablet {
   padding: 16px;
 }
@@ -3558,7 +3379,6 @@
   height: 110px;
 }
 
-/* Charts - Mobile specific */
 .chart-container.mobile {
   padding: 12px;
 }
@@ -3580,7 +3400,6 @@
   gap: 6px;
 }
 
-/* Charts - Tablet specific */
 .chart-container.tablet {
   padding: 16px;
 }
@@ -3589,7 +3408,6 @@
   margin-bottom: 14px;
 }
 
-/* Pie Charts - Mobile adjustments */
 .reusable-pie-chart.mobile .recharts-wrapper {
   max-height: 280px;
 }
@@ -3599,7 +3417,6 @@
   font-size: 0.85rem;
 }
 
-/* Daily Spending - Mobile specific */
 .daily-spending.mobile {
   padding: 12px;
 }
@@ -3610,7 +3427,6 @@
   gap: 8px;
 }
 
-/* Monthly Trend - Mobile specific */
 .monthly-trend.mobile {
   padding: 12px;
 }
@@ -3632,7 +3448,6 @@
   padding: 4px 8px;
 }
 
-/* Summary Overview - Mobile specific */
 .summary-overview.mobile {
   padding: 12px;
 }
@@ -3645,15 +3460,9 @@
   font-size: 0.95rem;
 }
 
-/* Summary Overview - Tablet specific */
 .summary-overview.tablet {
   padding: 16px;
 }
-
-/* ========================================
-   Dashboard responsive polish (2026)
-   Chart headers, full-bleed plots, metric grids
-   ======================================== */
 
 .expense-dashboard .metrics-grid {
   width: 100%;
@@ -3774,7 +3583,6 @@
   flex-wrap: nowrap !important;
 }
 
-/* Daily Spending Pattern — compact single-row header */
 .daily-spending-chart .daily-spending-header,
 .expense-dashboard .daily-spending-chart .daily-spending-header {
   display: flex !important;
@@ -3848,7 +3656,6 @@
     margin-left: 0;
   }
 
-  /* Pie charts (Category / Payment): title + controls stay one row */
   .pie-chart-header.dashboard-chart-header,
   .category-breakdown .pie-chart-header,
   .payment-methods .pie-chart-header,
@@ -4002,11 +3809,6 @@
   }
 }
 
-/* ========================================
-   Mobile: flatten nested shells + compact header
-   Sections appear as individual cards on small screens
-   ======================================== */
-
 .expense-dashboard.is-flat-shell {
   background: transparent !important;
   border: none !important;
@@ -4065,7 +3867,7 @@
 }
 
 @media (max-width: 900px) {
-  /* Outer dashboard shell: stop looking like a card wrapping cards */
+
   .expense-dashboard {
     background: transparent !important;
     border: none !important;
@@ -4090,7 +3892,6 @@
     width: auto !important;
   }
 
-  /* Each section stands alone as its own card */
   .expense-dashboard .dashboard-section,
   .expense-dashboard .section-row > .dashboard-section {
     margin-bottom: 10px;
@@ -4115,7 +3916,6 @@
     border-radius: 12px !important;
   }
 
-  /* Avoid nested min-height forcing oversized empty shells */
   .expense-dashboard .chart-row > div > *,
   .expense-dashboard .chart-row > div > .chart-container,
   .expense-dashboard .chart-row > div > .summary-overview,
@@ -4158,7 +3958,6 @@
     margin-top: 2px !important;
   }
 
-  /* Stacked nested chrome: remove extra padding from section wrappers */
   .expense-dashboard .dashboard-section {
     padding: 0 !important;
     border: none !important;

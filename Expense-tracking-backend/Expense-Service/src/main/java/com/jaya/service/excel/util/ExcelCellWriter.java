@@ -2,13 +2,7 @@ package com.jaya.service.excel.util;
 
 import org.apache.poi.ss.usermodel.*;
 
-
-
-
 public class ExcelCellWriter {
-
-    
-
 
     public static void writeCellValue(Cell cell, Object value) {
         if (value == null) {
@@ -39,17 +33,11 @@ public class ExcelCellWriter {
         }
     }
 
-    
-
-
     public static Cell createAndWriteCell(Row row, int columnIndex, Object value) {
         Cell cell = row.createCell(columnIndex);
         writeCellValue(cell, value);
         return cell;
     }
-
-    
-
 
     public static Cell createHeaderCell(Row row, int columnIndex, String value, CellStyle headerStyle) {
         Cell cell = row.createCell(columnIndex);

@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "chat".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const CHAT_ENDPOINTS = {
   "chats.between": { key: "chats.between", service: "chat", method: "GET", path: "/api/chats/between", auth: true },
   "chats.conversations": { key: "chats.conversations", service: "chat", method: "GET", path: "/api/chats/conversations", auth: true },

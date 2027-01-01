@@ -9,12 +9,6 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 
-
-
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -22,65 +16,27 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PageResponse<T> {
 
-    
-
-
     private List<T> content;
-
-    
-
 
     private int page;
 
-    
-
-
     private int size;
-
-    
-
 
     private long totalElements;
 
-    
-
-
     private int totalPages;
-
-    
-
 
     private boolean first;
 
-    
-
-
     private boolean last;
-
-    
-
 
     private boolean hasNext;
 
-    
-
-
     private boolean hasPrevious;
-
-    
-
 
     private int numberOfElements;
 
-    
-
-
     private boolean empty;
-
-    
-
-    
-
 
     public static <T> PageResponse<T> of(Page<T> page) {
         return PageResponse.<T>builder()
@@ -97,9 +53,6 @@ public class PageResponse<T> {
                 .empty(page.isEmpty())
                 .build();
     }
-
-    
-
 
     public static <T> PageResponse<T> of(List<T> content, int page, int size, long totalElements) {
         int totalPages = (int) Math.ceil((double) totalElements / size);
@@ -118,9 +71,6 @@ public class PageResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> PageResponse<T> empty(int page, int size) {
         return PageResponse.<T>builder()
                 .content(List.of())
@@ -137,15 +87,9 @@ public class PageResponse<T> {
                 .build();
     }
 
-    
-
-
     public ApiResponse<PageResponse<T>> toApiResponse() {
         return ApiResponse.success(this);
     }
-
-    
-
 
     public ApiResponse<PageResponse<T>> toApiResponse(String message) {
         return ApiResponse.success(this, message);

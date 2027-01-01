@@ -1,8 +1,3 @@
-/**
- * StoryViewer Component
- * Full-screen modal for viewing stories with Instagram-style navigation
- * Features progress bar, auto-advance, tap zones, and CTA buttons
- */
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -51,25 +46,22 @@ const StoryViewer = ({ userId }) => {
   const storyDuration = (currentStory?.durationSeconds || 5) * 1000;
   const hasMedia = currentStory?.imageUrl || currentStory?.videoUrl;
 
-  // Mark current story as seen
   useEffect(() => {
     if (isViewerOpen && currentStory && !currentStory.seen && userId) {
       dispatch(markStorySeen(currentStory.id, userId));
     }
   }, [isViewerOpen, currentStory, userId, dispatch]);
 
-  // Auto-advance timer
   useEffect(() => {
     if (!isViewerOpen || isPaused) {
       clearInterval(intervalRef.current);
-      // Pause video when story is paused
+
       if (videoRef.current) {
         videoRef.current.pause();
       }
       return;
     }
 
-    // Play video when story is not paused
     if (videoRef.current) {
       videoRef.current
         .play()
@@ -94,7 +86,6 @@ const StoryViewer = ({ userId }) => {
     return () => clearInterval(intervalRef.current);
   }, [isViewerOpen, currentStoryIndex, isPaused, storyDuration]);
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isViewerOpen) return;
@@ -127,7 +118,7 @@ const StoryViewer = ({ userId }) => {
   }, [dispatch]);
 
   const handleNext = useCallback(() => {
-    // Reset video when changing stories
+
     if (videoRef.current) {
       videoRef.current.pause();
       videoRef.current.currentTime = 0;
@@ -141,7 +132,7 @@ const StoryViewer = ({ userId }) => {
   }, [currentStoryIndex, stories.length, dispatch, handleClose]);
 
   const handlePrevious = useCallback(() => {
-    // Reset video when changing stories
+
     if (videoRef.current) {
       videoRef.current.pause();
       videoRef.current.currentTime = 0;
@@ -169,7 +160,6 @@ const StoryViewer = ({ userId }) => {
         dispatch(markCtaClicked(currentStory.id, cta.id, userId));
       }
 
-      // Handle navigation based on CTA type
       if (cta.routePath) {
         handleClose();
         navigate(cta.routePath);
@@ -231,14 +221,13 @@ const StoryViewer = ({ userId }) => {
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
       >
-        {/* Progress Bars */}
+
         <StoryProgressBar
           stories={stories}
           currentIndex={currentStoryIndex}
           progress={progress}
         />
 
-        {/* Header */}
         <Box
           sx={{
             display: "flex",
@@ -270,9 +259,9 @@ const StoryViewer = ({ userId }) => {
             <Box>
               <Typography
                 variant="subtitle2"
-                sx={{ 
-                  color: "#fff", 
-                  fontWeight: 700, 
+                sx={{
+                  color: "#fff",
+                  fontWeight: 700,
                   textShadow: "0 1px 4px rgba(0,0,0,0.8)",
                   fontSize: "15px"
                 }}
@@ -281,7 +270,7 @@ const StoryViewer = ({ userId }) => {
               </Typography>
               <Typography
                 variant="caption"
-                sx={{ 
+                sx={{
                   color: "rgba(255,255,255,0.9)",
                   textShadow: "0 1px 2px rgba(0,0,0,0.8)",
                   fontWeight: 500
@@ -295,8 +284,8 @@ const StoryViewer = ({ userId }) => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
             <IconButton
               onClick={() => setIsPaused((p) => !p)}
-              sx={{ 
-                color: "#fff", 
+              sx={{
+                color: "#fff",
                 filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))"
               }}
               size="small"
@@ -305,7 +294,7 @@ const StoryViewer = ({ userId }) => {
             </IconButton>
             <IconButton
               onClick={handleClose}
-              sx={{ 
+              sx={{
                 color: "#fff",
                 filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))"
               }}
@@ -316,7 +305,6 @@ const StoryViewer = ({ userId }) => {
           </Box>
         </Box>
 
-        {/* Tap Zones for Navigation */}
         <Box
           sx={{
             position: "absolute",
@@ -348,7 +336,6 @@ const StoryViewer = ({ userId }) => {
           }}
         />
 
-        {/* Story Content */}
         <Box
           sx={{
             display: "flex",
@@ -363,7 +350,7 @@ const StoryViewer = ({ userId }) => {
             overflow: "hidden",
           }}
         >
-          {/* Video Background */}
+
           {currentStory.videoUrl && (
             <Box
               sx={{
@@ -407,7 +394,7 @@ const StoryViewer = ({ userId }) => {
                   }
                 }}
               />
-              {/* Gradient overlay for text readability */}
+
               <Box
                 sx={{
                   position: "absolute",
@@ -433,7 +420,6 @@ const StoryViewer = ({ userId }) => {
             </Box>
           )}
 
-          {/* Image Background */}
           {currentStory.imageUrl && !currentStory.videoUrl && (
             <Box
               sx={{
@@ -458,7 +444,7 @@ const StoryViewer = ({ userId }) => {
                   objectFit: "cover",
                 }}
               />
-              {/* Gradient overlay for text readability */}
+
               <Box
                 sx={{
                   position: "absolute",
@@ -484,7 +470,6 @@ const StoryViewer = ({ userId }) => {
             </Box>
           )}
 
-          {/* Text Content - positioned at bottom for media, centered otherwise */}
           <Box
             sx={{
               position: hasMedia ? "absolute" : "relative",
@@ -526,7 +511,6 @@ const StoryViewer = ({ userId }) => {
           </Box>
         </Box>
 
-        {/* CTA Buttons */}
         {currentStory.ctaButtons && currentStory.ctaButtons.length > 0 && (
           <StoryCTA
             ctaButtons={currentStory.ctaButtons}
@@ -534,7 +518,6 @@ const StoryViewer = ({ userId }) => {
           />
         )}
 
-        {/* Navigation Arrows (Desktop) */}
         {currentStoryIndex > 0 && (
           <IconButton
             onClick={handlePrevious}
@@ -574,7 +557,6 @@ const StoryViewer = ({ userId }) => {
           </IconButton>
         )}
 
-        {/* Story Counter */}
         <Box
           sx={{
             position: "absolute",
@@ -592,7 +574,6 @@ const StoryViewer = ({ userId }) => {
   );
 };
 
-// Helper function to format time ago
 function formatTimeAgo(dateString) {
   if (!dateString) return "";
 

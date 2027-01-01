@@ -8,15 +8,12 @@ import org.springframework.web.socket.server.HandshakeInterceptor;
 
 import java.util.Map;
 
-/**
- * Intercepts WebSocket handshake to extract userId from headers and store in session attributes.
- */
 public class UserIdHandshakeInterceptor implements HandshakeInterceptor {
 
     @Override
     public boolean beforeHandshake(ServerHttpRequest request, ServerHttpResponse response,
                                    WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
-        // Try query parameters first
+
         String query = request.getURI().getQuery();
         if (query != null) {
             for (String param : query.split("&")) {
@@ -31,7 +28,6 @@ public class UserIdHandshakeInterceptor implements HandshakeInterceptor {
             }
         }
 
-        // Try headers if using servlet request
         if (request instanceof ServletServerHttpRequest) {
             ServletServerHttpRequest servletRequest = (ServletServerHttpRequest) request;
             String userIdHeader = servletRequest.getServletRequest().getHeader("userId");
@@ -44,12 +40,12 @@ public class UserIdHandshakeInterceptor implements HandshakeInterceptor {
             }
         }
 
-        return true; // Allow connection even without userId (will be set in /app/connect)
+        return true;
     }
 
     @Override
     public void afterHandshake(ServerHttpRequest request, ServerHttpResponse response,
                                WebSocketHandler wsHandler, Exception exception) {
-        // No-op
+
     }
 }

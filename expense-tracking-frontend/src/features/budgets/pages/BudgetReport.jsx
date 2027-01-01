@@ -20,9 +20,9 @@ import { api } from "../../../config/api";
 import usePreserveNavigationState from "../../../hooks/usePreserveNavigationState";
 
 const BudgetReport = () => {
-  // Support both route patterns: /budget/report/:id and /budget-report/:budgetId
+
   const { budgetId: budgetIdParam, id, friendId } = useParams();
-  const budgetId = budgetIdParam || id; // Use budgetId if available, otherwise use id
+  const budgetId = budgetIdParam || id;
   const { navigateWithState, preservedState } = usePreserveNavigationState();
   const navigate = useNavigate();
   const location = useLocation();
@@ -33,7 +33,6 @@ const BudgetReport = () => {
   const [customRange, setCustomRange] = useState(null);
   const [budgetPeriodRange, setBudgetPeriodRange] = useState(null);
 
-  // Custom timeframe options for budget report
   const timeframeOptions = useMemo(
     () => [
       { value: "budget", label: "Budget Period" },
@@ -282,7 +281,6 @@ const BudgetReport = () => {
         </div>
       ) : null}
 
-      {/* Summary Cards - use SharedOverviewCards in expenses mode with expenseGroups */}
       {expenseGroups.length > 0 && (
         <SharedOverviewCards
           data={filteredExpenseGroups}
@@ -292,7 +290,7 @@ const BudgetReport = () => {
       )}
 
       <div className="charts-grid" style={{ padding: "16px" }}>
-        {/* Row 1: Category Distribution */}
+
         {filteredCategoryBreakdown.length > 0 && (
           <div
             className="chart-row"
@@ -312,7 +310,6 @@ const BudgetReport = () => {
           </div>
         )}
 
-        {/* Row 2: Payment Method Distribution */}
         {filteredPaymentBreakdown.length > 0 && (
           <div
             className="chart-row"
@@ -332,7 +329,6 @@ const BudgetReport = () => {
           </div>
         )}
 
-        {/* Row 3: Expense Details Accordion */}
         <div className="chart-row full-width">
           <div
             className="chart-container"

@@ -1,14 +1,5 @@
 import { withAxiosCompat } from "../httpPort";
 
-/**
- * In-browser mock HTTP adapter. Routes by endpointId or path against a
- * handler map; useful for tests and offline demos.
- *
- * @param {{
- *   handlers?: Record<string, (req: object) => Promise<object>|object>,
- *   defaultStatus?: number,
- * }} [options]
- */
 export const createMockHttpAdapter = ({
   handlers = {},
   defaultStatus = 200,

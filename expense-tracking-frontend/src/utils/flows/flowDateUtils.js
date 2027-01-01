@@ -3,21 +3,18 @@ import isoWeek from "dayjs/plugin/isoWeek";
 
 dayjs.extend(isoWeek);
 
-// Range types used for navigation between week/month/year views
 export const rangeTypes = [
   { label: "Week", value: "week" },
   { label: "Month", value: "month" },
   { label: "Year", value: "year" },
 ];
 
-// Cycle for flow type toggling (All -> Inflow -> Outflow) generic labels
 export const flowTypeCycleDefault = [
   { label: "Money In & Out", value: "all", color: "bg-[#5b7fff] text-white" },
   { label: "Money In", value: "inflow", color: "bg-[#06D6A0] text-black" },
   { label: "Money Out", value: "outflow", color: "bg-[#FF6B6B] text-white" },
 ];
 
-// Alternative cycles for specific flows (if wording differs)
 export const flowTypeCyclePaymentMethod = [
   { label: "All Expenses", value: "all", color: "bg-[#5b7fff] text-white" },
   { label: "Income", value: "inflow", color: "bg-[#06D6A0] text-black" },
@@ -41,10 +38,6 @@ export const yearMonths = [
   "Dec",
 ];
 
-/**
- * getRangeLabel
- * mode: controls prefix text ("This Month" wording). Accepts: 'cashflow' | 'category' | 'paymentMethod' | 'generic'
- */
 export function getRangeLabel(range, offset, mode = "generic", options = {}) {
   const base = dayjs();
   const t = options?.t;

@@ -69,10 +69,10 @@ export const createBudgetAction =
     try {
       const { data } = await api.post(
         `/api/budgets`,
-        budgetData, // ✅ correct: plain JSON body
+        budgetData,
         {
           params: {
-            targetId: targetId, // Pass targetId as a query parameter
+            targetId: targetId,
           },
         },
       );
@@ -98,7 +98,7 @@ export const getBudgetData = (targetId) => async (dispatch) => {
   try {
     const { data } = await api.get(`/api/budgets`, {
       params: {
-        targetId: targetId, // Pass targetId as a query parameter
+        targetId: targetId,
       },
     });
 
@@ -292,7 +292,6 @@ export const getDetailedBudgetReport =
         targetId: targetId || "",
       };
 
-      // Prefer explicit dates if provided
       if (fromDate && toDate) {
         params.fromDate = fromDate;
         params.toDate = toDate;
@@ -347,8 +346,6 @@ export const getFilteredBudgetsReport =
         params.offset = offset;
       }
 
-      // Backend expects `type` query param for flow filtering.
-      // Normalize legacy inflow/outflow values to gain/loss.
       const normalizeType = (value) => {
         const key = String(value || "").toLowerCase();
         if (!key || key === "all") return "all";

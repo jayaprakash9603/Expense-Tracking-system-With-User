@@ -17,7 +17,6 @@ import {
 } from "../../Redux/Stories/story.action";
 import useStoryWebSocket from "../../components/Stories/useStoryWebSocket";
 
-// Import MUI Icons
 import HomeIcon from "@mui/icons-material/Home";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import CategoryIcon from "@mui/icons-material/Category";
@@ -59,7 +58,6 @@ const Left = () => {
 
   useStoryWebSocket(user?.id, storiesFeedEnabled);
 
-  // Check if user has ADMIN role
   const hasAdminRole =
     user?.roles?.includes("ADMIN") || user?.roles?.includes("ROLE_ADMIN");
   const isAdminMode = currentMode === "ADMIN";
@@ -83,21 +81,18 @@ const Left = () => {
   const adminReportsEnabled = useFeature(SIDEBAR_MENU_FEATURES.adminReports);
   const adminSettingsEnabled = useFeature(SIDEBAR_MENU_FEATURES.adminSettings);
 
-  // Fetch stories on mount
   useEffect(() => {
     if (user?.id && storiesFeedEnabled) {
       dispatch(fetchStories(user.id));
     }
   }, [user?.id, dispatch, storiesFeedEnabled]);
 
-  // Refetch stories when WebSocket signals a refresh is needed
   useEffect(() => {
     if (needsRefresh && user?.id && storiesFeedEnabled) {
       dispatch(fetchStories(user.id));
     }
   }, [needsRefresh, user?.id, dispatch, storiesFeedEnabled]);
 
-  // Handle story bubble click
   const handleStoryClick = () => {
     if (storiesFeedEnabled && stories.length > 0) {
       dispatch(openStoryViewer(0));
@@ -115,7 +110,6 @@ const Left = () => {
     setIsSidebarOpen((open) => !open);
   };
 
-  // HeaderBar (mobile) dispatches this so the menu lives in the top bar
   useEffect(() => {
     const onToggle = () => setIsSidebarOpen((open) => !open);
     const onClose = () => setIsSidebarOpen(false);
@@ -131,21 +125,17 @@ const Left = () => {
     setIsConfirmModalOpen(false);
   };
 
-  // Get user initials for fallback avatar
   const getInitials = () => {
     const firstInitial = user?.firstName?.charAt(0)?.toUpperCase() || "";
     const lastInitial = user?.lastName?.charAt(0)?.toUpperCase() || "";
     return `${firstInitial}${lastInitial}`;
   };
 
-  // Determine avatar source or fallback
   const avatarSrc = resolveUserProfileImage(user);
 
   return (
     <>
-      {/* Mobile menu button is rendered in HeaderBar for consistent contrast */}
 
-      {/* Overlay (Hides Background on Mobile & Tablet) */}
       {isSidebarOpen && (
         <div
           className="fixed inset-0 z-30 lg:hidden"
@@ -154,7 +144,6 @@ const Left = () => {
         />
       )}
 
-      {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 h-full w-full max-w-[350px] flex flex-col justify-between items-center py-6 z-40 transform transition-transform duration-300 ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
@@ -164,10 +153,10 @@ const Left = () => {
           color: "var(--color-primary-text)",
         }}
       >
-        {/* Top Section */}
+
         <div className="flex flex-col items-center w-full px-4">
-          {/* Profile with Story Ring */}
-          <div 
+
+          <div
             id="sidebar-profile-section"
             className="w-[90%] max-w-[260px] h-[180px] flex flex-col justify-center items-center mb-4"
           >
@@ -237,12 +226,11 @@ const Left = () => {
             </p>
           </div>
 
-          {/* Menu Items */}
           <div className="flex flex-col items-center w-full max-w-[360px] space-y-2">
-            {/* Show different menu based on current mode */}
+
             {hasAdminRole && isAdminMode && adminEnabled ? (
               <>
-                {/* ADMIN MODE - Show only admin menu items */}
+
                 <div className="w-full px-4 py-1">
                   <p
                     className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2"
@@ -331,7 +319,7 @@ const Left = () => {
               </>
             ) : (
               <>
-                {/* USER MODE - Show regular user menu items */}
+
                 <MenuItem
                   name={t("navigation.home")}
                   path="/dashboard"
@@ -417,7 +405,6 @@ const Left = () => {
           </div>
         </div>
 
-        {/* Footer Logo Text */}
         <div className="mb-4 w-full flex flex-col items-center px-4">
           <p
             className="text-center text-[18px] md:text-[20px] font-bold leading-[26px] font-[Syncopate]"
@@ -498,4 +485,3 @@ const Left = () => {
 };
 
 export default Left;
-

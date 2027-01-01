@@ -1,6 +1,3 @@
-// Category Analytics Reusable Components
-// These components are designed to be used across different analytics views
-
 export { default as AnalyticsKPICard } from "./AnalyticsKPICard";
 export { default as AnalyticsHeroCard } from "./AnalyticsHeroCard";
 export { default as AnalyticsMetricCard } from "./AnalyticsMetricCard";

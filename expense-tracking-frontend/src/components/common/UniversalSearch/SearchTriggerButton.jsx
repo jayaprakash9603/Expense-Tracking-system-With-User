@@ -5,10 +5,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 import { useUniversalSearch } from "./useUniversalSearch";
 
-/**
- * SearchTriggerButton - Clickable button to open Universal Search
- * Displays keyboard shortcut hint (Cmd/Ctrl + K)
- */
 const SearchTriggerButton = ({ compact = false }) => {
   const { colors, mode } = useTheme();
   const { t } = useTranslation();
@@ -18,7 +14,7 @@ const SearchTriggerButton = ({ compact = false }) => {
   const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
 
   if (compact) {
-    // Compact version - just icon button
+
     return (
       <button
         onClick={openSearch}
@@ -37,7 +33,6 @@ const SearchTriggerButton = ({ compact = false }) => {
     );
   }
 
-  // Full version - with text and shortcut
   return (
     <Box
       onClick={openSearch}

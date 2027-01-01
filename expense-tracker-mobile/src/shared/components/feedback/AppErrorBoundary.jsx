@@ -25,7 +25,7 @@ export class AppErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error) {
-    // eslint-disable-next-line no-console
+
     console.error("AppErrorBoundary captured error", error);
   }
 

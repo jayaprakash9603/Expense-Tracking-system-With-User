@@ -1,6 +1,3 @@
-# Monolithic Mode Configuration
-# Run with: mvn spring-boot:run -Dspring.profiles.active=monolithic
-
 server:
   port: ${SERVER_PORT:8080}
 
@@ -14,11 +11,9 @@ spring:
   main:
     allow-bean-definition-overriding: true
 
-  # Use in-memory cache so @Cacheable("userSettings") etc. work (no Redis cache required)
   cache:
     type: simple
 
-  # Single consolidated database (port 5000 matches docker-compose)
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:5000/expense_tracker_monolith?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
     username: ${DB_USERNAME:root}
@@ -43,14 +38,9 @@ spring:
         order_inserts: true
         order_updates: true
 
-  # The domain-service JARs each carry their own Flyway namespace. In a
-  # monolith those migrations are merged onto one classpath and contain
-  # colliding versions (for example, multiple V2 files). The monolith uses
-  # Hibernate's schema update against its consolidated database instead.
   flyway:
     enabled: false
 
-  # Kafka configuration (optional in monolithic mode)
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -64,10 +54,9 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
-        # Restrict to application packages (security)
+
         spring.json.trusted.packages: "com.jaya.*"
 
-  # Redis for caching (optional)
   data:
     redis:
       repositories:
@@ -75,7 +64,6 @@ spring:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
 
-  # Mail configuration
   mail:
     host: ${MAIL_HOST:smtp-relay.brevo.com}
     port: ${MAIL_PORT:587}
@@ -88,16 +76,13 @@ spring:
           starttls:
             enable: true
 
-# Redis toggle (set REDIS_ENABLED=true to use Redis, false for in-memory)
 redis:
   enabled: ${REDIS_ENABLED:false}
 
-# Google OAuth2 Configuration
 google:
   oauth2:
     client-id: ${GOOGLE_OAUTH_CLIENT_ID:214438901958-uigakv87vusc9veirq3l5ocfpfr1do3a.apps.googleusercontent.com}
 
-# Kafka Topics (aligned with microservices; same names for producers/consumers)
 kafka:
   enabled: ${KAFKA_ENABLED:false}
   bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
@@ -119,8 +104,7 @@ kafka:
     notification-events: notification-events
     expense-budget-linking-events: expense-budget-linking-events
     expense-BudgetModel-linking-events: expense-BudgetModel-linking-events
-# Feature dormancy — set modules.<key>: false to hide a feature (UI + API 404).
-# Override in K8s ConfigMap or mount application.yml; env map binding for nested keys is fragile.
+
 features:
   dormancy:
     enabled: true
@@ -148,9 +132,9 @@ features:
     helpSupport: true
     admin: true
     auth: true
-    # Theme customization (accent color + light/dark toggle). false = dark mode only, no color/mode switching in Settings.
+
     themeCustomization: true
-  # Sub-feature toggles (parent module false → all children off). Keys match FeatureSubCatalog.
+
   subFeatures:
     expenses:
       create: true
@@ -273,15 +257,12 @@ features:
       mfa: true
       emailOtp: true
 
-# Disable Eureka in monolithic mode
 eureka:
   client:
     enabled: false
     register-with-eureka: false
     fetch-registry: false
 
-# Service URLs - point to self (localhost) in monolithic mode
-# These are used by Feign clients which will call local endpoints
 user:
   service:
     url: http://localhost:${server.port}
@@ -291,7 +272,7 @@ expense:
 budget:
   service:
     url: http://localhost:${server.port}
-# Expense-Service Feign client uses this exact key (BudgetServices.java); Expense-Service producer uses BudgetModel.expense.kafka.topic
+
 BudgetModel:
   service:
     url: http://localhost:${server.port}
@@ -316,7 +297,7 @@ notification:
 chat:
   service:
     url: http://localhost:${server.port}
-# Audit-Service: service URL and kafka config (single audit key)
+
 audit:
   service:
     url: http://localhost:${server.port}
@@ -338,8 +319,6 @@ event:
   service:
     url: http://localhost:${server.port}
 
-# Search Service - services.* URLs (used by UniversalSearchService WebClient)
-# In monolithic mode, all services run on the same host/port
 services:
   expense:
     url: http://localhost:${server.port}
@@ -356,7 +335,6 @@ services:
   user:
     url: http://localhost:${server.port}
 
-# Support for Legacy/UPPERCASE URL keys used in some Feign clients
 USER_SERVICE_URL: http://localhost:${server.port}
 EXPENSE_SERVICE_URL: http://localhost:${server.port}
 BUDGET_SERVICE_URL: http://localhost:${server.port}
@@ -367,10 +345,9 @@ FRIENDSHIP_SERVICE_URL: http://localhost:${server.port}
 NOTIFICATION_SERVICE_URL: http://localhost:${server.port}
 GROUP_SERVICE_URL: http://localhost:${server.port}
 ANALYTICS_USER_SERVICE_URL: http://localhost:${server.port}
-# Notification-Service TaskService Feign client; point to self if task endpoints exist in monolith
+
 TASK_SERVICE_URL: http://localhost:${server.port}
 
-# Internal service-to-service auth (Feign /api/**/internal/**). Static for local monolith.
 common-library:
   internal-service-auth:
     enabled: true
@@ -379,20 +356,17 @@ common-library:
 SERVICE_INTERNAL_TOKEN: expensio-static-internal-service-token-v1
 USER_SERVICE_INTERNAL_TOKEN: expensio-static-internal-service-token-v1
 
-# JWT Configuration — secret is defined once in JwtSecretConstants (common-library)
 jwt:
   secret: expensio-static-jwt-hmac-secret-key-min-32-chars-v1
   expiration: 86400000
 
-# Logging
 logging:
   level:
     root: WARN
     com.jaya: WARN
     com.jaya.monolith: INFO
     org.springframework.boot.web.embedded.tomcat.TomcatWebServer: INFO
-    # Feign client HTTP request/response dumps are DEBUG-only; keep them off to avoid
-    # leaking Authorization/X-Service-Token headers and flooding the console.
+
     com.jaya.common.service.client.feign: WARN
     org.springframework.boot.StartupInfoLogger: INFO
     org.springframework.beans.factory.support.DefaultListableBeanFactory: ERROR
@@ -402,7 +376,6 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
 
-# Actuator endpoints
 management:
   endpoints:
     web:
@@ -412,7 +385,6 @@ management:
     health:
       show-details: always
 
-# OpenAPI Documentation
 springdoc:
   api-docs:
     path: /api-docs

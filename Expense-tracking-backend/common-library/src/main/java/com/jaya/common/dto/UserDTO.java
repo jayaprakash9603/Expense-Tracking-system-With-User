@@ -13,10 +13,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -72,10 +68,8 @@ public class UserDTO implements Serializable {
 
     private String currentMode;
 
-    /** ACTIVE or DELETION_PENDING during the grace window. */
     private String accountStatus;
 
-    /** Present while a self-service deletion is scheduled. */
     private java.time.LocalDateTime deletionScheduledPurgeAt;
 
     private Boolean deletionPending;
@@ -93,20 +87,12 @@ public class UserDTO implements Serializable {
         return image;
     }
 
-    
-
-    
-
-
     public static UserDTO minimal(Integer id, String email) {
         return UserDTO.builder()
                 .id(id)
                 .email(email)
                 .build();
     }
-
-    
-
 
     public static UserDTO basic(Integer id, String email, String firstName, String lastName) {
         return UserDTO.builder()
@@ -117,9 +103,6 @@ public class UserDTO implements Serializable {
                 .fullName(firstName + " " + lastName)
                 .build();
     }
-
-    
-
 
     public String getDisplayName() {
         if (fullName != null && !fullName.isBlank()) {

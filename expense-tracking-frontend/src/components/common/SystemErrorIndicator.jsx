@@ -239,7 +239,7 @@ const SystemErrorIndicator = ({ isDark }) => {
 
   return (
     <div className="relative" ref={panelRef}>
-      {/* Enhanced trigger button with smooth transitions */}
+
       <button
         onClick={() => setIsPanelOpen((prev) => !prev)}
         className="p-2 rounded-lg transition-all duration-200 hover:scale-110"
@@ -270,7 +270,6 @@ const SystemErrorIndicator = ({ isDark }) => {
         </Badge>
       </button>
 
-      {/* Improved panel with better spacing and modern design */}
       {isPanelOpen && (
         <div
           className="absolute right-0 mt-2 w-[min(380px,calc(100vw-24px))] rounded-xl shadow-2xl overflow-hidden z-50"
@@ -281,7 +280,7 @@ const SystemErrorIndicator = ({ isDark }) => {
               : "0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04)",
           }}
         >
-          {/* Header with gradient and improved typography */}
+
           <div
             className="px-4 py-3 border-b"
             style={{
@@ -330,7 +329,6 @@ const SystemErrorIndicator = ({ isDark }) => {
             </div>
           </div>
 
-          {/* Compact error list with reduced card size */}
           <div
             className="max-h-[360px] overflow-y-auto p-3 space-y-2.5"
             style={{
@@ -354,7 +352,7 @@ const SystemErrorIndicator = ({ isDark }) => {
                       : "0 8px 18px rgba(15,23,42,0.08)",
                   }}
                 >
-                  {/* Status indicator dot */}
+
                   <span
                     className={`mt-1 h-1.5 w-1.5 rounded-full flex-shrink-0 ${meta.dot}`}
                     style={{
@@ -365,9 +363,8 @@ const SystemErrorIndicator = ({ isDark }) => {
                     aria-hidden="true"
                   />
 
-                  {/* Content with improved spacing */}
                   <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                    {/* Status badges and timestamp */}
+
                     <div className="flex items-start justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-1 flex-wrap">
                         <span
@@ -407,7 +404,6 @@ const SystemErrorIndicator = ({ isDark }) => {
                       </div>
                     </div>
 
-                    {/* Error message */}
                     <p
                       className="text-[12px] font-semibold leading-snug break-words"
                       style={{ color: textPrimary }}
@@ -415,7 +411,6 @@ const SystemErrorIndicator = ({ isDark }) => {
                       {error.message}
                     </p>
 
-                    {/* Path (if available) */}
                     {error.path && (
                       <p
                         className="text-[10px] font-mono break-words leading-tight"
@@ -425,7 +420,6 @@ const SystemErrorIndicator = ({ isDark }) => {
                       </p>
                     )}
 
-                    {/* Action buttons - compact and aligned */}
                     <div className="flex items-center justify-end pt-0.5">
                       <button
                         onClick={() => handleCopy(error)}
@@ -446,7 +440,6 @@ const SystemErrorIndicator = ({ isDark }) => {
             })}
           </div>
 
-          {/* Screen reader announcement */}
           <div className="sr-only" aria-live="polite" aria-atomic="true">
             {errors.length} active system{" "}
             {errors.length === 1 ? "alert" : "alerts"}.

@@ -19,10 +19,6 @@ class CategoryValidatorTest {
         validator = new CategoryValidator();
     }
 
-    // =========================================================================
-    // validateName
-    // =========================================================================
-
     @Nested
     @DisplayName("validateName")
     class ValidateName {
@@ -74,10 +70,6 @@ class CategoryValidatorTest {
         }
     }
 
-    // =========================================================================
-    // validateType
-    // =========================================================================
-
     @Nested
     @DisplayName("validateType")
     class ValidateType {
@@ -122,10 +114,6 @@ class CategoryValidatorTest {
         }
     }
 
-    // =========================================================================
-    // validateDescription
-    // =========================================================================
-
     @Nested
     @DisplayName("validateDescription")
     class ValidateDescription {
@@ -149,10 +137,6 @@ class CategoryValidatorTest {
                     .isInstanceOf(ValidationException.class);
         }
     }
-
-    // =========================================================================
-    // validateIcon
-    // =========================================================================
 
     @Nested
     @DisplayName("validateIcon")
@@ -178,10 +162,6 @@ class CategoryValidatorTest {
         }
     }
 
-    // =========================================================================
-    // validateColor
-    // =========================================================================
-
     @Nested
     @DisplayName("validateColor")
     class ValidateColor {
@@ -205,10 +185,6 @@ class CategoryValidatorTest {
                     .isInstanceOf(ValidationException.class);
         }
     }
-
-    // =========================================================================
-    // validateUserId
-    // =========================================================================
 
     @Nested
     @DisplayName("validateUserId")
@@ -241,10 +217,6 @@ class CategoryValidatorTest {
         }
     }
 
-    // =========================================================================
-    // isValidType
-    // =========================================================================
-
     @Nested
     @DisplayName("isValidType")
     class IsValidType {
@@ -276,10 +248,6 @@ class CategoryValidatorTest {
             }).doesNotThrowAnyException();
         }
     }
-
-    // =========================================================================
-    // validateForCreation
-    // =========================================================================
 
     @Nested
     @DisplayName("validateForCreation")
@@ -317,10 +285,6 @@ class CategoryValidatorTest {
                     .isInstanceOf(ValidationException.class);
         }
     }
-
-    // =========================================================================
-    // validateForUpdate
-    // =========================================================================
 
     @Nested
     @DisplayName("validateForUpdate")

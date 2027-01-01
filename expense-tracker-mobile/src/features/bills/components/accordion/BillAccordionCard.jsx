@@ -40,7 +40,7 @@ export function BillAccordionCard({ raw, onEdit, onDelete }) {
           "[&>svg:last-child]:hidden",
         )}
       >
-        {/* Top row on mobile, Left side on desktop */}
+
         <div className="flex min-w-0 w-full items-start gap-3 sm:flex-1">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20">
             <FileText className="h-4 w-4" />
@@ -57,7 +57,6 @@ export function BillAccordionCard({ raw, onEdit, onDelete }) {
           </div>
         </div>
 
-        {/* Bottom row on mobile, Right side on desktop */}
         <div className="flex w-full min-w-0 items-center justify-between pl-[3.25rem] sm:w-auto sm:shrink-0 sm:justify-end sm:pl-0 sm:gap-4">
           <div className={cn("flex min-w-0 items-center gap-1", amountColor)}>
             <ArrowIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
@@ -73,7 +72,7 @@ export function BillAccordionCard({ raw, onEdit, onDelete }) {
             >
               {paymentLabel(bill.paymentMethod)}
             </AppBadge>
-            
+
             <div className="flex items-center gap-0.5">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

@@ -10,24 +10,15 @@ import {
   NOTIFICATION_SERVICES,
 } from "../constants/notificationConfig";
 
-/**
- * Custom hook for managing notification settings
- * Follows Single Responsibility Principle - handles only notification preferences
- * Implements DRY principle - centralized notification settings logic
- * Integrated with backend API via Redux
- */
 export const useNotificationSettings = (showSnackbar) => {
   const dispatch = useDispatch();
 
-  // Get preferences from Redux store
   const { preferences, loading, updating, error } = useSelector(
     (state) => state.notificationPreferences,
   );
 
-  // Local state for optimistic updates
   const [localPreferences, setLocalPreferences] = useState(null);
 
-  // Fetch preferences on mount
   useEffect(() => {
     if (!preferences) {
       dispatch(fetchNotificationPreferences()).catch((err) => {
@@ -36,20 +27,16 @@ export const useNotificationSettings = (showSnackbar) => {
     }
   }, [dispatch, preferences, showSnackbar]);
 
-  // Sync local state with Redux store
   useEffect(() => {
     if (preferences) {
       setLocalPreferences(preferences);
     }
   }, [preferences]);
 
-  /**
-   * Update master notification toggle
-   */
   const updateMasterToggle = useCallback(
     async (enabled) => {
       try {
-        // Optimistic update
+
         setLocalPreferences((prev) => ({ ...prev, masterEnabled: enabled }));
 
         await dispatch(
@@ -63,20 +50,17 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update notification settings", "error");
         console.error("Error updating master toggle:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, preferences],
   );
 
-  /**
-   * Update global notification setting (DND, Sound, Browser)
-   */
   const updateGlobalSetting = useCallback(
     async (settingKey, value) => {
       try {
-        // Optimistic update
+
         setLocalPreferences((prev) => ({ ...prev, [settingKey]: value }));
 
         await dispatch(updateNotificationPreference({ [settingKey]: value }));
@@ -97,16 +81,13 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update setting", "error");
         console.error("Error updating global setting:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, preferences],
   );
 
-  /**
-   * Update service-level notification toggle
-   */
   const updateServiceToggle = useCallback(
     async (serviceId, enabled) => {
       try {
@@ -117,9 +98,6 @@ export const useNotificationSettings = (showSnackbar) => {
             )
           ]?.name || "Service";
 
-        // Convert snake_case to camelCase and append "ServiceEnabled"
-        // expense_service -> expenseServiceEnabled
-        // budget_service -> budgetServiceEnabled
         const camelCaseId = serviceId
           .split("_")
           .map((word, index) =>
@@ -130,7 +108,6 @@ export const useNotificationSettings = (showSnackbar) => {
           .join("");
         const fieldName = `${camelCaseId}Enabled`;
 
-        // Optimistic update
         setLocalPreferences((prev) => ({ ...prev, [fieldName]: enabled }));
 
         await dispatch(updateNotificationPreference({ [fieldName]: enabled }));
@@ -142,22 +119,17 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update service notifications", "error");
         console.error("Error updating service toggle:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, preferences],
   );
 
-  /**
-   * Update individual notification toggle
-   */
   const updateNotificationToggle = useCallback(
     async (notificationId, enabled) => {
       try {
-        // Convert snake_case to camelCase and append "Enabled"
-        // expense_added -> expenseAddedEnabled
-        // bill_due_soon -> billDueSoonEnabled
+
         const camelCaseId = notificationId
           .split("_")
           .map((word, index) =>
@@ -168,7 +140,6 @@ export const useNotificationSettings = (showSnackbar) => {
           .join("");
         const fieldName = `${camelCaseId}Enabled`;
 
-        // Optimistic update
         setLocalPreferences((prev) => ({ ...prev, [fieldName]: enabled }));
 
         await dispatch(updateNotificationPreference({ [fieldName]: enabled }));
@@ -180,32 +151,26 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update notification", "error");
         console.error("Error updating notification toggle:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, preferences],
   );
 
-  /**
-   * Update notification frequency
-   * Stores in JSON field for flexibility
-   */
   const updateNotificationFrequency = useCallback(
     async (notificationId, frequency) => {
       try {
-        // Parse existing JSON preferences or create new object
+
         const jsonPrefs = localPreferences?.notificationPreferencesJson
           ? JSON.parse(localPreferences.notificationPreferencesJson)
           : {};
 
-        // Update frequency in JSON
         if (!jsonPrefs.frequency) {
           jsonPrefs.frequency = {};
         }
         jsonPrefs.frequency[notificationId] = frequency;
 
-        // Optimistic update
         setLocalPreferences((prev) => ({
           ...prev,
           notificationPreferencesJson: JSON.stringify(jsonPrefs),
@@ -224,26 +189,21 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update frequency", "error");
         console.error("Error updating frequency:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, localPreferences, preferences],
   );
 
-  /**
-   * Update notification delivery method
-   * Stores in JSON field for flexibility
-   */
   const updateNotificationMethod = useCallback(
     async (notificationId, method, enabled) => {
       try {
-        // Parse existing JSON preferences or create new object
+
         const jsonPrefs = localPreferences?.notificationPreferencesJson
           ? JSON.parse(localPreferences.notificationPreferencesJson)
           : {};
 
-        // Update delivery methods in JSON
         if (!jsonPrefs.deliveryMethods) {
           jsonPrefs.deliveryMethods = {};
         }
@@ -261,7 +221,6 @@ export const useNotificationSettings = (showSnackbar) => {
           ].filter((m) => m !== method);
         }
 
-        // Optimistic update
         setLocalPreferences((prev) => ({
           ...prev,
           notificationPreferencesJson: JSON.stringify(jsonPrefs),
@@ -282,32 +241,26 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update delivery method", "error");
         console.error("Error updating notification method:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, localPreferences, preferences],
   );
 
-  /**
-   * Update quiet hours settings
-   * Stores in JSON field for flexibility
-   */
   const updateQuietHours = useCallback(
     async (quietHoursSettings) => {
       try {
-        // Parse existing JSON preferences or create new object
+
         const jsonPrefs = localPreferences?.notificationPreferencesJson
           ? JSON.parse(localPreferences.notificationPreferencesJson)
           : {};
 
-        // Update quiet hours in JSON
         jsonPrefs.quietHours = {
           ...jsonPrefs.quietHours,
           ...quietHoursSettings,
         };
 
-        // Optimistic update
         setLocalPreferences((prev) => ({
           ...prev,
           notificationPreferencesJson: JSON.stringify(jsonPrefs),
@@ -323,16 +276,13 @@ export const useNotificationSettings = (showSnackbar) => {
       } catch (error) {
         showSnackbar("Failed to update quiet hours", "error");
         console.error("Error updating quiet hours:", error);
-        // Rollback on error
+
         setLocalPreferences(preferences);
       }
     },
     [dispatch, showSnackbar, localPreferences, preferences],
   );
 
-  /**
-   * Reset all notification settings to default
-   */
   const resetToDefaults = useCallback(async () => {
     try {
       await dispatch(resetNotificationPreferences());

@@ -1,7 +1,7 @@
 import * as actionTypes from "./admin.actionTypes";
 
 const initialState = {
-  // Analytics
+
   analytics: {
     overview: null,
     topCategories: [],
@@ -12,7 +12,6 @@ const initialState = {
     error: null,
   },
 
-  // Users
   users: {
     list: [],
     totalCount: 0,
@@ -33,14 +32,12 @@ const initialState = {
     error: null,
   },
 
-  // Roles
   roles: {
     list: [],
     loading: false,
     error: null,
   },
 
-  // Reports
   reports: {
     list: [],
     totalCount: 0,
@@ -49,7 +46,6 @@ const initialState = {
     error: null,
   },
 
-  // Audit Logs
   auditLogs: {
     list: [],
     totalCount: 0,
@@ -61,7 +57,6 @@ const initialState = {
     error: null,
   },
 
-  // Settings
   settings: {
     data: null,
     loading: false,
@@ -69,14 +64,13 @@ const initialState = {
     error: null,
   },
 
-  // General
   actionLoading: false,
   actionError: null,
 };
 
 const adminReducer = (state = initialState, action) => {
   switch (action.type) {
-    // ============ ANALYTICS ============
+
     case actionTypes.FETCH_ADMIN_ANALYTICS_REQUEST:
       return {
         ...state,
@@ -147,7 +141,6 @@ const adminReducer = (state = initialState, action) => {
         analytics: { ...state.analytics, timeRange: action.payload },
       };
 
-    // ============ USERS ============
     case actionTypes.FETCH_ALL_USERS_REQUEST:
       return {
         ...state,
@@ -222,12 +215,11 @@ const adminReducer = (state = initialState, action) => {
     case actionTypes.BULK_USER_ACTION_REQUEST:
       return { ...state, actionLoading: true, actionError: null };
     case actionTypes.BULK_USER_ACTION_SUCCESS:
-      // Refresh users list after bulk action
+
       return { ...state, actionLoading: false };
     case actionTypes.BULK_USER_ACTION_FAILURE:
       return { ...state, actionLoading: false, actionError: action.payload };
 
-    // ============ ROLES ============
     case actionTypes.FETCH_ALL_ROLES_REQUEST:
       return {
         ...state,
@@ -295,7 +287,6 @@ const adminReducer = (state = initialState, action) => {
     case actionTypes.REMOVE_ROLE_FROM_USER_FAILURE:
       return { ...state, actionLoading: false, actionError: action.payload };
 
-    // ============ REPORTS ============
     case actionTypes.FETCH_ADMIN_REPORTS_REQUEST:
       return {
         ...state,
@@ -351,7 +342,6 @@ const adminReducer = (state = initialState, action) => {
     case actionTypes.DELETE_REPORT_FAILURE:
       return { ...state, actionLoading: false, actionError: action.payload };
 
-    // ============ AUDIT LOGS ============
     case actionTypes.FETCH_AUDIT_LOGS_REQUEST:
       return {
         ...state,
@@ -415,7 +405,6 @@ const adminReducer = (state = initialState, action) => {
         auditLogs: { ...state.auditLogs, loading: false, error: action.payload },
       };
 
-    // ============ SETTINGS ============
     case actionTypes.FETCH_ADMIN_SETTINGS_REQUEST:
       return {
         ...state,
@@ -448,7 +437,6 @@ const adminReducer = (state = initialState, action) => {
         settings: { ...state.settings, saving: false, error: action.payload },
       };
 
-    // ============ GENERAL ============
     case actionTypes.CLEAR_ADMIN_ERROR:
       return {
         ...state,

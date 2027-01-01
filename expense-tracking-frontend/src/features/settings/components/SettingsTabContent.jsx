@@ -1,5 +1,5 @@
 import React from "react";
-import { AppSelect } from "../../../components/ui";
+import { AppSelect, AppCheckbox } from "../../../components/ui";
 
 const currencyOptions = [
   { value: "USD", label: "USD ($)" },
@@ -111,8 +111,8 @@ const SettingsTabContent = ({
         ))}
         {checkboxFields.map((field) => (
           <div key={field.id} className="flex items-center space-x-3">
-            <input
-              type="checkbox"
+            <AppCheckbox
+              size="small"
               id={field.id}
               checked={groupSettings[field.valueKey]}
               onChange={(e) =>
@@ -121,7 +121,6 @@ const SettingsTabContent = ({
                   [field.valueKey]: e.target.checked,
                 })
               }
-              className="w-4 h-4"
             />
             <label htmlFor={field.id} className="text-gray-300">
               {field.label}

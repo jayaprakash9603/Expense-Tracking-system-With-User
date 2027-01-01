@@ -39,7 +39,7 @@ const suppressEvent = (event) => {
     return;
   }
   if (typeof event.preventDefault === "function") {
-    // We might not want to suppress all non-axios errors, but user requested to capture all
+
   }
 };
 

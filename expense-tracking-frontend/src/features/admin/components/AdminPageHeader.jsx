@@ -1,15 +1,6 @@
 import React from "react";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * Reusable Admin Page Header Component
- * Displays page title and description with consistent styling
- * 
- * @param {Object} props
- * @param {string} props.title - Main page title
- * @param {string} props.description - Page description/subtitle
- * @param {React.ReactNode} props.actions - Optional action buttons (e.g., Create, Export)
- */
 const AdminPageHeader = ({ title, description, actions = null }) => {
   const { colors } = useTheme();
 

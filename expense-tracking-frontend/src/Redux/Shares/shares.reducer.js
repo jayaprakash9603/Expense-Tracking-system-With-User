@@ -1,44 +1,37 @@
 import { SHARES_ACTION_TYPES } from "./shares.actionTypes";
 
 const initialState = {
-  // List of user's shares
+
   myShares: [],
   mySharesLoading: false,
   mySharesError: null,
 
-  // Public shares
   publicShares: [],
   publicSharesLoading: false,
   publicSharesError: null,
   publicSharesStats: null,
 
-  // Shares shared with me (QR-code based)
   sharedWithMe: [],
   sharedWithMeLoading: false,
   sharedWithMeError: null,
   sharedWithMeStats: null,
 
-  // Friend expense access shared with me
   friendSharedWithMe: [],
   friendSharedWithMeLoading: false,
   friendSharedWithMeError: null,
 
-  // Toggle save share
   toggleSaveLoading: false,
 
-  // Currently created/viewing share
   currentShare: null,
   createShareLoading: false,
   createShareError: null,
 
-  // Shared data being viewed (from token access)
   sharedData: null,
   sharedDataLoading: false,
   sharedDataError: null,
 
-  // Paginated shared data
   paginatedData: {
-    // Share metadata
+
     isValid: null,
     permission: null,
     resourceType: null,
@@ -48,11 +41,11 @@ const initialState = {
     totalCount: 0,
     countsByType: {},
     token: null,
-    // Current tab/type
+
     activeResourceType: "EXPENSE",
-    // Current search query
+
     currentSearch: "",
-    // Paginated items per type
+
     itemsByType: {
       EXPENSE: {
         items: [],
@@ -96,33 +89,28 @@ const initialState = {
   paginatedDataError: null,
   loadMoreLoading: false,
 
-  // User added items (persistent tracking)
   addedItems: {
-    // Map of token -> Set of added external refs
+
     byToken: {},
     loading: false,
     error: null,
   },
 
-  // Share validation
   validation: null,
   validationLoading: false,
 
-  // Share statistics
   stats: null,
   statsLoading: false,
 
-  // Revoke state
   revokeLoading: false,
   revokeError: null,
 
-  // General error
   error: null,
 };
 
 const sharesReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Create share
+
     case SHARES_ACTION_TYPES.CREATE_SHARE_REQUEST:
       return {
         ...state,
@@ -134,7 +122,7 @@ const sharesReducer = (state = initialState, action) => {
         ...state,
         createShareLoading: false,
         currentShare: action.payload,
-        // Add to myShares list
+
         myShares: [action.payload, ...state.myShares],
       };
     case SHARES_ACTION_TYPES.CREATE_SHARE_FAILURE:
@@ -144,7 +132,6 @@ const sharesReducer = (state = initialState, action) => {
         createShareError: action.payload,
       };
 
-    // Access share
     case SHARES_ACTION_TYPES.ACCESS_SHARE_REQUEST:
       return {
         ...state,
@@ -164,7 +151,6 @@ const sharesReducer = (state = initialState, action) => {
         sharedDataError: action.payload,
       };
 
-    // Validate share
     case SHARES_ACTION_TYPES.VALIDATE_SHARE_REQUEST:
       return {
         ...state,
@@ -183,7 +169,6 @@ const sharesReducer = (state = initialState, action) => {
         validation: { valid: false, invalidReason: action.payload },
       };
 
-    // Revoke share
     case SHARES_ACTION_TYPES.REVOKE_SHARE_REQUEST:
       return {
         ...state,
@@ -194,13 +179,13 @@ const sharesReducer = (state = initialState, action) => {
       return {
         ...state,
         revokeLoading: false,
-        // Update the share in myShares to show as revoked
+
         myShares: state.myShares.map((share) =>
           share.token === action.payload
             ? { ...share, isActive: false, status: "REVOKED" }
             : share,
         ),
-        // Clear current share if it was revoked
+
         currentShare:
           state.currentShare?.token === action.payload
             ? null
@@ -213,7 +198,6 @@ const sharesReducer = (state = initialState, action) => {
         revokeError: action.payload,
       };
 
-    // Fetch my shares
     case SHARES_ACTION_TYPES.FETCH_MY_SHARES_REQUEST:
       return {
         ...state,
@@ -233,7 +217,6 @@ const sharesReducer = (state = initialState, action) => {
         mySharesError: action.payload,
       };
 
-    // Fetch share stats
     case SHARES_ACTION_TYPES.FETCH_SHARE_STATS_REQUEST:
       return {
         ...state,
@@ -251,13 +234,12 @@ const sharesReducer = (state = initialState, action) => {
         statsLoading: false,
       };
 
-    // Regenerate QR
     case SHARES_ACTION_TYPES.REGENERATE_QR_REQUEST:
       return state;
     case SHARES_ACTION_TYPES.REGENERATE_QR_SUCCESS:
       return {
         ...state,
-        // Update current share if it matches
+
         currentShare:
           state.currentShare?.token === action.payload.token
             ? {
@@ -265,7 +247,7 @@ const sharesReducer = (state = initialState, action) => {
                 qrCodeDataUri: action.payload.qrCodeDataUri,
               }
             : state.currentShare,
-        // Update in myShares
+
         myShares: state.myShares.map((share) =>
           share.token === action.payload.token
             ? { ...share, qrCodeDataUri: action.payload.qrCodeDataUri }
@@ -278,7 +260,6 @@ const sharesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Clear states
     case SHARES_ACTION_TYPES.CLEAR_SHARE_ERROR:
       return {
         ...state,
@@ -303,7 +284,6 @@ const sharesReducer = (state = initialState, action) => {
         validation: null,
       };
 
-    // Share with friend
     case SHARES_ACTION_TYPES.SHARE_WITH_FRIEND_REQUEST:
       return {
         ...state,
@@ -322,7 +302,6 @@ const sharesReducer = (state = initialState, action) => {
         shareWithFriendError: action.payload,
       };
 
-    // ========== Paginated Access ==========
     case SHARES_ACTION_TYPES.ACCESS_SHARE_PAGINATED_REQUEST:
       return {
         ...state,
@@ -340,7 +319,6 @@ const sharesReducer = (state = initialState, action) => {
       } = action.payload;
       const newItemsByType = { ...state.paginatedData.itemsByType };
 
-      // If pagedItems is provided, update that type's data
       if (pagedItems) {
         newItemsByType[pagedItems.resourceType] = {
           items: pagedItems.items || [],
@@ -422,7 +400,6 @@ const sharesReducer = (state = initialState, action) => {
         },
       };
 
-    // ========== User Added Items Tracking ==========
     case SHARES_ACTION_TYPES.FETCH_ADDED_ITEMS_REQUEST:
       return {
         ...state,
@@ -564,7 +541,6 @@ const sharesReducer = (state = initialState, action) => {
         },
       };
 
-    // ========== Public Shares ==========
     case SHARES_ACTION_TYPES.FETCH_PUBLIC_SHARES_REQUEST:
       return {
         ...state,
@@ -588,7 +564,6 @@ const sharesReducer = (state = initialState, action) => {
         publicSharesError: action.payload,
       };
 
-    // ========== Shared With Me (QR-code shares) ==========
     case SHARES_ACTION_TYPES.FETCH_SHARED_WITH_ME_REQUEST:
       return {
         ...state,
@@ -612,7 +587,6 @@ const sharesReducer = (state = initialState, action) => {
         sharedWithMeError: action.payload,
       };
 
-    // ========== Friend Expense Access Shared With Me ==========
     case SHARES_ACTION_TYPES.FETCH_FRIEND_SHARED_WITH_ME_REQUEST:
       return {
         ...state,
@@ -634,7 +608,6 @@ const sharesReducer = (state = initialState, action) => {
         friendSharedWithMeError: action.payload,
       };
 
-    // ========== Toggle Save Share ==========
     case SHARES_ACTION_TYPES.TOGGLE_SAVE_SHARE_REQUEST:
       return {
         ...state,
@@ -645,7 +618,7 @@ const sharesReducer = (state = initialState, action) => {
       return {
         ...state,
         toggleSaveLoading: false,
-        // Update the share in sharedWithMe list
+
         sharedWithMe: state.sharedWithMe.map((share) =>
           share.token === token ? { ...share, isSaved } : share,
         ),

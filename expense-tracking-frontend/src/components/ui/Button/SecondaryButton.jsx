@@ -2,14 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import AppButton from "./AppButton";
 
-/**
- * SecondaryButton - Secondary action button with outlined style
- *
- * Use for secondary actions like "Cancel", "Back", "Skip", "Reset"
- *
- * @example
- * <SecondaryButton onClick={handleCancel}>Cancel</SecondaryButton>
- */
 const SecondaryButton = React.forwardRef(
   ({ children, ...props }, ref) => {
     return (

@@ -2,9 +2,6 @@ import React from "react";
 import { Box, Skeleton, useMediaQuery } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Placeholder for SearchNavigationBar on flow pages (categories, payment methods).
- */
 const FlowSearchToolbarSkeleton = ({ isMobile, isTablet }) => {
   const { colors } = useTheme();
   const mqMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));

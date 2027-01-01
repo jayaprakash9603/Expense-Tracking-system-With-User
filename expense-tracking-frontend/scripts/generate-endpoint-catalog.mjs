@@ -1,10 +1,3 @@
-/**
- * Generate src/api/endpoints/*.generated.js from Automation YAML endpoint catalogs.
- *
- * Usage (from expense-tracking-frontend):
- *   node scripts/generate-endpoint-catalog.mjs
- */
-
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -43,15 +36,6 @@ const SERVICE_ALIASES = {
   "user-service": "user",
 };
 
-/**
- * Minimal parser for the Automation endpoint YAML shape:
- *
- * endpoints:
- *   - key: expenses.list
- *     method: GET
- *     path: /api/expenses/fetch-expenses
- *     auth: true
- */
 const parseEndpointsYaml = (text, serviceId) => {
   const endpoints = [];
   let current = null;
@@ -115,10 +99,9 @@ const toModuleName = (serviceId) => `${serviceId}.generated.js`;
 
 const emitModule = (serviceId, endpoints) => {
   const lines = [
-    "/**",
-    ` * AUTO-GENERATED from Automation endpoint YAMLs for service "${serviceId}".`,
-    " * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs",
-    " */",
+    "
+
+",
     "",
     `export const ${serviceId.toUpperCase()}_ENDPOINTS = {`,
   ];
@@ -174,9 +157,9 @@ const main = () => {
   }
 
   const indexLines = [
-    "/**",
-    " * AUTO-GENERATED barrel — run: node scripts/generate-endpoint-catalog.mjs",
-    " */",
+    "
+
+",
     "",
   ];
   for (const exp of indexExports) {

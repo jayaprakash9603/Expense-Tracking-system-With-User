@@ -1,7 +1,3 @@
-/**
- * CSS custom properties for PaymentMethodAccordion / GenericAccordionGroup.
- * Keeps .pm-* classes theme-aware in light and dark mode.
- */
 export const buildPaymentMethodThemeVars = (colors, mode = "dark") => {
   const isDark = mode === "dark";
   return {

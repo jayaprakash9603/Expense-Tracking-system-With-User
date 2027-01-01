@@ -1,8 +1,7 @@
-/* Investment Dashboard Container */
 .investment-dashboard {
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
-  /* margin-top: 50px; */
+
   margin-right: 20px;
   background: var(--bg-secondary);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -14,7 +13,6 @@
   padding: var(--space-6);
 }
 
-/* Dashboard Header */
 .investment-dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -108,7 +106,6 @@
   color: var(--text-primary);
 }
 
-/* Total Investment Overview */
 .investment-total-overview {
   margin-bottom: var(--space-8);
 }
@@ -211,7 +208,6 @@
   );
 }
 
-/* Investment Categories Section */
 .investment-categories-section {
   margin-bottom: var(--space-8);
 }
@@ -375,7 +371,6 @@
   background: var(--error-500);
 }
 
-/* Charts Section */
 .investment-charts-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -411,7 +406,6 @@
   margin: 0;
 }
 
-/* Pie Chart */
 .investment-pie-chart-container {
   display: flex;
   flex-direction: column;
@@ -542,7 +536,6 @@
   font-weight: 600;
 }
 
-/* Growth Chart */
 .investment-growth-chart {
   height: 250px;
   position: relative;
@@ -632,7 +625,6 @@
   text-transform: uppercase;
 }
 
-/* Recent Activities */
 .investment-activities-section {
   margin-bottom: var(--space-8);
 }
@@ -724,7 +716,6 @@
   flex-shrink: 0;
 }
 
-/* Modal Styles */
 .investment-modal-overlay {
   position: fixed;
   top: 0;
@@ -866,7 +857,6 @@
   border-color: var(--neutral-400);
 }
 
-/* Quick Stats Cards */
 .investment-quick-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -901,7 +891,6 @@
   font-weight: 500;
 }
 
-/* Loading States */
 .investment-loading-skeleton {
   background: linear-gradient(
     90deg,
@@ -941,7 +930,6 @@
   width: 80%;
 }
 
-/* Empty States */
 .investment-empty-state {
   text-align: center;
   padding: var(--space-8);
@@ -970,7 +958,6 @@
   line-height: 1.5;
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
   .investment-dashboard {
     width: calc(100vw - 240px);
@@ -1104,7 +1091,6 @@
   }
 }
 
-/* Print Styles */
 @media print {
   .investment-dashboard {
     background: white;
@@ -1144,7 +1130,6 @@
   }
 }
 
-/* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
   .investment-dashboard {
     --bg-primary: #0f172a;
@@ -1172,7 +1157,6 @@
   }
 }
 
-/* High Contrast Mode */
 @media (prefers-contrast: high) {
   .investment-category-card,
   .investment-allocation-container,
@@ -1189,7 +1173,6 @@
   }
 }
 
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .investment-category-card,
   .investment-activity-item,
@@ -1226,7 +1209,6 @@
   }
 }
 
-/* Focus Styles for Accessibility */
 .investment-add-btn:focus,
 .investment-time-btn:focus,
 .investment-btn-primary:focus,
@@ -1242,7 +1224,6 @@
   outline-offset: 2px;
 }
 
-/* Tooltip Enhancement */
 .investment-growth-point::after {
   content: attr(title);
   position: absolute;
@@ -1266,7 +1247,6 @@
   opacity: 1;
 }
 
-/* Animation for chart elements */
 @keyframes chartFadeIn {
   from {
     opacity: 0;
@@ -1299,7 +1279,6 @@
   animation-delay: 0.5s;
 }
 
-/* Success/Error States */
 .investment-success-message,
 .investment-error-message {
   padding: var(--space-3) var(--space-4);

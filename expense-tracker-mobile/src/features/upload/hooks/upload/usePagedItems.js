@@ -8,7 +8,7 @@ export function usePagedItems(items, { initialPageSize = PREVIEW_PAGE_SIZE_OPTIO
 
   const total = items.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  // Clamp derived from data so deleting rows on the last page never shows an empty page.
+
   const page = Math.min(requestedPage, totalPages);
 
   const pageItems = useMemo(() => {

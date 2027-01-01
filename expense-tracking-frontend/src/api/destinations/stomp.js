@@ -1,7 +1,3 @@
-/**
- * STOMP destination catalog — mirrors the endpoint catalog idea for realtime.
- */
-
 export const STOMP_DESTINATIONS = Object.freeze({
   chat: {
     subscribe: {

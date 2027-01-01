@@ -5,20 +5,6 @@ import TrendingDownIcon from "@mui/icons-material/TrendingDown";
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Reusable KPI Card for displaying key metrics with optional trend indicators.
- * Used in Category Analytics and other analytics views.
- *
- * @param {string} title - Card title/label
- * @param {string|number} value - Main metric value
- * @param {string} subtitle - Optional subtitle text
- * @param {number} change - Percentage change (positive/negative)
- * @param {string} trend - Trend direction: 'up', 'down', 'stable'
- * @param {React.ReactNode} icon - Optional icon component
- * @param {string} accentColor - Border/accent color
- * @param {string} tooltip - Tooltip text for the card
- * @param {boolean} compact - Use compact layout
- */
 const AnalyticsKPICard = ({
   title,
   value,
@@ -66,7 +52,7 @@ const AnalyticsKPICard = ({
 
   const content = (
     <div style={cardStyle}>
-      {/* Header */}
+
       <div
         style={{
           display: "flex",
@@ -129,7 +115,6 @@ const AnalyticsKPICard = ({
         )}
       </div>
 
-      {/* Value */}
       <Typography
         variant="h4"
         sx={{
@@ -142,7 +127,6 @@ const AnalyticsKPICard = ({
         {value}
       </Typography>
 
-      {/* Subtitle */}
       {subtitle && (
         <Typography
           variant="caption"

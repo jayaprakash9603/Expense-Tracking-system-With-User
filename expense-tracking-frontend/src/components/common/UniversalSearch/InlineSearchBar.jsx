@@ -24,17 +24,12 @@ import {
 import UserSettingsHelper from "../../../utils/settings/UserSettingsHelper";
 import { formatDate } from "../../../utils/formatting/dateFormatter";
 
-/**
- * InlineSearchBar - Expandable search bar in the header
- * Small by default, expands on click/focus with inline dropdown results
- */
 const InlineSearchBar = () => {
   const { colors, mode } = useTheme();
   const { t } = useTranslation();
   const isDark = mode === "dark";
   const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
 
-  // Get user settings at parent level for performance
   const userCurrency = useSelector(
     (state) => state.userSettings?.settings?.currency || "INR",
   );
@@ -62,7 +57,6 @@ const InlineSearchBar = () => {
     setQuery,
   } = useUniversalSearch();
 
-  // Helper to format amount and date for search results
   const getFormattedAmountDate = useCallback(
     (result) => {
       const isExpenseOrBill =
@@ -77,7 +71,6 @@ const InlineSearchBar = () => {
           ? result.metadata?.dueDate
           : result.metadata?.date;
 
-      // Check if expense is a gain (type = "Gain") or loss (type = "Loss")
       const expenseType = result.metadata?.type;
       const isGain = expenseType?.toLowerCase() === "gain";
 
@@ -93,12 +86,10 @@ const InlineSearchBar = () => {
     [userCurrency, dateFormat],
   );
 
-  // Reset selection when results change
   useEffect(() => {
     setLocalSelectedIndex(0);
   }, [query, allResults.length]);
 
-  // Expand and focus on click
   const handleExpand = () => {
     setIsExpanded(true);
     setTimeout(() => {
@@ -106,15 +97,13 @@ const InlineSearchBar = () => {
     }, 100);
   };
 
-  // Handle focus
   const handleFocus = () => {
     setIsFocused(true);
     setIsExpanded(true);
   };
 
-  // Handle blur - collapse if no query
   const handleBlur = (e) => {
-    // Don't collapse if clicking within the results dropdown
+
     if (containerRef.current?.contains(e.relatedTarget)) {
       return;
     }
@@ -124,7 +113,6 @@ const InlineSearchBar = () => {
     }
   };
 
-  // Close search
   const handleClose = () => {
     setQuery("");
     setIsExpanded(false);
@@ -132,7 +120,6 @@ const InlineSearchBar = () => {
     setLocalSelectedIndex(0);
   };
 
-  // Scroll selected item into view
   const scrollToSelected = (index) => {
     if (dropdownRef.current) {
       const items = dropdownRef.current.querySelectorAll("[data-result-index]");
@@ -145,7 +132,6 @@ const InlineSearchBar = () => {
     }
   };
 
-  // Local keyboard handler for inline search
   const handleLocalKeyDown = (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
@@ -181,10 +167,6 @@ const InlineSearchBar = () => {
     }
   };
 
-  // Note: Ctrl+K is handled by UniversalSearchModal for the big centered search
-  // InlineSearchBar only handles click-to-expand for inline search
-
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -200,7 +182,6 @@ const InlineSearchBar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isExpanded]);
 
-  // Check if we have any results
   const hasResults = Object.values(groupedResults).some(
     (results) => results && results.length > 0,
   );
@@ -217,7 +198,7 @@ const InlineSearchBar = () => {
         justifyContent: "flex-end",
       }}
     >
-      {/* Search Input Container - Fixed width to prevent layout shift */}
+
       <Box
         onClick={!isExpanded ? handleExpand : undefined}
         sx={{
@@ -233,20 +214,20 @@ const InlineSearchBar = () => {
               : "transparent"
           }`,
           cursor: isExpanded ? "text" : "pointer",
-          transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)", // Slower animation (0.5s)
-          width: isExpanded ? "100%" : "auto", // Auto width when collapsed to fit Ctrl+K
+          transition: "all 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+          width: isExpanded ? "100%" : "auto",
           height: "36px",
           overflow: "hidden",
-          transformOrigin: "right center", // Animate from right to left
+          transformOrigin: "right center",
           "&:hover": {
             backgroundColor: isExpanded
               ? "transparent"
               : colors.hover_bg,
-            transform: isExpanded ? "none" : "scale(1.1)", // Match hover scale effect
+            transform: isExpanded ? "none" : "scale(1.1)",
           },
         }}
       >
-        {/* Search Icon with Ctrl+K hint when collapsed */}
+
         <Box
           sx={{
             display: "flex",
@@ -264,7 +245,7 @@ const InlineSearchBar = () => {
               color: colors.icon_default,
             }}
           />
-          {/* Ctrl+K hint - only shown when collapsed */}
+
           {!isExpanded && (
             <Box
               sx={{
@@ -307,7 +288,6 @@ const InlineSearchBar = () => {
           )}
         </Box>
 
-        {/* Input Field - shown when expanded */}
         {isExpanded && (
           <>
             <InputBase
@@ -337,7 +317,6 @@ const InlineSearchBar = () => {
               }}
             />
 
-            {/* Loading indicator - only shown when API is fetching */}
             {loading && (
               <CircularProgress
                 size={16}
@@ -345,7 +324,6 @@ const InlineSearchBar = () => {
               />
             )}
 
-            {/* Close button or keyboard hint */}
             {query ? (
               <IconButton
                 size="small"
@@ -362,7 +340,7 @@ const InlineSearchBar = () => {
                 <CloseIcon sx={{ fontSize: "16px" }} />
               </IconButton>
             ) : (
-              // Keyboard shortcut hint
+
               <Box
                 sx={{
                   display: "flex",
@@ -401,7 +379,6 @@ const InlineSearchBar = () => {
         )}
       </Box>
 
-      {/* Results Dropdown */}
       {showDropdown && (
         <Paper
           ref={dropdownRef}
@@ -414,10 +391,10 @@ const InlineSearchBar = () => {
             maxHeight: "400px",
             overflowY: "auto",
             borderRadius: "12px",
-            backgroundColor: isDark ? "#121212" : "#fff", // Darker background for dark theme
+            backgroundColor: isDark ? "#121212" : "#fff",
             border: `1px solid ${isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.08)"}`,
             zIndex: 1300,
-            padding: 0, // Remove default Paper padding
+            padding: 0,
             "&::-webkit-scrollbar": {
               width: "6px",
             },
@@ -430,7 +407,7 @@ const InlineSearchBar = () => {
             },
           }}
         >
-          {/* No results state */}
+
           {query.length >= 2 && !hasResults && !loading && (
             <Box sx={{ p: 3, textAlign: "center" }}>
               <Typography
@@ -444,14 +421,13 @@ const InlineSearchBar = () => {
             </Box>
           )}
 
-          {/* Results grouped by section */}
           {SECTION_ORDER.map((sectionKey) => {
             const results = groupedResults[sectionKey];
             if (!results || results.length === 0) return null;
 
             return (
               <Box key={sectionKey}>
-                {/* Section Header */}
+
                 <Typography
                   sx={{
                     px: 2,
@@ -460,9 +436,9 @@ const InlineSearchBar = () => {
                     fontWeight: 600,
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
-                    color: isDark ? "#00dac6" : "#0d9488", // Use theme accent color
+                    color: isDark ? "#00dac6" : "#0d9488",
                     backgroundColor: isDark
-                      ? "#121212" // Match dropdown bg
+                      ? "#121212"
                       : "rgba(0, 0, 0, 0.02)",
                     borderBottom: `1px solid ${
                       isDark
@@ -479,9 +455,8 @@ const InlineSearchBar = () => {
                     sectionKey}
                 </Typography>
 
-                {/* Section Results */}
                 {results.map((result, idx) => {
-                  // Calculate global index for selection
+
                   let globalIndex = 0;
                   for (const key of SECTION_ORDER) {
                     if (key === sectionKey) break;
@@ -494,7 +469,7 @@ const InlineSearchBar = () => {
                       key={result.id || `${sectionKey}-${idx}`}
                       data-result-index={globalIndex}
                       onMouseDown={(e) => {
-                        // Prevent blur and handle click
+
                         e.preventDefault();
                         e.stopPropagation();
                         selectResult(result);
@@ -515,7 +490,6 @@ const InlineSearchBar = () => {
             );
           })}
 
-          {/* Hint footer */}
           {hasResults && (
             <Box
               sx={{

@@ -4,69 +4,11 @@ import { useTheme } from "../../hooks/useTheme";
 import useUserSettings from "../../hooks/useUserSettings";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * ============================================================================
- * SpendingChartTooltip - Modular & Customizable Tooltip Component
- * ============================================================================
- *
- * A highly flexible tooltip component with responsive design and easy customization.
- *
- * FEATURES:
- * - Fully responsive (auto-adjusts for mobile/tablet/desktop)
- * - Modular styling with easy override options
- * - Theme-based coloring (loss/gain)
- * - Configurable layout and spacing
- * - Reusable across different charts
- *
- * USAGE EXAMPLES:
- * ---------------
- *
- * 1. Basic usage:
- *    <SpendingChartTooltip
- *      active={true}
- *      payload={chartPayload}
- *      selectedType="loss"
- *      config={TOOLTIP_CONFIG}
- *      theme={CHART_THEME.loss}
- *    />
- *
- * 2. Mobile optimized:
- *    <SpendingChartTooltip
- *      active={true}
- *      payload={chartPayload}
- *      selectedType="loss"
- *      config={{ ...TOOLTIP_CONFIG, responsive: true }}
- *      theme={CHART_THEME.loss}
- *    />
- *
- * 3. Custom styling:
- *    <SpendingChartTooltip
- *      active={true}
- *      payload={chartPayload}
- *      selectedType="loss"
- *      config={{
- *        ...TOOLTIP_CONFIG,
- *        style: { borderRadius: 20, maxWidth: 400 }
- *      }}
- *      theme={CHART_THEME.loss}
- *    />
- */
-
-// ============================================================================
-// CONFIGURATION & CONSTANTS
-// ============================================================================
-
-/**
- * Default responsive breakpoints
- */
 const BREAKPOINTS = {
   mobile: 600,
   tablet: 1024,
 };
 
-/**
- * Default styling presets for different screen sizes
- */
 const RESPONSIVE_STYLES = {
   mobile: {
     container: {
@@ -163,13 +105,6 @@ const RESPONSIVE_STYLES = {
   },
 };
 
-// ============================================================================
-// UTILITY FUNCTIONS
-// ============================================================================
-
-/**
- * Get responsive styles based on screen width
- */
 const getResponsiveStyles = (responsive = true) => {
   if (!responsive) return RESPONSIVE_STYLES.tablet;
 
@@ -181,9 +116,6 @@ const getResponsiveStyles = (responsive = true) => {
   return RESPONSIVE_STYLES.desktop;
 };
 
-/**
- * Merge custom styles with default styles
- */
 const mergeStyles = (defaultStyles, customStyles = {}) => {
   return {
     ...defaultStyles,
@@ -191,9 +123,6 @@ const mergeStyles = (defaultStyles, customStyles = {}) => {
   };
 };
 
-/**
- * Format date label
- */
 const formatDate = (rawDate, dayNumber, fallbackLabel = "") => {
   if (!rawDate) return dayNumber ? fallbackLabel : "";
   const date = new Date(rawDate);
@@ -209,9 +138,6 @@ const formatDate = (rawDate, dayNumber, fallbackLabel = "") => {
   return dayNumber ? fallbackLabel : "";
 };
 
-/**
- * Format number with locale
- */
 const formatNumber = (value) =>
   Number(value ?? 0).toLocaleString(undefined, {
     maximumFractionDigits: 0,
@@ -228,13 +154,6 @@ const toNonEmptyString = (value) => {
   return text.length ? text : "";
 };
 
-// ============================================================================
-// SUB-COMPONENTS
-// ============================================================================
-
-/**
- * Calendar Icon Component
- */
 const CalendarIcon = ({ size = 11, color = "currentColor" }) => (
   <svg
     width={size}
@@ -262,9 +181,6 @@ const CalendarIcon = ({ size = 11, color = "currentColor" }) => (
   </svg>
 );
 
-/**
- * Arrow Icon Component (Up/Down for Gain/Loss)
- */
 const ArrowIcon = ({ size = 16, direction = "down", color = "white" }) => (
   <svg
     width={size}
@@ -293,9 +209,6 @@ const ArrowIcon = ({ size = 16, direction = "down", color = "white" }) => (
   </svg>
 );
 
-/**
- * Transaction Icon Component
- */
 const TransactionIcon = ({ size = 12, color = "#00dac6" }) => (
   <svg
     width={size}
@@ -320,9 +233,6 @@ const TransactionIcon = ({ size = 12, color = "#00dac6" }) => (
   </svg>
 );
 
-/**
- * Decorative Background Circles
- */
 const DecorativeCircles = () => (
   <>
     <div
@@ -350,9 +260,6 @@ const DecorativeCircles = () => (
   </>
 );
 
-/**
- * Tooltip Header Component
- */
 const TooltipHeader = ({
   dateLabel,
   amount,
@@ -382,7 +289,6 @@ const TooltipHeader = ({
     >
       <DecorativeCircles />
 
-      {/* Date Section */}
       <div
         style={{
           fontSize: responsiveStyles.typography.date,
@@ -405,7 +311,6 @@ const TooltipHeader = ({
         {dateLabel}
       </div>
 
-      {/* Amount Section */}
       <div
         style={{
           display: "flex",
@@ -462,9 +367,6 @@ const TooltipHeader = ({
   );
 };
 
-/**
- * Transaction Item Component
- */
 const TransactionItem = ({
   expense,
   theme,
@@ -542,9 +444,6 @@ const TransactionItem = ({
   </div>
 );
 
-/**
- * Transactions List Component
- */
 const TransactionsList = ({
   expenses,
   displayExpenses,
@@ -568,7 +467,7 @@ const TransactionsList = ({
         ...styles.body,
       }}
     >
-      {/* Header with count badge */}
+
       <div
         style={{
           fontSize: 10,
@@ -623,7 +522,6 @@ const TransactionsList = ({
         )}
       </div>
 
-      {/* Transaction Items */}
       <div
         style={{
           display: "flex",
@@ -646,19 +544,6 @@ const TransactionsList = ({
   );
 };
 
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
-
-/**
- * SpendingChartTooltip - Main tooltip component
- *
- * @param {boolean} active - Whether tooltip is active
- * @param {Array} payload - Chart data payload
- * @param {string} selectedType - Current type (loss/gain) for theming
- * @param {object} config - Tooltip configuration
- * @param {object} theme - Theme colors for the tooltip
- */
 const SpendingChartTooltip = ({
   active,
   payload,
@@ -672,10 +557,8 @@ const SpendingChartTooltip = ({
   const { t } = useTranslation();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Early return if tooltip is not active
   if (!active || !payload || !payload.length) return null;
 
-  // Extract primary/average entries (support multi-series charts)
   const amountEntry = payload.find((p) => p.dataKey === "amount") || payload[0];
   const averageEntry = payload.find((p) => p.dataKey === "average") || null;
   const data = amountEntry?.payload || payload[0]?.payload || {};
@@ -686,9 +569,9 @@ const SpendingChartTooltip = ({
 
   const normalizeExpense = (expense, fallbackCategory) => {
     const safe = expense && typeof expense === "object" ? expense : {};
-    const exp = safe.details || safe.expense || {}; // Add support for backend DTO structure
+    const exp = safe.details || safe.expense || {};
     const name =
-      toNonEmptyString(exp?.expenseName) || // Check nested DTO first
+      toNonEmptyString(exp?.expenseName) ||
       toNonEmptyString(safe?.name) ||
       toNonEmptyString(safe?.expenseName) ||
       toNonEmptyString(safe?.details?.expenseName) ||
@@ -735,13 +618,11 @@ const SpendingChartTooltip = ({
   const displayExpenses = sortedExpenses.slice(0, maxToShow);
   const remainingCount = Math.max(0, sortedExpenses.length - maxToShow);
 
-  // Determine responsive styles
   const responsiveStyles = getResponsiveStyles(config.responsive !== false);
 
-  // Build container styles
   const containerStyles = mergeStyles(
     {
-      // backgroundColor: "#0f0f0f",
+
       border: `${responsiveStyles.container.borderWidth}px solid ${theme.border}`,
       borderRadius: responsiveStyles.container.borderRadius,
       color: "var(--color-primary-text)",
@@ -757,20 +638,18 @@ const SpendingChartTooltip = ({
     config.style
   );
 
-  // Custom styles for sub-components
   const customStyles = {
     header: config.headerStyle || {},
     body: config.bodyStyle || {},
   };
 
-  // Format data
   let dateLabel = "";
   if (
     timeframe === "all_time" ||
     timeframe === "this_year" ||
     timeframe === "last_year"
   ) {
-    // Aggregated views: use the chart label (e.g., "Apr 2025", "Jan")
+
     dateLabel = data?.xLabel || data?.date || "";
   } else {
     const dayLabel = data?.day
@@ -843,7 +722,7 @@ const SpendingChartTooltip = ({
         <div
           style={{
             color: "rgba(255,255,255,0.95)",
-            fontSize: isNet ? 13 : 12, // Increased label size
+            fontSize: isNet ? 13 : 12,
             fontWeight: 700,
             letterSpacing: "0.3px",
           }}
@@ -853,7 +732,7 @@ const SpendingChartTooltip = ({
         <div
           style={{
             color: accent,
-            fontSize: isNet ? 16 : 15, // Reverted value size
+            fontSize: isNet ? 16 : 15,
             fontWeight: 800,
             whiteSpace: "nowrap",
             fontVariantNumeric: "tabular-nums",
@@ -872,15 +751,15 @@ const SpendingChartTooltip = ({
           alignItems: "center",
           justifyContent: "space-between",
           gap: 10,
-          marginTop: 4, // Reduced margin
-          marginBottom: 3, // Reduced margin
+          marginTop: 4,
+          marginBottom: 3,
         }}
       >
         <div
           style={{
             color: accent,
             fontWeight: 900,
-            fontSize: 10, // Smaller font
+            fontSize: 10,
             letterSpacing: "0.4px",
             textTransform: "uppercase",
           }}
@@ -891,7 +770,7 @@ const SpendingChartTooltip = ({
           style={{
             color: "var(--color-secondary-text)",
             fontWeight: 800,
-            fontSize: 9, // Smaller font
+            fontSize: 9,
             fontVariantNumeric: "tabular-nums",
           }}
         >
@@ -906,7 +785,7 @@ const SpendingChartTooltip = ({
         borderRadius: responsiveStyles.container.borderRadius,
         color: "var(--color-primary-text)",
         padding: 0,
-        width: 260, // Enforce constant width
+        width: 260,
         minWidth: 260,
         maxWidth: 260,
         transform: "translateY(-20px)",
@@ -921,7 +800,7 @@ const SpendingChartTooltip = ({
     const headerGradient =
       "linear-gradient(135deg, rgba(250, 219, 20, 0.95) 0%, rgba(212, 177, 6, 0.95) 100%)";
 
-    const tooltipBorderColor = "#fadb14"; // Yellow for All view
+    const tooltipBorderColor = "#fadb14";
     const tooltipBorder = `${responsiveStyles.container.borderWidth}px solid ${tooltipBorderColor}`;
 
     const sectionCardStyle = (accent) => ({
@@ -934,14 +813,14 @@ const SpendingChartTooltip = ({
           ? "rgba(255, 82, 82, 0.2)"
           : "rgba(0, 212, 192, 0.2)"
       }`,
-      borderRadius: 10, // Slightly tighter radius
-      padding: "6px 8px 8px 8px", // Compact padding
+      borderRadius: 10,
+      padding: "6px 8px 8px 8px",
       marginTop: 4,
       marginBottom: 4,
     });
 
     const headerCompactStyle = {
-      padding: "8px 12px 6px", // Reduced padding
+      padding: "8px 12px 6px",
       background: headerGradient,
       position: "relative",
       overflow: "hidden",
@@ -965,11 +844,11 @@ const SpendingChartTooltip = ({
               alignItems: "center",
               gap: 6,
               color: "rgba(255,255,255,0.95)",
-              fontSize: 10, // hardcoded small size for date
+              fontSize: 10,
               fontWeight: 800,
               letterSpacing: "0.5px",
               textTransform: "uppercase",
-              marginBottom: 2, // minimal margin
+              marginBottom: 2,
               position: "relative",
               zIndex: 1,
             }}
@@ -1132,10 +1011,6 @@ const SpendingChartTooltip = ({
     </div>
   );
 };
-
-// ============================================================================
-// PROP TYPES
-// ============================================================================
 
 CalendarIcon.propTypes = {
   size: PropTypes.number,

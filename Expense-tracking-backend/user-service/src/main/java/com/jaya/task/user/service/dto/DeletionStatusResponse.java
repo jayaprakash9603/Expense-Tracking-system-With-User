@@ -70,8 +70,7 @@ public class DeletionStatusResponse {
     }
 
     public static DeletionStatusResponse redactPii(DeletionStatusResponse full) {
-        // Steps intentionally hide raw error strings from non-admin callers to
-        // avoid leaking downstream PII in error payloads.
+
         List<StepView> redacted = full.getSteps() == null ? List.of() : full.getSteps().stream()
                 .map(s -> StepView.builder()
                         .service(s.getService())

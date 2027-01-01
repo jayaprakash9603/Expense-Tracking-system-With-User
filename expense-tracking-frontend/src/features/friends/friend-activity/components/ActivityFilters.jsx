@@ -1,9 +1,3 @@
-/**
- * ActivityFilters Component
- * Single-row filter bar with search and filters, matching Budget component style.
- * Includes view selector menu for grouping options.
- */
-
 import React, { useCallback, useState } from "react";
 import {
   Box,
@@ -46,7 +40,6 @@ import {
   TIME_RANGE_LABELS,
 } from "../constants";
 
-// View options for the menu
 const VIEW_OPTIONS = [
   { value: "date", label: "By Date", icon: DateIcon },
   { value: "service", label: "By Service", icon: ServiceIcon },
@@ -64,14 +57,13 @@ const ActivityFilters = ({
   hasActiveFilters = false,
   unreadCount = 0,
   loading = false,
-  // View selector props
+
   groupView = "date",
   onViewChange,
 }) => {
   const { colors } = useTheme();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
 
-  // View menu state
   const [viewMenuAnchor, setViewMenuAnchor] = useState(null);
   const viewMenuOpen = Boolean(viewMenuAnchor);
 
@@ -90,12 +82,10 @@ const ActivityFilters = ({
     handleViewMenuClose();
   };
 
-  // Get current view label and icon
   const currentView =
     VIEW_OPTIONS.find((v) => v.value === groupView) || VIEW_OPTIONS[0];
   const CurrentViewIcon = currentView.icon;
 
-  // Handle individual filter changes
   const handleSearchChange = useCallback(
     (e) => onFilterChange("searchTerm", e.target.value),
     [onFilterChange],
@@ -152,7 +142,7 @@ const ActivityFilters = ({
         boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
       }}
     >
-      {/* Single Row: Search and Filters */}
+
       <Box
         sx={{
           display: "flex",
@@ -161,7 +151,7 @@ const ActivityFilters = ({
           alignItems: "stretch",
         }}
       >
-        {/* Search Input - Takes Half Width */}
+
         <Box sx={{ flex: isSmallScreen ? 1 : 0.5 }}>
           <TextField
             placeholder="Search activities..."
@@ -219,7 +209,6 @@ const ActivityFilters = ({
           />
         </Box>
 
-        {/* Filter and Sort Controls - Takes Half Width */}
         <Box
           sx={{
             flex: isSmallScreen ? 1 : 0.5,
@@ -229,7 +218,7 @@ const ActivityFilters = ({
             alignItems: "center",
           }}
         >
-          {/* Filter Dropdowns Row */}
+
           <Box
             sx={{
               display: "flex",
@@ -238,7 +227,7 @@ const ActivityFilters = ({
               flexWrap: "wrap",
             }}
           >
-            {/* Service Filter */}
+
             <AppSelect
               size="small"
               label="Service"
@@ -251,7 +240,6 @@ const ActivityFilters = ({
               }))}
             />
 
-            {/* Time Range Filter */}
             <AppSelect
               size="small"
               label="Time"
@@ -265,7 +253,6 @@ const ActivityFilters = ({
               }))}
             />
 
-            {/* Sort By */}
             <AppSelect
               size="small"
               label="Sort"
@@ -279,9 +266,8 @@ const ActivityFilters = ({
             />
           </Box>
 
-          {/* Action Buttons */}
           <Box sx={{ display: "flex", gap: 0.5, alignItems: "center" }}>
-            {/* Sort Order Toggle */}
+
             <Tooltip
               title={`Sort ${filters.sortOrder === SORT_ORDER.DESC ? "Ascending" : "Descending"}`}
             >
@@ -309,7 +295,6 @@ const ActivityFilters = ({
               </IconButton>
             </Tooltip>
 
-            {/* Refresh */}
             <Tooltip title="Refresh">
               <IconButton
                 size="small"
@@ -341,7 +326,6 @@ const ActivityFilters = ({
               </IconButton>
             </Tooltip>
 
-            {/* Clear Filters */}
             {hasActiveFilters && (
               <Tooltip title="Clear all filters">
                 <IconButton
@@ -365,7 +349,6 @@ const ActivityFilters = ({
               </Tooltip>
             )}
 
-            {/* View Selector */}
             <Tooltip title={`View: ${currentView.label}`}>
               <IconButton
                 size="small"
@@ -385,7 +368,6 @@ const ActivityFilters = ({
               </IconButton>
             </Tooltip>
 
-            {/* View Menu */}
             <Menu
               anchorEl={viewMenuAnchor}
               open={viewMenuOpen}
@@ -456,7 +438,6 @@ const ActivityFilters = ({
         </Box>
       </Box>
 
-      {/* Active Filters Display - Below */}
       {hasActiveFilters && (
         <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap", mt: 1.5 }}>
           {filters.searchTerm && (

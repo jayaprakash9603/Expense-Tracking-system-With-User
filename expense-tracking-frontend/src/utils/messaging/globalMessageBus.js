@@ -1,10 +1,6 @@
 const listeners = new Set();
 let currentMessage = null;
 
-/**
- * Subscribe to global header messages.
- * Returns an unsubscribe handler.
- */
 export const subscribeToGlobalMessage = (listener) => {
   if (typeof listener !== "function") {
     throw new Error("Global message listener must be a function");
@@ -12,7 +8,6 @@ export const subscribeToGlobalMessage = (listener) => {
 
   listeners.add(listener);
 
-  // Emit current message immediately so subscribers render existing content
   listener(currentMessage);
 
   return () => {
@@ -20,10 +15,6 @@ export const subscribeToGlobalMessage = (listener) => {
   };
 };
 
-/**
- * Publish a new header message.
- * Supports custom renderers and arbitrary payloads.
- */
 export const publishGlobalMessage = (message) => {
   if (!message || typeof message !== "object") {
     throw new Error("Global message must be an object");
@@ -45,10 +36,6 @@ export const publishGlobalMessage = (message) => {
   return normalizedMessage.id;
 };
 
-/**
- * Clears the current global message.
- * If an ID is provided, it only clears when IDs match.
- */
 export const clearGlobalMessage = (messageId) => {
   if (messageId && currentMessage && currentMessage.id !== messageId) {
     return;

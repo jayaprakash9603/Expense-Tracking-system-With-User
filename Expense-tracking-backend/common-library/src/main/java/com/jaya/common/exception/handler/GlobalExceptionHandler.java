@@ -58,9 +58,6 @@ public class GlobalExceptionHandler {
                 return new ResponseEntity<>(error, ex.getHttpStatus());
         }
 
-        
-
-
         @ExceptionHandler(ResourceNotFoundException.class)
         public ResponseEntity<ApiError> handleResourceNotFoundException(ResourceNotFoundException ex,
                         WebRequest request) {
@@ -80,10 +77,6 @@ public class GlobalExceptionHandler {
 
                 return new ResponseEntity<>(error, ex.getHttpStatus());
         }
-
-        
-        
-        
 
         @ExceptionHandler(ExpiredJwtException.class)
         public ResponseEntity<ApiError> handleExpiredJwtException(ExpiredJwtException ex, WebRequest request) {
@@ -132,10 +125,6 @@ public class GlobalExceptionHandler {
 
                 return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
         }
-
-        
-        
-        
 
         @ExceptionHandler(MethodArgumentNotValidException.class)
         public ResponseEntity<ApiError> handleMethodArgumentNotValidException(
@@ -249,10 +238,6 @@ public class GlobalExceptionHandler {
 
                 return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
         }
-
-        
-        
-        
 
         @ExceptionHandler(MissingRequestHeaderException.class)
         public ResponseEntity<ApiError> handleMissingRequestHeaderException(
@@ -381,13 +366,6 @@ public class GlobalExceptionHandler {
                 return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
         }
 
-        
-        
-        
-
-        
-
-
         @ExceptionHandler(Exception.class)
         public ResponseEntity<ApiError> handleGenericException(Exception ex, WebRequest request) {
                 String path = extractPath(request);
@@ -406,20 +384,10 @@ public class GlobalExceptionHandler {
                 return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        
-        
-        
-
-        
-
-
         private String extractPath(WebRequest request) {
                 String description = request.getDescription(false);
                 return description.replace("uri=", "");
         }
-
-        
-
 
         private ApiError.FieldError mapFieldError(FieldError error) {
                 return ApiError.FieldError.builder()
@@ -429,12 +397,9 @@ public class GlobalExceptionHandler {
                                 .build();
         }
 
-        
-
-
         private ApiError.FieldError mapConstraintViolation(ConstraintViolation<?> violation) {
                 String field = violation.getPropertyPath().toString();
-                
+
                 if (field.contains(".")) {
                         field = field.substring(field.lastIndexOf('.') + 1);
                 }
@@ -447,9 +412,6 @@ public class GlobalExceptionHandler {
                                                 .getSimpleName())
                                 .build();
         }
-
-        
-
 
         private void logException(BaseException ex, String path) {
                 if (ex.isServerError()) {

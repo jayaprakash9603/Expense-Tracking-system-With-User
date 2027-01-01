@@ -27,10 +27,6 @@ class CategoryMapperTest {
         mapper = new CategoryMapper();
     }
 
-    // =========================================================================
-    // toEntity(CreateCategoryRequest, userId)
-    // =========================================================================
-
     @Nested
     @DisplayName("toEntity from CreateCategoryRequest")
     class ToEntityFromCreate {
@@ -86,10 +82,6 @@ class CategoryMapperTest {
         }
     }
 
-    // =========================================================================
-    // toEntityForUpdate(UpdateCategoryRequest, userId)
-    // =========================================================================
-
     @Nested
     @DisplayName("toEntityForUpdate")
     class ToEntityForUpdate {
@@ -121,10 +113,6 @@ class CategoryMapperTest {
         }
     }
 
-    // =========================================================================
-    // applyUpdate
-    // =========================================================================
-
     @Nested
     @DisplayName("applyUpdate")
     class ApplyUpdateTests {
@@ -140,7 +128,7 @@ class CategoryMapperTest {
             mapper.applyUpdate(existing, request);
 
             assertThat(existing.getName()).isEqualTo("New Name");
-            assertThat(existing.getDescription()).isEqualTo("Food and dining expenses"); // unchanged
+            assertThat(existing.getDescription()).isEqualTo("Food and dining expenses");
         }
 
         @Test
@@ -156,10 +144,6 @@ class CategoryMapperTest {
             assertThat(existing.getDescription()).isEqualTo("Updated description only");
         }
     }
-
-    // =========================================================================
-    // toResponse(Category)
-    // =========================================================================
 
     @Nested
     @DisplayName("toResponse")
@@ -203,10 +187,6 @@ class CategoryMapperTest {
         }
     }
 
-    // =========================================================================
-    // toResponseList
-    // =========================================================================
-
     @Nested
     @DisplayName("toResponseList")
     class ToResponseListTests {
@@ -231,10 +211,6 @@ class CategoryMapperTest {
             assertThat(result).isEmpty();
         }
     }
-
-    // =========================================================================
-    // toSearchDTO
-    // =========================================================================
 
     @Nested
     @DisplayName("toSearchDTO")

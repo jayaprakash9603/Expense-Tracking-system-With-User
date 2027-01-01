@@ -1,27 +1,3 @@
-/**
- * AppDataTable - Theme-aware data table with search, filter, and pagination
- *
- * Usage:
- *   <AppDataTable
- *     columns={[
- *       { field: 'name', label: 'Name', searchable: true },
- *       { field: 'amount', label: 'Amount', align: 'right', sortType: 'number' },
- *       { field: 'category', label: 'Category', filterable: true },
- *     ]}
- *     data={expenses}
- *     searchPlaceholder="Search expenses..."
- *     rowsPerPage={10}
- *     onRowClick={(row) => handleEdit(row)}
- *   />
- *
- * Features:
- * - All AppTable features plus
- * - Search across specified columns
- * - Column filtering with chips
- * - Pagination with rows per page selector
- * - Debounced search
- * - Action buttons column support
- */
 import React, {
   forwardRef,
   useState,
@@ -54,31 +30,26 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppDataTable = forwardRef(function AppDataTable(
   {
-    // Data
+
     columns = [],
     data = [],
 
-    // Search
     searchable = true,
     searchPlaceholder = "Search...",
-    searchFields, // fields to search (defaults to searchable columns)
+    searchFields,
     debounceMs = 300,
 
-    // Filtering
     filterable = true,
-    filterPosition = "top", // 'top' | 'inline'
+    filterPosition = "top",
 
-    // Pagination
     pagination = true,
     rowsPerPage: initialRowsPerPage = 10,
     rowsPerPageOptions = [5, 10, 25, 50],
 
-    // Behavior
     onRowClick,
     sortable = true,
     defaultSort,
 
-    // Styling
     title,
     striped = true,
     hoverable = true,
@@ -88,16 +59,13 @@ const AppDataTable = forwardRef(function AppDataTable(
     emptyMessage = "No data available",
     emptySearchMessage = "No results match your search",
 
-    // Loading
     loading = false,
     loadingRows = 5,
 
-    // Actions column
     actions,
     actionsLabel = "Actions",
     actionsWidth = "100px",
 
-    // MUI pass-through
     sx,
     ...rest
   },
@@ -105,14 +73,12 @@ const AppDataTable = forwardRef(function AppDataTable(
 ) {
   const { colors } = useTheme();
 
-  // States
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [activeFilters, setActiveFilters] = useState({});
   const [currentPage, setCurrentPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
 
-  // Debounce search
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(searchTerm);
@@ -121,19 +87,16 @@ const AppDataTable = forwardRef(function AppDataTable(
     return () => clearTimeout(timer);
   }, [searchTerm, debounceMs]);
 
-  // Searchable fields (use explicit or derive from columns)
   const searchableFields = useMemo(() => {
     if (searchFields) return searchFields;
     return columns.filter((c) => c.searchable !== false).map((c) => c.field);
   }, [searchFields, columns]);
 
-  // Filterable columns
   const filterableColumns = useMemo(
     () => columns.filter((c) => c.filterable),
     [columns],
   );
 
-  // Get unique values for filters
   const filterOptions = useMemo(() => {
     const options = {};
     filterableColumns.forEach((col) => {
@@ -149,11 +112,9 @@ const AppDataTable = forwardRef(function AppDataTable(
     return options;
   }, [filterableColumns, data]);
 
-  // Filter and search data
   const filteredData = useMemo(() => {
     let result = [...data];
 
-    // Apply search
     if (debouncedSearch && searchableFields.length > 0) {
       const lowerSearch = debouncedSearch.toLowerCase();
       result = result.filter((row) =>
@@ -164,7 +125,6 @@ const AppDataTable = forwardRef(function AppDataTable(
       );
     }
 
-    // Apply filters
     Object.entries(activeFilters).forEach(([field, value]) => {
       if (value) {
         result = result.filter((row) => row[field] === value);
@@ -174,17 +134,14 @@ const AppDataTable = forwardRef(function AppDataTable(
     return result;
   }, [data, debouncedSearch, searchableFields, activeFilters]);
 
-  // Paginated data
   const paginatedData = useMemo(() => {
     if (!pagination) return filteredData;
     const start = currentPage * rowsPerPage;
     return filteredData.slice(start, start + rowsPerPage);
   }, [filteredData, pagination, currentPage, rowsPerPage]);
 
-  // Total pages
   const totalPages = Math.ceil(filteredData.length / rowsPerPage);
 
-  // Add actions column if provided
   const tableColumns = useMemo(() => {
     if (!actions) return columns;
     return [
@@ -200,7 +157,6 @@ const AppDataTable = forwardRef(function AppDataTable(
     ];
   }, [columns, actions, actionsLabel, actionsWidth]);
 
-  // Handlers
   const handleSearchChange = useCallback((e) => {
     setSearchTerm(e.target.value);
   }, []);
@@ -237,12 +193,10 @@ const AppDataTable = forwardRef(function AppDataTable(
     setCurrentPage(0);
   }, []);
 
-  // Active filter count
   const activeFilterCount =
     Object.values(activeFilters).filter(Boolean).length +
     (debouncedSearch ? 1 : 0);
 
-  // Loading state
   if (loading) {
     return (
       <Box
@@ -287,7 +241,7 @@ const AppDataTable = forwardRef(function AppDataTable(
       }}
       {...rest}
     >
-      {/* Header: Title + Search */}
+
       {(title ||
         searchable ||
         (filterable && filterableColumns.length > 0)) && (
@@ -301,7 +255,7 @@ const AppDataTable = forwardRef(function AppDataTable(
             mb: 2,
           }}
         >
-          {/* Title */}
+
           {title && (
             <Typography
               variant="h6"
@@ -314,7 +268,6 @@ const AppDataTable = forwardRef(function AppDataTable(
             </Typography>
           )}
 
-          {/* Search + Filters */}
           <Box
             sx={{
               display: "flex",
@@ -325,7 +278,7 @@ const AppDataTable = forwardRef(function AppDataTable(
               justifyContent: "flex-end",
             }}
           >
-            {/* Inline filters */}
+
             {filterable &&
               filterPosition === "inline" &&
               filterableColumns.map((col) => (
@@ -350,7 +303,6 @@ const AppDataTable = forwardRef(function AppDataTable(
                 />
               ))}
 
-            {/* Search */}
             {searchable && (
               <AppTextField
                 size="small"
@@ -386,7 +338,6 @@ const AppDataTable = forwardRef(function AppDataTable(
         </Box>
       )}
 
-      {/* Top-positioned filters */}
       {filterable &&
         filterPosition === "top" &&
         filterableColumns.length > 0 && (
@@ -445,7 +396,6 @@ const AppDataTable = forwardRef(function AppDataTable(
           </Box>
         )}
 
-      {/* Active filter chips */}
       {Object.entries(activeFilters).some(([, v]) => v) && (
         <Fade in>
           <Box
@@ -482,7 +432,6 @@ const AppDataTable = forwardRef(function AppDataTable(
         </Fade>
       )}
 
-      {/* Table */}
       <AppTable
         columns={tableColumns}
         data={paginatedData}
@@ -502,7 +451,6 @@ const AppDataTable = forwardRef(function AppDataTable(
         loading={false}
       />
 
-      {/* Pagination */}
       {pagination && filteredData.length > 0 && (
         <Box
           sx={{
@@ -514,7 +462,7 @@ const AppDataTable = forwardRef(function AppDataTable(
             gap: 1,
           }}
         >
-          {/* Results count */}
+
           <Typography
             sx={{
               fontSize: "0.8rem",
@@ -528,9 +476,8 @@ const AppDataTable = forwardRef(function AppDataTable(
               ` (filtered from ${data.length})`}
           </Typography>
 
-          {/* Page controls */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            {/* Rows per page */}
+
             <Typography
               sx={{ fontSize: "0.8rem", color: "var(--color-secondary-text)" }}
             >
@@ -550,7 +497,6 @@ const AppDataTable = forwardRef(function AppDataTable(
               }))}
             />
 
-            {/* Page navigation */}
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <IconBtn
                 disabled={currentPage === 0}
@@ -601,7 +547,6 @@ const AppDataTable = forwardRef(function AppDataTable(
   );
 });
 
-// Icon button helper
 function IconBtn({ children, disabled, onClick, colors }) {
   return (
     <Box
@@ -632,7 +577,7 @@ function IconBtn({ children, disabled, onClick, colors }) {
 }
 
 AppDataTable.propTypes = {
-  /** Column definitions - extends AppTable columns */
+
   columns: PropTypes.arrayOf(
     PropTypes.shape({
       field: PropTypes.string.isRequired,
@@ -645,85 +590,70 @@ AppDataTable.propTypes = {
       tooltip: PropTypes.bool,
       render: PropTypes.func,
       getColor: PropTypes.func,
-      /** Enable search on this column */
+
       searchable: PropTypes.bool,
-      /** Enable filter dropdown for this column */
+
       filterable: PropTypes.bool,
-      /** Format filter value display */
+
       formatFilter: PropTypes.func,
     }),
   ).isRequired,
-  /** Data array */
+
   data: PropTypes.array.isRequired,
 
-  // Search
-  /** Enable search */
   searchable: PropTypes.bool,
-  /** Search input placeholder */
+
   searchPlaceholder: PropTypes.string,
-  /** Fields to search (defaults to searchable columns) */
+
   searchFields: PropTypes.arrayOf(PropTypes.string),
-  /** Search debounce delay in ms */
+
   debounceMs: PropTypes.number,
 
-  // Filtering
-  /** Enable column filters */
   filterable: PropTypes.bool,
-  /** Filter position */
+
   filterPosition: PropTypes.oneOf(["top", "inline"]),
 
-  // Pagination
-  /** Enable pagination */
   pagination: PropTypes.bool,
-  /** Initial rows per page */
+
   rowsPerPage: PropTypes.number,
-  /** Rows per page options */
+
   rowsPerPageOptions: PropTypes.arrayOf(PropTypes.number),
 
-  // Behavior
-  /** Row click handler */
   onRowClick: PropTypes.func,
-  /** Enable sorting */
+
   sortable: PropTypes.bool,
-  /** Default sort */
+
   defaultSort: PropTypes.shape({
     field: PropTypes.string,
     direction: PropTypes.oneOf(["asc", "desc"]),
   }),
 
-  // Styling
-  /** Table title */
   title: PropTypes.string,
-  /** Striped rows */
+
   striped: PropTypes.bool,
-  /** Hoverable rows */
+
   hoverable: PropTypes.bool,
-  /** Sticky header */
+
   stickyHeader: PropTypes.bool,
-  /** Size preset */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Max height */
+
   maxHeight: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  /** Empty message */
+
   emptyMessage: PropTypes.string,
-  /** Empty search message */
+
   emptySearchMessage: PropTypes.string,
 
-  // Loading
-  /** Loading state */
   loading: PropTypes.bool,
-  /** Loading skeleton rows */
+
   loadingRows: PropTypes.number,
 
-  // Actions
-  /** Actions column render function: (row) => ReactNode */
   actions: PropTypes.func,
-  /** Actions column label */
+
   actionsLabel: PropTypes.string,
-  /** Actions column width */
+
   actionsWidth: PropTypes.string,
 
-  /** Custom styles */
   sx: PropTypes.object,
 };
 

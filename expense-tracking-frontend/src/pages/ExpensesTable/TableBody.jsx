@@ -1,4 +1,3 @@
-// TableBody.jsx (JSX file)
 import React from "react";
 
 const TableBody = ({ page, prepareRow }) => {

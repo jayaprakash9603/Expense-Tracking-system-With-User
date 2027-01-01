@@ -1,8 +1,5 @@
-/**
- * English Translations
- */
 export const en = {
-  // Common
+
   common: {
     save: "Save",
     cancel: "Cancel",
@@ -33,7 +30,6 @@ export const en = {
     skip: "Skip",
   },
 
-  // Navigation
   navigation: {
     adminPanelHeading: "Admin Panel",
     dashboard: "Dashboard",
@@ -61,7 +57,6 @@ export const en = {
     sharedWithMe: "Shared With Me",
   },
 
-  // Flows
   flows: {
     entities: {
       category: {
@@ -123,7 +118,6 @@ export const en = {
     },
   },
 
-  // Cashflow
   cashflow: {
     searchPlaceholder: "Search expenses...",
     genericSearchPlaceholder: "Search...",
@@ -306,7 +300,6 @@ export const en = {
     },
   },
 
-  // New Expense
   newExpense: {
     title: "New Expense",
     header: {
@@ -369,7 +362,6 @@ export const en = {
     },
   },
 
-  // Edit Expense
   editExpense: {
     title: "Edit Expense",
     actions: {
@@ -433,7 +425,6 @@ export const en = {
     },
   },
 
-  // New Budget
   newBudget: {
     title: "New Budget",
     actions: {
@@ -482,7 +473,6 @@ export const en = {
     },
   },
 
-  // Edit Budget
   editBudget: {
     title: "Edit Budget",
     actions: {
@@ -532,7 +522,6 @@ export const en = {
     },
   },
 
-  // Bill Shared Translations
   billCommon: {
     fields: {
       name: "Bill Name",
@@ -710,7 +699,6 @@ export const en = {
     },
   },
 
-  // Create Bill
   createBill: {
     title: "Create Bill",
     labels: {
@@ -727,7 +715,6 @@ export const en = {
     },
   },
 
-  // Edit Bill
   editBill: {
     title: "Edit Bill",
     labels: {
@@ -750,7 +737,6 @@ export const en = {
     },
   },
 
-  // Dashboard
   dashboard: {
     title: "Financial Dashboard",
     subtitle: "Real-time insights into your financial health",
@@ -822,12 +808,10 @@ export const en = {
     },
   },
 
-  // Settings
   settings: {
     title: "Settings",
     subtitle: "Manage your preferences and account settings",
 
-    // Main Sections
     appearance: "Appearance",
     preferences: "Preferences",
     privacySecurity: "Privacy & Security",
@@ -838,7 +822,6 @@ export const en = {
     helpSupport: "Help & Support",
     about: "About",
 
-    // Appearance Settings
     theme: "Theme Mode",
     themeLight: "Light mode for better visibility in bright environments",
     themeDark: "Dark mode for reduced eye strain",
@@ -855,7 +838,6 @@ export const en = {
     highContrastMode: "High Contrast Mode",
     highContrastModeDescription: "Enhanced visibility for better accessibility",
 
-    // Preferences
     language: "Language",
     languageDescription: "Choose your preferred language",
     defaultCurrency: "Default Currency",
@@ -865,7 +847,6 @@ export const en = {
     timeFormat: "Time Format",
     timeFormatDescription: "Choose 12-hour or 24-hour time format",
 
-    // Privacy & Security
     profileVisibility: "Profile Visibility",
     profileVisibilityDescription:
       "Control who can see your profile and expense information",
@@ -886,7 +867,6 @@ export const en = {
     sessionTimeout: "Session Timeout",
     sessionTimeoutDescription: "Inactivity timeout duration",
 
-    // Data & Storage
     autoBackup: "Auto Backup",
     autoBackupDescription: "Automatically backup your data to cloud",
     backupFrequency: "Backup Frequency",
@@ -902,7 +882,6 @@ export const en = {
       "Custom folder path for saving exported Excel reports. Leave blank to download files directly in the browser.",
     exportDirectoryPathPlaceholder: "e.g. C:\\MyExports",
 
-    // Smart Features
     autoCategorize: "Auto-Categorize Expenses",
     autoCategorizeDescription: "AI-powered automatic expense categorization",
     smartBudgeting: "Smart Budget Suggestions",
@@ -915,7 +894,6 @@ export const en = {
     predictiveAnalyticsDescription:
       "Forecast future expenses based on patterns",
 
-    // Accessibility
     screenReaderSupport: "Screen Reader Support",
     screenReaderSupportDescription: "Enhanced support for screen readers",
     keyboardShortcuts: "Keyboard Shortcuts",
@@ -931,7 +909,6 @@ export const en = {
     keyboardShortcutsGuide: "Keyboard Shortcuts Guide",
     keyboardShortcutsGuideDescription: "View all available keyboard shortcuts",
 
-    // Keyboard Shortcut Categories
     shortcutCategoryNavigation: "Navigation",
     shortcutCategoryExpenses: "Expenses",
     shortcutCategoryBudgets: "Budgets",
@@ -946,7 +923,6 @@ export const en = {
     shortcutCategoryGeneral: "General",
     shortcutCategoryAdmin: "Admin",
 
-    // Shortcut Modal
     shortcutModalTitle: "Keyboard Shortcuts",
     shortcutModalSearch: "Search shortcuts...",
     shortcutModalShowingCount: "Showing {count} of {total} shortcuts",
@@ -959,7 +935,6 @@ export const en = {
       "Shortcuts are context-aware and may change based on active page",
     shortcutModalNoResults: 'No shortcuts found for "{query}"',
 
-    // Shortcut Recommendations
     shortcutRecommendationTitle: "Quick Tip",
     shortcutRecommendationMessage:
       'You frequently use "{action}". Try the shortcut:',
@@ -967,7 +942,6 @@ export const en = {
     shortcutRecommendationLater: "Later",
     shortcutRecommendationNever: "Don't show again",
 
-    // Account Management
     notificationSettings: "Notification Settings",
     notificationSettingsDescription:
       "Manage all notification preferences and channels",
@@ -1020,7 +994,6 @@ export const en = {
     deletionWelcomeDismiss: "Continue to app",
     deletionWelcomeManage: "Go to Settings",
 
-    // Help & Support
     restartTour: "Restart Tour",
     restartTourDescription: "View the application walkthrough again",
     helpCenter: "Help Center",
@@ -1032,12 +1005,10 @@ export const en = {
     privacyPolicy: "Privacy Policy",
     privacyPolicyDescription: "Learn about how we protect your data",
 
-    // App Info
     appVersion: "App Version",
     lastUpdated: "Last Updated",
     buildNumber: "Build Number",
 
-    // Button Labels
     enable: "Enable",
     manage: "Manage",
     change: "Change",
@@ -1048,46 +1019,38 @@ export const en = {
     edit: "Edit",
     delete: "Delete",
 
-    // Select Options
     small: "Small",
     medium: "Medium (Default)",
     large: "Large",
     extraLarge: "Extra Large",
 
-    // Profile Visibility Options
     public: "Public - Anyone can view",
     friendsOnly: "Friends Only - Restricted access",
     private: "Private - Only you",
 
-    // Profile Visibility Labels (for chips)
     publicLabel: "Public",
     friendsLabel: "Friends",
     privateLabel: "Private",
 
-    // Time Format Options
     time12h: "12-hour (3:00 PM)",
     time24h: "24-hour (15:00)",
 
-    // Backup Frequency Options
     daily: "Daily",
     weekly: "Weekly",
     monthly: "Monthly",
     manualOnly: "Manual Only",
 
-    // Report Schedule Options
     dailySummary: "Daily Summary",
     weeklySummary: "Weekly Summary",
     monthlySummary: "Monthly Summary",
     noScheduledReports: "No Scheduled Reports",
 
-    // Currency Options
     currencyUSD: "USD - US Dollar ($)",
     currencyEUR: "EUR - Euro (€)",
     currencyGBP: "GBP - British Pound (£)",
     currencyINR: "INR - Indian Rupee (₹)",
     currencyJPY: "JPY - Japanese Yen (¥)",
 
-    // Date Format Options
     dateFormatUS: "MM/DD/YYYY (US)",
     dateFormatUK: "DD/MM/YYYY (UK/EU)",
     dateFormatISO: "YYYY-MM-DD (ISO)",
@@ -1097,12 +1060,10 @@ export const en = {
     inr: "INR - Indian Rupee (₹)",
     jpy: "JPY - Japanese Yen (¥)",
 
-    // Date Format Options
     mmddyyyy: "MM/DD/YYYY (US)",
     ddmmyyyy: "DD/MM/YYYY (UK/EU)",
     yyyymmdd: "YYYY-MM-DD (ISO)",
 
-    // Status Messages
     profileVisibilityPublic:
       "Your profile is now public - anyone can view your information",
     profileVisibilityFriends:
@@ -1111,13 +1072,11 @@ export const en = {
       "Your profile is now private - only you can view your information",
   },
 
-  // Modals
   modals: {
     logoutTitle: "Logout Confirmation",
     logoutPrompt: "Are you sure you want to logout?",
   },
 
-  // Header
   header: {
     showAmounts: "Show Amounts",
     hideAmounts: "Hide Amounts",
@@ -1129,7 +1088,6 @@ export const en = {
     switchToAdminMode: "Switch to Admin Mode",
   },
 
-  // Auth
   auth: {
     login: "Login",
     logout: "Logout",
@@ -1148,7 +1106,6 @@ export const en = {
     viewProfile: "View Profile",
   },
 
-  // Expenses
   expenses: {
     title: "Expenses",
     addExpense: "Add Expense",
@@ -1162,7 +1119,6 @@ export const en = {
     noExpenses: "No expenses found",
   },
 
-  // Budget
   budget: {
     title: "Budget",
     addBudget: "Add Budget",
@@ -1177,7 +1133,6 @@ export const en = {
     noBudgets: "No budgets found",
   },
 
-  // Categories
   categories: {
     title: "Categories",
     addCategory: "Add Category",
@@ -1188,7 +1143,6 @@ export const en = {
     color: "Color",
   },
 
-  // Messages
   messages: {
     saveSuccess: "Saved successfully",
     updateSuccess: "Updated successfully",
@@ -1201,7 +1155,6 @@ export const en = {
     languageChanged: "Language changed successfully",
   },
 
-  // OCR Receipt Scanning
   ocr: {
     title: "Scan Receipt",
     subtitle: "Auto-extract expense details with OCR",
@@ -1260,9 +1213,8 @@ export const en = {
     },
   },
 
-  // MFA (Multi-Factor Authentication)
   mfa: {
-    // MFA Verification Page
+
     verification: {
       title: "Two-Factor Authentication",
       subtitle: "Enter the 6-digit code from your authenticator app",
@@ -1280,7 +1232,7 @@ export const en = {
       loginSuccess: "Login successful!",
       verificationFailed: "Verification failed",
     },
-    // MFA Setup Page
+
     setup: {
       title: "Authenticator App",
       subtitle: "Secure your account with Google Authenticator",
@@ -1300,13 +1252,13 @@ export const en = {
         "MFA takes priority over Email 2FA when both are enabled.",
       priorityDescription:
         "MFA takes priority over Email 2FA when both are enabled.",
-      // Steps
+
       steps: {
         scanQr: "Scan QR Code",
         verifyCode: "Verify Code",
         saveBackup: "Save Backup Codes",
       },
-      // Step 1
+
       step1Title: "1. Scan QR Code",
       step1Description:
         "Open Google Authenticator (or any TOTP app) and scan this QR code",
@@ -1316,7 +1268,7 @@ export const en = {
       copySecret: "Copy secret",
       copied: "Copied!",
       continue: "Continue",
-      // Step 2
+
       step2Title: "2. Verify Setup",
       step2Description:
         "Enter the 6-digit code from your authenticator app to verify setup",
@@ -1326,7 +1278,7 @@ export const en = {
       verifyAndEnable: "Verify & Enable",
       verifyEnable: "Verify & Enable",
       verifying: "Verifying...",
-      // Step 3
+
       step3Title: "MFA Enabled Successfully!",
       mfaEnabledSuccessfully: "MFA Enabled Successfully!",
       saveBackupCodes: "Backup Codes",
@@ -1336,7 +1288,7 @@ export const en = {
       copyCodes: "Copy Codes",
       download: "Download",
       done: "Done",
-      // MFA Enabled State
+
       mfaEnabled: "MFA is Enabled",
       mfaEnabledDescription:
         "Your account is protected with Google Authenticator. You'll need to enter a code from your authenticator app when signing in.",
@@ -1344,7 +1296,7 @@ export const en = {
       primaryAuth: "Primary Auth",
       regenerateBackupCodes: "Regenerate Backup Codes",
       disableMfa: "Disable MFA",
-      // Disable Dialog
+
       disableTitle: "Disable MFA",
       disableMfaWarning:
         "This will remove the authenticator protection from your account. You'll need to verify your identity to proceed.",
@@ -1361,7 +1313,7 @@ export const en = {
       authenticatorCode: "Authenticator Code",
       password: "Password",
       cancel: "Cancel",
-      // Messages
+
       mfaEnabledSuccess: "MFA enabled successfully!",
       mfaDisabledSuccess: "MFA disabled successfully",
       verificationFailed: "Verification failed. Please try again.",
@@ -1377,7 +1329,6 @@ export const en = {
     },
   },
 
-  // Universal Search
   search: {
     placeholder: "Search expenses, budgets, actions...",
     openSearch: "Search",
@@ -1390,7 +1341,6 @@ export const en = {
     close: "Close",
     poweredBy: "Universal Search",
 
-    // Section Headers
     sections: {
       admin: "Admin",
       quickActions: "Quick Actions",
@@ -1407,7 +1357,6 @@ export const en = {
       notifications: "Notifications",
     },
 
-    // Admin Mode Actions
     admin: {
       dashboard: "Admin Dashboard",
       dashboardDesc: "System overview and metrics",
@@ -1425,13 +1374,11 @@ export const en = {
       settingsDesc: "Configure system-wide settings",
     },
 
-    // Quick Actions
     actions: {
-      // Tour Guide
+
       restartTour: "Restart Tour",
       restartTourDesc: "View the application walkthrough again",
 
-      // Expense Actions
       addExpense: "Add Expense",
       addExpenseDesc: "Create a new expense entry",
       viewExpenses: "View All Expenses",
@@ -1439,7 +1386,6 @@ export const en = {
       expenseReports: "Expense Reports",
       expenseReportsDesc: "View expense analytics and reports",
 
-      // Budget Actions
       createBudget: "Create Budget",
       createBudgetDesc: "Set up a new budget",
       viewBudgets: "View Budgets",
@@ -1447,7 +1393,6 @@ export const en = {
       budgetReports: "Budget Reports",
       budgetReportsDesc: "View budget analytics",
 
-      // Bill Actions
       createBill: "Create Bill",
       createBillDesc: "Add a new recurring bill",
       viewBills: "View Bills",
@@ -1457,7 +1402,6 @@ export const en = {
       billReports: "Bill Reports",
       billReportsDesc: "View bill analytics",
 
-      // Category Actions
       createCategory: "Create Category",
       createCategoryDesc: "Add a new expense category",
       viewCategories: "View Categories",
@@ -1465,7 +1409,6 @@ export const en = {
       categoryReports: "Category Reports",
       categoryReportsDesc: "View spending by category",
 
-      // Payment Method Actions
       addPaymentMethod: "Add Payment Method",
       addPaymentMethodDesc: "Add a new payment method",
       viewPaymentMethods: "View Payment Methods",
@@ -1473,7 +1416,6 @@ export const en = {
       paymentReports: "Payment Method Reports",
       paymentReportsDesc: "View spending by payment method",
 
-      // Dashboard & General
       dashboard: "Dashboard",
       dashboardDesc: "Go to main dashboard",
       calendarView: "Calendar View",
@@ -1485,19 +1427,16 @@ export const en = {
       insights: "Insights",
       insightsDesc: "View spending insights",
 
-      // Friends
       viewFriends: "Friends",
       viewFriendsDesc: "Manage your friends",
       friendActivity: "Friend Activity",
       friendActivityDesc: "View friend activities",
 
-      // Groups
       viewGroups: "Groups",
       viewGroupsDesc: "Manage expense groups",
       createGroup: "Create Group",
       createGroupDesc: "Create a new expense group",
 
-      // Settings
       settings: "Settings",
       settingsDesc: "App settings and preferences",
       profile: "Profile",
@@ -1505,18 +1444,15 @@ export const en = {
       notificationSettings: "Notification Settings",
       notificationSettingsDesc: "Manage notification preferences",
 
-      // Upload
       uploadExpenses: "Upload Expenses",
       uploadExpensesDesc: "Bulk upload expenses from file",
       uploadBills: "Upload Bills",
       uploadBillsDesc: "Bulk upload bills from file",
 
-      // Chat
       chat: "Chat",
       chatDesc: "Open chat with friends",
     },
 
-    // Settings Search Items
     settings: {
       keyboardShortcuts: "Keyboard Shortcuts",
       keyboardShortcutsDesc: "Enable keyboard navigation shortcuts",
@@ -1532,7 +1468,6 @@ export const en = {
     },
   },
 
-  // Public Shares Page
   publicShares: {
     title: "Public Shares",
     subtitle: "Browse publicly shared QR codes from all users",
@@ -1548,7 +1483,6 @@ export const en = {
     },
   },
 
-  // Shared With Me Page
   sharedWithMe: {
     title: "Shared With Me",
     subtitle: "Friends who have given you access to their expenses",
@@ -1576,7 +1510,6 @@ export const en = {
     },
   },
 
-  // Keyboard Alt Overlay
   keyboard: {
     pressLetter: "Press a letter:",
     escToCancel: "Esc to cancel",
@@ -1585,31 +1518,31 @@ export const en = {
     toggleMasking: "Masking",
     search: "Search",
     help: "Help",
-    // Header actions
+
     notifications: "Notifications",
     profile: "Profile",
-    // Notification panel child shortcuts
+
     markAllRead: "Mark All Read",
     clearAll: "Clear All",
     close: "Close",
-    // Profile dropdown child shortcuts
+
     viewProfile: "View Profile",
     settings: "Settings",
     switchMode: "Switch Mode",
     logout: "Logout",
-    // Modal shortcuts
+
     yes: "Yes",
     no: "No",
     confirm: "Confirm",
     cancel: "Cancel",
-    // Flow page shortcuts
+
     week: "Week",
     month: "Month",
     year: "Year",
     previous: "Previous",
     next: "Next",
     flowToggle: "Toggle Flow",
-    // Flow navigation bar shortcuts (sequential 1-7)
+
     flowNav1: "Navigation 1",
     flowNav2: "Navigation 2",
     flowNav3: "Navigation 3",
@@ -1799,7 +1732,6 @@ export const en = {
     loginRequired: "Please log in to view friends",
   },
 
-  // Tour
   tour: {
     welcomeTitle: "Welcome to Expensio!",
     welcomeMessage: "Let's take a quick tour to help you get started.",

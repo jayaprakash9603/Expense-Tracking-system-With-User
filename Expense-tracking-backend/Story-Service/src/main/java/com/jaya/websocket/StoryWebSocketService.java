@@ -10,10 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -21,12 +17,8 @@ public class StoryWebSocketService {
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    
     private static final String GLOBAL_STORIES_TOPIC = "/topic/stories/global";
     private static final String USER_STORIES_TOPIC = "/topic/stories/user/%d";
-
-    
-
 
     public void broadcastStoryCreated(StoryDTO story) {
         try {
@@ -38,9 +30,6 @@ public class StoryWebSocketService {
         }
     }
 
-    
-
-
     public void broadcastStoryUpdated(StoryDTO story) {
         try {
             Map<String, Object> message = createMessage("STORY_UPDATED", story);
@@ -50,9 +39,6 @@ public class StoryWebSocketService {
             log.error("Failed to broadcast story updated event", e);
         }
     }
-
-    
-
 
     public void broadcastStoryDeleted(UUID storyId) {
         try {
@@ -68,9 +54,6 @@ public class StoryWebSocketService {
         }
     }
 
-    
-
-
     public void broadcastStoryExpired(UUID storyId) {
         try {
             Map<String, Object> message = new HashMap<>();
@@ -85,9 +68,6 @@ public class StoryWebSocketService {
         }
     }
 
-    
-
-
     public void sendStoryToUser(Integer userId, StoryDTO story) {
         try {
             Map<String, Object> message = createMessage("STORY_CREATED", story);
@@ -99,9 +79,6 @@ public class StoryWebSocketService {
         }
     }
 
-    
-
-
     public void sendStoryUpdateToUser(Integer userId, StoryDTO story) {
         try {
             Map<String, Object> message = createMessage("STORY_UPDATED", story);
@@ -112,9 +89,6 @@ public class StoryWebSocketService {
             log.error("Failed to send story update to user {}", userId, e);
         }
     }
-
-    
-
 
     public void sendStoryDeletionToUser(Integer userId, UUID storyId) {
         try {
@@ -130,9 +104,6 @@ public class StoryWebSocketService {
             log.error("Failed to send story deletion to user {}", userId, e);
         }
     }
-
-    
-
 
     public void broadcastRefreshStories() {
         try {

@@ -9,10 +9,6 @@ import lombok.NoArgsConstructor;
 import java.util.ArrayList;
 import java.util.List;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -20,49 +16,23 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BulkOperationResponse {
 
-    
-
-
     private int totalCount;
-
-    
-
 
     private int successCount;
 
-    
-
-
     private int failedCount;
-
-    
-
 
     private int skippedCount;
 
-    
-
-
     private boolean success;
 
-    
-
-
     private String message;
-
-    
-
 
     @Builder.Default
     private List<ItemResult> results = new ArrayList<>();
 
-    
-
-
     @Builder.Default
     private List<ItemError> errors = new ArrayList<>();
-
-    
 
     @Data
     @Builder
@@ -88,11 +58,6 @@ public class BulkOperationResponse {
         private List<String> details;
     }
 
-    
-
-    
-
-
     public static BulkOperationResponse allSuccess(int count, String message) {
         return BulkOperationResponse.builder()
                 .totalCount(count)
@@ -103,9 +68,6 @@ public class BulkOperationResponse {
                 .message(message)
                 .build();
     }
-
-    
-
 
     public static BulkOperationResponse partial(int total, int success, int failed, List<ItemError> errors) {
         return BulkOperationResponse.builder()
@@ -119,9 +81,6 @@ public class BulkOperationResponse {
                 .build();
     }
 
-    
-
-
     public static BulkOperationResponse allFailed(int count, String message, List<ItemError> errors) {
         return BulkOperationResponse.builder()
                 .totalCount(count)
@@ -134,9 +93,6 @@ public class BulkOperationResponse {
                 .build();
     }
 
-    
-
-
     public void addSuccess(String id, int index, Object data) {
         this.results.add(ItemResult.builder()
                 .id(id)
@@ -147,9 +103,6 @@ public class BulkOperationResponse {
         this.successCount++;
     }
 
-    
-
-
     public void addError(String id, int index, String errorCode, String message) {
         this.errors.add(ItemError.builder()
                 .id(id)
@@ -159,9 +112,6 @@ public class BulkOperationResponse {
                 .build());
         this.failedCount++;
     }
-
-    
-
 
     public BulkOperationResponse complete() {
         this.totalCount = this.successCount + this.failedCount + this.skippedCount;

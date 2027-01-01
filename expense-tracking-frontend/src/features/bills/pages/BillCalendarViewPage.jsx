@@ -17,12 +17,10 @@ const BillCalendarView = () => {
   const { mode } = useTheme();
   const financeColors = getFinanceCalendarColors(mode);
 
-  // Fetch bills for the selected month
   React.useEffect(() => {
     dispatch(fetchBillsForCalendar("month", monthOffset, friendId || ""));
   }, [dispatch, monthOffset, friendId]);
 
-  // Group bills by day and calculate spending/income
   const daysData = useMemo(() => {
     const map = {};
     if (!Array.isArray(billsCalendarData)) return map;
@@ -44,7 +42,6 @@ const BillCalendarView = () => {
     return map;
   }, [billsCalendarData]);
 
-  // Handle day click
   const handleDayClick = (dateStr) => {
     if (friendId && friendId !== "undefined") {
       navigateWithState(`/bill-day-view/${dateStr}/friend/${friendId}`);
@@ -53,12 +50,10 @@ const BillCalendarView = () => {
     }
   };
 
-  // Handle month change
   const handleMonthChange = (newDate, newOffset) => {
     setMonthOffset(newOffset);
   };
 
-  // Handle back button
   const handleBack = () => {
     if (friendId && friendId !== "undefined") {
       navigateWithState(`/bill/${friendId}`);

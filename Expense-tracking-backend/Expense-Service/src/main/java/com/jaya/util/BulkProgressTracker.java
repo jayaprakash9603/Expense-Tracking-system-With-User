@@ -129,7 +129,6 @@ public class BulkProgressTracker {
         return status;
     }
 
-    /** Updates the parse stage of an upload job (rows read out of the total rows in the sheet). */
     public void updateParseProgress(String jobId, int processed, int total) {
         ProgressStatus status = jobs.get(jobId);
         if (status == null)
@@ -143,7 +142,6 @@ public class BulkProgressTracker {
         }
     }
 
-    /** Keeps a finished job's output (for example parsed rows) until it is fetched or expires. */
     public void storeResult(String jobId, Object value) {
         evictExpiredResults();
         results.put(jobId, new StoredResult(value, Instant.now()));

@@ -1,8 +1,6 @@
 import React from "react";
 import { useTheme } from "../../hooks/useTheme";
 
-// Small pill for summary metrics in selection info bar
-// Props: label (string), value (string|number), icon (ReactNode optional)
 const SummaryPill = ({ label, value, icon }) => {
   const { colors } = useTheme();
 

@@ -7,18 +7,6 @@ import {
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppCircularProgress - Base wrapper for MUI CircularProgress component
- *
- * Provides consistent theming and optional value display.
- *
- * @example
- * // Indeterminate loading
- * <AppCircularProgress />
- *
- * // With value
- * <AppCircularProgress value={75} showValue />
- */
 const AppCircularProgress = React.forwardRef(
   (
     {
@@ -35,7 +23,6 @@ const AppCircularProgress = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Size configurations
     const sizeConfig = {
       small: 24,
       medium: 40,
@@ -46,7 +33,6 @@ const AppCircularProgress = React.forwardRef(
     const currentSize =
       typeof size === "number" ? size : sizeConfig[size] || sizeConfig.medium;
 
-    // Color configurations
     const colorStyles = {
       primary: colors.primary_accent || "#00DAC6",
       secondary: colors.secondary_text || "#9ca3af",
@@ -63,7 +49,6 @@ const AppCircularProgress = React.forwardRef(
       ...sx,
     };
 
-    // If showing value, wrap in a box with centered text
     if (showValue && variant === "determinate" && value !== undefined) {
       const fontSize = currentSize > 40 ? "0.875rem" : "0.75rem";
 
@@ -123,14 +108,14 @@ const AppCircularProgress = React.forwardRef(
 AppCircularProgress.displayName = "AppCircularProgress";
 
 AppCircularProgress.propTypes = {
-  /** Progress value (0-100) for determinate variant */
+
   value: PropTypes.number,
-  /** Size of the progress indicator */
+
   size: PropTypes.oneOfType([
     PropTypes.oneOf(["small", "medium", "large", "xlarge"]),
     PropTypes.number,
   ]),
-  /** Progress color */
+
   color: PropTypes.oneOf([
     "primary",
     "secondary",
@@ -139,13 +124,13 @@ AppCircularProgress.propTypes = {
     "error",
     "inherit",
   ]),
-  /** Progress variant */
+
   variant: PropTypes.oneOf(["determinate", "indeterminate"]),
-  /** Show value text in center (only for determinate) */
+
   showValue: PropTypes.bool,
-  /** Thickness of the circle */
+
   thickness: PropTypes.number,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

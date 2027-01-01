@@ -7,14 +7,6 @@ import TipsAndUpdatesIcon from "@mui/icons-material/TipsAndUpdates";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Insights Panel for displaying AI-generated or rule-based insights.
- * Supports INFO, WARNING, and SUGGESTION types with appropriate styling.
- *
- * @param {Array} insights - Array of insight objects { type, title, message, icon, actionText }
- * @param {string} title - Panel title
- * @param {number} maxItems - Maximum number of insights to display
- */
 const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
   const { colors, mode } = useTheme();
 
@@ -70,7 +62,7 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
 
   return (
     <div style={containerStyle}>
-      {/* Header */}
+
       <div
         style={{
           display: "flex",
@@ -114,7 +106,6 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
         />
       </div>
 
-      {/* Insights List */}
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         {insights.slice(0, maxItems).map((insight, index) => {
           const styles = getInsightStyles(insight.type);
@@ -129,7 +120,7 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
                 padding: "12px 14px",
               }}
             >
-              {/* Insight Header */}
+
               <div
                 style={{
                   display: "flex",
@@ -150,7 +141,6 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
                 </Typography>
               </div>
 
-              {/* Insight Message */}
               <Typography
                 sx={{
                   color: "var(--color-primary-text)",
@@ -161,7 +151,6 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
                 {insight.message}
               </Typography>
 
-              {/* Action Text */}
               {insight.actionText && (
                 <div
                   style={{
@@ -188,7 +177,6 @@ const InsightsPanel = ({ insights = [], title = "Insights", maxItems = 5 }) => {
         })}
       </div>
 
-      {/* Show more indicator */}
       {insights.length > maxItems && (
         <Typography
           variant="caption"

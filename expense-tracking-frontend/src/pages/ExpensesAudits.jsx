@@ -90,7 +90,7 @@ const ExpensesAudits = ({ data, loading, error }) => {
   );
 
   const clearAllFilters = () => {
-    setAllFilters([]); // Clears all the filters
+    setAllFilters([]);
   };
 
   if (loading)
@@ -115,7 +115,7 @@ const ExpensesAudits = ({ data, loading, error }) => {
           <thead>
             {headerGroups.map((headerGroup) => (
               <>
-                {/* Render Header Row */}
+
                 <tr
                   {...headerGroup.getHeaderGroupProps()}
                   className="custom-tr"
@@ -142,7 +142,6 @@ const ExpensesAudits = ({ data, loading, error }) => {
                   ))}
                 </tr>
 
-                {/* Render Filter Row (Always Visible) */}
                 <tr className="filter-row">
                   {headerGroup.headers.map((column) => (
                     <td className="showfilters-td">

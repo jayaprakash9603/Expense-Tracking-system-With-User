@@ -12,7 +12,6 @@ export function isExcelFile(file) {
   return EXCEL_EXTENSIONS.includes(file.name.slice(dotIndex + 1).toLowerCase());
 }
 
-// Returns "" when the file can be used, otherwise the reason key ("invalidFileType" | "fileTooLarge").
 export function getExcelFileError(file) {
   if (!isExcelFile(file)) return "invalidFileType";
   if (file.size > EXCEL_MAX_FILE_SIZE_BYTES) return "fileTooLarge";

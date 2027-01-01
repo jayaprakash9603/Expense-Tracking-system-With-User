@@ -6,7 +6,6 @@ import {
   Divider,
   Button,
   FormControlLabel,
-  Checkbox,
   Radio,
   RadioGroup,
   Switch,
@@ -14,7 +13,7 @@ import {
   Stack,
   IconButton,
 } from "@mui/material";
-import { AppSelect } from "../ui";
+import { AppSelect, AppCheckbox } from "../ui";
 import CloseIcon from "@mui/icons-material/Close";
 import { useTheme } from "../../hooks/useTheme";
 import {
@@ -175,10 +174,11 @@ const ReportFilterDrawer = ({
               key={`${section.id}-${option.value}`}
               sx={optionRowSx(checked)}
               control={
-                <Checkbox
+                <AppCheckbox
                   checked={checked}
                   onChange={() => toggleArrayValue(section.field, option.value)}
-                  sx={controlAccentSx}
+                  color={brandBg}
+                  sx={{ color: "var(--color-secondary-text)" }}
                 />
               }
               label={option.label}

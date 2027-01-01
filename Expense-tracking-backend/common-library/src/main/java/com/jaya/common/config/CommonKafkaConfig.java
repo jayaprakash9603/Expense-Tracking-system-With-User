@@ -20,10 +20,6 @@ import org.springframework.kafka.support.serializer.JsonSerializer;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Common Kafka configuration shared across all services.
- * Only active when kafka.enabled=true (default) and Kafka classes are available.
- */
 @Configuration
 @ConditionalOnProperty(name = "kafka.enabled", havingValue = "true", matchIfMissing = true)
 @ConditionalOnClass(KafkaTemplate.class)
@@ -39,9 +35,6 @@ public class CommonKafkaConfig {
     @Value("${spring.kafka.consumer.auto-offset-reset:earliest}")
     private String autoOffsetReset;
 
-    /**
-     * Kafka producer configuration.
-     */
     @Bean
     @ConditionalOnMissingBean
     public ProducerFactory<String, Object> producerFactory() {
@@ -55,18 +48,12 @@ public class CommonKafkaConfig {
         return new DefaultKafkaProducerFactory<>(config);
     }
 
-    /**
-     * Kafka template for publishing events.
-     */
     @Bean
     @ConditionalOnMissingBean
     public KafkaTemplate<String, Object> kafkaTemplate() {
         return new KafkaTemplate<>(producerFactory());
     }
 
-    /**
-     * Kafka consumer configuration.
-     */
     @Bean
     @ConditionalOnMissingBean
     public ConsumerFactory<String, Object> consumerFactory() {
@@ -80,13 +67,10 @@ public class CommonKafkaConfig {
         return new DefaultKafkaConsumerFactory<>(config);
     }
 
-    /**
-     * Kafka listener container factory.
-     */
     @Bean
     @ConditionalOnMissingBean
     public ConcurrentKafkaListenerContainerFactory<String, Object> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, Object> factory = 
+        ConcurrentKafkaListenerContainerFactory<String, Object> factory =
             new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory());
         factory.setConcurrency(3);

@@ -3,11 +3,6 @@ import { useCallback, useState } from "react";
 import { EXCEL_MAX_FILE_SIZE_MB, getExcelFileError } from "@/features/upload/utils/excelFile";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
-/**
- * Dialog-driven Excel import used by the expense and category upload pages.
- * `parseFile(file, onProgress)` must resolve to `{ data, error }` (safeApiCall contract).
- * Flows that can report progress call `onProgress(percent)`; others leave `progress` null.
- */
 export function useExcelImportFlow({ parseFile, onParsed, fallbackErrorKey = "upload.status.uploadFailed" }) {
   const { t } = useLanguage();
   const [isDialogOpen, setDialogOpen] = useState(false);
@@ -60,7 +55,6 @@ export function useExcelImportFlow({ parseFile, onParsed, fallbackErrorKey = "up
       return;
     }
 
-    // The dialog stays open while the file is processed and shows progress inside it.
     setFileError("");
     setUploadError("");
     setProcessing(true);

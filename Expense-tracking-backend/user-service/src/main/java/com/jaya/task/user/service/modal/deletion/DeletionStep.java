@@ -9,11 +9,6 @@ import lombok.ToString;
 
 import java.time.LocalDateTime;
 
-/**
- * Per-participant purge step. One row per (saga, service). The
- * {@code idempotencyKey} is the identity the participant service uses to
- * detect duplicate deliveries.
- */
 @Entity
 @Table(name = "deletion_step", uniqueConstraints = {
         @UniqueConstraint(name = "uk_deletion_step_saga_service", columnNames = {"saga_id", "service_name"})

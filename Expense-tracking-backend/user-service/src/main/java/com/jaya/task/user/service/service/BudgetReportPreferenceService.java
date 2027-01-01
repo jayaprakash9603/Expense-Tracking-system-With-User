@@ -8,18 +8,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
-
-
-
-
 @Service
 public class BudgetReportPreferenceService {
 
     private final BudgetReportPreferenceRepository repository;
-
-    
-
-
 
     public static final String DEFAULT_LAYOUT_CONFIG = """
             [
@@ -38,24 +30,10 @@ public class BudgetReportPreferenceService {
         this.repository = repository;
     }
 
-    
-
-
-
-
-
-
     public BudgetReportPreferenceDTO getPreferences(Integer userId) {
         Optional<BudgetReportPreference> preference = repository.findByUserId(userId);
         return preference.map(this::toDTO).orElse(null);
     }
-
-    
-
-
-
-
-
 
     @Transactional
     public BudgetReportPreferenceDTO savePreferences(Integer userId, String layoutConfig) {
@@ -73,22 +51,10 @@ public class BudgetReportPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
-
-
-
     @Transactional
     public void resetPreferences(Integer userId) {
         repository.deleteByUserId(userId);
     }
-
-    
-
-
-
-
 
     private BudgetReportPreferenceDTO toDTO(BudgetReportPreference entity) {
         return new BudgetReportPreferenceDTO(

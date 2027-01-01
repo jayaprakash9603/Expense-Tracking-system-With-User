@@ -88,7 +88,6 @@ const ExpensesDashboard = () => {
   const { summary, loading } = useSelector((state) => state.expenses || {});
   const token = localStorage.getItem("jwt");
 
-  // Real expense data from user
   const expenseData = [
     { name: "Housing", value: 7000, color: "#96ceb4", iconKey: "housing" },
     { name: "Bills & Utilities", value: 3586, color: "#feca57", iconKey: "bill" },
@@ -169,10 +168,8 @@ const ExpensesDashboard = () => {
     },
   ];
 
-  // Color palette for charts
   const colorPalette = ["#8884d8", "#82ca9d", "#ff7300", "#FF6B6B", "#4ECDC4"];
 
-  // Default datasets for empty responses
   const defaultDailySpending = Array.from({ length: 31 }, (_, i) => ({
     day: `2025-05-${String(i + 1).padStart(2, "0")}`,
     spending: 0,
@@ -180,7 +177,6 @@ const ExpensesDashboard = () => {
   const defaultMonthlySpendingIncome = [{ name: "No Expenses", value: 0 }];
   const defaultPieData = [{ name: "No Expenses", value: 1 }];
 
-  // Get summary data
   const totalExpenses = summary?.currentMonthLosses || 0;
   const todayExpenses = summary?.todayExpenses || 0;
   const creditDue = -summary?.totalCreditDue || 0;
@@ -204,7 +200,6 @@ const ExpensesDashboard = () => {
     },
   };
 
-  // Utility functions
   const truncate = (str, maxLength = 20) =>
     str.length > maxLength ? `${str.slice(0, maxLength - 3)}...` : str;
 
@@ -239,7 +234,6 @@ const ExpensesDashboard = () => {
     }
   };
 
-  // Particle animation for canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -247,7 +241,6 @@ const ExpensesDashboard = () => {
     const ctx = canvas.getContext("2d");
     const particles = [];
 
-    // Create particles
     for (let i = 0; i < 50; i++) {
       particles.push({
         x: Math.random() * canvas.width,
@@ -291,7 +284,6 @@ const ExpensesDashboard = () => {
     animate();
   }, []);
 
-  // Fetch monthly report data
   useEffect(() => {
     if (!token) {
       setError("Please log in to view the monthly report.");
@@ -338,7 +330,6 @@ const ExpensesDashboard = () => {
     fetchData();
   }, [token]);
 
-  // Voice command simulation
   const startListening = () => {
     setIsListening(true);
     setTimeout(() => {
@@ -347,7 +338,6 @@ const ExpensesDashboard = () => {
     }, 3000);
   };
 
-  // Quick access handlers
   const handleClick = (route) => {
     if (route === "/expenses") {
       dispatch(getExpensesSuggestions());
@@ -362,7 +352,6 @@ const ExpensesDashboard = () => {
     dispatch(getHomeExpensesAction());
   };
 
-  // Custom chart components
   const renderCustomLabel = ({
     cx,
     cy,
@@ -425,7 +414,6 @@ const ExpensesDashboard = () => {
     return null;
   };
 
-  // Overview Card Component
   const OverviewCard = ({ label, value }) => (
     <div
       style={{
@@ -477,7 +465,7 @@ const ExpensesDashboard = () => {
         isDark ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900"
       } relative overflow-hidden`}
     >
-      {/* Animated background canvas */}
+
       <canvas
         ref={canvasRef}
         className="absolute inset-0 pointer-events-none"
@@ -485,7 +473,6 @@ const ExpensesDashboard = () => {
         height={window.innerHeight}
       />
 
-      {/* Header */}
       <div
         className={`relative z-10 backdrop-blur-sm ${
           isDark ? "bg-gray-900/80" : "bg-white/80"
@@ -513,7 +500,7 @@ const ExpensesDashboard = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            {/* Voice Command Button */}
+
             <button
               onClick={startListening}
               className={`relative p-3 rounded-full transition-all duration-300 ${
@@ -532,7 +519,6 @@ const ExpensesDashboard = () => {
               )}
             </button>
 
-            {/* Theme Toggle */}
             <button
               onClick={() => setIsDark(!isDark)}
               className={`p-3 rounded-full bg-gradient-to-r ${accentColors[accentColor]} hover:scale-110 transition-all duration-300`}
@@ -544,7 +530,6 @@ const ExpensesDashboard = () => {
               )}
             </button>
 
-            {/* Color Picker */}
             <div className="flex space-x-2">
               {Object.keys(accentColors).map((color) => (
                 <button
@@ -564,9 +549,8 @@ const ExpensesDashboard = () => {
         </div>
       </div>
 
-      {/* Main Dashboard */}
       <div className="relative z-10 p-6 space-y-6">
-        {/* Quick Access Section */}
+
         <div
           style={{
             width: isMobile ? "90vw" : "100%",
@@ -756,9 +740,8 @@ const ExpensesDashboard = () => {
           </div>
         </div>
 
-        {/* Overview and Recent Expenses Row */}
         <div className="grid grid-cols-12 gap-6">
-          {/* Financial Overview */}
+
           <div className="col-span-12 lg:col-span-5">
             <div
               style={{
@@ -843,7 +826,6 @@ const ExpensesDashboard = () => {
             </div>
           </div>
 
-          {/* Recent Expenses */}
           <div className="col-span-12 lg:col-span-7">
             <div
               style={{
@@ -1062,7 +1044,6 @@ const ExpensesDashboard = () => {
           </div>
         </div>
 
-        {/* Monthly Report Charts */}
         <div
           style={{
             width: isMobile ? "90vw" : "100%",
@@ -1097,7 +1078,7 @@ const ExpensesDashboard = () => {
               height: isMobile ? "100vh" : "80%",
             }}
           >
-            {/* Line Chart - Daily Spending */}
+
             <div
               style={{
                 flex: "1 1 30%",
@@ -1145,7 +1126,6 @@ const ExpensesDashboard = () => {
               </ResponsiveContainer>
             </div>
 
-            {/* Bar Chart - Monthly Spending vs Income */}
             <div
               style={{
                 flex: "1 1 30%",
@@ -1200,7 +1180,6 @@ const ExpensesDashboard = () => {
               </ResponsiveContainer>
             </div>
 
-            {/* Pie Chart - Expense Distribution */}
             <div
               style={{
                 flex: "1 1 30%",
@@ -1253,9 +1232,8 @@ const ExpensesDashboard = () => {
           </div>
         </div>
 
-        {/* Enhanced Dashboard Sections */}
         <div className="grid grid-cols-12 gap-6">
-          {/* Total Expenses with Budget Progress */}
+
           <div className="col-span-12 lg:col-span-4">
             <div
               className={`p-6 rounded-2xl ${
@@ -1282,7 +1260,6 @@ const ExpensesDashboard = () => {
                 <span className="text-green-400 text-sm">↓ 5.2%</span>
               </div>
 
-              {/* Budget Progress Ring */}
               <div className="mt-6 flex items-center justify-center">
                 <div className="relative">
                   <svg className="w-24 h-24 transform -rotate-90">
@@ -1330,7 +1307,6 @@ const ExpensesDashboard = () => {
             </div>
           </div>
 
-          {/* 3D Pie Chart */}
           <div className="col-span-12 lg:col-span-8">
             <div
               className={`p-6 rounded-2xl ${
@@ -1380,7 +1356,6 @@ const ExpensesDashboard = () => {
                 </ResponsiveContainer>
               </div>
 
-              {/* Category Legend */}
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
                 {expenseData.map((category, index) => (
                   <div
@@ -1406,7 +1381,6 @@ const ExpensesDashboard = () => {
             </div>
           </div>
 
-          {/* Monthly Trends */}
           <div className="col-span-12 lg:col-span-8">
             <div
               className={`p-6 rounded-2xl ${
@@ -1484,7 +1458,6 @@ const ExpensesDashboard = () => {
             </div>
           </div>
 
-          {/* AI Insights Panel */}
           <div className="col-span-12 lg:col-span-4">
             <div
               className={`p-6 rounded-2xl ${
@@ -1515,7 +1488,6 @@ const ExpensesDashboard = () => {
                 ))}
               </div>
 
-              {/* Achievements */}
               <div className="mt-6">
                 <h4 className="font-semibold mb-3 flex items-center">
                   <Trophy className="w-4 h-4 mr-2 text-yellow-400" />
@@ -1556,7 +1528,6 @@ const ExpensesDashboard = () => {
             </div>
           </div>
 
-          {/* Spending Heatmap */}
           <div className="col-span-12">
             <div
               className={`p-6 rounded-2xl ${
@@ -1604,7 +1575,6 @@ const ExpensesDashboard = () => {
         </div>
       </div>
 
-      {/* Floating Add Button */}
       <button
         onClick={() => setShowAddModal(true)}
         className={`fixed bottom-8 right-8 w-16 h-16 rounded-full bg-gradient-to-r ${accentColors[accentColor]} shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center group z-50`}
@@ -1613,7 +1583,6 @@ const ExpensesDashboard = () => {
         <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 opacity-0 group-hover:opacity-20 animate-pulse"></div>
       </button>
 
-      {/* Add Expense Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div

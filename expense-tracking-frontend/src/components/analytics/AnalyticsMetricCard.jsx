@@ -2,10 +2,6 @@ import React from "react";
 import { Tooltip } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Compact metric tile for analytics / expense detail views.
- * Clear label → value hierarchy, tabular numbers, accessible contrast.
- */
 const AnalyticsMetricCard = ({
   label,
   value,

@@ -169,7 +169,6 @@ const CategoryCalendarView = () => {
       return;
     }
 
-    // Picker/unknown: snap to the closest available date in this loaded month.
     let best = availableDates[0];
     let bestDiff = Infinity;
     availableDates.forEach((d) => {

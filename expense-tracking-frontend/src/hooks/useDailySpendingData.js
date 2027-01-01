@@ -166,7 +166,7 @@ const buildTotalsFromChart = (chartData = []) => {
       } else if (bucketType === "loss" || bucketType === "outflow") {
         acc.outflow += amount;
       } else {
-        acc.outflow += amount; // default to outflow for mixed/unknown to keep totals visible
+        acc.outflow += amount;
       }
       acc.total += amount;
       return acc;
@@ -198,13 +198,13 @@ const resolveTimeframeConfig = (timeframe) => {
     endDate: formatDateString(end),
   });
 
-  const isFirstQuarter = now.getMonth() <= 2; // Jan(0) - Mar(2)
+  const isFirstQuarter = now.getMonth() <= 2;
 
   switch (timeframe) {
     case "quarter": {
       const quarterStartMonth = Math.floor(now.getMonth() / 3) * 3;
       const start = new Date(now.getFullYear(), quarterStartMonth, 1);
-      // Show quarter-to-date to avoid plotting future empty days.
+
       const end = new Date(now);
       return {
         query: {
@@ -261,9 +261,6 @@ const resolveTimeframeConfig = (timeframe) => {
       const start = new Date(now.getFullYear(), 0, 1);
       const end = new Date(now.getFullYear(), 11, 31);
 
-      // When we're still in the first 3 months of the year, the backend `range=year`
-      // aggregation returns month buckets (1 point per month), which hides daily detail.
-      // Use an explicit (custom) start/end range to force daily buckets.
       if (isFirstQuarter) {
         const endPartial = new Date(now);
         return {
@@ -286,8 +283,6 @@ const resolveTimeframeConfig = (timeframe) => {
       const start = new Date(now.getFullYear() - 1, 0, 1);
       const end = new Date(now.getFullYear() - 1, 11, 31);
 
-      // Always request the full year using specific dates to ensure daily resolution
-      // (avoiding backend 'range=year' which might aggregate by month)
       return {
         query: {
           startDate: formatDateString(start),
@@ -443,7 +438,7 @@ export default function useDailySpendingData({
   }, [performFetch]);
 
   useEffect(() => {
-    // Skip API call if skip flag is true
+
     if (skip) {
       setDataset(createInitialDataset());
       setLoading(false);

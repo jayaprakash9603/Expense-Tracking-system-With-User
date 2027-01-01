@@ -2,10 +2,6 @@ import React from "react";
 import { Box, Chip, Typography } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Hero summary card for category / payment-method analytics.
- * Emphasizes total amount, flow type, and share of portfolio.
- */
 const AnalyticsHeroCard = ({
   amountLabel,
   flowType = "DEBIT",

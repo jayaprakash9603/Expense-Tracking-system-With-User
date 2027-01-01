@@ -1,8 +1,3 @@
-/**
- * Custom Hook: useProfileForm
- * Manages profile form state and operations
- */
-
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { uploadToCloudinary } from "../../utils/media/uploadToCloudniry";
@@ -16,7 +11,6 @@ export const useProfileForm = () => {
   const dispatch = useDispatch();
   const { user, loading, error } = useSelector((state) => state.auth);
 
-  // State management
   const [isEditMode, setIsEditMode] = useState(false);
   const [imageUploading, setImageUploading] = useState(false);
   const [coverImageUploading, setCoverImageUploading] = useState(false);
@@ -27,7 +21,6 @@ export const useProfileForm = () => {
     severity: "success",
   });
 
-  // Form state
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -41,7 +34,6 @@ export const useProfileForm = () => {
     coverImage: "",
   });
 
-  // Initialize form data when user data is loaded
   useEffect(() => {
     if (user) {
       setFormData({
@@ -59,7 +51,6 @@ export const useProfileForm = () => {
     }
   }, [user]);
 
-  // Load user profile on component mount
   useEffect(() => {
     const jwt = localStorage.getItem("jwt");
     if (jwt && !user) {
@@ -67,7 +58,6 @@ export const useProfileForm = () => {
     }
   }, [dispatch, user]);
 
-  // Handler functions
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -184,7 +174,6 @@ export const useProfileForm = () => {
       showNotification("Profile updated successfully!", "success");
       setIsEditMode(false);
 
-      // Refresh profile data
       const jwt = localStorage.getItem("jwt");
       if (jwt) {
         dispatch(getProfileAction(jwt));
@@ -234,7 +223,7 @@ export const useProfileForm = () => {
   };
 
   return {
-    // State
+
     user,
     loading,
     error,
@@ -244,7 +233,7 @@ export const useProfileForm = () => {
     coverImageUploading,
     isSaving,
     snackbar,
-    // Functions
+
     setFormData,
     setIsEditMode,
     handleInputChange,

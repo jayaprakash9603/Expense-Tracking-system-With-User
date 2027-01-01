@@ -1,8 +1,3 @@
-/**
- * Friend Activity Utilities
- * Helper functions for activity data transformation and formatting.
- */
-
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import isToday from "dayjs/plugin/isToday";
@@ -12,33 +7,16 @@ dayjs.extend(relativeTime);
 dayjs.extend(isToday);
 dayjs.extend(isYesterday);
 
-/**
- * Format timestamp to relative time (e.g., "2 hours ago")
- * @param {string|Date} timestamp - The timestamp to format
- * @returns {string} Formatted relative time string
- */
 export const formatRelativeTime = (timestamp) => {
   if (!timestamp) return "";
   return dayjs(timestamp).fromNow();
 };
 
-/**
- * Format timestamp to full date/time
- * @param {string|Date} timestamp - The timestamp to format
- * @param {string} format - Optional dayjs format string
- * @returns {string} Formatted date string
- */
 export const formatDateTime = (timestamp, format = "MMM D, YYYY h:mm A") => {
   if (!timestamp) return "";
   return dayjs(timestamp).format(format);
 };
 
-/**
- * Format timestamp for display with smart formatting
- * Shows "Today", "Yesterday", or date
- * @param {string|Date} timestamp - The timestamp to format
- * @returns {string} Smart formatted date string
- */
 export const formatSmartDate = (timestamp) => {
   if (!timestamp) return "";
   const date = dayjs(timestamp);
@@ -52,12 +30,6 @@ export const formatSmartDate = (timestamp) => {
   return date.format("MMM D, YYYY h:mm A");
 };
 
-/**
- * Format currency amount
- * @param {number} amount - The amount to format
- * @param {string} symbol - Currency symbol (default: $)
- * @returns {string} Formatted currency string
- */
 export const formatAmount = (amount, symbol = "$") => {
   if (amount == null || isNaN(amount)) return "";
   const formatted = Math.abs(amount).toLocaleString("en-US", {
@@ -67,11 +39,6 @@ export const formatAmount = (amount, symbol = "$") => {
   return `${symbol}${formatted}`;
 };
 
-/**
- * Parse metadata JSON string safely
- * @param {string} metadata - JSON string or object
- * @returns {Object} Parsed metadata or empty object
- */
 export const parseMetadata = (metadata) => {
   if (!metadata) return {};
   if (typeof metadata === "object") return metadata;
@@ -83,11 +50,6 @@ export const parseMetadata = (metadata) => {
   }
 };
 
-/**
- * Get entity type color for styling
- * @param {string} entityType - Entity type (EXPENSE, BILL, etc.)
- * @returns {string} Color code
- */
 export const getEntityColor = (entityType) => {
   const colors = {
     EXPENSE: "#14b8a6",
@@ -100,11 +62,6 @@ export const getEntityColor = (entityType) => {
   return colors[entityType] || "#6b7280";
 };
 
-/**
- * Get action color for styling
- * @param {string} action - Action type (CREATE, UPDATE, DELETE)
- * @returns {string} Color code
- */
 export const getActionColor = (action) => {
   const colors = {
     CREATE: "#22c55e",
@@ -114,11 +71,6 @@ export const getActionColor = (action) => {
   return colors[action] || "#6b7280";
 };
 
-/**
- * Get activity icon name based on entity type
- * @param {string} entityType - Entity type
- * @returns {string} Icon name/identifier
- */
 export const getActivityIcon = (entityType) => {
   const icons = {
     EXPENSE: "receipt_long",
@@ -131,11 +83,6 @@ export const getActivityIcon = (entityType) => {
   return icons[entityType] || "info";
 };
 
-/**
- * Group activities by date
- * @param {Array} activities - Array of activity objects
- * @returns {Array} Array of grouped activities with labels
- */
 export const groupActivitiesByDate = (activities) => {
   if (!Array.isArray(activities) || activities.length === 0) return [];
 
@@ -167,7 +114,6 @@ export const groupActivitiesByDate = (activities) => {
     grouped[label].items.push(activity);
   });
 
-  // Return in chronological order (most recent first)
   const order = ["Today", "Yesterday", "This Week", "This Month"];
   return Object.values(grouped).sort((a, b) => {
     const aIndex = order.indexOf(a.label);
@@ -179,11 +125,6 @@ export const groupActivitiesByDate = (activities) => {
   });
 };
 
-/**
- * Group activities by service type
- * @param {Array} activities - Array of activity objects
- * @returns {Array} Array of grouped activities with labels
- */
 export const groupActivitiesByService = (activities) => {
   if (!Array.isArray(activities) || activities.length === 0) return [];
 
@@ -220,11 +161,6 @@ export const groupActivitiesByService = (activities) => {
   });
 };
 
-/**
- * Group activities by friend/actor
- * @param {Array} activities - Array of activity objects
- * @returns {Array} Array of grouped activities with labels
- */
 export const groupActivitiesByFriend = (activities) => {
   if (!Array.isArray(activities) || activities.length === 0) return [];
 
@@ -247,7 +183,6 @@ export const groupActivitiesByFriend = (activities) => {
     grouped[friendKey].items.push(activity);
   });
 
-  // Sort by activity count (most active first), then alphabetically
   return Object.values(grouped).sort((a, b) => {
     const countDiff = b.items.length - a.items.length;
     if (countDiff !== 0) return countDiff;
@@ -255,11 +190,6 @@ export const groupActivitiesByFriend = (activities) => {
   });
 };
 
-/**
- * Calculate activity statistics
- * @param {Array} activities - Array of activity objects
- * @returns {Object} Statistics object
- */
 export const calculateActivityStats = (activities) => {
   if (!Array.isArray(activities) || activities.length === 0) {
     return {
@@ -280,15 +210,13 @@ export const calculateActivityStats = (activities) => {
   };
 
   activities.forEach((activity) => {
-    // Count by service
+
     const service = activity.sourceService || "OTHER";
     stats.byService[service] = (stats.byService[service] || 0) + 1;
 
-    // Count by action
     const action = activity.action || "OTHER";
     stats.byAction[action] = (stats.byAction[action] || 0) + 1;
 
-    // Sum amounts
     if (activity.amount != null && !isNaN(activity.amount)) {
       stats.totalAmount += Math.abs(activity.amount);
     }
@@ -297,11 +225,6 @@ export const calculateActivityStats = (activities) => {
   return stats;
 };
 
-/**
- * Build activity description from entity payload
- * @param {Object} activity - Activity object
- * @returns {string} Human-readable description
- */
 export const buildActivityDescription = (activity) => {
   if (activity.description) return activity.description;
 
@@ -319,11 +242,6 @@ export const buildActivityDescription = (activity) => {
   return `${actorUserName || "Someone"} ${verb} ${entityType?.toLowerCase() || "item"} "${entityName}"`;
 };
 
-/**
- * Extract searchable text from activity
- * @param {Object} activity - Activity object
- * @returns {string} Searchable text string
- */
 export const getSearchableText = (activity) => {
   const parts = [
     activity.actorUserName,

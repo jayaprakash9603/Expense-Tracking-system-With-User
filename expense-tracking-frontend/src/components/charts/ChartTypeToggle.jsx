@@ -3,14 +3,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * ChartTypeToggle - Toggle buttons for switching between chart types (Loss/Gain)
- *
- * @param {string} selectedType - Currently selected type
- * @param {function} onToggle - Callback when type changes
- * @param {Array} options - Array of type options { value, label, color }
- * @param {boolean} compact - Smaller padding/type for dense chart headers
- */
 const ChartTypeToggle = ({ selectedType, onToggle, options, compact }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();

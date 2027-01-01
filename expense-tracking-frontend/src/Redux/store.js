@@ -16,7 +16,7 @@ import { budgetReducer } from "./Budget/budget.reducer";
 import categoryReducer from "./Category/categoryReducer";
 import friendsReducer from "./Friends/friendsReducer";
 import groupsReducer from "./Groups/groupsReducer";
-import { paymentMethodReducer } from "./Payment Method/paymentMethod.reducer"; // Add this import
+import { paymentMethodReducer } from "./Payment Method/paymentMethod.reducer";
 import billReducer from "./Bill/bill.reducer";
 import chatReducer from "./chats/chatReducer";
 import { themeReducer } from "./Theme/theme.reducer";
@@ -32,7 +32,6 @@ import storyReducer from "./Stories/story.reducer";
 import { sharedSelectionReducer } from "./SharedSelection";
 import { featureFlagsReducer } from "./FeatureFlags";
 
-// Combine reducers
 const appReducer = combineReducers({
   auth: authReducer,
   expenses: expenseReducer,
@@ -66,10 +65,8 @@ const rootReducer = (state, action) => {
   return appReducer(state, action);
 };
 
-// Compose enhancer with DevTools support
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
-// Create store with DevTools and middleware
 export const store = legacy_createStore(
   rootReducer,
   composeEnhancers(applyMiddleware(thunk)),

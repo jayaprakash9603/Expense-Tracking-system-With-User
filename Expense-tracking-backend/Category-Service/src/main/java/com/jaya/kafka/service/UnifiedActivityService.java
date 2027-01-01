@@ -26,7 +26,6 @@ public class UnifiedActivityService {
     private final UnifiedActivityEventProducer eventProducer;
     private final ObjectMapper objectMapper;
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryCreatedEvent(Category category, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -71,7 +70,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesCreatedEvent(List<Category> categories, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -112,7 +110,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryUpdatedEvent(Category category, Category oldCategory, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -156,7 +153,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendMultipleCategoriesUpdatedEvent(List<Category> categories, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -200,7 +196,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryDeletedEvent(Integer categoryId, String categoryName, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -246,7 +241,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendMultipleCategoriesDeletedEvent(int count, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -287,7 +281,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendAllCategoriesDeletedEvent(int count, UserDTO actorUser, UserDTO targetUser) {
         try {

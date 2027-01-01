@@ -3,6 +3,7 @@ package com.jaya.common.feature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -20,7 +21,9 @@ public class FeatureDormancyAutoConfiguration {
         log.info("Feature dormancy auto-configuration enabled");
     }
 
+    // Skipped when a component-scanned FeatureConfigController already exists (e.g. monolith scanning com.jaya)
     @Bean
+    @ConditionalOnMissingBean(FeatureConfigController.class)
     public FeatureConfigController featureConfigController(FeatureFlagProperties properties) {
         return new FeatureConfigController(properties);
     }

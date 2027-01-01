@@ -15,16 +15,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -33,21 +23,11 @@ public class UnifiedActivityEventService {
     private final UnifiedActivityEventProducer eventProducer;
     private final ObjectMapper objectMapper;
 
-    
-    
-    
-
-    
-
-
     public void sendExpenseCreatedEvent(Expense expense, UserDTO actor, UserDTO target, HttpServletRequest request) {
         UnifiedActivityEvent event = buildExpenseEvent(expense, actor, target,
                 UnifiedActivityEvent.Action.CREATE, null, request);
         eventProducer.sendEvent(event);
     }
-
-    
-
 
     public void sendExpenseUpdatedEvent(Expense expense, Expense oldExpense, UserDTO actor, UserDTO target,
             HttpServletRequest request) {
@@ -57,20 +37,14 @@ public class UnifiedActivityEventService {
         eventProducer.sendEvent(event);
     }
 
-    
-
-
     public void sendExpenseDeletedEvent(Expense expense, UserDTO actor, UserDTO target, HttpServletRequest request) {
         UnifiedActivityEvent event = buildExpenseEvent(expense, actor, target,
                 UnifiedActivityEvent.Action.DELETE, null, request);
-        
+
         event.setOldValues(convertToMap(expense));
         event.setNewValues(null);
         eventProducer.sendEvent(event);
     }
-
-    
-
 
     private UnifiedActivityEvent buildExpenseEvent(Expense expense, UserDTO actor, UserDTO target,
             String action, Map<String, Object> oldValues,
@@ -104,16 +78,12 @@ public class UnifiedActivityEventService {
                 .status(UnifiedActivityEvent.Status.SUCCESS)
                 .timestamp(LocalDateTime.now());
 
-        
         if (request != null) {
             enrichWithRequestContext(builder, request);
         }
 
         return builder.build();
     }
-
-    
-
 
     private String buildExpenseDescription(Expense expense, UserDTO actor, String action, boolean isOwnAction) {
         String actionText = switch (action) {
@@ -135,13 +105,6 @@ public class UnifiedActivityEventService {
                     actor.getFullName(), actionText, expenseName, displayAmount);
         }
     }
-
-    
-    
-    
-
-    
-
 
     public UnifiedActivityEvent.UnifiedActivityEventBuilder buildGenericEvent(
             String entityType,
@@ -173,19 +136,9 @@ public class UnifiedActivityEventService {
                 .timestamp(LocalDateTime.now());
     }
 
-    
-
-
     public void sendEvent(UnifiedActivityEvent event) {
         eventProducer.sendEvent(event);
     }
-
-    
-    
-    
-
-    
-
 
     public UserInfo buildUserInfo(UserDTO UserDTO) {
         if (UserDTO == null)
@@ -206,9 +159,6 @@ public class UnifiedActivityEventService {
                 .build();
     }
 
-    
-
-
     public void enrichWithRequestContext(UnifiedActivityEvent.UnifiedActivityEventBuilder builder,
             HttpServletRequest request) {
         if (request == null)
@@ -223,9 +173,6 @@ public class UnifiedActivityEventService {
                 .endpoint(request.getRequestURI());
     }
 
-    
-
-
     private String getClientIpAddress(HttpServletRequest request) {
         String xForwardedFor = request.getHeader("X-Forwarded-For");
         if (xForwardedFor != null && !xForwardedFor.isEmpty()) {
@@ -233,9 +180,6 @@ public class UnifiedActivityEventService {
         }
         return request.getRemoteAddr();
     }
-
-    
-
 
     @SuppressWarnings("unchecked")
     public Map<String, Object> convertToMap(Object entity) {
@@ -251,9 +195,6 @@ public class UnifiedActivityEventService {
         }
     }
 
-    
-
-
     private String getExpenseName(Expense expense) {
         if (expense == null)
             return "Expense";
@@ -262,9 +203,6 @@ public class UnifiedActivityEventService {
         }
         return "Expense";
     }
-
-    
-
 
     private Double getExpenseAmount(Expense expense) {
         if (expense == null)

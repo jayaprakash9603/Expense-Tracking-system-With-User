@@ -8,9 +8,6 @@ const skeletonMotionSx = {
   },
 };
 
-/**
- * Skeleton loading state for FlowEntityCards (category / payment method cards).
- */
 const FlowEntityCardsSkeleton = ({ isMobile, isTablet, cardCount }) => {
   const { colors } = useTheme();
   const mqMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));

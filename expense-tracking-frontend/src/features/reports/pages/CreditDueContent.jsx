@@ -18,7 +18,6 @@ import { api } from "../../../config/api";
 import { useNavigate, useParams } from "react-router";
 import { Box, Typography, Divider, IconButton } from "@mui/material";
 
-// Register Chart.js components
 ChartJS.register(
   ArcElement,
   BarElement,
@@ -161,7 +160,6 @@ const CreditDueContent = () => {
     fetchData();
   }, [token,friendId]);
 
-  // Remove legend for all screens
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -237,18 +235,17 @@ const CreditDueContent = () => {
 
   return (
     <>
-      {/* <div style={headerStyle}></div> */}
 
       <div className="flex flex-col p-4" style={containerStyle}>
         <Box
           sx={{
             display: "flex",
-            justifyContent: "space-between", // Positions the back button on the left and text in the center
+            justifyContent: "space-between",
             alignItems: "center",
             mb: 1,
           }}
         >
-          {/* Left Section: Back Button */}
+
           <IconButton
             sx={{
               color: "#00DAC6",
@@ -282,14 +279,13 @@ const CreditDueContent = () => {
             </svg>
           </IconButton>
 
-          {/* Center Section: Text */}
           <Typography
-            variant={isSmallScreen ? "h5" : "h3"} // Reduce font size on small screens
+            variant={isSmallScreen ? "h5" : "h3"}
             sx={{
               color: "#ffffff",
               fontWeight: "bold",
-              textAlign: "center", // Ensures the text is centered
-              flex: 1, // Allows the text to take up the remaining space
+              textAlign: "center",
+              flex: 1,
             }}
           >
             Expense Dashboard

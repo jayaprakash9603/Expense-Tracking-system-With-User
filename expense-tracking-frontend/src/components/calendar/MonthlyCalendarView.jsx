@@ -36,22 +36,6 @@ import {
 } from "../../utils/calendar/calendarHeatmap";
 import { formatCompactNumber } from "../../utils/formatting/numberFormatters";
 
-/**
- * ============================================================================
- * MonthlyCalendarView - Reusable Monthly Calendar Component
- * ============================================================================
- *
- * A flexible, feature-rich calendar component for displaying financial data
- * across months with support for daily spending/income tracking.
- */
-
-// ============================================================================
-// SUB-COMPONENTS
-// ============================================================================
-
-/**
- * MonthNavigator - Month selection controls with date picker
- */
 const MonthNavigator = ({
   selectedDate,
   onPrevMonth,
@@ -166,70 +150,48 @@ const MonthNavigator = ({
   );
 };
 
-// NOTE: Day rendering is implemented in the shared CalendarDayCell component.
-
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
-
-/**
- * MonthlyCalendarView - Main calendar component
- */
 const MonthlyCalendarView = ({
-  // Required props
+
   title = "Calendar View",
   data = {},
   onDayClick,
 
-  // Optional callbacks
   onMonthChange,
   onBack,
 
-  // Configuration (colors resolved from theme in component)
   summaryConfig = {},
 
-  // Initial state
   initialDate = dayjs(),
   initialOffset = 0,
 
-  // Optional controlled mode (lets parents jump months programmatically)
   controlledDate,
   controlledOffset,
 
-  // Features
   showSalaryIndicator = true,
   showTodayIndicator = true,
   showJumpToToday = true,
   showBackButton = true,
 
-  // Visual toggles
   showHeatmap = true,
   showSummaryCards = true,
 
-  // Optional heatmap mode toggle (Loss / Gain / Both)
   showHeatmapModeToggle = false,
   initialHeatmapMode = "both",
 
-  // Disable selecting days with no data (no expenses)
   disableDaysWithoutData = false,
 
-  // Optional: highlight a single active date (YYYY-MM-DD)
   activeDateStr,
 
-  // Optional macro insight (anchored to today, computed outside)
   momentumInsight,
   showSpendingMomentum = false,
 
-  // Optional: render icons instead of amounts inside day cells
   dayCellConfig,
 
-  // Optional: right-side panel aligned with the calendar grid (desktop only)
   rightPanel,
   rightPanelOpen = false,
   rightPanelWidth = 350,
   rightPanelGap = 20,
 
-  // Styling
   containerStyle = {},
 
   loading = false,
@@ -293,7 +255,6 @@ const MonthlyCalendarView = ({
     }
   }, [controlledDate, controlledOffset, monthOffset, selectedDate]);
 
-  // Calculate days array and start day
   const days = useMemo(
     () => getDaysArray(selectedDate.year(), selectedDate.month()),
     [selectedDate],
@@ -304,7 +265,6 @@ const MonthlyCalendarView = ({
     [selectedDate],
   );
 
-  // Calculate monthly summary
   const monthStats = useMemo(
     () =>
       computeMonthCalendarStats({
@@ -319,22 +279,17 @@ const MonthlyCalendarView = ({
   const { totalSpending, totalIncome, avgDailySpend, maxSpending, maxIncome } =
     monthStats;
 
-  // Get salary date
   const salaryDate = useMemo(
     () =>
       getSalaryDateLastWorkingDay(selectedDate.year(), selectedDate.month()),
     [selectedDate],
   );
 
-  // NOTE: Spending Momentum is now provided via `momentumInsight`.
-
-  // Check if viewing current month
   const isViewingCurrentMonth = useMemo(
     () => selectedDate.isSame(dayjs(), "month"),
     [selectedDate],
   );
 
-  // Navigation handlers
   const handlePrevMonth = () => {
     const newDate = selectedDate.subtract(1, "month");
     const newOffset = monthOffset - 1;
@@ -401,7 +356,7 @@ const MonthlyCalendarView = ({
         ...containerStyle,
       }}
     >
-      {/* Page header: back, title, and calendar actions (in flow — no overlap) */}
+
       <Box
         component="header"
         sx={{
@@ -510,7 +465,6 @@ const MonthlyCalendarView = ({
         )}
       </Box>
 
-      {/* Summary and navigation controls */}
       <Box
         sx={{
           display: "flex",
@@ -585,14 +539,13 @@ const MonthlyCalendarView = ({
         )}
       </Box>
 
-      {/* Calendar grid + optional right panel (desktop) */}
       <Box
         sx={{
           flex: 1,
           minHeight: isSmallScreen ? "auto" : 0,
           height: isSmallScreen ? "auto" : "100%",
           display: isSmallScreen ? "block" : "flex",
-          // Use px gap to avoid MUI theme spacing multiplying the number.
+
           gap: computedRightPanelGap ? `${computedRightPanelGap}px` : 0,
           alignItems: "stretch",
           overflow: "hidden",
@@ -624,7 +577,7 @@ const MonthlyCalendarView = ({
               boxSizing: "border-box",
             }}
           >
-            {/* Weekday headers */}
+
             <Box
               sx={{
                 mb: 2,
@@ -719,7 +672,7 @@ const MonthlyCalendarView = ({
                 alignContent: "stretch",
               }}
             >
-              {/* Empty cells for offset */}
+
               {Array.from({ length: startDay }).map((_, i) => (
                 <Box
                   key={`empty-start-${i}`}
@@ -727,7 +680,6 @@ const MonthlyCalendarView = ({
                 />
               ))}
 
-              {/* Day cells */}
               {days.map((day) => {
                 const key = dayjs(selectedDate).date(day).format("YYYY-MM-DD");
                 const dayData = data[key];
@@ -851,7 +803,6 @@ const MonthlyCalendarView = ({
                 );
               })}
 
-              {/* Trailing empty cells to keep a stable 7x6 grid */}
               {Array.from({
                 length: Math.max(0, 42 - (startDay + days.length)),
               }).map((_, i) => (
@@ -883,10 +834,6 @@ const MonthlyCalendarView = ({
     </div>
   );
 };
-
-// ============================================================================
-// PROP TYPES
-// ============================================================================
 
 MonthNavigator.propTypes = {
   selectedDate: PropTypes.object.isRequired,

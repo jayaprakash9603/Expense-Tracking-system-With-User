@@ -15,8 +15,7 @@ public class ChatResponse {
     private Integer recipientId;
     private Integer groupId;
     private String content;
-    
-    // Client-generated ID for optimistic update matching
+
     private String tempId;
 
     private String email;

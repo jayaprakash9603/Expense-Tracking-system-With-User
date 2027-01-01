@@ -1,12 +1,6 @@
 import { api } from "../../config/api";
 import * as actionTypes from "./admin.actionTypes";
 
-// ============ ANALYTICS ACTIONS ============
-
-/**
- * Fetch admin analytics overview (system-wide stats)
- * @param {string} timeRange - Time range filter: '24h', '7d', '30d', '90d', '1y'
- */
 export const fetchAdminAnalytics =
   (timeRange = "7d") =>
   async (dispatch) => {
@@ -31,9 +25,6 @@ export const fetchAdminAnalytics =
     }
   };
 
-/**
- * Fetch top expense categories across all users
- */
 export const fetchTopCategories =
   (timeRange = "7d", limit = 5) =>
   async (dispatch) => {
@@ -58,9 +49,6 @@ export const fetchTopCategories =
     }
   };
 
-/**
- * Fetch recent system activity
- */
 export const fetchRecentActivity =
   (hours = 1) =>
   async (dispatch) => {
@@ -85,9 +73,6 @@ export const fetchRecentActivity =
     }
   };
 
-/**
- * Fetch top users by expense activity
- */
 export const fetchTopUsers =
   (timeRange = "7d", limit = 5) =>
   async (dispatch) => {
@@ -112,10 +97,6 @@ export const fetchTopUsers =
     }
   };
 
-/**
- * Fetch all dashboard analytics in a single call
- * Uses the /dashboard endpoint which returns all analytics data
- */
 export const fetchDashboardAnalytics =
   (timeRange = "7d") =>
   async (dispatch) => {
@@ -129,7 +110,6 @@ export const fetchDashboardAnalytics =
         `/api/admin/analytics/dashboard?timeRange=${timeRange}`,
       );
 
-      // Dispatch individual success actions for each data type
       if (data.overview) {
         dispatch({
           type: actionTypes.FETCH_ADMIN_ANALYTICS_SUCCESS,
@@ -177,25 +157,11 @@ export const fetchDashboardAnalytics =
     }
   };
 
-/**
- * Set analytics time range filter
- */
 export const setAnalyticsTimeRange = (timeRange) => ({
   type: actionTypes.SET_ANALYTICS_TIME_RANGE,
   payload: timeRange,
 });
 
-// ============ USER MANAGEMENT ACTIONS ============
-
-/**
- * Fetch all users (admin only)
- * @param {Object} params - Query parameters
- * @param {number} params.page - Page number (0-indexed)
- * @param {number} params.size - Page size
- * @param {string} params.search - Search query
- * @param {string} params.status - Status filter
- * @param {string} params.role - Role filter
- */
 export const fetchAllUsers =
   (params = {}) =>
   async (dispatch) => {
@@ -231,9 +197,6 @@ export const fetchAllUsers =
     }
   };
 
-/**
- * Fetch user statistics
- */
 export const fetchUserStats = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_USER_STATS_REQUEST });
   try {
@@ -254,9 +217,6 @@ export const fetchUserStats = () => async (dispatch) => {
   }
 };
 
-/**
- * Update user status (active, inactive, suspended)
- */
 export const updateUserStatus = (userId, status) => async (dispatch) => {
   dispatch({ type: actionTypes.UPDATE_USER_STATUS_REQUEST });
   try {
@@ -279,9 +239,6 @@ export const updateUserStatus = (userId, status) => async (dispatch) => {
   }
 };
 
-/**
- * Delete user
- */
 export const deleteUser = (userId) => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_USER_REQUEST });
   try {
@@ -301,9 +258,6 @@ export const deleteUser = (userId) => async (dispatch) => {
   }
 };
 
-/**
- * Bulk action on users
- */
 export const bulkUserAction = (userIds, action) => async (dispatch) => {
   dispatch({ type: actionTypes.BULK_USER_ACTION_REQUEST });
   try {
@@ -327,11 +281,6 @@ export const bulkUserAction = (userIds, action) => async (dispatch) => {
   }
 };
 
-// ============ ROLE MANAGEMENT ACTIONS ============
-
-/**
- * Fetch all roles
- */
 export const fetchAllRoles = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_ALL_ROLES_REQUEST });
   try {
@@ -352,9 +301,6 @@ export const fetchAllRoles = () => async (dispatch) => {
   }
 };
 
-/**
- * Create new role
- */
 export const createRole = (roleData) => async (dispatch) => {
   dispatch({ type: actionTypes.CREATE_ROLE_REQUEST });
   try {
@@ -375,9 +321,6 @@ export const createRole = (roleData) => async (dispatch) => {
   }
 };
 
-/**
- * Update role
- */
 export const updateRole = (roleId, roleData) => async (dispatch) => {
   dispatch({ type: actionTypes.UPDATE_ROLE_REQUEST });
   try {
@@ -398,9 +341,6 @@ export const updateRole = (roleId, roleData) => async (dispatch) => {
   }
 };
 
-/**
- * Delete role
- */
 export const deleteRole = (roleId) => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_ROLE_REQUEST });
   try {
@@ -420,9 +360,6 @@ export const deleteRole = (roleId) => async (dispatch) => {
   }
 };
 
-/**
- * Assign role to user
- */
 export const assignRoleToUser = (userId, roleId) => async (dispatch) => {
   dispatch({ type: actionTypes.ASSIGN_ROLE_TO_USER_REQUEST });
   try {
@@ -443,9 +380,6 @@ export const assignRoleToUser = (userId, roleId) => async (dispatch) => {
   }
 };
 
-/**
- * Remove role from user
- */
 export const removeRoleFromUser = (userId, roleId) => async (dispatch) => {
   dispatch({ type: actionTypes.REMOVE_ROLE_FROM_USER_REQUEST });
   try {
@@ -466,11 +400,6 @@ export const removeRoleFromUser = (userId, roleId) => async (dispatch) => {
   }
 };
 
-// ============ REPORTS ACTIONS ============
-
-/**
- * Fetch all admin reports
- */
 export const fetchAdminReports =
   (page = 0, size = 20) =>
   async (dispatch) => {
@@ -495,9 +424,6 @@ export const fetchAdminReports =
     }
   };
 
-/**
- * Generate a new report
- */
 export const generateReport = (reportConfig) => async (dispatch) => {
   dispatch({ type: actionTypes.GENERATE_REPORT_REQUEST });
   try {
@@ -521,9 +447,6 @@ export const generateReport = (reportConfig) => async (dispatch) => {
   }
 };
 
-/**
- * Delete a report
- */
 export const deleteReport = (reportId) => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_REPORT_REQUEST });
   try {
@@ -543,11 +466,6 @@ export const deleteReport = (reportId) => async (dispatch) => {
   }
 };
 
-// ============ AUDIT LOGS ACTIONS ============
-
-/**
- * Fetch audit logs with pagination and filters
- */
 export const fetchAuditLogs =
   ({ page = 0, size = 20, search, actionType, timeRange = "7d" } = {}) =>
   async (dispatch) => {
@@ -575,9 +493,6 @@ export const fetchAuditLogs =
     }
   };
 
-/**
- * Fetch audit log statistics
- */
 export const fetchAuditStats =
   (timeRange = "7d") =>
   async (dispatch) => {
@@ -602,9 +517,6 @@ export const fetchAuditStats =
     }
   };
 
-/**
- * Fetch audit logs for a specific user
- */
 export const fetchUserAuditLogs =
   (userId, { page = 0, size = 20 } = {}) =>
   async (dispatch) => {
@@ -629,11 +541,6 @@ export const fetchUserAuditLogs =
     }
   };
 
-// ============ SETTINGS ACTIONS ============
-
-/**
- * Fetch admin settings
- */
 export const fetchAdminSettings = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_ADMIN_SETTINGS_REQUEST });
   try {
@@ -654,9 +561,6 @@ export const fetchAdminSettings = () => async (dispatch) => {
   }
 };
 
-/**
- * Update admin settings
- */
 export const updateAdminSettings = (settings) => async (dispatch) => {
   dispatch({ type: actionTypes.UPDATE_ADMIN_SETTINGS_REQUEST });
   try {
@@ -677,9 +581,6 @@ export const updateAdminSettings = (settings) => async (dispatch) => {
   }
 };
 
-/**
- * Clear admin errors
- */
 export const clearAdminError = () => ({
   type: actionTypes.CLEAR_ADMIN_ERROR,
 });

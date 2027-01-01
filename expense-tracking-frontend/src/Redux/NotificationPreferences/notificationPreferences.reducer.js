@@ -10,7 +10,7 @@ const initialState = {
 
 const notificationPreferencesReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch preferences
+
     case actionTypes.FETCH_NOTIFICATION_PREFERENCES_REQUEST:
       return {
         ...state,
@@ -33,7 +33,6 @@ const notificationPreferencesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Update preferences
     case actionTypes.UPDATE_NOTIFICATION_PREFERENCE_REQUEST:
       return {
         ...state,
@@ -56,7 +55,6 @@ const notificationPreferencesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Reset preferences
     case actionTypes.RESET_NOTIFICATION_PREFERENCES_REQUEST:
       return {
         ...state,
@@ -79,7 +77,6 @@ const notificationPreferencesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Delete preferences
     case actionTypes.DELETE_NOTIFICATION_PREFERENCES_REQUEST:
       return {
         ...state,
@@ -102,7 +99,6 @@ const notificationPreferencesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Check existence
     case actionTypes.CHECK_NOTIFICATION_PREFERENCES_EXIST_REQUEST:
       return {
         ...state,
@@ -125,7 +121,6 @@ const notificationPreferencesReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Create default preferences
     case actionTypes.CREATE_DEFAULT_NOTIFICATION_PREFERENCES_REQUEST:
       return {
         ...state,

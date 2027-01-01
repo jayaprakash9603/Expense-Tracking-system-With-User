@@ -3,28 +3,6 @@ import { Button } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * RangePeriodNavigator
- * Reusable header strip combining:
- *  - Optional back button (friend context aware)
- *  - Range type toggle buttons (week/month/year etc.)
- *  - Previous / Next navigation with current range label
- *
- * Props:
- *  showBackButton: boolean -> whether to render the back button
- *  onBackNavigate: function -> invoked when back button clicked
- *  rangeTypes: array [{ value, label }]
- *  activeRange: current range value
- *  setActiveRange: fn(newValue)
- *  offset: number -> current offset for prev/next disabling logic
- *  handleBack: fn() -> previous period
- *  handleNext: fn() -> next period
- *  rangeLabel: string -> computed label for current period
- *  onResetSelection: optional fn -> invoked when clicking same active range to clear selection
- *  disablePrevAt: number (default -52) -> lower bound for prev button
- *  disableNextAt: number (default 0) -> upper bound for next button
- *  isMobile: boolean to tweak sizing
- */
 const RangePeriodNavigator = ({
   showBackButton = false,
   onBackNavigate,

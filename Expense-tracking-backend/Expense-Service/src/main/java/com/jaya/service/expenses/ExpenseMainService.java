@@ -3,9 +3,6 @@ package com.jaya.service.expenses;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-
-
-
 @Service
 @AllArgsConstructor
 public class ExpenseMainService {
@@ -18,7 +15,6 @@ public class ExpenseMainService {
     private final ExpenseReportService expenseReportService;
     private final ExpenseBillService expenseBillService;
 
-    
     public ExpenseCoreService getCoreService() {
         return expenseCoreService;
     }

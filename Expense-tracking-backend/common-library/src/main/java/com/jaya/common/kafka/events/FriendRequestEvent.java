@@ -15,10 +15,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-
-
-
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -28,14 +24,8 @@ public class FriendRequestEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    
-
-
     @Builder.Default
     private String eventId = UUID.randomUUID().toString();
-
-    
-
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @JsonSerialize(using = LocalDateTimeSerializer.class)
@@ -43,19 +33,9 @@ public class FriendRequestEvent implements Serializable {
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
 
-    
-
-
-
     private String eventType;
 
-    
-
-
     private Long requestId;
-
-    
-
 
     private Integer senderId;
     private String senderUsername;
@@ -63,32 +43,19 @@ public class FriendRequestEvent implements Serializable {
     private String senderFullName;
     private String senderImage;
 
-    
-
-
     private Integer receiverId;
     private String receiverUsername;
     private String receiverEmail;
     private String receiverFullName;
     private String receiverImage;
 
-    
-
-
     private String message;
 
-    
-
-
     private String status;
-
-    
-
 
     @Builder.Default
     private String sourceService = "FRIENDSHIP-SERVICE";
 
-    
     public static class EventType {
         public static final String FRIEND_REQUEST_SENT = "FRIEND_REQUEST_SENT";
         public static final String FRIEND_REQUEST_ACCEPTED = "FRIEND_REQUEST_ACCEPTED";
@@ -99,7 +66,6 @@ public class FriendRequestEvent implements Serializable {
         }
     }
 
-    
     public static class Status {
         public static final String PENDING = "PENDING";
         public static final String ACCEPTED = "ACCEPTED";

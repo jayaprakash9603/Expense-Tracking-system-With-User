@@ -63,8 +63,6 @@ class SummarySheetCreatorTest {
                 .build();
     }
 
-    // ─── Metadata ────────────────────────────────────────────
-
     @Nested
     @DisplayName("Sheet metadata")
     class MetadataTests {
@@ -99,8 +97,6 @@ class SummarySheetCreatorTest {
             assertThat(creator.shouldCreate(ctx)).isFalse();
         }
     }
-
-    // ─── Content Verification ────────────────────────────────
 
     @Nested
     @DisplayName("Sheet content")
@@ -160,7 +156,6 @@ class SummarySheetCreatorTest {
 
             XSSFSheet sheet = workbook.getSheet("Summary");
 
-            // Find "Total Expenses" KPI row
             boolean foundTotalExpenses = false;
             for (int i = 0; i <= sheet.getLastRowNum(); i++) {
                 var row = sheet.getRow(i);
@@ -246,8 +241,6 @@ class SummarySheetCreatorTest {
         }
     }
 
-    // ─── Chart Interaction ───────────────────────────────────
-
     @Nested
     @DisplayName("Chart inclusion")
     class ChartTests {
@@ -263,8 +256,7 @@ class SummarySheetCreatorTest {
             creator.create(ctx);
 
             XSSFSheet sheet = workbook.getSheet("Summary");
-            // Chart data is written at column CHART_START_COL + 10
-            // Verify chart data header row exists
+
             XSSFRow dataRow = sheet.getRow(4);
             assertThat((Object) dataRow).isNotNull();
         }
@@ -280,11 +272,10 @@ class SummarySheetCreatorTest {
             creator.create(ctx);
 
             XSSFSheet sheet = workbook.getSheet("Summary");
-            // With charts disabled, column CHART_START_COL + 10 (col 15) should not have chart headers
+
             var row4 = sheet.getRow(4);
             if (row4 != null && row4.getCell(15) != null) {
-                // If the cell exists, it should not have "Category" header
-                // (It might be a KPI row instead)
+
                 String val = row4.getCell(15) != null ? row4.getCell(15).getStringCellValue() : "";
                 assertThat(val).doesNotContain("Category");
             }

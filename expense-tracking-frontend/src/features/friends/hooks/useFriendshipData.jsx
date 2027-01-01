@@ -5,17 +5,6 @@ import { fetchFriendship } from "../../../Redux/Friends/friends.action";
 import { fetchFriendsDetailed } from "../../../Redux/Friends/friendsActions";
 import { fetchCashflowExpenses } from "../../../Redux/Expenses/expense.action";
 
-// You'll need to import these actions - adjust the paths based on your actual Redux structure
-
-/**
- * Custom hook to manage friendship data and related operations
- * @param {string} friendId - The ID of the friend
- * @param {Object} options - Configuration options
- * @param {boolean} options.autoFetch - Whether to automatically fetch data on mount
- * @param {boolean} options.fetchExpenses - Whether to fetch expenses data
- * @param {Object} options.expenseFilters - Filters for expense fetching
- * @returns {Object} Friendship data and utility functions
- */
 export const useFriendshipData = (friendId, options = {}) => {
   const {
     autoFetch = true,
@@ -31,7 +20,6 @@ export const useFriendshipData = (friendId, options = {}) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Redux state
   const {
     friendship,
     friends,
@@ -39,17 +27,12 @@ export const useFriendshipData = (friendId, options = {}) => {
   } = useSelector((state) => state.friends);
   const { loading: expensesLoading } = useSelector((state) => state.expenses);
 
-  // Local state
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [showFriendInfo, setShowFriendInfo] = useState(true);
 
-  // Combined loading state
   const loading = friendsLoading || expensesLoading || isRefreshing;
 
-  /**
-   * Fetch friendship data for a specific friend
-   */
   const fetchFriendshipData = useCallback(
     async (targetFriendId) => {
       if (!targetFriendId || targetFriendId === "undefined") return;
@@ -65,9 +48,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     [dispatch]
   );
 
-  /**
-   * Fetch detailed friends list
-   */
   const fetchFriendsData = useCallback(async () => {
     try {
       setError(null);
@@ -78,9 +58,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     }
   }, [dispatch]);
 
-  /**
-   * Fetch expenses data if needed
-   */
   const fetchExpensesData = useCallback(
     async (targetFriendId, filters = expenseFilters) => {
       if (!fetchExpenses || !targetFriendId) return;
@@ -93,7 +70,7 @@ export const useFriendshipData = (friendId, options = {}) => {
             range: activeRange,
             offset,
             flowType: flowTab === "all" ? null : flowTab,
-            // category param not used here; search handled locally
+
             targetId: targetFriendId,
             groupBy: false,
           })
@@ -106,15 +83,11 @@ export const useFriendshipData = (friendId, options = {}) => {
     [dispatch, fetchExpenses, expenseFilters]
   );
 
-  /**
-   * Handle route change to a different friend
-   */
   const handleRouteChange = useCallback(
     async (newFriendId) => {
       try {
         if (!newFriendId || newFriendId === friendId) return;
 
-        // Navigate to the new friend's page
         const currentPath = window.location.pathname;
         const basePath = currentPath.replace(`/${friendId}`, "");
         navigate(`${basePath}/${newFriendId}`);
@@ -126,9 +99,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     [navigate, friendId]
   );
 
-  /**
-   * Refresh all data for a specific friend
-   */
   const refreshData = useCallback(
     async (targetFriendId = friendId, filters = expenseFilters) => {
       if (!targetFriendId || targetFriendId === "undefined") return;
@@ -137,13 +107,11 @@ export const useFriendshipData = (friendId, options = {}) => {
         setIsRefreshing(true);
         setError(null);
 
-        // Fetch all necessary data in parallel
         const promises = [
           fetchFriendshipData(targetFriendId),
           fetchFriendsData(),
         ];
 
-        // Add expenses fetch if needed
         if (fetchExpenses) {
           promises.push(fetchExpensesData(targetFriendId, filters));
         }
@@ -166,19 +134,14 @@ export const useFriendshipData = (friendId, options = {}) => {
     ]
   );
 
-  /**
-   * Initialize data on mount or when friendId changes
-   */
   useEffect(() => {
     if (autoFetch) {
-      // Fetch friends list on mount
+
       fetchFriendsData();
 
-      // Fetch specific friendship data if friendId is provided
       if (friendId && friendId !== "undefined") {
         fetchFriendshipData(friendId);
 
-        // Fetch expenses if needed
         if (fetchExpenses) {
           fetchExpensesData(friendId);
         }
@@ -193,9 +156,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     fetchExpenses,
   ]);
 
-  /**
-   * Get current friend details from friends list
-   */
   const getCurrentFriend = useCallback(() => {
     if (!friendId || !friends || friends.length === 0) return null;
     return friends.find(
@@ -203,9 +163,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     );
   }, [friendId, friends]);
 
-  /**
-   * Check if current user has access to friend's data
-   */
   const hasAccess = useCallback(() => {
     if (!friendship) return false;
     return (
@@ -215,46 +172,34 @@ export const useFriendshipData = (friendId, options = {}) => {
     );
   }, [friendship]);
 
-  /**
-   * Get access level for current user
-   */
   const getAccessLevel = useCallback(() => {
     if (!friendship) return "NONE";
-    // This logic might need adjustment based on your friendship model
+
     return friendship.requesterAccess || friendship.recipientAccess || "NONE";
   }, [friendship]);
 
-  /**
-   * Toggle friend info bar visibility
-   */
   const toggleFriendInfo = useCallback(() => {
     setShowFriendInfo((prev) => !prev);
   }, []);
 
-  /**
-   * Clear error state
-   */
   const clearError = useCallback(() => {
     setError(null);
   }, []);
 
   return {
-    // Data
+
     friendship,
     friends: friends || [],
     currentFriend: getCurrentFriend(),
 
-    // State
     loading,
     isRefreshing,
     error,
     showFriendInfo,
 
-    // Access control
     hasAccess: hasAccess(),
     accessLevel: getAccessLevel(),
 
-    // Actions
     refreshData,
     handleRouteChange,
     fetchFriendshipData,
@@ -264,7 +209,6 @@ export const useFriendshipData = (friendId, options = {}) => {
     setShowFriendInfo,
     clearError,
 
-    // Utilities
     isValidFriendId: friendId && friendId !== "undefined",
   };
 };

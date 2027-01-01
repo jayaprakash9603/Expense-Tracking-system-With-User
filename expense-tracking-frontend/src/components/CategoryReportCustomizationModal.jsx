@@ -2,11 +2,6 @@ import React from "react";
 import { Category as CategoryIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * CategoryReportCustomizationModal
- * Category Report-specific wrapper around the generic SectionCustomizationModal.
- * Follows Open/Closed Principle: Extends base component without modification.
- */
 export default function CategoryReportCustomizationModal({
   open,
   onClose,
@@ -23,7 +18,7 @@ export default function CategoryReportCustomizationModal({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Category Report-specific customization
+
       title="Customize Category Report"
       subtitle="Drag sections between columns • Reorder active sections"
       icon={CategoryIcon}

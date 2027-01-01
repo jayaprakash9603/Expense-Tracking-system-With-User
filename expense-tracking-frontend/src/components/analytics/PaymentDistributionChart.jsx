@@ -11,14 +11,6 @@ import {
 } from "recharts";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Payment Method Distribution Chart showing breakdown of expenses by payment method.
- * Donut chart with percentage labels.
- *
- * @param {Array} data - Array of payment method distribution { paymentMethod, displayName, totalAmount, percentage, color }
- * @param {string} title - Chart title
- * @param {string} currencySymbol - Currency symbol
- */
 const PaymentDistributionChart = ({
   data = [],
   title = "Payment Method",
@@ -33,15 +25,14 @@ const PaymentDistributionChart = ({
   const chartData = useMemo(() => {
     if (!data || data.length === 0) return [];
 
-    // Assign default colors if not provided
     const defaultColors = [
-      "#6366f1", // UPI - Indigo
-      "#22c55e", // Cash - Green
-      "#f97316", // Card - Orange
-      "#ef4444", // Credit Card - Red
-      "#3b82f6", // Debit Card - Blue
-      "#8b5cf6", // NetBanking - Purple
-      "#ec4899", // Other - Pink
+      "#6366f1",
+      "#22c55e",
+      "#f97316",
+      "#ef4444",
+      "#3b82f6",
+      "#8b5cf6",
+      "#ec4899",
     ];
 
     return data.map((item, index) => ({
@@ -246,7 +237,6 @@ const PaymentDistributionChart = ({
     );
   }
 
-  // Find top payment method
   const topMethod = chartData.reduce(
     (max, item) => (item.value > max.value ? item : max),
     chartData[0],
@@ -254,7 +244,7 @@ const PaymentDistributionChart = ({
 
   return (
     <div style={containerStyle}>
-      {/* Header - conditionally rendered */}
+
       {showHeader && (
         <>
           <Typography
@@ -269,7 +259,6 @@ const PaymentDistributionChart = ({
             {title}
           </Typography>
 
-          {/* Top method highlight */}
           <div
             style={{
               display: "flex",
@@ -316,7 +305,6 @@ const PaymentDistributionChart = ({
         </>
       )}
 
-      {/* Chart */}
       <ResponsiveContainer
         width="100%"
         height={showHeader ? (compact ? height - 50 : height) : height}
@@ -341,7 +329,6 @@ const PaymentDistributionChart = ({
         </PieChart>
       </ResponsiveContainer>
 
-      {/* Legend */}
       <CustomLegend
         payload={chartData.map((item) => ({
           value: item.name,

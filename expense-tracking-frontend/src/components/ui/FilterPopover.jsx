@@ -20,7 +20,6 @@ import { useTheme } from "../../hooks/useTheme";
 
 dayjs.extend(isBetween);
 
-// --- Custom Day Component for Range Selection (Borrowed from DateRangeBadge) ---
 function CustomRangeDay(props) {
   const {
     day,
@@ -98,7 +97,6 @@ function CustomRangeDay(props) {
   );
 }
 
-// --- Custom Day Component for Multiple Selection ---
 function CustomMultiDay(props) {
   const { day, selectedDates = [], ...other } = props;
   const { colors } = useTheme();
@@ -161,10 +159,9 @@ export default function FilterPopover({
 }) {
   const { colors, mode } = useTheme();
 
-  // Decide default operator based on type
   const getDefaultOperator = (t) => {
     if (t === "number") return "equals";
-    if (t === "date") return "range"; // Default to range for dates
+    if (t === "date") return "range";
     return "contains";
   };
 
@@ -173,18 +170,15 @@ export default function FilterPopover({
   );
   const [value, setValue] = useState(initialValue);
 
-  // Date Range State
   const [range, setRange] = useState({ from: null, to: null });
   const [hoveredDate, setHoveredDate] = useState(null);
 
-  // Multiple Date State
   const [selectedDates, setSelectedDates] = useState([]);
-  // Multiple String State
+
   const [selectedStrings, setSelectedStrings] = useState([]);
 
   const currentOperators = OPERATORS_BY_TYPE[type] || OPERATORS_BY_TYPE.text;
 
-  // Reset state when popover opens with new props
   useEffect(() => {
     if (open) {
       const op = initialOperator || getDefaultOperator(type);
@@ -204,7 +198,7 @@ export default function FilterPopover({
           setSelectedDates(initialValue.map((d) => dayjs(d)));
         } else {
           setValue(initialValue || "");
-          // Reset complex states
+
           setRange({ from: null, to: null });
           setSelectedDates([]);
         }
@@ -241,8 +235,7 @@ export default function FilterPopover({
       if (currentInput && !selectedStrings.includes(currentInput)) {
         finalValue = [...selectedStrings, currentInput];
       } else {
-        // If no input buffer, use existing collection.
-        // If collection is empty, finalValue is empty array (or whatever selectedStrings is).
+
         finalValue = selectedStrings;
       }
     }
@@ -261,7 +254,6 @@ export default function FilterPopover({
     onClose();
   };
 
-  // Range Handler
   const handleDayClickRange = (day) => {
     if (!range.from || (range.from && range.to)) {
       setRange({ from: day, to: null });
@@ -276,7 +268,6 @@ export default function FilterPopover({
     }
   };
 
-  // Multiple Handler
   const handleDayClickMultiple = (day) => {
     const exists = selectedDates.some((d) => d.isSame(day, "day"));
     if (exists) {
@@ -286,7 +277,6 @@ export default function FilterPopover({
     }
   };
 
-  // Multiple String Handler
   const handleStringAdd = (e) => {
     if (e.key === "Enter" && value.trim()) {
       e.preventDefault();
@@ -350,7 +340,6 @@ export default function FilterPopover({
         options={currentOperators}
       />
 
-      {/* Conditional Rendering based on Type and Operator */}
       {type === "date" && operator === "range" ? (
         <Box sx={{ mb: 2 }}>
           <Typography

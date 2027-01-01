@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
+import { AppCheckbox } from "../ui";
 import {
   Box,
-  Checkbox,
   Chip,
   Divider,
   IconButton,
@@ -22,13 +22,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Reusable dual-list drag & drop manager for dashboard sections.
- *
- * Props:
- * - sections: Array<{ id: string, name: string, type: "full"|"half"|"bottom", visible: boolean }>
- * - onChange: (updatedSections) => void
- */
 export default function SectionsDualList({ sections, onChange }) {
   const { colors, isDark } = useTheme();
   const [selectedAvailable, setSelectedAvailable] = useState([]);
@@ -137,7 +130,7 @@ export default function SectionsDualList({ sections, onChange }) {
   return (
     <DragDropContext onDragEnd={handleDragEnd}>
       <Box sx={{ display: "flex", gap: 3, flex: 1, minHeight: 0, pb: 3 }}>
-        {/* LEFT: Available Sections */}
+
         <Box
           sx={{
             flex: 1,
@@ -307,17 +300,16 @@ export default function SectionsDualList({ sections, onChange }) {
                             },
                           }}
                         >
-                          <Checkbox
+                          <AppCheckbox
+                            size="small"
                             checked={selectedAvailable.includes(section.id)}
                             onChange={() => handleSelectAvailable(section.id)}
                             onClick={(e) => e.stopPropagation()}
                             onMouseDown={(e) => e.stopPropagation()}
+                            color="#14b8a6"
                             sx={{
                               padding: 0,
                               color: "var(--color-secondary-text)",
-                              "&.Mui-checked": {
-                                color: "#14b8a6",
-                              },
                             }}
                           />
                           <Box
@@ -406,7 +398,6 @@ export default function SectionsDualList({ sections, onChange }) {
           </Droppable>
         </Box>
 
-        {/* CENTER: Bulk Move Buttons */}
         <Box
           sx={{
             display: "flex",
@@ -560,7 +551,6 @@ export default function SectionsDualList({ sections, onChange }) {
           </Tooltip>
         </Box>
 
-        {/* RIGHT: Active Sections */}
         <Box
           sx={{
             flex: 1,
@@ -731,19 +721,18 @@ export default function SectionsDualList({ sections, onChange }) {
                             },
                           }}
                         >
-                          <Checkbox
+                          <AppCheckbox
+                            size="small"
                             checked={selectedActive.includes(section.id)}
                             onChange={() => handleSelectActive(section.id)}
                             onClick={(e) => e.stopPropagation()}
                             onMouseDown={(e) => e.stopPropagation()}
+                            color="#14b8a6"
                             sx={{
                               padding: 0,
                               color: isDark
                                 ? "rgba(20, 184, 166, 0.5)"
                                 : "rgba(20, 184, 166, 0.7)",
-                              "&.Mui-checked": {
-                                color: "#14b8a6",
-                              },
                             }}
                           />
                           <Box

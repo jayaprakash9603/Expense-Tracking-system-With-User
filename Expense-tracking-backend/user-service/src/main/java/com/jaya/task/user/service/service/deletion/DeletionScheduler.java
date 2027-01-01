@@ -21,10 +21,6 @@ public class DeletionScheduler {
     private final AccountDeletionService accountDeletionService;
     private final AccountDeletionProperties properties;
 
-    /**
-     * Fixed-delay tick that claims REQUESTED sagas whose grace period has
-     * elapsed and drives retry of pending steps. Guarded by the feature flag.
-     */
     @Scheduled(fixedDelayString = "${account-deletion.scheduler-interval-ms:60000}")
     @Transactional
     public void tick() {

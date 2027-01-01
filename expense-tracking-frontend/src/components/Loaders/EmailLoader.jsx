@@ -1,5 +1,5 @@
 import React from "react";
-import "../../Styles/Loaders/EmailLoader.css"; // Place your CSS here
+import "../../Styles/Loaders/EmailLoader.css";
 
 const EmailLoader = () => {
   return (

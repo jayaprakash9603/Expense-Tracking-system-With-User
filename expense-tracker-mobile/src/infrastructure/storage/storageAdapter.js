@@ -19,7 +19,6 @@ export const storageAdapter = {
     try {
       localStorage.setItem(prefixKey(key), JSON.stringify(value));
     } catch {
-      /* storage full or not available */
     }
   },
 

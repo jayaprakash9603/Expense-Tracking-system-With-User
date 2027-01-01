@@ -1,10 +1,6 @@
 import { useMemo } from "react";
 import dayjs from "dayjs";
 
-/**
- * Compute average line y-value and visible count based on activeRange and offset.
- * Returns { avg } and uses only the portion of the current period when offset === 0.
- */
 export default function useAverageLine(chartData, activeRange, offset) {
   return useMemo(() => {
     if (!Array.isArray(chartData) || chartData.length === 0) {

@@ -12,12 +12,12 @@ import {
   getExpenseAction,
   getExpensesAction,
 } from "../../Redux/Expenses/expense.action";
-// import "../Styles/FilteredTable.css";
+
 const FilteredTable = ({ filteredData }) => {
   const [sortConfig, setSortConfig] = useState({});
   const [data, setData] = useState(filteredData);
   {
-    // console.log(filteredData);
+
   }
 
   const dispatch = useDispatch();
@@ -60,7 +60,6 @@ const FilteredTable = ({ filteredData }) => {
     });
   };
 
-  // Calculate the total amount of expenses for a specific date
   const totalAmount = (date) => {
     const data = sortedData(date);
     if (!Array.isArray(data)) return 0;
@@ -74,19 +73,18 @@ const FilteredTable = ({ filteredData }) => {
     if (confirm) {
       dispatch(deleteExpenseAction(id))
         .then(() => {
-          // Navigate only after successful deletion
+
           dispatch(getExpensesAction());
           navigate("/");
         })
         .catch((error) => {
-          // Handle error in case the deletion failed
+
           console.error("Error deleting expense:", error);
           alert("Error deleting expense. Please try again.");
         });
     }
   };
 
-  // Function to format date as dd MonthName yyyy
   const formatDate = (dateStr) => {
     const date = new Date(dateStr);
     return date.toLocaleDateString("en-IN", {
@@ -102,7 +100,7 @@ const FilteredTable = ({ filteredData }) => {
         Object.keys(filteredData).map((date) => (
           <div key={date} className="mb-4">
             <h3 className="text-center">{formatDate(date)}</h3>{" "}
-            {/* Date formatted */}
+
             <table className="table table-striped table-bordered">
               <thead className="thead-light">
                 <tr>
@@ -211,7 +209,7 @@ const FilteredTable = ({ filteredData }) => {
                     </td>
                   </tr>
                 ))}
-                {/* Add total row */}
+
                 <tr className="table-info">
                   <td colSpan="5" className="text-end fw-bold">
                     Total Expense:

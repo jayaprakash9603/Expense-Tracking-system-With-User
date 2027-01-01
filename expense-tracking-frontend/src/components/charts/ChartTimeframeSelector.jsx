@@ -3,9 +3,6 @@ import PropTypes from "prop-types";
 import { useTranslation } from "../../hooks/useTranslation";
 import { AppSelect } from "../ui";
 
-/**
- * ChartTimeframeSelector - Compact AppSelect for chart timeframe filters
- */
 const ChartTimeframeSelector = ({
   value,
   onChange,

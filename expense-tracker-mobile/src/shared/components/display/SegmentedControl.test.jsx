@@ -18,7 +18,7 @@ describe("SegmentedControl", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Gain" }));
     expect(onChange).toHaveBeenCalledWith("inflow");
-    // Still controlled: the parent did not update value, so Loss stays selected.
+
     expect(screen.getByRole("radio", { name: "Loss" }).getAttribute("aria-checked")).toBe("true");
   });
 

@@ -42,8 +42,8 @@ const FriendInfoBar = ({
   loading = false,
   onFriendChange,
   showInfoBar = true,
-  onRouteChange, // New prop to handle route changes
-  refreshData, // New prop to trigger data refresh
+  onRouteChange,
+  refreshData,
   additionalRefreshFn = null,
   customErrorRedirectPath = "/friends",
   ...otherProps
@@ -59,12 +59,11 @@ const FriendInfoBar = ({
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const friendDropdownRef = useRef(null);
-  const portalDropdownRef = useRef(null); // ref to portal dropdown
+  const portalDropdownRef = useRef(null);
   const searchInputRef = useRef(null);
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
 
-  // Theme toggle handler
   const handleThemeToggle = () => {
     if (themeLocked) return;
     dispatch(toggleTheme());
@@ -75,7 +74,6 @@ const FriendInfoBar = ({
     );
   };
 
-  // Filter friends based on search term
   useEffect(() => {
     if (!friends || friends.length === 0) {
       setFilteredFriends([]);
@@ -88,7 +86,7 @@ const FriendInfoBar = ({
     }
 
     const filtered = friends.filter((friend) => {
-      // Use the name and email directly from the friendship detailed data
+
       const friendName = friend.name || "";
       const friendEmail = friend.email || "";
 
@@ -103,7 +101,6 @@ const FriendInfoBar = ({
     setFilteredFriends(filtered);
   }, [friends, searchTerm]);
 
-  // Close dropdown when clicking outside (account for portal element)
   useEffect(() => {
     const handleClickOutside = (event) => {
       const inButton = friendDropdownRef.current?.contains(event.target);
@@ -119,7 +116,6 @@ const FriendInfoBar = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showFriendDropdown]);
 
-  // Focus search input when dropdown opens
   useEffect(() => {
     if (showFriendDropdown && searchInputRef.current) {
       setTimeout(() => {
@@ -128,7 +124,6 @@ const FriendInfoBar = ({
     }
   }, [showFriendDropdown]);
 
-  // Helper function to truncate text and determine if tooltip is needed
   const getTruncatedText = (text, maxLength = 12) => {
     if (!text) return { display: "", full: "", needsTooltip: false };
 
@@ -144,7 +139,6 @@ const FriendInfoBar = ({
     };
   };
 
-  // If loading, show skeleton
   if (loading) {
     return (
       <div
@@ -225,7 +219,6 @@ const FriendInfoBar = ({
     );
   }
 
-  // If no friendship data or not showing info bar, return empty div with height
   if (!friendship || !showInfoBar) {
     return <div className="h-[50px]"></div>;
   }
@@ -233,45 +226,43 @@ const FriendInfoBar = ({
   const handleFriendSelect = async (selectedFriendId) => {
     try {
       setShowFriendDropdown(false);
-      setSearchTerm(""); // Clear search when selecting
+      setSearchTerm("");
 
-      // If onRouteChange is provided, use it to handle route change and data refresh
       if (onRouteChange) {
         try {
           await onRouteChange(selectedFriendId);
         } catch (error) {
-          // Check if it's a 403 unauthorized error
+
           if (error.response && error.response.status === 403) {
             console.warn("Access denied for friend:", selectedFriendId);
             navigate(customErrorRedirectPath);
             return;
           }
-          return error; // Re-throw if it's not a 403 error
+          return error;
         }
       } else if (onFriendChange) {
-        // Fallback to existing onFriendChange
+
         try {
           onFriendChange(selectedFriendId);
         } catch (error) {
-          // Check if it's a 403 unauthorized error
+
           if (error.response && error.response.status === 403) {
             console.warn("Access denied for friend:", selectedFriendId);
             navigate(customErrorRedirectPath);
             return;
           }
-          return error; // Re-throw if it's not a 403 error
+          return error;
         }
       } else {
-        // Default navigation behavior
+
         navigate(`/friends/expenses/${selectedFriendId}`);
       }
 
-      // Trigger data refresh if provided
       if (refreshData) {
         try {
           await refreshData(selectedFriendId);
         } catch (error) {
-          // Check if it's a 403 unauthorized error
+
           if (error.response && error.response.status === 403) {
             console.warn(
               "Access denied during data refresh for friend:",
@@ -280,13 +271,12 @@ const FriendInfoBar = ({
             navigate(customErrorRedirectPath);
             return;
           }
-          return error; // Re-throw if it's not a 403 error
+          return error;
         }
       }
     } catch (error) {
       console.error("Error changing friend:", error);
 
-      // Final catch-all for 403 errors
       if (error.response && error.response.status === 403) {
         console.warn("Unauthorized access detected, redirecting to expenses");
         navigate(customErrorRedirectPath);
@@ -301,7 +291,6 @@ const FriendInfoBar = ({
     }
   };
 
-  // Prepare text data for requester and recipient
   const requesterFullName = `${friendship.requester?.firstName || ""} ${
     friendship.requester?.lastName || ""
   }`.trim();
@@ -318,7 +307,7 @@ const FriendInfoBar = ({
 
   return (
     <>
-      {/* Friend Info Bar - 50px with integrated scrolling text */}
+
       <div
         className="rounded-lg mx-4 flex items-center justify-between relative"
         style={{
@@ -334,11 +323,11 @@ const FriendInfoBar = ({
           padding: "0 12px",
         }}
       >
-        {/* Left section - User details with improved spacing and tooltips */}
+
         <div className="flex items-center gap-3 min-w-0 flex-1 max-w-[45%]">
-          {/* Requester section */}
+
           <div className="flex items-center gap-2 min-w-0 flex-shrink-0">
-            {/* Requester avatar with initial */}
+
             <Avatar
               src={friendship.requester?.profileImage}
               alt={friendship.requester?.firstName}
@@ -354,7 +343,6 @@ const FriendInfoBar = ({
               {friendship.requester?.firstName?.charAt(0)}
             </Avatar>
 
-            {/* Requester details with tooltips */}
             <div className="flex flex-col justify-center min-w-0 flex-1">
               {requesterNameData.needsTooltip ? (
                 <Tooltip
@@ -422,14 +410,12 @@ const FriendInfoBar = ({
             </div>
           </div>
 
-          {/* Connection indicator */}
           <div className="flex items-center mx-1 flex-shrink-0">
             <div className="w-6 h-[2px] bg-gradient-to-r from-[#00DAC6] to-[#5b7fff]"></div>
           </div>
 
-          {/* Recipient section */}
           <div className="flex items-center gap-2 min-w-0 flex-shrink-0">
-            {/* Recipient avatar with initial */}
+
             <Avatar
               src={friendship.recipient?.profileImage}
               alt={friendship.recipient?.firstName}
@@ -445,7 +431,6 @@ const FriendInfoBar = ({
               {friendship.recipient?.firstName?.charAt(0)}
             </Avatar>
 
-            {/* Recipient details with tooltips */}
             <div className="flex flex-col justify-center min-w-0 flex-1">
               {recipientNameData.needsTooltip ? (
                 <Tooltip
@@ -514,7 +499,6 @@ const FriendInfoBar = ({
           </div>
         </div>
 
-        {/* Center section - Scrolling notification */}
         <div
           className="scrolling-text-container absolute"
           style={{ left: "25%", width: "30%", zIndex: 1 }}
@@ -545,15 +529,12 @@ const FriendInfoBar = ({
           })()}
         </div>
 
-        {/* Right section - Search, Masking Toggle, Theme Toggle and Friend Switcher */}
         <div className="flex items-center gap-2 flex-shrink-0">
-          {/* Inline Search Bar */}
+
           <InlineSearchBar />
 
-          {/* Universal Search Modal for Ctrl+K */}
           <UniversalSearchModal />
 
-          {/* Notifications Button */}
           <div className="relative">
             <button
               onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
@@ -591,7 +572,6 @@ const FriendInfoBar = ({
             </button>
           </div>
 
-          {/* Masking Toggle Button */}
           <button
             onClick={toggleMasking}
             className={`p-1.5 rounded-lg transition-all duration-200 hover:scale-110 ${
@@ -618,7 +598,6 @@ const FriendInfoBar = ({
             )}
           </button>
 
-          {/* Theme Toggle Button — hidden when theme customization is dormant (dark mode only) */}
           {!themeLocked && (
           <button
             onClick={handleThemeToggle}
@@ -632,7 +611,7 @@ const FriendInfoBar = ({
             }
           >
             {isDark ? (
-              // Sun Icon (Light Mode)
+
               <svg
                 className="w-[18px] h-[18px] text-yellow-400"
                 fill="currentColor"
@@ -646,7 +625,7 @@ const FriendInfoBar = ({
                 />
               </svg>
             ) : (
-              // Moon Icon (Dark Mode)
+
               <svg
                 className="w-[18px] h-[18px] text-gray-700"
                 fill="currentColor"
@@ -659,7 +638,6 @@ const FriendInfoBar = ({
           </button>
           )}
 
-          {/* Friend Switcher Button */}
           <div className="relative" ref={friendDropdownRef}>
             <Button
               variant="contained"
@@ -703,7 +681,6 @@ const FriendInfoBar = ({
               Switch Friend
             </Button>
 
-            {/* Enhanced Friend Dropdown with Search via Portal */}
             {showFriendDropdown &&
               createPortal(
                 <Paper
@@ -721,23 +698,23 @@ const FriendInfoBar = ({
                       const btn = friendDropdownRef.current;
                       if (!btn) return 0;
                       const rect = btn.getBoundingClientRect();
-                      return Math.max(8, rect.right - 320); // keep inside viewport
+                      return Math.max(8, rect.right - 320);
                     })(),
-                    width: 320, // Increased width for better search experience
+                    width: 320,
                     backgroundColor: "var(--color-primary-bg)",
                     borderRadius: 2,
                     border: "1px solid var(--color-border-color)",
                     overflow: "hidden",
                     zIndex: 1600,
                     animation: "dropdownFadeIn 0.18s ease-out forwards",
-                    maxHeight: 500, // Increased max height
+                    maxHeight: 500,
                     boxShadow:
                       colors.mode === "dark"
                         ? "0 8px 32px rgba(0,0,0,0.5)"
                         : "0 8px 32px rgba(0,0,0,0.15)",
                   }}
                 >
-                  {/* Header with search */}
+
                   <Box
                     sx={{
                       p: 2,
@@ -756,7 +733,7 @@ const FriendInfoBar = ({
                     >
                       Select a friend ({friends.length} total)
                     </Typography>
-                    {/* Search Input */}
+
                     <TextField
                       ref={searchInputRef}
                       fullWidth
@@ -817,7 +794,6 @@ const FriendInfoBar = ({
                     />
                   </Box>
 
-                  {/* Friends List with Scrollbar */}
                   {friends.length === 0 ? (
                     <Box sx={{ p: 3, textAlign: "center" }}>
                       <CircularProgress size={24} sx={{ color: "#5b7fff" }} />
@@ -859,7 +835,7 @@ const FriendInfoBar = ({
                   ) : (
                     <Box
                       sx={{
-                        maxHeight: 350, // Fixed height for scrolling
+                        maxHeight: 350,
                         overflowY: "auto",
                         overflowX: "hidden",
                       }}
@@ -867,7 +843,7 @@ const FriendInfoBar = ({
                     >
                       <List sx={{ py: 0 }}>
                         {filteredFriends.map((friend, index) => {
-                          // Use the data directly from the friendship detailed response
+
                           const friendName = friend.name || "";
                           const friendEmail = friend.email || "";
                           const isSelected = friendId === friend.id.toString();
@@ -969,7 +945,7 @@ const FriendInfoBar = ({
                                         variant="caption"
                                         sx={{
                                           color: (() => {
-                                            // Determine the current user's access level to this friend's data
+
                                             const access =
                                               friend.requesterUserId === user.id
                                                 ? friend.requesterAccess
@@ -991,7 +967,7 @@ const FriendInfoBar = ({
                                         }}
                                       >
                                         {(() => {
-                                          // Determine the current user's access level to this friend's data
+
                                           const access =
                                             friend.requesterUserId === user.id
                                               ? friend.requesterAccess
@@ -1030,7 +1006,6 @@ const FriendInfoBar = ({
                     </Box>
                   )}
 
-                  {/* Footer */}
                   <Box
                     sx={{
                       p: 1.5,
@@ -1063,7 +1038,7 @@ const FriendInfoBar = ({
                         "&:hover": {
                           backgroundColor: "transparent",
                           color: "#00DAC6",
-                          cursor: "pointer", // Added pointer cursor
+                          cursor: "pointer",
                         },
                       }}
                     >
@@ -1132,7 +1107,6 @@ const FriendInfoBar = ({
           }
         }
 
-        /* Friend dropdown animation */
         @keyframes dropdownFadeIn {
           from {
             opacity: 0;
@@ -1144,7 +1118,6 @@ const FriendInfoBar = ({
           }
         }
 
-        /* Custom scrollbar styles */
         .custom-scrollbar {
           scrollbar-width: thin;
           scrollbar-color: #5b7fff ${colors.primary_bg};
@@ -1169,7 +1142,6 @@ const FriendInfoBar = ({
         }
       `}</style>
 
-      {/* Notifications Panel */}
       <NotificationsPanelRedux
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}

@@ -8,11 +8,6 @@ const wait = (ms) =>
     window.setTimeout(resolve, ms);
   });
 
-/**
- * Runs a server-side parse job: starts it, reports its percent through `onProgress`
- * while it runs, then fetches the parsed rows once it completes.
- * Resolves to the safeApiCall shape `{ data, error }`.
- */
 export async function runTrackedParse({
   startJob,
   pollProgress,

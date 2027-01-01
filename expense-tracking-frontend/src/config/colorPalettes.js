@@ -1,18 +1,6 @@
-/**
- * Color Palettes Configuration
- * 
- * Defines preset color palettes for the application theme system.
- * Each palette includes primary, secondary, and semantic colors.
- * Inspired by Material UI's theming approach.
- */
-
 import { generateShades, generateMuiColor, lighten, darken } from "../utils/theme/colorUtils";
 import { SEMANTIC } from "../shared/theme/tokens";
 
-/**
- * Preset Color Palettes
- * Each palette defines the accent colors that drive the entire theme.
- */
 export const COLOR_PALETTES = {
   teal: {
     id: "teal",
@@ -21,7 +9,7 @@ export const COLOR_PALETTES = {
     primary: "#14b8a6",
     secondary: "#06b6d4",
     accent: "#00DAC6",
-    // CSS filters to colorize white icons to this palette's accent color
+
     iconFilter: {
       dark: "invert(44%) sepia(97%) saturate(1671%) hue-rotate(160deg) brightness(92%) contrast(101%)",
       light: "invert(61%) sepia(55%) saturate(654%) hue-rotate(130deg) brightness(91%) contrast(90%)",
@@ -137,31 +125,19 @@ export const COLOR_PALETTES = {
   },
 };
 
-/**
- * Get icon filter for a specific palette and mode
- * @param {string} paletteId - Palette ID
- * @param {string} mode - 'dark' or 'light'
- * @param {boolean} isActive - Whether icon is in active state
- * @returns {string} CSS filter value
- */
 export const getIconFilterForPalette = (paletteId, mode, isActive = false) => {
   const palette = COLOR_PALETTES[paletteId] || COLOR_PALETTES.teal;
-  
+
   if (!isActive) {
-    // Default/inactive: white for dark mode, dark gray for light mode
-    return mode === "dark" 
-      ? "invert(100%)" 
+
+    return mode === "dark"
+      ? "invert(100%)"
       : "invert(7%) sepia(6%) saturate(266%) hue-rotate(202deg) brightness(96%) contrast(93%)";
   }
-  
-  // Active: use palette-specific accent filter
+
   return palette.iconFilter?.[mode] || palette.iconFilter?.dark || COLOR_PALETTES.teal.iconFilter.dark;
 };
 
-/**
- * Semantic Colors (consistent across all palettes).
- * Single source: shared/theme/tokens.js SEMANTIC — avoid #ff4d4f / #4caf50 drift.
- */
 export const SEMANTIC_COLORS = {
   success: {
     main: SEMANTIC.success,
@@ -189,14 +165,9 @@ export const SEMANTIC_COLORS = {
   },
 };
 
-/**
- * Generate a complete palette with all shades and variants
- * @param {string} paletteId - Palette ID from COLOR_PALETTES
- * @returns {Object} Complete palette with shades
- */
 export const getExpandedPalette = (paletteId) => {
   const palette = COLOR_PALETTES[paletteId] || COLOR_PALETTES.teal;
-  
+
   return {
     ...palette,
     primaryShades: generateShades(palette.primary),
@@ -207,12 +178,6 @@ export const getExpandedPalette = (paletteId) => {
   };
 };
 
-/**
- * Dark mode surface colors generator
- * These are calculated based on the palette's primary color
- * @param {Object} palette - Color palette object
- * @returns {Object} Dark mode surface colors
- */
 export const getDarkSurfaces = (palette) => {
   return {
     background: {
@@ -251,11 +216,6 @@ export const getDarkSurfaces = (palette) => {
   };
 };
 
-/**
- * Light mode surface colors generator
- * @param {Object} palette - Color palette object
- * @returns {Object} Light mode surface colors
- */
 export const getLightSurfaces = (palette) => {
   return {
     background: {
@@ -294,26 +254,12 @@ export const getLightSurfaces = (palette) => {
   };
 };
 
-/**
- * Get surface colors based on mode
- * @param {Object} palette - Color palette object
- * @param {string} mode - "dark" or "light"
- * @returns {Object} Surface colors for the mode
- */
 export const getSurfaceColors = (palette, mode) => {
   return mode === "dark" ? getDarkSurfaces(palette) : getLightSurfaces(palette);
 };
 
-/**
- * Get list of available palette IDs
- * @returns {string[]} Array of palette IDs
- */
 export const getAvailablePalettes = () => Object.keys(COLOR_PALETTES);
 
-/**
- * Get palette metadata for UI display
- * @returns {Array} Array of palette info objects
- */
 export const getPaletteOptions = () => {
   return Object.values(COLOR_PALETTES).map((palette) => ({
     id: palette.id,

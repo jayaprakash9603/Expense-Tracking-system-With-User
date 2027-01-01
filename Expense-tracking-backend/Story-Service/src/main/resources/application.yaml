@@ -45,7 +45,6 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
 
-# Kafka Topics Configuration
 kafka:
   topics:
     story-events: story-events
@@ -53,7 +52,6 @@ kafka:
     bill-events: bill-events
     expense-events: expense-events
 
-# Story Configuration
 story:
   default:
     duration-seconds: 5
@@ -62,11 +60,9 @@ story:
     expire-check-interval: 60000
     archive-check-interval: 3600000
 
-# CORS Configuration
 cors:
   allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
 
-# Actuator Configuration
 management:
   endpoints:
     web:
@@ -76,7 +72,6 @@ management:
     health:
       show-details: always
 
-# Logging Configuration
 logging:
   level:
     root: INFO

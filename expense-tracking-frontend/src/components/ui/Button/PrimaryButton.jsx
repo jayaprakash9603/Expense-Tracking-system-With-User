@@ -2,14 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import AppButton from "./AppButton";
 
-/**
- * PrimaryButton - Primary action button with contained style
- *
- * Use for main actions like "Save", "Submit", "Create", "Confirm"
- *
- * @example
- * <PrimaryButton onClick={handleSubmit}>Submit</PrimaryButton>
- */
 const PrimaryButton = React.forwardRef(
   ({ children, ...props }, ref) => {
     return (

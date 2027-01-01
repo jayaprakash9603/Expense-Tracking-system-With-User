@@ -44,14 +44,11 @@ public interface ExpenseService {
 
         List<Expense> addMultipleExpenses(List<Expense> expenses, Integer userId) throws Exception;
 
-        
-        
         List<Expense> addMultipleExpensesWithProgress(List<Expense> expenses, Integer userId, String jobId)
                         throws Exception;
 
         List<Expense> getExpensesByCategoryId(Integer categoryId, Integer userId);
 
-        
         Map<String, Object> getFilteredExpensesByCategories(
                         Integer userId,
                         String rangeType,
@@ -291,17 +288,6 @@ public interface ExpenseService {
         List<Map<String, Object>> getDailySpendingByDateRange(Integer userId, LocalDate fromDate, LocalDate toDate,
                         String type);
 
-        
-
-
-
-
-
-
-
-
-
         List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit);
 }
-
 

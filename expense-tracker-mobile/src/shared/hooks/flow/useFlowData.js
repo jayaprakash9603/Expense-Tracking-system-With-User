@@ -12,14 +12,16 @@ function loadPersistedState(storageKey) {
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored) return JSON.parse(stored);
-  } catch { /* ignore */ }
+  } catch {
+  }
   return null;
 }
 
 function persistState(storageKey, state) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
-  } catch { /* ignore */ }
+  } catch {
+  }
 }
 
 export function useFlowData({

@@ -44,9 +44,9 @@ export function mapBackendSectionsToActions(sections, currencySymbol = "$") {
       let category = sectionLabel;
       if (sectionKey === "help") category = "Settings";
       else if (sectionKey === "search") category = "Actions";
-      
+
       const metadata = item?.metadata || {};
-      
+
       return {
         id: `api-${sectionKey}-${item?.id || name}`,
         name,
@@ -70,7 +70,7 @@ export function mapBackendSectionsToActions(sections, currencySymbol = "$") {
 export function dedupeActions(actions) {
   const uniqueMap = new Map();
   actions.forEach((action) => {
-    // Dedupe by ID if available, otherwise by name and section
+
     const dedupeKey = action.id ? `id::${action.id}` : `${action?.name || ""}::${action?.section || ""}`;
     if (!uniqueMap.has(dedupeKey)) {
       uniqueMap.set(dedupeKey, action);

@@ -1,9 +1,3 @@
-/**
- * Typed error bus that also re-dispatches the legacy window CustomEvents
- * (show403Error, show404Error, unauthorized, systemError) so existing
- * GlobalErrorHandler / SystemErrorIndicator keep working unchanged.
- */
-
 import {
   attachSystemErrorPayload,
   buildSystemErrorPayloadFromAxios,
@@ -17,11 +11,6 @@ const emitWindow = (name, detail) => {
   window.dispatchEvent(new CustomEvent(name, { detail }));
 };
 
-/**
- * @param {string} event
- * @param {(detail: any) => void} handler
- * @returns {() => void} unsubscribe
- */
 export const onError = (event, handler) => {
   if (!listeners.has(event)) {
     listeners.set(event, new Set());
@@ -37,7 +26,6 @@ const notify = (event, detail) => {
       try {
         handler(detail);
       } catch {
-        /* never break the bus */
       }
     });
   }
@@ -63,12 +51,6 @@ const shouldNormalizeStatus = (status) =>
   status === 403 ||
   (typeof status === "number" && status >= 500 && status < 600);
 
-/**
- * Create an axios response-error handler with the same semantics as the
- * legacy api.js interceptors.
- *
- * @param {{ tokenPort?: { clearToken: () => void }, isCanceled?: (e: any) => boolean }} deps
- */
 export const createHttpErrorHandler = ({ tokenPort, isCanceled } = {}) => {
   return (error) => {
     if (isCanceled?.(error)) {
@@ -77,7 +59,7 @@ export const createHttpErrorHandler = ({ tokenPort, isCanceled } = {}) => {
 
     if (error?.response) {
       const { status } = error.response;
-      // Standard envelope normalization: try nested error.message, then message, then fallback
+
       const responseMessage =
         error.response.data?.error?.message ||
         error.response.data?.message ||

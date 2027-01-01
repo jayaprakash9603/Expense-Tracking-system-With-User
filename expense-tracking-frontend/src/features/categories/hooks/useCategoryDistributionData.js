@@ -2,17 +2,13 @@ import { useState, useEffect, useCallback } from "react";
 import { fetchCategoriesSummary, fetchExpenseSummary } from "../../../utils/api/Api";
 import { computeDateRange } from "../../../utils/data/reportParams";
 
-/**
- * useCategoryDistributionData
- * Fetches category distribution supporting timeframe + flow type; falls back to expense summary if needed.
- */
 export default function useCategoryDistributionData({
   timeframe = "this_month",
   flowType = "loss",
   refreshTrigger,
   skip = false,
 } = {}) {
-  const [distribution, setDistribution] = useState(null); // raw response (object with summary or array)
+  const [distribution, setDistribution] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -69,7 +65,7 @@ export default function useCategoryDistributionData({
   }, [timeframe, flowType]);
 
   useEffect(() => {
-    // Skip API call if skip flag is true
+
     if (skip) {
       setDistribution(null);
       setLoading(false);

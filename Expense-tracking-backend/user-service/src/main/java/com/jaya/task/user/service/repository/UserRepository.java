@@ -17,26 +17,22 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     User findByEmail(String email);
 
-    
     @Query("SELECT u FROM User u WHERE u.email = :email")
     User findByEmailWithRoles(@Param("email") String email);
 
-    
     @Query("SELECT u FROM User u WHERE u.id = :id")
     User findByIdWithRoles(@Param("id") Integer id);
 
-    
     @Query("SELECT u FROM User u")
     java.util.List<User> findAllWithRoles();
-
 
     boolean existsByEmail(String email);
 
     long countByUpdatedAtAfter(LocalDateTime date);
-    
+
     long countByUpdatedAtBetween(LocalDateTime start, LocalDateTime end);
 
     long countByCreatedAtAfter(LocalDateTime date);
-    
+
     long countByCreatedAtBetween(LocalDateTime start, LocalDateTime end);
 }

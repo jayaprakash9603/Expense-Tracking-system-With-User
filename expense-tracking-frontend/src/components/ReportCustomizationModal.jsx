@@ -2,21 +2,6 @@ import React from "react";
 import { Assessment as ReportIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * ReportCustomizationModal
- * Report-specific wrapper around the generic SectionCustomizationModal.
- * Example of extending the reusable component for different contexts.
- *
- * Usage:
- * <ReportCustomizationModal
- *   open={isOpen}
- *   onClose={handleClose}
- *   sections={reportSections}
- *   onSaveLayout={handleSave}
- *   onResetLayout={handleReset}
- *   reportType="expenses" // or "payment", "category", "budget"
- * />
- */
 const ReportCustomizationModal = ({
   open,
   onClose,
@@ -24,7 +9,7 @@ const ReportCustomizationModal = ({
   onSaveLayout,
   onResetLayout,
   reportType = "expenses",
-  // Allow overriding defaults
+
   title,
   subtitle,
   icon,
@@ -32,7 +17,7 @@ const ReportCustomizationModal = ({
   labels,
   showReset = true,
 }) => {
-  // Report-specific defaults based on reportType
+
   const reportConfig = {
     expenses: {
       title: "Customize Expenses Report",
@@ -69,7 +54,7 @@ const ReportCustomizationModal = ({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Use provided values or fall back to report-specific defaults
+
       title={title || config.title}
       subtitle={subtitle || config.subtitle}
       icon={icon || ReportIcon}

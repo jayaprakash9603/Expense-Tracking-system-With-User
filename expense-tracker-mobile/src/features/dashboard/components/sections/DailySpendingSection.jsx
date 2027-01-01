@@ -7,7 +7,10 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useDashboardCharts } from "@/features/dashboard/hooks/charts/useDashboardCharts";
 import { useDashboardContext } from "@/features/dashboard/context/DashboardContext";
 import { SpendingChartTooltip } from "@/shared/components/charts/dashboard/SpendingChartTooltip";
-import { DASHBOARD_AREA_CHART_HEIGHT } from "@/features/dashboard/constants/dashboardChartHeights";
+import {
+  SPENDING_TREND_CHART_HEIGHT,
+  SPENDING_TREND_CHART_MARGIN,
+} from "@/shared/constants/dashboardChartHeights";
 
 export function DailySpendingSection() {
   const { t } = useLanguage();
@@ -40,7 +43,8 @@ export function DailySpendingSection() {
         dataKeys={["expense"]}
         xAxisKey="date"
         showLegend={false}
-        height={DASHBOARD_AREA_CHART_HEIGHT}
+        height={SPENDING_TREND_CHART_HEIGHT}
+        margin={SPENDING_TREND_CHART_MARGIN}
         customTooltip={<SpendingChartTooltip selectedType={spendingType} />}
       />
     </ChartCard>

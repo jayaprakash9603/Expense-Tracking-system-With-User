@@ -14,24 +14,23 @@ import HistoryTable from "../../expenses/components/HistoryTable";
 import { useNavigate, useParams } from "react-router";
 
 const TransactionsContent = () => {
-  // Check if the screen size is small
+
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const { friendId } = useParams();
   const navigate = useNavigate();
 
   return (
     <>
-      {/* <div className="w-[calc(100vw-350px)] h-[50px] bg-[#0b0b0b] sm:bg-[#1b1b1b]"></div> */}
 
       <Box
         sx={{
           bgcolor: "#0b0b0b",
-          width: isSmallScreen ? "100vw" : "calc(100vw - 370px)", // Full width on small screens
+          width: isSmallScreen ? "100vw" : "calc(100vw - 370px)",
           height: "calc(100vh - 100px)",
           borderRadius: "8px",
           border: "1px solid #000",
           p: 2,
-          mr: isSmallScreen ? 0 : "20px", // Remove margin on small screens
+          mr: isSmallScreen ? 0 : "20px",
           display: "flex",
           flexDirection: "column",
         }}
@@ -39,11 +38,11 @@ const TransactionsContent = () => {
         <Box
           sx={{
             display: "flex",
-            justifyContent: isSmallScreen ? "center" : "space-between", // Center text on small screens
+            justifyContent: isSmallScreen ? "center" : "space-between",
             alignItems: "center",
             mb: 1,
-            flexDirection: isSmallScreen ? "column" : "row", // Stack the items on small screens
-            gap: isSmallScreen ? 2 : 0, // Add space between elements on small screens
+            flexDirection: isSmallScreen ? "column" : "row",
+            gap: isSmallScreen ? 2 : 0,
           }}
         >
           <IconButton
@@ -79,12 +78,12 @@ const TransactionsContent = () => {
             </svg>
           </IconButton>
           <Typography
-            variant={isSmallScreen ? "h5" : "h3"} // Reduce font size on small screens
+            variant={isSmallScreen ? "h5" : "h3"}
             sx={{ color: "#ffffff", fontWeight: "bold" }}
           >
             History
           </Typography>
-          {!isSmallScreen && ( // Conditionally render icons on larger screens
+          {!isSmallScreen && (
             <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
               <IconButton sx={{ color: "#00dac6", bgcolor: "#1b1b1b" }}>
                 <FilterListIcon />

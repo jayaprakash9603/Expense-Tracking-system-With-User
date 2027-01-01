@@ -17,16 +17,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -34,13 +24,6 @@ public class UnifiedActivityService {
 
     private final UnifiedActivityEventProducer eventProducer;
     private final ObjectMapper objectMapper;
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseCreatedEvent(ExpenseDTO expense, UserDTO actorUser, UserDTO targetUser) {
@@ -90,9 +73,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendExpenseCreatedEvent(Expense expense, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -139,9 +119,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesCreatedEvent(List<Expense> expenses, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -186,13 +163,6 @@ public class UnifiedActivityService {
             log.error("Failed to send bulk expenses created event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseUpdatedEvent(Expense expense, Expense oldExpense, UserDTO actorUser, UserDTO targetUser) {
@@ -239,9 +209,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesUpdatedEvent(List<Expense> expenses, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -281,13 +248,6 @@ public class UnifiedActivityService {
             log.error("Failed to send bulk expenses updated event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseDeletedEvent(Integer expenseId, String expenseName, Double amount, UserDTO actorUser,
@@ -338,9 +298,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkExpensesDeletedEvent(int count, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -381,16 +338,10 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendAllExpensesDeletedEvent(int count, UserDTO actorUser, UserDTO targetUser) {
         sendBulkExpensesDeletedEvent(count, actorUser, targetUser);
     }
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendExpenseCopiedEvent(Expense expense, UserDTO actorUser, UserDTO targetUser) {
@@ -436,10 +387,6 @@ public class UnifiedActivityService {
             log.error("Failed to send expense copied event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
 
     private UserInfo buildUserInfo(UserDTO UserDTO) {
         if (UserDTO == null)

@@ -43,7 +43,6 @@ function loadFromStorage() {
     const stored = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (stored) return JSON.parse(stored);
   } catch {
-    /* ignore parse errors */
   }
   return null;
 }
@@ -52,7 +51,6 @@ function saveToStorage(settings) {
   try {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
   } catch {
-    /* ignore storage errors */
   }
 }
 

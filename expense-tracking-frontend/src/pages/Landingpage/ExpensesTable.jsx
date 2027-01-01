@@ -11,6 +11,7 @@ import {
   GridToolbarContainer,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
+import { AppGridCheckbox } from "../../components/ui";
 import { useDispatch, useSelector } from "react-redux";
 import {
   copyExpenseAction,
@@ -48,7 +49,6 @@ const ExpensesTable = ({
     (state) => state.expenses || {}
   );
 
-  // Get theme colors from useTheme hook
   const { colors } = useTheme();
 
   const [selectedIds, setSelectedIds] = useState([]);
@@ -77,11 +77,11 @@ const ExpensesTable = ({
     if (!propExpenses) {
       dispatch(getExpensesAction("desc", friendId));
     }
-    // Show toast if redirected from NewExpense
+
     if (location.state && location.state.toastMessage) {
       setToastMessage(location.state.toastMessage);
       setToastOpen(true);
-      // Remove the toastMessage from history state so it doesn't show again on refresh
+
       window.history.replaceState({}, document.title);
     }
   }, [dispatch, propExpenses, location.state]);
@@ -218,17 +218,15 @@ const ExpensesTable = ({
         return;
       }
       try {
-        // Dispatch the copy action
+
         await dispatch(copyExpenseAction(expenseId, friendId || ""));
 
-        // Show a success toast notification
         setToastMessage("Expense copied successfully.");
         setToastOpen(true);
 
-        // Optionally, refresh the expenses list if needed
         dispatch(getExpensesAction("desc", friendId || ""));
       } catch (error) {
-        // Show an error toast notification
+
         setToastMessage("Error copying expense. Please try again.");
         setToastOpen(true);
       }
@@ -282,26 +280,6 @@ const ExpensesTable = ({
       </>
     );
   };
-
-  // const handleConfirmDelete = () => {
-  //   if (expenseToDelete) {
-  //     dispatch(deleteExpenseAction(expenseToDelete, friendId || ""))
-  //       .then(() => {
-  //         dispatch(getExpensesAction("desc", friendId || ""));
-  //         setToastMessage("Expense deleted successfully.");
-  //         setToastOpen(true);
-  //       })
-  //       .catch(() => {
-  //         setToastMessage("Error deleting expense. Please try again.");
-  //         setToastOpen(true);
-  //       })
-  //       .finally(() => {
-  //         setIsDeleteModalOpen(false);
-  //         setExpenseToDelete(null);
-  //         setExpenseData({});
-  //       });
-  //   }
-  // };
 
   const [isDeleting, setIsDeleting] = useState(false);
   const handleConfirmDelete = async () => {
@@ -394,7 +372,7 @@ const ExpensesTable = ({
         const isLoss = type === "loss";
 
         if (!isSmallScreen) {
-          return <span>{amount}</span>; // No color styling on large screens
+          return <span>{amount}</span>;
         }
 
         const Icon = isLoss ? ArrowDownwardIcon : ArrowUpwardIcon;
@@ -529,7 +507,7 @@ const ExpensesTable = ({
             onProcessRowUpdateError={
               isUploadPreview ? handleRowUpdateError : undefined
             }
-            slots={{ toolbar: CustomToolbar }}
+            slots={{ toolbar: CustomToolbar, baseCheckbox: AppGridCheckbox }}
             slotProps={{
               toolbar: {
                 showQuickFilter: true,

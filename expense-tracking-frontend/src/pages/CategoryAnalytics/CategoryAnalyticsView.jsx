@@ -57,7 +57,6 @@ import {
   isBrowserTabActive,
 } from "../../utils/feature/analyticsFeatureAccess";
 
-// Category icon mapping
 const getCategoryIcon = (categoryName, size = 32, color = "#00DAC6") => {
   const name = (categoryName || "").toLowerCase();
   const iconProps = { sx: { fontSize: size, color } };
@@ -120,7 +119,6 @@ const getCategoryIcon = (categoryName, size = 32, color = "#00DAC6") => {
   return <CategoryIcon {...iconProps} />;
 };
 
-// Trend type options
 const TREND_TYPE_OPTIONS = [
   { value: "DAILY", label: "Daily" },
   { value: "WEEKLY", label: "Weekly" },
@@ -128,7 +126,6 @@ const TREND_TYPE_OPTIONS = [
   { value: "YEARLY", label: "Yearly" },
 ];
 
-// Date range presets
 const DATE_RANGE_PRESETS = [
   { value: "7d", label: "Last 7 Days" },
   { value: "30d", label: "Last 30 Days" },
@@ -170,11 +167,9 @@ const CategoryAnalyticsView = ({
   const categoryId = params[entityIdParam] || params.categoryId;
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Refs to prevent duplicate API calls
   const hasFetchedRef = useRef(false);
-  const currentRequestRef = useRef(null); // Track current request params
+  const currentRequestRef = useRef(null);
 
-  // Local state for filters
   const [trendType, setTrendType] = useState(
     searchParams.get("trendType") || "MONTHLY",
   );
@@ -183,7 +178,6 @@ const CategoryAnalyticsView = ({
   const [customEndDate, setCustomEndDate] = useState("");
   const [showFilters, setShowFilters] = useState(false);
 
-  // Redux state
   const analyticsState = useSelector(analyticsSelector);
   const categoryAnalytics = analyticsState?.[analyticsKeys.data];
   const categoryAnalyticsLoading = analyticsState?.[analyticsKeys.loading];
@@ -210,7 +204,6 @@ const CategoryAnalyticsView = ({
     );
   };
 
-  // Calculate date range based on preset - memoized to prevent recalculation
   const dateRange = useMemo(() => {
     const now = dayjs();
     let startDate, endDate;
@@ -253,7 +246,6 @@ const CategoryAnalyticsView = ({
     };
   }, [dateRangePreset, customStartDate, customEndDate]);
 
-  // Initial load — wait for dormancy flags; skip when feature dormant or tab hidden
   useEffect(() => {
     const requestKey = `${categoryId}-${friendId}-${dateRange.startDate}-${dateRange.endDate}-${trendType}`;
 
@@ -276,7 +268,7 @@ const CategoryAnalyticsView = ({
     const onVisibilityChange = () => {
       if (!isBrowserTabActive()) {
         abortControllerRef.current?.abort();
-        // Allow a fresh fetch when the tab becomes active again
+
         hasFetchedRef.current = false;
         return;
       }
@@ -300,10 +292,9 @@ const CategoryAnalyticsView = ({
       currentRequestRef.current = null;
       dispatch(clearAnalytics());
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [categoryId, friendId, analyticsAllowed]);
 
-  // Handle filter changes - explicit user action triggers
   const handleTrendTypeChange = (newTrendType) => {
     setTrendType(newTrendType);
     if (categoryId) {
@@ -318,7 +309,7 @@ const CategoryAnalyticsView = ({
 
   const handleDateRangeChange = (newPreset) => {
     setDateRangePreset(newPreset);
-    // For non-custom presets, trigger reload immediately
+
     if (newPreset !== "custom" && categoryId) {
       const now = dayjs();
       let startDate,
@@ -362,7 +353,6 @@ const CategoryAnalyticsView = ({
     }
   };
 
-  // Fetch analytics data - called manually for refresh
   const handleRefresh = () => {
     if (categoryId) {
       dispatchAnalyticsFetch(categoryId, {
@@ -374,7 +364,6 @@ const CategoryAnalyticsView = ({
     }
   };
 
-  // Update URL params when trendType changes - use replace to avoid history issues
   useEffect(() => {
     const currentTrendType = searchParams.get("trendType");
     if (trendType !== "MONTHLY" && currentTrendType !== trendType) {
@@ -403,7 +392,6 @@ const CategoryAnalyticsView = ({
     return dayjs(date).format(displayDateFormat);
   };
 
-  // Compact columns for the narrow Recent Transactions panel
   const recentTransactionColumns = useMemo(
     () => [
       {
@@ -422,7 +410,6 @@ const CategoryAnalyticsView = ({
     [formatDate],
   );
 
-  // Extract data from analytics response (with defaults for when data is not available)
   const {
     categoryMetadata = null,
     summaryStatistics = null,
@@ -526,12 +513,9 @@ const CategoryAnalyticsView = ({
     ],
   );
 
-  // Prepare chart data for Monthly Trend - fields must match MonthlyTrendChart expectations
-  // MonthlyTrendChart expects: { month, amount, transactionCount } which maps internally to { name, amount, transactions }
   const trendChartData = useMemo(() => {
     if (!trendAnalytics) return [];
 
-    // Use appropriate trend data based on selected trend type
     let rawData = [];
     switch (trendType) {
       case "DAILY":
@@ -589,18 +573,15 @@ const CategoryAnalyticsView = ({
     }
   }, [trendAnalytics, trendType]);
 
-  // Helper function to format payment method names
   const formatPaymentMethodName = (method) => {
     if (!method) return "Unknown";
-    // Convert camelCase to Title Case with spaces
+
     return method
       .replace(/([A-Z])/g, " $1")
       .replace(/^./, (str) => str.toUpperCase())
       .trim();
   };
 
-  // Prepare payment distribution data - fields must match PaymentDistributionChart expectations
-  // PaymentDistributionChart expects: { displayName/paymentMethod, totalAmount, percentage, transactionCount, color }
   const paymentChartData = useMemo(() => {
     if (
       !paymentMethodDistribution ||
@@ -609,7 +590,7 @@ const CategoryAnalyticsView = ({
       return [];
     }
     return paymentMethodDistribution.map((item, index) => {
-      // Assign distinct colors based on payment method
+
       const colorMap = {
         cash: "#22c55e",
         upi: "#6366f1",
@@ -651,7 +632,6 @@ const CategoryAnalyticsView = ({
     });
   }, [paymentMethodDistribution]);
 
-  // Loading state - use skeleton
   if (categoryAnalyticsLoading) {
     return (
       <CategoryAnalyticsSkeleton
@@ -661,7 +641,6 @@ const CategoryAnalyticsView = ({
     );
   }
 
-  // Error state
   if (categoryAnalyticsError) {
     return (
       <div className="flex flex-col relative" style={containerStyle}>
@@ -684,7 +663,6 @@ const CategoryAnalyticsView = ({
     );
   }
 
-  // No data state
   if (!categoryAnalytics) {
     return (
       <div className="flex flex-col relative" style={containerStyle}>
@@ -701,7 +679,7 @@ const CategoryAnalyticsView = ({
 
   return (
     <div className="flex flex-col relative" style={containerStyle}>
-      {/* Header with Category Info */}
+
       <PageHeader
         accentColor={categoryMetadata?.color || "#00DAC6"}
         title={
@@ -750,7 +728,7 @@ const CategoryAnalyticsView = ({
               maxWidth: isMobile ? "100%" : "none",
             }}
           >
-            {/* Date Range Preset */}
+
             <AppSelect
               size="small"
               fullWidth={false}
@@ -761,7 +739,6 @@ const CategoryAnalyticsView = ({
               options={DATE_RANGE_PRESETS}
             />
 
-            {/* Trend Type */}
             <AppSelect
               size="small"
               fullWidth={false}
@@ -772,7 +749,6 @@ const CategoryAnalyticsView = ({
               options={TREND_TYPE_OPTIONS}
             />
 
-            {/* Edit Button */}
             <Tooltip title={`Edit ${entityLabel}`}>
               <IconButton
                 onClick={() => {
@@ -796,7 +772,6 @@ const CategoryAnalyticsView = ({
               </IconButton>
             </Tooltip>
 
-            {/* Delete Button */}
             <Tooltip title={`Delete ${entityLabel}`}>
               <IconButton
                 onClick={() => {
@@ -805,7 +780,7 @@ const CategoryAnalyticsView = ({
                       "Are you sure you want to delete this category?",
                     )
                   ) {
-                    // TODO: Add delete category action
+
                     navigate(-1);
                   }
                 }}
@@ -824,7 +799,6 @@ const CategoryAnalyticsView = ({
         }
       />
 
-      {/* Custom Date Range (shown when custom is selected) */}
       {dateRangePreset === "custom" && (
         <Box
           sx={{
@@ -881,9 +855,8 @@ const CategoryAnalyticsView = ({
         </Box>
       )}
 
-      {/* Main Content - stacks on mobile/tablet */}
       <Box sx={mainRowSx}>
-        {/* LEFT COLUMN - Category Details, Payment Chart, Recent Transactions */}
+
         <Box
           sx={{
             ...sideColumnSx,
@@ -902,7 +875,6 @@ const CategoryAnalyticsView = ({
             footerLabel={`${categoryMetadata?.categoryName || entityLabel || "Item"} expenses`}
           />
 
-          {/* Payment Distribution Pie Chart */}
           <Box sx={{ flex: 1, minHeight: "200px" }}>
             <PaymentDistributionChart
               data={paymentChartData}
@@ -914,7 +886,6 @@ const CategoryAnalyticsView = ({
             />
           </Box>
 
-          {/* Recent Transactions */}
           <Box
             sx={{
               flex: 1,
@@ -1014,14 +985,12 @@ const CategoryAnalyticsView = ({
           </Box>
         </Box>
 
-        {/* RIGHT CONTENT AREA */}
         <Box sx={contentColumnSx}>
           <AnalyticsMetricGrid
             items={occurrenceMetricItems}
             sx={{ flexShrink: 0 }}
           />
 
-          {/* Monthly Spending Chart - Middle Section */}
           <Box
             sx={{
               flex: 1,
@@ -1041,9 +1010,8 @@ const CategoryAnalyticsView = ({
             />
           </Box>
 
-          {/* Bottom Row: Linked Budgets | Insights | Budget Overview & Consistency */}
           <Grid container spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
-            {/* Linked Budgets Table */}
+
             <Grid item xs={12} md={5}>
               <Box
                 sx={{
@@ -1085,7 +1053,6 @@ const CategoryAnalyticsView = ({
                   </Typography>
                 </Box>
 
-                {/* Compact Budget List */}
                 <Box
                   sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
                 >
@@ -1177,7 +1144,6 @@ const CategoryAnalyticsView = ({
               </Box>
             </Grid>
 
-            {/* Insights Panel */}
             <Grid item xs={12} md={3.5}>
               <Box
                 sx={{
@@ -1256,7 +1222,6 @@ const CategoryAnalyticsView = ({
               </Box>
             </Grid>
 
-            {/* Budget Overview & Consistency */}
             <Grid item xs={12} md={3.5}>
               <Box
                 sx={{

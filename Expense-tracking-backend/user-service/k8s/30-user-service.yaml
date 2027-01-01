@@ -43,12 +43,12 @@ spec:
               mountPath: /config
               readOnly: true
           env:
-            # Spring Boot basics
+
             - name: SPRING_PROFILES_ACTIVE
               value: k8s
             - name: SERVER_PORT
               value: "6001"
-            # Database config
+
             - name: SPRING_DATASOURCE_URL
               value: jdbc:mysql://mysql.expense.svc.cluster.local:3306/expense_user_service?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
             - name: SPRING_DATASOURCE_USERNAME
@@ -60,13 +60,12 @@ spec:
                   key: mysql-root-password
             - name: SPRING_JPA_HIBERNATE_DDL_AUTO
               value: update
-            # Eureka registration (local Eureka on host)
-            # For Minikube use host.minikube.internal; for Docker Desktop, you may prefer http://host.docker.internal:8761/eureka/
+
             - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
               value: http://host.minikube.internal:8761/eureka/
             - name: EUREKA_INSTANCE_PREFER_IP_ADDRESS
               value: "true"
-            # Register as the node IP with NodePort 30080, so services outside the cluster (local gateway) can reach it
+
             - name: EUREKA_INSTANCE_HOSTNAME
               valueFrom:
                 fieldRef:
@@ -77,10 +76,10 @@ spec:
                   fieldPath: status.hostIP
             - name: EUREKA_INSTANCE_NONSECUREPORT
               value: "30061"
-            # App name for discovery
+
             - name: SPRING_APPLICATION_NAME
               value: user-service
-          # If Actuator isn't enabled, change these probe paths to a basic endpoint like '/actuator/health' or '/'
+
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness

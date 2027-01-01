@@ -2,11 +2,6 @@ import React from "react";
 import { People as PeopleIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * FriendshipReportCustomizationModal
- * Friendship Report-specific wrapper around the generic SectionCustomizationModal.
- * Follows Open/Closed Principle: Extends base component without modification.
- */
 export default function FriendshipReportCustomizationModal({
   open,
   onClose,
@@ -23,7 +18,7 @@ export default function FriendshipReportCustomizationModal({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Friendship Report-specific customization
+
       title="Customize Friendship Report"
       subtitle="Drag sections between columns • Reorder active sections"
       icon={PeopleIcon}

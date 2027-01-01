@@ -21,16 +21,15 @@ public class ExpenseReport {
 
     @Column(nullable = false)
     private Integer expenseId;
-    
-    private String expenseName;  
-    private String comments; 
+
+    private String expenseName;
+    private String comments;
     private String generatedTime;
 
     @Column(nullable = false)
-    private LocalDate generatedDate;  
+    private LocalDate generatedDate;
 
-    private double totalAmount;  
-    private String reportDetails;  
+    private double totalAmount;
+    private String reportDetails;
 
-    
 }

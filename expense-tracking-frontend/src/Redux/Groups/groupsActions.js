@@ -125,7 +125,6 @@ export const fetchGroupRecommendations = () => async (dispatch) => {
   }
 };
 
-// Fetch all groups created by the user
 export const fetchUserGroups = () => async (dispatch) => {
   dispatch({ type: FETCH_USER_GROUPS_REQUEST });
   try {
@@ -244,7 +243,7 @@ export const inviteFriendToGroup =
   (groupId, userId, role, message) => async (dispatch, getState) => {
     dispatch({ type: INVITE_FRIEND_TO_GROUP_REQUEST });
     try {
-      // Get token from state if needed, or rely on axios interceptor
+
       const payload = { userId, role, message };
       const response = await api.post(`/api/groups/${groupId}/invite`, payload);
       dispatch({

@@ -9,13 +9,6 @@ const TONE_CLASS = {
   danger: "text-red-500",
 };
 
-/**
- * Reusable confirmation modal that shows a key/value summary before an action.
- * Mirrors the web "Deletion Confirmation" modal: title with a close button,
- * a bordered summary table, then a destructive cancel and a primary confirm.
- *
- * rows: [{ id, label, value, tone?: "default" | "success" | "danger" }]
- */
 export function SummaryConfirmDialog({
   open,
   onOpenChange,

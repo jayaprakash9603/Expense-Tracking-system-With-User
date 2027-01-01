@@ -23,7 +23,6 @@ import {
 
 const initialValues = { email: "", password: "" };
 
-// Updated: restrict final TLD to 2-9 letters
 const STRICT_EMAIL_REGEX =
   /^(?!.*\.\.)[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@(?!(?:[0-9]{1,3}\.){3}[0-9]{1,3}$)(?!-)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,9}$/;
 
@@ -62,8 +61,8 @@ const Login = () => {
       sessionStorage.removeItem("redirectAfterLogin");
     }
 
-    const isActuallyAdminMode = 
-      currentMode === "ADMIN" || 
+    const isActuallyAdminMode =
+      currentMode === "ADMIN" ||
       (!currentMode && (role === "ADMIN" || user?.role === "ADMIN" || user?.roles?.includes("ADMIN") || user?.roles?.includes("ROLE_ADMIN")));
 
     if (isActuallyAdminMode) {
@@ -77,18 +76,14 @@ const Login = () => {
     setError("");
     const result = await dispatch(loginUserAction({ data: values }));
     if (!result.success) {
-      // Check if this is an OAuth user without password
+
       if (result.message === "OAUTH_NO_PASSWORD") {
-        // Navigate to create password page with email
+
         navigate(`/create-password?email=${encodeURIComponent(values.email)}`);
         setSubmitting(false);
         return;
       }
 
-      // =======================================================================
-      // MFA Required - Redirect to MFA verification page
-      // =======================================================================
-      // MFA (Google Authenticator) takes priority over email 2FA
       if (result.mfaRequired) {
         navigate("/mfa", {
           state: {
@@ -100,9 +95,6 @@ const Login = () => {
         return;
       }
 
-      // =======================================================================
-      // Email 2FA Required - Redirect to OTP verification page
-      // =======================================================================
       if (result.twoFactorRequired) {
         navigate(
           `/otp-verification?mode=login&email=${encodeURIComponent(
@@ -120,19 +112,17 @@ const Login = () => {
     setSubmitting(false);
   };
 
-  // Function to handle forgot password click
   const handleForgotPasswordClick = () => {
     navigate("/forgot-password");
   };
 
-  // Function to get the first error message in priority order
   const getFirstError = (errors, submitCount) => {
     if (submitCount === 0 && !error) return null;
 
     if (submitCount > 0 && errors.email && errors.password) {
       return "Enter all the mandatory fields";
     }
-    // Priority order: email, password, then login/server error
+
     if (submitCount > 0 && errors.email) return errors.email;
     if (submitCount > 0 && errors.password) return errors.password;
     if (error) return error;
@@ -152,7 +142,7 @@ const Login = () => {
 
           return (
             <Form className="space-y-4" noValidate>
-              {/* Further Reduced Height Error Message Container */}
+
               <div className="min-h-[10px] mb-1">
                 {currentError && (
                   <Alert
@@ -170,14 +160,13 @@ const Login = () => {
                 )}
               </div>
 
-              {/* Email Field (clears server error on edit) */}
               <div>
                 <Field name="email">
                   {({ field, form }) => (
                     <TextField
                       {...field}
                       placeholder="Email"
-                      type="text" /* use text to suppress native email tooltip */
+                      type="text"
                       variant="outlined"
                       fullWidth
                       error={submitCount > 0 && !!errors.email}
@@ -210,7 +199,6 @@ const Login = () => {
                 </Field>
               </div>
 
-              {/* Password Field (clears server error on edit) */}
               <div>
                 <Field name="password">
                   {({ field }) => (
@@ -263,7 +251,6 @@ const Login = () => {
                 </Field>
               </div>
 
-              {/* Submit Button */}
               <Button
                 type="submit"
                 variant="contained"
@@ -287,7 +274,7 @@ const Login = () => {
 
               {googleOauthEnabled && (
               <>
-              {/* Divider */}
+
               <div className="flex items-center gap-2 py-2">
                 <Divider
                   sx={{ flex: 1, borderColor: "rgba(255,255,255,0.2)" }}
@@ -298,7 +285,6 @@ const Login = () => {
                 />
               </div>
 
-              {/* Google Sign-In Button */}
               <GoogleLoginButton
                 mode="signin"
                 onError={(message) => setError(message)}
@@ -307,7 +293,6 @@ const Login = () => {
               </>
               )}
 
-              {/* Links */}
               <div className="flex flex-col items-center gap-3 pt-1">
                 <p
                   className="cursor-pointer text-sm"

@@ -8,21 +8,12 @@ import lombok.AllArgsConstructor;
 import java.time.LocalDate;
 import java.util.List;
 
-
-
-
-
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ExpenseViewDTO {
 
-    
     private Integer id;
     private LocalDate date;
     private String expenseName;
@@ -35,19 +26,14 @@ public class ExpenseViewDTO {
     private boolean includeInBudget;
     private boolean isBill;
 
-    
     private CategoryInfo category;
 
-    
     private PaymentMethodInfo paymentMethodInfo;
 
-    
     private List<BudgetInfo> linkedBudgets;
 
-    
     private OccurrenceInfo occurrenceInfo;
 
-    
     private Integer userId;
 
     @Data
@@ -61,12 +47,12 @@ public class ExpenseViewDTO {
         private String icon;
         private Long totalExpensesInCategory;
         private Double totalAmountInCategory;
-        
+
         private Double averageAmountInCategory;
         private Double minAmountInCategory;
         private Double maxAmountInCategory;
         private Long expensesThisMonthInCategory;
-        private Double percentageOfTotalExpenses; 
+        private Double percentageOfTotalExpenses;
         private LocalDate firstExpenseInCategory;
         private LocalDate lastExpenseInCategory;
     }
@@ -80,12 +66,12 @@ public class ExpenseViewDTO {
         private String displayName;
         private Long totalExpensesWithMethod;
         private Double totalAmountWithMethod;
-        
+
         private Double averageAmountWithMethod;
         private Double minAmountWithMethod;
         private Double maxAmountWithMethod;
         private Long expensesThisMonthWithMethod;
-        private Double percentageOfTotalExpenses; 
+        private Double percentageOfTotalExpenses;
         private LocalDate firstExpenseWithMethod;
         private LocalDate lastExpenseWithMethod;
     }
@@ -123,5 +109,4 @@ public class ExpenseViewDTO {
         private Double maxAmount;
     }
 }
-
 

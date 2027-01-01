@@ -1,16 +1,6 @@
-// Centralized access control helpers (DRY)
-// Assumed friendship object shape:
-// {
-//   id, requesterId, recipientId,
-//   requesterAccess: 'NONE'|'READ'|'WRITE'|'FULL',
-//   recipientAccess: 'NONE'|'READ'|'WRITE'|'FULL'
-// }
-// Some API responses in this project embed 'friendship' inside a user object, adapt upstream if needed.
-
 const WRITE_LEVELS = new Set(["WRITE", "FULL"]);
 const READ_LEVELS = new Set(["READ", "WRITE", "FULL"]);
 
-// Returns standardized upper-case level or 'NONE'.
 export function normalizeLevel(level) {
   if (!level) return "NONE";
   const up = String(level).toUpperCase();
@@ -39,16 +29,6 @@ export function canRead(params) {
   return READ_LEVELS.has(getAccessLevel(params));
 }
 
-// Returns a rich permission object describing the relationship for UI decisions.
-// Example friendship response:
-// {
-//   id:1,
-//   requester:{ id:1, ...},
-//   recipient:{ id:2, ...},
-//   requesterAccess:'WRITE',
-//   recipientAccess:'WRITE'
-// }
-// If currentUserId=1 viewing targetUserId=2 => accessLevel=WRITE, perspective='requester'.
 export function resolveAccess({ friendship, currentUserId, targetUserId }) {
   const rawLevel = getAccessLevel({ friendship, currentUserId, targetUserId });
   if (!targetUserId || targetUserId === currentUserId) {

@@ -10,8 +10,7 @@ export const FLOW_ENTITY_CARDS_GRID_LAYOUT_CLASS = cn(
 );
 
 export function FlowEntityCardsGrid({ title, children, className }) {
-  // The grid fills the flow page's remaining height and scrolls internally, so a
-  // long category / payment-method list never gets clipped at the screen bottom.
+
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col gap-2", className)}>
       {title != null ? (

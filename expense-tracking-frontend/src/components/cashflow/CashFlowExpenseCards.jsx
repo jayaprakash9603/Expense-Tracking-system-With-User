@@ -6,7 +6,7 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import HistoryIcon from "@mui/icons-material/History";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import NoDataPlaceholder from "../../components/NoDataPlaceholder"; // adjust path if needed
+import NoDataPlaceholder from "../../components/NoDataPlaceholder";
 import DatePickerPopover from "../common/DatePickerPopover";
 import MonthPickerDropdown from "./MonthPickerDropdown";
 import { useTheme } from "../../hooks/useTheme";
@@ -20,10 +20,6 @@ import CashFlowExpenseCardsSkeleton from "../skeletons/CashFlowExpenseCardsSkele
 
 dayjs.extend(isoWeek);
 
-/**
- * Reusable expense cards list for CashFlow page.
- * Keeps purely presentational logic; side-effect actions passed via callbacks/props.
- */
 function CashFlowExpenseCards({
   data = [],
   loading,
@@ -48,11 +44,11 @@ function CashFlowExpenseCards({
   const { colors } = useTheme();
   const settings = useUserSettings();
   const dateFormat = settings.dateFormat || "DD/MM/YYYY";
-  useMasking(); // Keep hook call but don't destructure unused variables
+  useMasking();
   const { t } = useTranslation();
   const scrollContainerRef = useRef(null);
   const savedScrollPositionRef = useRef(0);
-  const [sortOrder, setSortOrder] = React.useState("desc"); // "asc" or "desc"
+  const [sortOrder, setSortOrder] = React.useState("desc");
   const [currentHeader, setCurrentHeader] = React.useState({
     year: "",
     month: "",
@@ -254,10 +250,8 @@ function CashFlowExpenseCards({
       const nextIndex = isPrev ? currentIndex - 1 : currentIndex + 1;
       const targetCardIndex = normalizedSelectedCardIdx[nextIndex];
 
-      // Update state first
       setSelectedNavigatorIndex(nextIndex);
 
-      // Then scroll to the card
       requestAnimationFrame(() => {
         scrollToCardByIndex(targetCardIndex);
       });
@@ -303,12 +297,12 @@ function CashFlowExpenseCards({
   };
 
   const handleMonthSelect = (year, month) => {
-    // Get the first date in this month to update the header
+
     const monthData = groupedExpenses.groups?.[year]?.[month];
     let firstDateInMonth = null;
 
     if (monthData) {
-      // Get all dates in this month sorted by the current sort order
+
       const allDatesInMonth = [];
       Object.keys(monthData).forEach((week) => {
         Object.keys(monthData[week]).forEach((dateKey) => {
@@ -320,7 +314,6 @@ function CashFlowExpenseCards({
         });
       });
 
-      // Sort dates: for desc (recent first), get the most recent date; for asc (old first), get the oldest date
       allDatesInMonth.sort((a, b) =>
         sortOrder === "desc"
           ? b.dateKey.localeCompare(a.dateKey)
@@ -332,7 +325,6 @@ function CashFlowExpenseCards({
       }
     }
 
-    // Update header state immediately before scrolling
     setCurrentHeader({
       year: year,
       month: month,
@@ -340,9 +332,8 @@ function CashFlowExpenseCards({
       date: firstDateInMonth?.displayDate || "",
     });
 
-    // Find first date section of the selected month
     if (scrollContainerRef.current) {
-      // Small delay to ensure DOM is updated after state change
+
       requestAnimationFrame(() => {
         const monthSection = document.querySelector(
           `[data-year="${year}"][data-month="${month}"]`,
@@ -353,11 +344,9 @@ function CashFlowExpenseCards({
           const containerRect = container.getBoundingClientRect();
           const sectionRect = monthSection.getBoundingClientRect();
 
-          // Calculate the scroll position relative to the container
           const scrollOffset =
             sectionRect.top - containerRect.top + container.scrollTop;
 
-          // For the last item, we may need to scroll to maximum possible
           const maxScroll = container.scrollHeight - container.clientHeight;
           const targetScroll = Math.max(0, scrollOffset - 80);
 
@@ -394,10 +383,8 @@ function CashFlowExpenseCards({
 
     setSelectedDate(newDate);
 
-    // Find and scroll to the selected date
     const formattedDate = newDate.format(dateFormat);
 
-    // Update header state immediately
     const targetYear = newDate.year().toString();
     const targetMonth = newDate.format("MMMM YYYY");
     const targetWeek = `Week ${newDate.isoWeek()}`;
@@ -410,7 +397,7 @@ function CashFlowExpenseCards({
     });
 
     if (scrollContainerRef.current) {
-      // Small delay to ensure DOM is updated after state change
+
       requestAnimationFrame(() => {
         const dateSection = document.querySelector(
           `[data-date-section="true"][data-date="${formattedDate}"]`,
@@ -421,11 +408,9 @@ function CashFlowExpenseCards({
           const containerRect = container.getBoundingClientRect();
           const sectionRect = dateSection.getBoundingClientRect();
 
-          // Calculate the scroll position relative to the container
           const scrollOffset =
             sectionRect.top - containerRect.top + container.scrollTop;
 
-          // For the last item, we may need to scroll to maximum possible
           const maxScroll = container.scrollHeight - container.clientHeight;
           const targetScroll = Math.max(0, scrollOffset - 80);
 
@@ -446,13 +431,10 @@ function CashFlowExpenseCards({
     )
       return;
 
-    // Sort dates chronologically (ascending order by actual date)
     const chronologicalDates = [...groupedExpenses.availableDates].sort(
       (a, b) => a.localeCompare(b),
     );
 
-    // Parse current date properly - currentHeader.date is in dateFormat (e.g., "DD/MM/YYYY")
-    // Convert it to "YYYY-MM-DD" format to match chronologicalDates
     let currentDateStr;
     if (currentHeader.date) {
       const parsedDate = dayjs(currentHeader.date, dateFormat);
@@ -467,13 +449,12 @@ function CashFlowExpenseCards({
       ? chronologicalDates.indexOf(currentDateStr)
       : -1;
 
-    // If current date not found, default to first or last based on sort order
     if (currentIndex === -1) {
       if (sortOrder === "asc") {
-        // Old First: start from oldest
+
         currentIndex = direction === "next" ? 0 : -1;
       } else {
-        // Recent First: start from newest
+
         currentIndex =
           direction === "next"
             ? chronologicalDates.length - 1
@@ -483,11 +464,8 @@ function CashFlowExpenseCards({
 
     let targetIndex;
 
-    // Logic based on sort order and direction
-    // When sortOrder is "asc" (Old First): down = newer, up = older
-    // When sortOrder is "desc" (Recent First): down = older, up = newer
     if (sortOrder === "asc") {
-      // Old First: down arrow goes to newer date (forward in time)
+
       if (direction === "next") {
         targetIndex =
           currentIndex < chronologicalDates.length - 1
@@ -497,7 +475,7 @@ function CashFlowExpenseCards({
         targetIndex = currentIndex > 0 ? currentIndex - 1 : currentIndex;
       }
     } else {
-      // Recent First: down arrow goes to older date (backward in time)
+
       if (direction === "next") {
         targetIndex = currentIndex > 0 ? currentIndex - 1 : currentIndex;
       } else {
@@ -508,23 +486,19 @@ function CashFlowExpenseCards({
       }
     }
 
-    // Ensure we don't go beyond bounds
     if (targetIndex < 0) targetIndex = 0;
     if (targetIndex >= chronologicalDates.length)
       targetIndex = chronologicalDates.length - 1;
 
-    // Don't navigate if we're already at the target
     if (targetIndex === currentIndex) return;
 
     const targetDate = dayjs(chronologicalDates[targetIndex]);
 
-    // Get target date info and update header immediately
     const formattedDate = targetDate.format(dateFormat);
     const targetYear = targetDate.year().toString();
     const targetMonth = targetDate.format("MMMM YYYY");
     const targetWeek = `Week ${targetDate.isoWeek()}`;
 
-    // Update header state immediately before scrolling
     setCurrentHeader({
       year: targetYear,
       month: targetMonth,
@@ -532,9 +506,8 @@ function CashFlowExpenseCards({
       date: formattedDate,
     });
 
-    // Scroll to the date section directly
     if (scrollContainerRef.current) {
-      // Small delay to ensure DOM is updated after state change
+
       requestAnimationFrame(() => {
         const dateSection = document.querySelector(
           `[data-date-section="true"][data-date="${formattedDate}"]`,
@@ -545,15 +518,12 @@ function CashFlowExpenseCards({
           const containerRect = container.getBoundingClientRect();
           const sectionRect = dateSection.getBoundingClientRect();
 
-          // Calculate the scroll position relative to the container
           const scrollOffset =
             sectionRect.top - containerRect.top + container.scrollTop;
 
-          // For the last item, we may need to scroll to maximum possible
           const maxScroll = container.scrollHeight - container.clientHeight;
-          const targetScroll = Math.max(0, scrollOffset - 80); // Offset for sticky header
+          const targetScroll = Math.max(0, scrollOffset - 80);
 
-          // Use instant scroll instead of smooth to avoid blank page effect
           container.scrollTo({
             top: Math.min(targetScroll, maxScroll),
             behavior: "instant",
@@ -570,34 +540,33 @@ function CashFlowExpenseCards({
     )
       return true;
 
-    if (!currentHeader.date) return true; // Changed from false to true
+    if (!currentHeader.date) return true;
 
     const chronologicalDates = [...groupedExpenses.availableDates].sort(
       (a, b) => a.localeCompare(b),
     );
 
     const parsedDate = dayjs(currentHeader.date, dateFormat);
-    if (!parsedDate.isValid()) return true; // Changed from false to true
+    if (!parsedDate.isValid()) return true;
 
     const currentDateStr = parsedDate.format("YYYY-MM-DD");
     const currentIndex = chronologicalDates.indexOf(currentDateStr);
 
-    if (currentIndex === -1) return true; // Changed from false to true
+    if (currentIndex === -1) return true;
 
-    // Check boundaries based on sort order
     if (sortOrder === "asc") {
-      // Old First: up goes to older (first), down goes to newer (last)
+
       if (direction === "prev") {
-        return currentIndex === 0; // At oldest date
+        return currentIndex === 0;
       } else {
-        return currentIndex === chronologicalDates.length - 1; // At newest date
+        return currentIndex === chronologicalDates.length - 1;
       }
     } else {
-      // Recent First: up goes to newer (last), down goes to older (first)
+
       if (direction === "prev") {
-        return currentIndex === chronologicalDates.length - 1; // At newest date
+        return currentIndex === chronologicalDates.length - 1;
       } else {
-        return currentIndex === 0; // At oldest date
+        return currentIndex === 0;
       }
     }
   };
@@ -605,7 +574,6 @@ function CashFlowExpenseCards({
   const navigateToMonth = (direction) => {
     if (!groupedExpenses.groups) return;
 
-    // Get all available months sorted chronologically
     const availableMonths = [];
     Object.keys(groupedExpenses.groups || {}).forEach((year) => {
       Object.keys(groupedExpenses.groups[year]).forEach((month) => {
@@ -613,7 +581,6 @@ function CashFlowExpenseCards({
       });
     });
 
-    // Sort by year and month
     availableMonths.sort((a, b) => {
       const dateA = dayjs(`${a.month}`, "MMMM YYYY");
       const dateB = dayjs(`${b.month}`, "MMMM YYYY");
@@ -622,7 +589,6 @@ function CashFlowExpenseCards({
 
     if (availableMonths.length === 0) return;
 
-    // Find current month index
     const currentMonthKey = `${currentHeader.year}-${currentHeader.month}`;
     const currentIndex = availableMonths.findIndex(
       (m) => `${m.year}-${m.month}` === currentMonthKey,
@@ -659,13 +625,12 @@ function CashFlowExpenseCards({
 
     if (!targetMonth) return;
 
-    // Get the first date in this month to update the header
     const monthData =
       groupedExpenses.groups[targetMonth.year]?.[targetMonth.month];
     let firstDateInMonth = null;
 
     if (monthData) {
-      // Get all dates in this month sorted by the current sort order
+
       const allDatesInMonth = [];
       Object.keys(monthData).forEach((week) => {
         Object.keys(monthData[week]).forEach((dateKey) => {
@@ -677,7 +642,6 @@ function CashFlowExpenseCards({
         });
       });
 
-      // Sort dates: for desc (recent first), get the most recent date; for asc (old first), get the oldest date
       allDatesInMonth.sort((a, b) =>
         sortOrder === "desc"
           ? b.dateKey.localeCompare(a.dateKey)
@@ -689,7 +653,6 @@ function CashFlowExpenseCards({
       }
     }
 
-    // Update header state immediately before scrolling
     setCurrentHeader({
       year: targetMonth.year,
       month: targetMonth.month,
@@ -697,9 +660,8 @@ function CashFlowExpenseCards({
       date: firstDateInMonth?.displayDate || "",
     });
 
-    // Scroll to first date section of the target month
     if (scrollContainerRef.current) {
-      // Small delay to ensure DOM is updated after state change
+
       requestAnimationFrame(() => {
         const monthSection = document.querySelector(
           `[data-year="${targetMonth.year}"][data-month="${targetMonth.month}"]`,
@@ -710,11 +672,9 @@ function CashFlowExpenseCards({
           const containerRect = container.getBoundingClientRect();
           const sectionRect = monthSection.getBoundingClientRect();
 
-          // Calculate the scroll position relative to the container
           const scrollOffset =
             sectionRect.top - containerRect.top + container.scrollTop;
 
-          // For the last item, we may need to scroll to maximum possible
           const maxScroll = container.scrollHeight - container.clientHeight;
           const targetScroll = Math.max(0, scrollOffset - 80);
 
@@ -729,7 +689,7 @@ function CashFlowExpenseCards({
 
   const isMonthNavigationDisabled = (direction) => {
     if (!groupedExpenses.groups) return true;
-    if (!currentHeader.month || !currentHeader.year) return true; // Changed from false to true
+    if (!currentHeader.month || !currentHeader.year) return true;
 
     const availableMonths = [];
     Object.keys(groupedExpenses.groups || {}).forEach((year) => {
@@ -740,7 +700,6 @@ function CashFlowExpenseCards({
 
     if (availableMonths.length === 0) return true;
 
-    // Sort by year and month
     availableMonths.sort((a, b) => {
       const dateA = dayjs(`${a.month}`, "MMMM YYYY");
       const dateB = dayjs(`${b.month}`, "MMMM YYYY");
@@ -752,23 +711,21 @@ function CashFlowExpenseCards({
       (m) => `${m.year}-${m.month}` === currentMonthKey,
     );
 
-    if (currentIndex === -1) return true; // Changed from false to true
+    if (currentIndex === -1) return true;
 
-    // Check boundaries based on sort order
     if (sortOrder === "asc") {
-      // Old First: prev goes to older, next goes to newer
+
       return direction === "prev"
         ? currentIndex === 0
         : currentIndex === availableMonths.length - 1;
     } else {
-      // Recent First: prev goes to newer, next goes to older
+
       return direction === "prev"
         ? currentIndex === availableMonths.length - 1
         : currentIndex === 0;
     }
   };
 
-  // Group expenses by Year > Month > Week > Date
   const groupedExpenses = useMemo(() => {
     if (!data || data.length === 0) return {};
 
@@ -796,7 +753,6 @@ function CashFlowExpenseCards({
       const weekLabel = `Week ${weekNum}`;
       const dateKey = date.format("YYYY-MM-DD");
 
-      // Add to available dates
       availableDatesSet.add(dateKey);
 
       if (!groups[year]) groups[year] = {};
@@ -808,7 +764,6 @@ function CashFlowExpenseCards({
           expenses: [],
         };
 
-        // Capture both latest and oldest date info
         const timestamp = date.valueOf();
         if (timestamp > latestTimestamp) {
           latestTimestamp = timestamp;
@@ -846,7 +801,6 @@ function CashFlowExpenseCards({
     };
   }, [data, dateFormat]);
 
-  // Get available months in current year for dropdown
   const availableMonthsInYear = useMemo(() => {
     if (!groupedExpenses.groups || !currentHeader.year) return [];
 
@@ -859,7 +813,7 @@ function CashFlowExpenseCards({
       .map((month) => ({
         year: currentYear,
         month: month,
-        monthOnly: month, // Keep full "November 2025" format
+        monthOnly: month,
       }))
       .sort((a, b) => {
         const dateA = dayjs(a.month, "MMMM YYYY");
@@ -868,7 +822,6 @@ function CashFlowExpenseCards({
       });
   }, [groupedExpenses.groups, currentHeader.year]);
 
-  // Update header when data changes or sort order changes
   useEffect(() => {
     const headerDate =
       sortOrder === "desc"
@@ -883,7 +836,6 @@ function CashFlowExpenseCards({
     const container = scrollContainerRef.current;
     if (!container) return;
 
-    // Throttle scroll handler for better performance
     let ticking = false;
     const handleScroll = () => {
       if (ticking) return;
@@ -896,7 +848,6 @@ function CashFlowExpenseCards({
         }
         savedScrollPositionRef.current = container.scrollTop;
 
-        // Check scroll position for button visibility (200px threshold for responsive UX)
         const scrollTop = container.scrollTop;
         const scrollHeight = container.scrollHeight;
         const clientHeight = container.clientHeight;
@@ -906,7 +857,6 @@ function CashFlowExpenseCards({
         setShowScrollTop(scrollTop > 200 && hasScrollableContent);
         setShowScrollBottom(scrollBottom > 200 && hasScrollableContent);
 
-        // Update sticky header based on scroll position
         const sections = container.querySelectorAll("[data-date-section]");
         let foundHeader = null;
 
@@ -914,7 +864,6 @@ function CashFlowExpenseCards({
           const rect = section.getBoundingClientRect();
           const containerRect = container.getBoundingClientRect();
 
-          // Check if section is visible in viewport (with better detection for last items)
           if (
             rect.top <= containerRect.top + 100 &&
             rect.bottom > containerRect.top + 50
@@ -928,7 +877,6 @@ function CashFlowExpenseCards({
           }
         });
 
-        // If we're near the bottom and no header was found, use the last section
         if (!foundHeader && sections.length > 0) {
           const scrollBottom = container.scrollTop + container.clientHeight;
           const scrollHeight = container.scrollHeight;
@@ -953,7 +901,6 @@ function CashFlowExpenseCards({
 
     container.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Set initial header only once when component mounts or data first loads
     const timer = setTimeout(() => {
       handleScroll();
     }, 100);
@@ -964,12 +911,10 @@ function CashFlowExpenseCards({
     };
   }, []);
 
-  // Update scroll button visibility when data changes
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
 
-    // Small delay to let DOM render
     const timer = setTimeout(() => {
       const scrollTop = container.scrollTop;
       const scrollHeight = container.scrollHeight;
@@ -984,21 +929,20 @@ function CashFlowExpenseCards({
     return () => clearTimeout(timer);
   }, [data]);
 
-  // Memoized edit handler to prevent re-renders - MUST be before early returns
   const handleEdit = useCallback(
     (row) => {
       const expenseId = row.id || row.expenseId;
       const isBill = row.bill === true;
 
       if (isBill) {
-        // Navigate to bill edit by expense ID - EditBill will fetch the data
+
         navigate(
           isFriendView
             ? `/bill/edit-by-expense/${expenseId}/friend/${friendId}`
             : `/bill/edit-by-expense/${expenseId}`,
         );
       } else {
-        // Navigate to expense edit - EditExpense will fetch the data
+
         navigate(
           isFriendView
             ? `/expenses/edit/${expenseId}/friend/${friendId}`
@@ -1009,7 +953,6 @@ function CashFlowExpenseCards({
     [friendId, isFriendView, navigate],
   );
 
-  // Memoized card click handler wrapper - MUST be before early returns
   const handleCardClickWrapper = useCallback(
     (sourceIndex, row, event) => {
       event.preventDefault();
@@ -1073,11 +1016,6 @@ function CashFlowExpenseCards({
     [selectedIndicesSet, suppressAutoScrollTemporarily, handleCardClick],
   );
 
-  /**
-   * Render expense card using the memoized ExpenseCard component
-   * This reduces re-renders by isolating each card's state
-   * MUST be before early returns
-   */
   const renderExpenseCard = useCallback(
     (row, idx) => {
       const sourceIndex =
@@ -1138,7 +1076,6 @@ function CashFlowExpenseCards({
     },
   };
 
-  // Show skeleton when loading, regardless of existing data (important for month/range changes)
   if (loading && !search) {
     return (
       <div className={wrapperClass} style={wrapperStyle}>
@@ -1195,7 +1132,7 @@ function CashFlowExpenseCards({
 
   return (
     <div style={{ position: "relative" }}>
-      {/* Hide scrollbar with CSS */}
+
       <style>
         {`
           .custom-scrollbar::-webkit-scrollbar {
@@ -1203,13 +1140,11 @@ function CashFlowExpenseCards({
           }
 
           .selected-card-focus {
-            box-shadow: 0 0 0 2px var(--selection-outline-color, ${colors.primary_accent}) inset,
-              0 6px 18px rgba(0, 0, 0, 0.12) !important;
+            box-shadow: inset 0 0 0 1px var(--selection-outline-color, ${colors.primary_accent}) !important;
           }
         `}
       </style>
 
-      {/* Scroll to Top Button - Fixed within parent container */}
       {showScrollTop && (
         <IconButton
           onClick={scrollToTop}
@@ -1238,7 +1173,6 @@ function CashFlowExpenseCards({
         </IconButton>
       )}
 
-      {/* Scroll to Bottom Button - Fixed within parent container */}
       {showScrollBottom && (
         <IconButton
           onClick={scrollToBottom}
@@ -1277,7 +1211,7 @@ function CashFlowExpenseCards({
           msOverflowStyle: "none",
         }}
       >
-        {/* Fixed Sticky Header - Always visible */}
+
         <div
           style={{
             display: "flex",
@@ -1298,7 +1232,7 @@ function CashFlowExpenseCards({
             border: "1px solid var(--color-border-color)",
           }}
         >
-          {/* Left Side - Month with Navigation Arrows */}
+
           <div
             style={{
               display: "flex",
@@ -1306,7 +1240,7 @@ function CashFlowExpenseCards({
               gap: "8px",
             }}
           >
-            {/* Previous Month Arrow - Hide for month/week view */}
+
             {activeRange !== "month" && activeRange !== "week" && (
               <IconButton
                 onClick={() => navigateToMonth("prev")}
@@ -1337,7 +1271,6 @@ function CashFlowExpenseCards({
               </IconButton>
             )}
 
-            {/* Month Badge - Clickable only in year view */}
             <div
               style={{
                 fontSize: "13px",
@@ -1378,7 +1311,6 @@ function CashFlowExpenseCards({
               {currentHeader.month || t("cashflow.labels.monthPlaceholder")}
             </div>
 
-            {/* Month Picker Dropdown - Only show in year view */}
             {activeRange === "year" && (
               <MonthPickerDropdown
                 anchorEl={monthPickerAnchor}
@@ -1390,7 +1322,6 @@ function CashFlowExpenseCards({
               />
             )}
 
-            {/* Next Month Arrow - Hide for month/week view */}
             {activeRange !== "month" && activeRange !== "week" && (
               <IconButton
                 onClick={() => navigateToMonth("next")}
@@ -1422,7 +1353,6 @@ function CashFlowExpenseCards({
             )}
           </div>
 
-          {/* Center - Date with Navigation Arrows */}
           <div
             style={{
               position: "absolute",
@@ -1433,7 +1363,7 @@ function CashFlowExpenseCards({
               gap: "8px",
             }}
           >
-            {/* Previous Date Arrow */}
+
             <IconButton
               onClick={() => navigateToDate("prev")}
               disabled={isNavigationDisabled("prev")}
@@ -1462,7 +1392,6 @@ function CashFlowExpenseCards({
               <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
             </IconButton>
 
-            {/* Date Badge */}
             <div
               style={{
                 fontSize: "13px",
@@ -1489,7 +1418,6 @@ function CashFlowExpenseCards({
               {currentHeader.date || t("cashflow.labels.datePlaceholder")}
             </div>
 
-            {/* Next Date Arrow */}
             <IconButton
               onClick={() => navigateToDate("next")}
               disabled={isNavigationDisabled("next")}
@@ -1519,7 +1447,6 @@ function CashFlowExpenseCards({
             </IconButton>
           </div>
 
-          {/* Date Picker Popover */}
           <DatePickerPopover
             open={Boolean(datePickerAnchor)}
             anchorEl={datePickerAnchor}
@@ -1532,7 +1459,6 @@ function CashFlowExpenseCards({
             maxDate={groupedExpenses.maxDate}
           />
 
-          {/* Right Side - Selection Navigator & Sort Toggle */}
           <div
             style={{
               display: "flex",
@@ -1620,7 +1546,7 @@ function CashFlowExpenseCards({
           .sort((a, b) => (sortOrder === "desc" ? b - a : a - b))
           .map((year, yearIndex) => (
             <div key={year} style={{ marginBottom: "32px" }}>
-              {/* Months in Year */}
+
               {Object.keys(groupedExpenses.groups[year])
                 .sort((a, b) =>
                   sortOrder === "desc"
@@ -1631,7 +1557,7 @@ function CashFlowExpenseCards({
                 )
                 .map((month, monthIndex) => (
                   <div key={month} style={{ marginBottom: "24px" }}>
-                    {/* Weeks in Month */}
+
                     {Object.keys(groupedExpenses.groups[year][month])
                       .sort((weekA, weekB) => {
                         const tsA = getWeekSortValue(year, month, weekA);
@@ -1640,7 +1566,7 @@ function CashFlowExpenseCards({
                       })
                       .map((week, weekIndex) => (
                         <div key={week} style={{ marginBottom: "18px" }}>
-                          {/* Dates in Week */}
+
                           {Object.keys(
                             groupedExpenses.groups[year][month][week],
                           )
@@ -1672,7 +1598,7 @@ function CashFlowExpenseCards({
                                     marginBottom: "20px",
                                   }}
                                 >
-                                  {/* Date Divider with Horizontal Lines - Skip for first date */}
+
                                   {!isFirstDate && (
                                     <div
                                       style={{
@@ -1683,7 +1609,7 @@ function CashFlowExpenseCards({
                                         width: "100%",
                                       }}
                                     >
-                                      {/* Left Line */}
+
                                       <div
                                         style={{
                                           flex: 1,
@@ -1692,7 +1618,6 @@ function CashFlowExpenseCards({
                                         }}
                                       />
 
-                                      {/* Date Label */}
                                       <div
                                         style={{
                                           fontSize: "13px",
@@ -1708,7 +1633,6 @@ function CashFlowExpenseCards({
                                         {dateGroup.displayDate}
                                       </div>
 
-                                      {/* Right Line */}
                                       <div
                                         style={{
                                           flex: 1,
@@ -1719,7 +1643,6 @@ function CashFlowExpenseCards({
                                     </div>
                                   )}
 
-                                  {/* Expenses Grid */}
                                   <div
                                     style={{
                                       display: "flex",

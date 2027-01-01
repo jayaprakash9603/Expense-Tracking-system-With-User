@@ -1,13 +1,6 @@
-/**
- * Centralized finance color tokens.
- *
- * Why: Calendar summary + heatmap needs consistent, reusable colors.
- * Keeping these in one place avoids hardcoding scattered values.
- */
 export const FINANCE_COLOR_TOKENS = {
   calendar: {
-    // High-contrast red/green tuned for both themes.
-    // Dark uses brighter hues; Light uses deeper hues to avoid wash-out.
+
     dark: {
       spending: {
         base: "#ff4d4f",

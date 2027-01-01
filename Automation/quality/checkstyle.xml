@@ -61,10 +61,3 @@
         <module name="TypeName"/>
     </module>
 </module>
-
-<!-- Deferred rules (enable later):
-     MagicNumber - ~130 violations
-     MultipleStringLiterals - ~64 groups
-     IllegalCatch java.lang.Exception - ~36 violations
-     CyclomaticComplexity - ~33 methods
--->

@@ -3,34 +3,14 @@ package com.jaya.common.exception;
 import com.jaya.common.error.ErrorCode;
 import lombok.Getter;
 
-
-
-
-
-
-
-
-
-
-
-
 @Getter
 public class ResourceNotFoundException extends BaseException {
 
     private static final long serialVersionUID = 1L;
 
-    
-
-
     private final String resourceType;
 
-    
-
-
     private final String resourceId;
-
-    
-
 
     public ResourceNotFoundException(ErrorCode errorCode) {
         super(errorCode);
@@ -38,17 +18,11 @@ public class ResourceNotFoundException extends BaseException {
         this.resourceId = null;
     }
 
-    
-
-
     public ResourceNotFoundException(ErrorCode errorCode, String details) {
         super(errorCode, details);
         this.resourceType = null;
         this.resourceId = null;
     }
-
-    
-
 
     public ResourceNotFoundException(ErrorCode errorCode, String resourceType, String resourceId) {
         super(errorCode, String.format("%s not found with ID: %s", resourceType, resourceId));
@@ -56,23 +30,13 @@ public class ResourceNotFoundException extends BaseException {
         this.resourceId = resourceId;
     }
 
-    
-
-
     public ResourceNotFoundException(ErrorCode errorCode, String resourceType, Long resourceId) {
         this(errorCode, resourceType, String.valueOf(resourceId));
     }
 
-    
-
-
     public ResourceNotFoundException(ErrorCode errorCode, String resourceType, Integer resourceId) {
         this(errorCode, resourceType, String.valueOf(resourceId));
     }
-
-    
-    
-    
 
     public static ResourceNotFoundException userNotFound(Long userId) {
         return new ResourceNotFoundException(ErrorCode.USER_NOT_FOUND, "User", userId);

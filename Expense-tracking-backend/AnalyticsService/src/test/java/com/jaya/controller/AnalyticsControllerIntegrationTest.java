@@ -51,8 +51,6 @@ class AnalyticsControllerIntegrationTest {
 
     private static final String JWT = TestDataFactory.TEST_JWT;
 
-    // ─── Overview Endpoint Integration Tests ──────────────────────
-
     @Nested
     @DisplayName("GET /api/analytics/overview - Integration")
     class OverviewIntegrationTests {
@@ -130,8 +128,6 @@ class AnalyticsControllerIntegrationTest {
         }
     }
 
-    // ─── Entity Analytics Endpoint Integration Tests ────────────
-
     @Nested
     @DisplayName("POST /api/analytics/entity - Integration")
     class EntityAnalyticsIntegrationTests {
@@ -205,8 +201,6 @@ class AnalyticsControllerIntegrationTest {
                     .andExpect(status().isOk());
         }
     }
-
-    // ─── Report Download Endpoint Integration Tests ─────────────
 
     @Nested
     @DisplayName("GET /api/analytics/report/excel - Integration")

@@ -2,7 +2,6 @@ import { api } from "../../config/api";
 import { safeApiCall } from "../../utils/api/safeApiCall";
 import * as actionTypes from "./userSettings.actionType";
 
-// Fetch User Settings
 export const getUserSettings = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_USER_SETTINGS_REQUEST });
 
@@ -26,14 +25,10 @@ export const getUserSettings = () => async (dispatch) => {
   return data;
 };
 
-// Update User Settings (Partial Update)
 export const updateUserSettings =
   (settingsData, previousSettingsData) => async (dispatch) => {
     dispatch({ type: actionTypes.UPDATE_USER_SETTINGS_REQUEST });
 
-    // Keep 2FA toggle consistent across services:
-    // - social-media-app persists user settings
-    // - user-service enforces OTP-gated login
     if (
       Object.prototype.hasOwnProperty.call(
         settingsData || {},
@@ -67,7 +62,6 @@ export const updateUserSettings =
       const message = error.message || "Failed to update settings";
       console.error("Error updating user settings:", error);
 
-      // Roll back user-service 2FA toggle if the settings service update failed.
       if (
         Object.prototype.hasOwnProperty.call(
           settingsData || {},
@@ -100,7 +94,6 @@ export const updateUserSettings =
     return data;
   };
 
-// Create Default Settings
 export const createDefaultSettings = () => async (dispatch) => {
   dispatch({ type: actionTypes.CREATE_DEFAULT_SETTINGS_REQUEST });
 
@@ -126,7 +119,6 @@ export const createDefaultSettings = () => async (dispatch) => {
   return data;
 };
 
-// Reset Settings to Default
 export const resetUserSettings = () => async (dispatch) => {
   dispatch({ type: actionTypes.RESET_USER_SETTINGS_REQUEST });
 
@@ -152,7 +144,6 @@ export const resetUserSettings = () => async (dispatch) => {
   return data;
 };
 
-// Check if Settings Exist
 export const checkSettingsExist = () => async (dispatch) => {
   dispatch({ type: actionTypes.CHECK_SETTINGS_EXIST_REQUEST });
 
@@ -178,25 +169,23 @@ export const checkSettingsExist = () => async (dispatch) => {
   return data;
 };
 
-// Fetch or Create Settings (Smart Action for Login)
 export const fetchOrCreateUserSettings = () => async (dispatch) => {
   try {
-    // First, try to fetch existing settings
+
     const settings = await dispatch(getUserSettings());
     return settings;
   } catch (error) {
-    // If settings don't exist (404), create default settings
+
     if (error?.status === 404) {
       console.log("Settings not found, creating default settings...");
       const defaultSettings = await dispatch(createDefaultSettings());
       return defaultSettings;
     }
-    // For other errors, rereturn
+
     return error;
   }
 };
 
-// Clear Settings (on logout)
 export const clearUserSettings = () => ({
   type: actionTypes.CLEAR_USER_SETTINGS,
 });

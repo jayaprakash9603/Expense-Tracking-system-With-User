@@ -21,7 +21,6 @@ import Loader from "../../components/Loaders/Loader";
 import Modal from "../../shared/ui/overlays/Modal";
 import { useParams } from "react-router";
 
-// Budget and payment-method imports have no server endpoint yet. They must never be sent to the expense upload.
 const COMING_SOON_MODES = ["budgets", "payment-methods"];
 
 const FileUploadModal = ({
@@ -96,14 +95,14 @@ const FileUploadModal = ({
       return;
     }
     setLoading(true);
-    // Trigger parent progress overlay if provided
+
     if (typeof onUploadStart === "function") {
       onUploadStart();
     }
     if (mode === "categories") {
       try {
         const data = await dispatch(uploadCategoriesFile(files[0], friendId));
-        // Notify parent with parsed categories
+
         if (typeof onSuccess === "function") {
           onSuccess(data);
         }
@@ -116,13 +115,13 @@ const FileUploadModal = ({
         setLoading(false);
       }
     } else {
-      // default expenses path (existing behavior)
+
       dispatch(uploadFile(files[0], friendId));
     }
   };
 
   useEffect(() => {
-    if (mode === "categories") return; // categories handled inline
+    if (mode === "categories") return;
     if (uploadState.success) {
       alert("Upload successful!");
       setLoading(false);
@@ -183,7 +182,7 @@ const FileUploadModal = ({
             color: "var(--color-primary-text)",
           }}
         >
-          {/* Close Button */}
+
           <div className="flex justify-end">
             <button
               onClick={handleClose}
@@ -194,7 +193,6 @@ const FileUploadModal = ({
             </button>
           </div>
 
-          {/* Upload Area */}
           <label
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
@@ -222,7 +220,6 @@ const FileUploadModal = ({
             </div>
           </label>
 
-          {/* File List */}
           {files.length > 0 && (
             <div className="mt-6">
               {files.map((file) => (
@@ -260,7 +257,6 @@ const FileUploadModal = ({
 
           {loading && <Loader />}
 
-          {/* Upload Button */}
           <div className="flex justify-center mt-6">
             <Button
               onClick={handleUploadClick}
@@ -285,7 +281,6 @@ const FileUploadModal = ({
             </Button>
           </div>
 
-          {/* Popup Modal for Unsupported Files */}
           <Modal
             isOpen={popupOpen}
             onClose={() => setPopupOpen(false)}

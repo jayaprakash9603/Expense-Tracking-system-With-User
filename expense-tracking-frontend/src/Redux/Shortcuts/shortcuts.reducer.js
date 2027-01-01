@@ -1,7 +1,3 @@
-/**
- * Keyboard Shortcuts Redux Reducer
- */
-
 import {
   SHORTCUTS_FETCH_REQUEST,
   SHORTCUTS_FETCH_SUCCESS,
@@ -18,31 +14,27 @@ import {
 } from "./shortcuts.action";
 
 const initialState = {
-  // User's shortcut configurations
+
   shortcuts: [],
 
-  // Counts
   customCount: 0,
   disabledCount: 0,
   rejectedRecommendationsCount: 0,
 
-  // Recommendations
   recommendations: [],
   totalPotentialRecommendations: 0,
 
-  // Loading states
   loading: false,
   updating: false,
   recommendationsLoading: false,
 
-  // Error states
   error: null,
   recommendationsError: null,
 };
 
 export const shortcutsReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch shortcuts
+
     case SHORTCUTS_FETCH_REQUEST:
       return {
         ...state,
@@ -69,7 +61,6 @@ export const shortcutsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Update shortcuts
     case SHORTCUTS_UPDATE_REQUEST:
       return {
         ...state,
@@ -97,7 +88,6 @@ export const shortcutsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Reset shortcuts
     case SHORTCUTS_RESET_REQUEST:
       return {
         ...state,
@@ -123,7 +113,6 @@ export const shortcutsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Fetch recommendations
     case RECOMMENDATIONS_FETCH_REQUEST:
       return {
         ...state,

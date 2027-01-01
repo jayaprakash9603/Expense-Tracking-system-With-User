@@ -5,10 +5,6 @@ import { useTheme } from "../../hooks/useTheme";
 import { IconButton, Tooltip } from "@mui/material";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * Combined search input + navigation / add-new action bar.
- * Encapsulates layout & hover styles previously inline in flow pages.
- */
 const SearchNavigationBar = ({
   search,
   setSearch,

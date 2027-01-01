@@ -1,25 +1,3 @@
-/**
- * AppDrawer - Theme-aware base drawer component
- *
- * Usage:
- *   <AppDrawer
- *     open={isOpen}
- *     onClose={handleClose}
- *     anchor="right"
- *     title="Detail View"
- *     subtitle="View and edit details"
- *   >
- *     <YourContent />
- *   </AppDrawer>
- *
- * Features:
- * - Theme integration via useTheme hook
- * - Left/right anchor support
- * - Built-in header with close button
- * - Optional footer with actions
- * - Responsive width (full on mobile)
- * - Custom scrollbar styling
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import { Drawer, Box, Typography, IconButton, Divider } from "@mui/material";
@@ -28,30 +6,26 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppDrawer = forwardRef(function AppDrawer(
   {
-    // Core
+
     open = false,
     onClose,
-    anchor = "right", // 'left' | 'right'
+    anchor = "right",
     children,
 
-    // Header
     title,
     subtitle,
-    headerContent, // Custom header content (replaces title/subtitle)
-    headerActions, // Actions next to close button
+    headerContent,
+    headerActions,
     showCloseButton = true,
     showHeader = true,
 
-    // Footer
-    footer, // Footer content
+    footer,
     showFooter = false,
 
-    // Styling
     width = 400,
     maxWidth,
     showDivider = true,
 
-    // Pass-through
     PaperProps,
     sx,
     ...rest
@@ -60,7 +34,6 @@ const AppDrawer = forwardRef(function AppDrawer(
 ) {
   const { colors } = useTheme();
 
-  // Scrollbar styling
   const scrollbarSx = {
     "&::-webkit-scrollbar": {
       width: "6px",
@@ -100,7 +73,7 @@ const AppDrawer = forwardRef(function AppDrawer(
       sx={sx}
       {...rest}
     >
-      {/* Header */}
+
       {showHeader && (title || subtitle || headerContent) && (
         <>
           <Box
@@ -113,7 +86,7 @@ const AppDrawer = forwardRef(function AppDrawer(
               flexShrink: 0,
             }}
           >
-            {/* Title area or custom header */}
+
             {headerContent || (
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 {title && (
@@ -144,7 +117,6 @@ const AppDrawer = forwardRef(function AppDrawer(
               </Box>
             )}
 
-            {/* Header actions */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
               {headerActions}
               {showCloseButton && (
@@ -168,7 +140,6 @@ const AppDrawer = forwardRef(function AppDrawer(
         </>
       )}
 
-      {/* Content */}
       <Box
         sx={{
           flex: 1,
@@ -179,7 +150,6 @@ const AppDrawer = forwardRef(function AppDrawer(
         {children}
       </Box>
 
-      {/* Footer */}
       {showFooter && footer && (
         <>
           <Divider sx={{ borderColor: "var(--color-border-color)" }} />
@@ -199,46 +169,39 @@ const AppDrawer = forwardRef(function AppDrawer(
 });
 
 AppDrawer.propTypes = {
-  /** Whether drawer is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Anchor position */
+
   anchor: PropTypes.oneOf(["left", "right"]),
-  /** Drawer content */
+
   children: PropTypes.node,
 
-  // Header
-  /** Header title */
   title: PropTypes.node,
-  /** Header subtitle */
+
   subtitle: PropTypes.node,
-  /** Custom header content (replaces title/subtitle) */
+
   headerContent: PropTypes.node,
-  /** Actions displayed in header */
+
   headerActions: PropTypes.node,
-  /** Show close button */
+
   showCloseButton: PropTypes.bool,
-  /** Show header section */
+
   showHeader: PropTypes.bool,
 
-  // Footer
-  /** Footer content */
   footer: PropTypes.node,
-  /** Show footer section */
+
   showFooter: PropTypes.bool,
 
-  // Styling
-  /** Width on desktop */
   width: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  /** Max width */
+
   maxWidth: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  /** Show divider below header */
+
   showDivider: PropTypes.bool,
 
-  /** MUI Drawer PaperProps */
   PaperProps: PropTypes.object,
-  /** Custom styles */
+
   sx: PropTypes.object,
 };
 

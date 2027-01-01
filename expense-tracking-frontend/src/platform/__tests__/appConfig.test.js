@@ -28,7 +28,7 @@ describe("appConfig", () => {
       transport: "snow",
       snowBaseUrl: "http://snow.test",
     };
-    // appConfig reads window when present; polyfill for node tests
+
     if (typeof globalThis.window === "undefined") {
       globalThis.window = globalThis;
     }

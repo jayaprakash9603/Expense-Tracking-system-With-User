@@ -16,11 +16,6 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
-
-
-
-
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -30,14 +25,8 @@ public class FriendActivityEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    
-
-
     @Builder.Default
     private String eventId = UUID.randomUUID().toString();
-
-    
-
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @JsonSerialize(using = LocalDateTimeSerializer.class)
@@ -45,13 +34,11 @@ public class FriendActivityEvent implements Serializable {
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
 
-    
     private Integer actorUserId;
     private String actorUsername;
     private String actorFullName;
     private String actorImage;
 
-    
     private String activityType;
     private String entityType;
     private Long entityId;
@@ -59,32 +46,24 @@ public class FriendActivityEvent implements Serializable {
     private String description;
     private Double amount;
 
-    
     private Map<String, Object> entityPayload;
 
-    
     private String sourceService;
 
-    
     public static class ActivityType {
-        
+
         public static final String EXPENSE_ADDED = "EXPENSE_ADDED";
         public static final String EXPENSE_UPDATED = "EXPENSE_UPDATED";
 
-        
         public static final String BUDGET_CREATED = "BUDGET_CREATED";
         public static final String BUDGET_ACHIEVED = "BUDGET_ACHIEVED";
 
-        
         public static final String CATEGORY_CREATED = "CATEGORY_CREATED";
 
-        
         public static final String PAYMENT_METHOD_ADDED = "PAYMENT_METHOD_ADDED";
 
-        
         public static final String BILL_PAID = "BILL_PAID";
 
-        
         public static final String SAVINGS_GOAL_REACHED = "SAVINGS_GOAL_REACHED";
         public static final String STREAK_ACHIEVED = "STREAK_ACHIEVED";
 

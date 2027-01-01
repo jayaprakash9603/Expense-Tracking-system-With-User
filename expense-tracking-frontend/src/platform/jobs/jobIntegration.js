@@ -1,10 +1,5 @@
 import { getContainer } from "../container";
 
-/**
- * Thin service integration hooks for Redux/thunks to easily adopt the Job API
- * without rewriting their entire workflow.
- */
-
 export const submitJob = async (type, payload, config = {}) => {
   const container = getContainer();
   const jobPort = container.getRepository("job");

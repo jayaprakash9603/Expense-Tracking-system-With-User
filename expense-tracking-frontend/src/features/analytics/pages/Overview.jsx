@@ -49,7 +49,7 @@ const Overview = () => {
         boxSizing: "border-box",
       }}
     >
-      {/* Header */}
+
       <div style={{ width: "100%", marginBottom: "16px" }}>
         <p
           style={{
@@ -63,7 +63,6 @@ const Overview = () => {
         </p>
       </div>
 
-      {/* Error message */}
       {error && (
         <div
           style={{
@@ -80,7 +79,6 @@ const Overview = () => {
         </div>
       )}
 
-      {/* Skeleton or Data */}
       {loading ? (
         <div
           style={{
@@ -110,36 +108,36 @@ const Overview = () => {
             height: "auto",
           }}
         >
-          <ModernOverviewCard 
-            title="Total Expenses" 
-            value={`₹${totalExpenses}`} 
+          <ModernOverviewCard
+            title="Total Expenses"
+            value={`₹${totalExpenses}`}
             icon={<WalletIcon fontSize="small" />}
             variant="blue"
             percentage="+5.2%"
             trend="up"
             sparklineData={[5, 6, 4, 7, 8, 5, 9]}
           />
-          <ModernOverviewCard 
-            title="Remaining" 
-            value={`₹${remainingBudget}`} 
+          <ModernOverviewCard
+            title="Remaining"
+            value={`₹${remainingBudget}`}
             icon={<AccountBalanceWalletIcon fontSize="small" />}
             variant="purple"
             percentage="-1.5%"
             trend="down"
             sparklineData={[9, 8, 7, 9, 6, 5, 4]}
           />
-          <ModernOverviewCard 
-            title="Today's Expenses" 
-            value={`₹${todayExpenses}`} 
+          <ModernOverviewCard
+            title="Today's Expenses"
+            value={`₹${todayExpenses}`}
             icon={<ReceiptIcon fontSize="small" />}
             variant="yellow"
             percentage="+2.1%"
             trend="up"
             sparklineData={[2, 3, 2, 4, 3, 5, 6]}
           />
-          <ModernOverviewCard 
-            title="Credit Due" 
-            value={`₹${creditDue}`} 
+          <ModernOverviewCard
+            title="Credit Due"
+            value={`₹${creditDue}`}
             icon={<CreditCardIcon fontSize="small" />}
             variant="red"
             percentage="+8.4%"

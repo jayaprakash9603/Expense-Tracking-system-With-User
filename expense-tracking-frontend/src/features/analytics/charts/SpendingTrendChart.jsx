@@ -23,7 +23,6 @@ const SpendingTrendChart = ({ data, timeframe = "monthly" }) => {
   };
   const timeframeLabel = timeframeChipLabels[timeframe] || timeframe;
 
-  // Generate sample data based on your backend structure
   const chartData = {
     labels: data?.labels || defaultLabels,
     datasets: [

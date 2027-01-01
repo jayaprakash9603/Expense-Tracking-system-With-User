@@ -13,10 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-
-
-
-
 @Deprecated
 @RestController
 @RequestMapping("/api/user/friendship-report-preferences")
@@ -30,10 +26,6 @@ public class FriendshipReportPreferenceController {
     private static final String PREFERENCE_KEY = "preference";
 
     private final FriendshipReportPreferenceService friendshipReportPreferenceService;
-
-    
-
-
 
     @GetMapping
     public ResponseEntity<Object> getFriendshipReportPreference(
@@ -51,9 +43,6 @@ public class FriendshipReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to fetch friendship report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @PostMapping
     public ResponseEntity<Object> saveFriendshipReportPreference(
@@ -74,9 +63,6 @@ public class FriendshipReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to save friendship report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @DeleteMapping
     public ResponseEntity<Object> resetFriendshipReportPreference(

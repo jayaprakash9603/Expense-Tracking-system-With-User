@@ -1,11 +1,3 @@
-/**
- * RecommendationToast - Smart Shortcut Recommendation Notification
- *
- * Displays contextual shortcut recommendations to users based on their
- * behavior patterns. Shows when user performs an action that could be
- * done faster with a keyboard shortcut.
- */
-
 import React, { useState, useEffect, useCallback } from "react";
 import {
   Box,
@@ -21,13 +13,9 @@ import { useShortcutRecommendations } from "./useShortcutRecommendations";
 import { formatShortcutKeys } from "./useKeyboardShortcut";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * KeyboardKey - Styled keyboard key for display
- */
 function KeyboardKey({ keyName }) {
   const { colors } = useTheme();
 
-  // Format special keys for display
   const displayKey = keyName
     .replace("mod", "⌘")
     .replace("ctrl", "Ctrl")
@@ -67,9 +55,6 @@ function KeyboardKey({ keyName }) {
   );
 }
 
-/**
- * ShortcutDisplay - Renders a keyboard shortcut combo
- */
 function ShortcutDisplay({ keys }) {
   if (!keys) return null;
 
@@ -94,9 +79,6 @@ function ShortcutDisplay({ keys }) {
   );
 }
 
-/**
- * RecommendationToast - Main component
- */
 export function RecommendationToast() {
   const { colors } = useTheme();
   const {
@@ -109,20 +91,18 @@ export function RecommendationToast() {
   const [isVisible, setIsVisible] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Show toast when recommendation changes
   useEffect(() => {
     if (currentRecommendation) {
       setIsVisible(true);
     }
   }, [currentRecommendation]);
 
-  // Auto-dismiss after delay (unless paused)
   useEffect(() => {
     if (!isVisible || !currentRecommendation || isPaused) return;
 
     const timer = setTimeout(() => {
       handleClose();
-    }, 8000); // 8 seconds
+    }, 8000);
 
     return () => clearTimeout(timer);
   }, [isVisible, currentRecommendation, isPaused]);
@@ -131,7 +111,7 @@ export function RecommendationToast() {
     setIsVisible(false);
     setTimeout(() => {
       dismissRecommendation?.();
-    }, 300); // After fade animation
+    }, 300);
   }, [dismissRecommendation]);
 
   const handleAccept = useCallback(() => {

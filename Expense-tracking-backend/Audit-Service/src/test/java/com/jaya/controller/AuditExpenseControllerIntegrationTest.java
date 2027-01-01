@@ -58,8 +58,6 @@ class AuditExpenseControllerIntegrationTest {
         testAuditExpense = AuditTestDataFactory.buildAuditExpense();
     }
 
-    // ─── GET /api/audit-logs/all ────────────────────────────────────
-
     @Nested
     @DisplayName("GET /api/audit-logs/all")
     class GetAllAuditLogsTests {
@@ -111,8 +109,6 @@ class AuditExpenseControllerIntegrationTest {
                     .andExpect(status().isInternalServerError());
         }
     }
-
-    // ─── GET /api/audit-logs/audit-types ────────────────────────────
 
     @Nested
     @DisplayName("GET /api/audit-logs/audit-types")

@@ -7,38 +7,19 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class DashboardAnalyticsDTO {
 
-    
-
-
     private AdminAnalyticsOverviewDTO overview;
-
-    
-
 
     private List<TopCategoryDTO> topCategories;
 
-    
-
-
     private List<RecentActivityDTO> recentActivity;
 
-    
-
-
     private List<TopUserDTO> topUsers;
-
-    
-
 
     private UserStatsDTO userStats;
 }

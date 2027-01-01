@@ -8,10 +8,6 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-/**
- * Signals migration status without removing legacy consumers. Only known
- * resource routes are marked; auth, internal, and realtime routes are not.
- */
 @ControllerAdvice
 public class LegacyDeprecationAdvice implements ResponseBodyAdvice<Object> {
     private static final String[] LEGACY_PREFIXES = {

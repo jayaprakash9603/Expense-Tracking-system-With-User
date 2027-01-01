@@ -1,16 +1,3 @@
-/**
- * ShortcutGuideModal - Keyboard Shortcuts Help Modal
- *
- * Displays all available keyboard shortcuts in a searchable, categorized modal.
- * Inspired by VS Code, Linear, and Notion shortcut guides.
- *
- * Features:
- * - Searchable shortcuts list
- * - Grouped by category
- * - Shows active/inactive state based on scope
- * - Customization support (future)
- */
-
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import {
   Dialog,
@@ -39,9 +26,6 @@ import { SHORTCUT_CATEGORIES } from "./shortcutDefinitions";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * Keyboard key display component
- */
 function KeyboardKey({ children, size = "medium" }) {
   const { colors } = useTheme();
 
@@ -74,15 +58,11 @@ function KeyboardKey({ children, size = "medium" }) {
   );
 }
 
-/**
- * Format and render shortcut keys with proper styling
- */
 function ShortcutKeysDisplay({ keys, size = "medium" }) {
   if (!keys) return null;
 
   const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
 
-  // Split by space for sequences, then by + for combos
   const sequences = keys.split(" ");
 
   return (
@@ -98,7 +78,6 @@ function ShortcutKeysDisplay({ keys, size = "medium" }) {
             {combo.split("+").map((key, keyIndex) => {
               let displayKey = key;
 
-              // Map key names
               const keyMap = {
                 mod: isMac ? "⌘" : "Ctrl",
                 alt: isMac ? "⌥" : "Alt",
@@ -138,9 +117,6 @@ function ShortcutKeysDisplay({ keys, size = "medium" }) {
   );
 }
 
-/**
- * Single shortcut row
- */
 function ShortcutRow({ shortcut, isActive = true }) {
   const { colors } = useTheme();
 
@@ -188,9 +164,6 @@ function ShortcutRow({ shortcut, isActive = true }) {
   );
 }
 
-/**
- * Shortcut category section
- */
 function ShortcutCategory({ category, shortcuts }) {
   const { colors } = useTheme();
 
@@ -221,9 +194,6 @@ function ShortcutCategory({ category, shortcuts }) {
   );
 }
 
-/**
- * Main ShortcutGuideModal component
- */
 export function ShortcutGuideModal() {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -237,12 +207,10 @@ export function ShortcutGuideModal() {
 
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Get all shortcuts grouped by category
   const groupedShortcuts = useMemo(() => {
     return getShortcutsByCategory();
   }, [getShortcutsByCategory]);
 
-  // Filter shortcuts based on search
   const filteredGroups = useMemo(() => {
     if (!searchQuery.trim()) {
       return groupedShortcuts;
@@ -267,7 +235,6 @@ export function ShortcutGuideModal() {
     return filtered;
   }, [groupedShortcuts, searchQuery]);
 
-  // Count total shortcuts
   const totalShortcuts = useMemo(() => {
     return Object.values(groupedShortcuts).flat().length;
   }, [groupedShortcuts]);
@@ -276,7 +243,6 @@ export function ShortcutGuideModal() {
     return Object.values(filteredGroups).flat().length;
   }, [filteredGroups]);
 
-  // Handle escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && isHelpModalOpen) {
@@ -293,14 +259,12 @@ export function ShortcutGuideModal() {
     };
   }, [isHelpModalOpen, closeHelpModal]);
 
-  // Clear search when modal closes
   useEffect(() => {
     if (!isHelpModalOpen) {
       setSearchQuery("");
     }
   }, [isHelpModalOpen]);
 
-  // Category order for display
   const categoryOrder = [
     SHORTCUT_CATEGORIES.NAVIGATION,
     SHORTCUT_CATEGORIES.EXPENSES,
@@ -334,7 +298,7 @@ export function ShortcutGuideModal() {
         },
       }}
     >
-      {/* Header */}
+
       <DialogTitle
         sx={{
           display: "flex",
@@ -367,7 +331,6 @@ export function ShortcutGuideModal() {
         </IconButton>
       </DialogTitle>
 
-      {/* Search */}
       <Box sx={{ px: 3, pt: 2, pb: 1 }}>
         <TextField
           fullWidth
@@ -422,7 +385,6 @@ export function ShortcutGuideModal() {
         )}
       </Box>
 
-      {/* Content */}
       <DialogContent sx={{ px: 2, pt: 1 }}>
         {!isEnabled && (
           <Box
@@ -448,7 +410,6 @@ export function ShortcutGuideModal() {
           </Box>
         )}
 
-        {/* Platform hint */}
         <Box
           sx={{
             display: "flex",
@@ -475,7 +436,6 @@ export function ShortcutGuideModal() {
           </Typography>
         </Box>
 
-        {/* Shortcuts by category */}
         <Box sx={{ maxHeight: "55vh", overflow: "auto", pr: 1 }}>
           {Object.keys(filteredGroups).length === 0 ? (
             <Box
@@ -505,7 +465,6 @@ export function ShortcutGuideModal() {
           )}
         </Box>
 
-        {/* Footer */}
         <Box
           sx={{
             mt: 2,

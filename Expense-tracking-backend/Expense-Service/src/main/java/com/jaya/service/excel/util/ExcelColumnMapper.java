@@ -8,10 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
-
-
-
-
 public class ExcelColumnMapper {
 
     private final Map<String, Integer> columnIndices;
@@ -28,9 +24,6 @@ public class ExcelColumnMapper {
         }
     }
 
-    
-
-
     public Integer findColumn(String... synonyms) {
         for (String synonym : synonyms) {
             Integer index = columnIndices.get(DataParser.normalizeHeader(synonym));
@@ -41,15 +34,9 @@ public class ExcelColumnMapper {
         return null;
     }
 
-    
-
-
     public boolean hasColumn(String... synonyms) {
         return findColumn(synonyms) != null;
     }
-
-    
-
 
     public String getCellValue(Row row, FormulaEvaluator evaluator, String... synonyms) {
         Integer colIndex = findColumn(synonyms);
@@ -60,9 +47,6 @@ public class ExcelColumnMapper {
         return ExcelCellReader.getCellValueAsString(cell, evaluator);
     }
 
-    
-
-
     public Cell getCell(Row row, String... synonyms) {
         Integer colIndex = findColumn(synonyms);
         if (colIndex == null) {
@@ -70,9 +54,6 @@ public class ExcelColumnMapper {
         }
         return row.getCell(colIndex);
     }
-
-    
-
 
     public Map<String, Integer> getColumnIndices() {
         return new HashMap<>(columnIndices);

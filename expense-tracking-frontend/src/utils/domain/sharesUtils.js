@@ -1,25 +1,4 @@
-/**
- * =============================================================================
- * Shares Utilities - Common Functions for Share Pages
- * =============================================================================
- *
- * Reusable utility functions for share-related pages:
- * - Status calculation
- * - Date formatting
- * - Time remaining calculation
- * - Clipboard operations
- * - QR code operations
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import { toast } from "react-toastify";
-
-// =============================================================================
-// Constants
-// =============================================================================
 
 export const STATUS_COLORS = {
   active: "#10b981",
@@ -58,7 +37,7 @@ export const RESOURCE_TYPE_CONFIG = {
   EXPENSE: {
     label: "Expenses",
     color: "#4caf50",
-    icon: null, // Will be set by component
+    icon: null,
   },
   CATEGORY: {
     label: "Categories",
@@ -100,15 +79,6 @@ export const PERMISSION_CONFIG = {
   },
 };
 
-// =============================================================================
-// Status Functions
-// =============================================================================
-
-/**
- * Determines the status of a share based on its properties
- * @param {Object} share - The share object
- * @returns {string} - 'active', 'expired', or 'revoked'
- */
 export const getShareStatus = (share) => {
   if (!share) return "expired";
   if (share.isRevoked) return "revoked";
@@ -117,11 +87,6 @@ export const getShareStatus = (share) => {
   return "active";
 };
 
-/**
- * Checks if a share is currently active (not expired, not revoked)
- * @param {Object} share - The share object
- * @returns {boolean} - Whether the share is active
- */
 export const isShareActive = (share) => {
   if (!share) return false;
   if (share.isActive === false) return false;
@@ -130,34 +95,15 @@ export const isShareActive = (share) => {
   return true;
 };
 
-/**
- * Gets the access level configuration
- * @param {string} accessLevel - The access level string
- * @returns {Object} - Access level configuration
- */
 export const getAccessConfig = (accessLevel) => {
   return ACCESS_LEVEL_CONFIG[accessLevel] || ACCESS_LEVEL_CONFIG.NONE;
 };
 
-/**
- * Gets the status color for a share
- * @param {Object} share - The share object
- * @returns {string} - The color hex code
- */
 export const getStatusColor = (share) => {
   const status = getShareStatus(share);
   return STATUS_COLORS[status] || STATUS_COLORS.expired;
 };
 
-// =============================================================================
-// Date & Time Functions
-// =============================================================================
-
-/**
- * Formats a date string into a readable format
- * @param {string} dateString - ISO date string
- * @returns {string} - Formatted date string
- */
 export const formatDate = (dateString) => {
   if (!dateString) return "No expiry";
   try {
@@ -171,11 +117,6 @@ export const formatDate = (dateString) => {
   }
 };
 
-/**
- * Formats a date with time
- * @param {string} dateString - ISO date string
- * @returns {string} - Formatted date and time string
- */
 export const formatDateTime = (dateString) => {
   if (!dateString) return "N/A";
   try {
@@ -191,11 +132,6 @@ export const formatDateTime = (dateString) => {
   }
 };
 
-/**
- * Calculates time remaining until expiry
- * @param {string} expiresAt - ISO date string of expiry
- * @returns {string} - Human readable time remaining
- */
 export const getTimeRemaining = (expiresAt) => {
   if (!expiresAt) return "Never expires";
 
@@ -213,11 +149,6 @@ export const getTimeRemaining = (expiresAt) => {
   return "Expiring soon";
 };
 
-/**
- * Formats a date as a relative time string (e.g., "2 hours ago", "3 days ago")
- * @param {string} dateString - ISO date string
- * @returns {string} - Relative time string
- */
 export const formatRelativeTime = (dateString) => {
   if (!dateString) return "Never";
 
@@ -245,16 +176,6 @@ export const formatRelativeTime = (dateString) => {
   }
 };
 
-// =============================================================================
-// Clipboard Functions
-// =============================================================================
-
-/**
- * Copies text to clipboard and shows toast notification
- * @param {string} text - Text to copy
- * @param {Function} onSuccess - Optional callback on success
- * @returns {Promise<boolean>} - Success status
- */
 export const copyToClipboard = async (text, onSuccess) => {
   try {
     await navigator.clipboard.writeText(text);
@@ -267,15 +188,6 @@ export const copyToClipboard = async (text, onSuccess) => {
   }
 };
 
-// =============================================================================
-// QR Code Functions
-// =============================================================================
-
-/**
- * Downloads a QR code image
- * @param {string} qrCodeDataUri - Base64 data URI of the QR code
- * @param {string} filename - Filename for the download
- */
 export const downloadQrCode = (qrCodeDataUri, filename = "qr-code") => {
   if (!qrCodeDataUri) {
     toast.error("No QR code available");
@@ -295,27 +207,11 @@ export const downloadQrCode = (qrCodeDataUri, filename = "qr-code") => {
   }
 };
 
-/**
- * Generates a share URL from a token
- * @param {string} token - Share token
- * @returns {string} - Full share URL
- */
 export const generateShareUrl = (token) => {
   if (!token) return "";
   return `${window.location.origin}/share/${token}`;
 };
 
-// =============================================================================
-// Filter Functions
-// =============================================================================
-
-/**
- * Filters shares by search term
- * @param {Array} shares - Array of share objects
- * @param {string} searchTerm - Search term
- * @param {Array} searchFields - Fields to search in
- * @returns {Array} - Filtered shares
- */
 export const filterSharesBySearch = (shares, searchTerm, searchFields = []) => {
   if (!searchTerm || !shares?.length) return shares;
 
@@ -333,22 +229,11 @@ export const filterSharesBySearch = (shares, searchTerm, searchFields = []) => {
   );
 };
 
-/**
- * Filters shares by status
- * @param {Array} shares - Array of share objects
- * @param {string} status - Status to filter by ('all', 'active', 'expired', 'revoked')
- * @returns {Array} - Filtered shares
- */
 export const filterSharesByStatus = (shares, status) => {
   if (!status || status === "all" || !shares?.length) return shares;
   return shares.filter((share) => getShareStatus(share) === status);
 };
 
-/**
- * Calculates share statistics
- * @param {Array} shares - Array of share objects
- * @returns {Object} - Statistics object
- */
 export const calculateShareStats = (shares) => {
   if (!shares?.length) {
     return {

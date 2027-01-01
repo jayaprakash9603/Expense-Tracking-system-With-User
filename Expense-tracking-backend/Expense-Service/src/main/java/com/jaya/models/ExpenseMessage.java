@@ -24,8 +24,7 @@ public class ExpenseMessage {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
-	
-	
+
 	private String content;
 	private String image;
 	private Integer userId;
@@ -33,5 +32,4 @@ public class ExpenseMessage {
 	private ExpenseChat chat;
 	private LocalDateTime createdAt;
 }
-
 

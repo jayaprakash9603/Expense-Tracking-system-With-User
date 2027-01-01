@@ -38,7 +38,8 @@ export function useDashboardLayout() {
   const saveLayout = useCallback((newSections) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(newSections));
-    } catch { /* silent */ }
+    } catch {
+    }
     setSections(newSections);
   }, []);
 
@@ -63,7 +64,7 @@ export function useDashboardLayout() {
   }, [saveLayout]);
 
   const resetLayout = useCallback(() => {
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* silent */ }
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
     setSections(DEFAULT_SECTIONS);
   }, []);
 

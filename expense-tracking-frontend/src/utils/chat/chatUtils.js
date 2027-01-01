@@ -135,7 +135,7 @@ export function getAvatarColor(userId) {
 
 export function truncateMessage(message, maxLength = 50) {
   if (!message) return "";
-  // Handle case where message is an object (e.g., ChatResponse from backend)
+
   const text =
     typeof message === "object"
       ? message.content || message.message || ""

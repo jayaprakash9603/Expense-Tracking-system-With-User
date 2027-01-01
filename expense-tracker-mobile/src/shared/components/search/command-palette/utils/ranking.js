@@ -34,19 +34,19 @@ function exactMatchBoost(action, query) {
   const q = query.toLowerCase();
   const name = action.name?.toLowerCase() || "";
   const subtitle = action.subtitle?.toLowerCase() || "";
-  
-  if (name === q) return 5.0; // Exact match gets huge boost
-  if (name.startsWith(q)) return 3.0; // Starts with gets big boost
-  if (name.includes(q)) return 2.0; // Substring gets good boost
-  
+
+  if (name === q) return 5.0;
+  if (name.startsWith(q)) return 3.0;
+  if (name.includes(q)) return 2.0;
+
   if (subtitle === q) return 2.5;
   if (subtitle.startsWith(q)) return 1.5;
   if (subtitle.includes(q)) return 1.0;
-  
+
   const keywords = action.keywords || [];
   if (keywords.some(k => k?.toLowerCase() === q)) return 1.5;
   if (keywords.some(k => k?.toLowerCase().includes(q))) return 1.0;
-  
+
   return 0;
 }
 

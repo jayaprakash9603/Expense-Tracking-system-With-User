@@ -3,10 +3,6 @@ import isoWeek from "dayjs/plugin/isoWeek";
 
 dayjs.extend(isoWeek);
 
-/**
- * Safely extract an entity's expenses from either the expenses map or the entity object itself.
- * Normalizes away null/undefined entries.
- */
 export function getEntityExpenses(entity, expensesMap) {
   if (!entity) return [];
   const name = entity.categoryName;
@@ -24,10 +20,6 @@ export function getEntityExpenses(entity, expensesMap) {
   return expenses.filter((e) => e != null);
 }
 
-/**
- * Filter a set of expenses for a stacked chart bucket.
- * Delegates to date logic similar to PaymentMethodFlow/CategoryFlow implementations.
- */
 export function filterExpensesForRangeBucket({
   expensesAll = [],
   activeRange,

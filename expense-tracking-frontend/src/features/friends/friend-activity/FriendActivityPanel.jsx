@@ -1,8 +1,3 @@
-/**
- * FriendActivityPanel Component
- * Main component for displaying friend activities with filtering and grouping.
- */
-
 import React, { useState, useCallback, useMemo, useEffect } from "react";
 import {
   Box,
@@ -51,13 +46,12 @@ const GROUP_VIEWS = {
 const FriendActivityPanel = ({
   isOpen,
   onClose,
-  friendId = null, // Optional: filter by specific friend
+  friendId = null,
   showHeader = true,
   embedded = false,
 }) => {
   const { colors } = useTheme();
 
-  // Data hook
   const {
     activities,
     unreadCount,
@@ -68,7 +62,6 @@ const FriendActivityPanel = ({
     refreshAll,
   } = useFriendActivityData({ friendId });
 
-  // Filter hook
   const {
     filters,
     filteredActivities,
@@ -79,7 +72,6 @@ const FriendActivityPanel = ({
     resetFilters,
   } = useFriendActivityFilters(activities);
 
-  // View state
   const [groupView, setGroupView] = useState(GROUP_VIEWS.DATE);
   const [snackbar, setSnackbar] = useState({
     open: false,
@@ -87,7 +79,6 @@ const FriendActivityPanel = ({
     severity: "success",
   });
 
-  // Pagination for list view
   const {
     paginatedData,
     currentPage,
@@ -97,7 +88,6 @@ const FriendActivityPanel = ({
     changePageSize,
   } = usePagination(filteredActivities, PAGINATION.DEFAULT_PAGE_SIZE);
 
-  // Group activities based on view
   const groupedActivities = useMemo(() => {
     switch (groupView) {
       case GROUP_VIEWS.DATE:
@@ -111,7 +101,6 @@ const FriendActivityPanel = ({
     }
   }, [filteredActivities, groupView]);
 
-  // Handle mark as read
   const handleMarkAsRead = useCallback(
     async (activityId) => {
       const result = await markAsRead(activityId);
@@ -126,7 +115,6 @@ const FriendActivityPanel = ({
     [markAsRead],
   );
 
-  // Handle mark all as read
   const handleMarkAllAsRead = useCallback(async () => {
     const result = await markAllAsRead();
     if (result.success) {
@@ -138,18 +126,15 @@ const FriendActivityPanel = ({
     }
   }, [markAllAsRead]);
 
-  // Handle view details (placeholder for future)
   const handleViewDetails = useCallback((activity) => {
     console.log("View activity details:", activity);
-    // Could open a modal or navigate to detail view
+
   }, []);
 
-  // Handle snackbar close
   const handleSnackbarClose = useCallback(() => {
     setSnackbar((prev) => ({ ...prev, open: false }));
   }, []);
 
-  // Container styles
   const containerStyles = embedded
     ? {
         height: "100%",
@@ -176,7 +161,7 @@ const FriendActivityPanel = ({
 
   return (
     <Box sx={containerStyles}>
-      {/* Header */}
+
       {showHeader && (
         <Box
           sx={{
@@ -223,14 +208,12 @@ const FriendActivityPanel = ({
         </Box>
       )}
 
-      {/* Stats Summary (compact) */}
       {!loading && filteredActivities.length > 0 && (
         <Box sx={{ p: 2, pb: 0 }}>
           <ActivityStats activities={filteredActivities} compact />
         </Box>
       )}
 
-      {/* Filters */}
       <Box sx={{ p: 2, pb: 1 }}>
         {loading && !activities.length ? (
           <ActivitySkeleton variant="filters" />
@@ -249,7 +232,6 @@ const FriendActivityPanel = ({
         )}
       </Box>
 
-      {/* View Tabs */}
       <Box sx={{ px: 2 }}>
         <Tabs
           value={groupView}
@@ -299,7 +281,6 @@ const FriendActivityPanel = ({
         </Tabs>
       </Box>
 
-      {/* Content */}
       <Box
         sx={{
           flex: 1,
@@ -321,7 +302,7 @@ const FriendActivityPanel = ({
           },
         }}
       >
-        {/* Loading State */}
+
         {loading && !activities.length && (
           <ActivitySkeleton
             variant={groupView === GROUP_VIEWS.LIST ? "list" : "accordion"}
@@ -329,7 +310,6 @@ const FriendActivityPanel = ({
           />
         )}
 
-        {/* Error State */}
         {error && !loading && (
           <ActivityEmptyState
             message="Failed to load activities"
@@ -338,7 +318,6 @@ const FriendActivityPanel = ({
           />
         )}
 
-        {/* Empty State */}
         {!loading && !error && filteredActivities.length === 0 && (
           <ActivityEmptyState
             hasFilters={hasActiveFilters}
@@ -347,11 +326,10 @@ const FriendActivityPanel = ({
           />
         )}
 
-        {/* Activities */}
         {!loading && filteredActivities.length > 0 && (
           <>
             {groupView === GROUP_VIEWS.LIST ? (
-              // List View
+
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
                 {paginatedData.map((activity) => (
                   <ActivityCard
@@ -362,7 +340,6 @@ const FriendActivityPanel = ({
                   />
                 ))}
 
-                {/* List Pagination */}
                 {totalPages > 1 && (
                   <Box
                     sx={{
@@ -403,7 +380,7 @@ const FriendActivityPanel = ({
                 )}
               </Box>
             ) : (
-              // Accordion View
+
               <ActivityAccordion
                 groups={groupedActivities}
                 onMarkAsRead={handleMarkAsRead}
@@ -416,7 +393,6 @@ const FriendActivityPanel = ({
         )}
       </Box>
 
-      {/* Filter Stats Footer */}
       {hasActiveFilters && (
         <Box
           sx={{
@@ -434,7 +410,6 @@ const FriendActivityPanel = ({
         </Box>
       )}
 
-      {/* Snackbar */}
       <Snackbar
         open={snackbar.open}
         autoHideDuration={3000}

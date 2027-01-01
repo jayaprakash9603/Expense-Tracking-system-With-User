@@ -38,20 +38,6 @@ import {
   getToggleMessage,
 } from "../utils/settingsHelpers";
 
-/**
- * Settings Page Component - Refactored for Modularity
- * Follows SOLID Principles:
- * - Single Responsibility: Each component handles one concern
- * - Open/Closed: Extensible through configuration
- * - Liskov Substitution: Components are interchangeable
- * - Interface Segregation: Clean, minimal interfaces
- * - Dependency Inversion: Depends on abstractions (hooks)
- *
- * Follows DRY Principle:
- * - Configuration-driven rendering
- * - Reusable components and hooks
- * - Centralized constants
- */
 const Settings = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -69,13 +55,11 @@ const Settings = () => {
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const isDark = mode === "dark";
 
-  // Search highlight functionality
   const { isItemHighlighted, isSectionHighlighted, currentParams } =
     useSearchHighlight({ highlightDuration: 4000 });
 
-  // Scroll position restoration
   useEffect(() => {
-    // Restore scroll position when returning to this page
+
     const savedScrollPosition = sessionStorage.getItem(
       "settingsScrollPosition",
     );
@@ -87,14 +71,12 @@ const Settings = () => {
     }
   }, []);
 
-  // Fetch notification preferences on mount
   useEffect(() => {
     if (userId) {
       dispatch(fetchNotificationPreferences());
     }
   }, [dispatch, userId]);
 
-  // Custom hooks for state management
   const { snackbar, showSnackbar, closeSnackbar } = useSnackbar();
   const {
     deleteDialogOpen,
@@ -139,7 +121,6 @@ const Settings = () => {
     showSnackbar(t("settings.deletionCancelledSnackbar"), "success");
   }, [showSnackbar, t]);
 
-  // Render switch-type setting
   const renderSwitchSetting = (item) => {
     const stateKey = item.stateKey;
     const settingsKey = item.settingsKey;
@@ -148,17 +129,16 @@ const Settings = () => {
       ? t(item.descriptionKey)
       : item.description;
 
-    // Check if this is a sub-option that depends on a parent setting
     const isSubOption = item.indent;
     const parentEnabled = isSubOption
-      ? settingsState.keyboardShortcuts // For showShortcutIndicators, parent is keyboardShortcuts
+      ? settingsState.keyboardShortcuts
       : true;
 
     return (
       <Box
         key={item.id}
         sx={{
-          pl: isSubOption ? 4 : 0, // Indent sub-options
+          pl: isSubOption ? 4 : 0,
           opacity: item.disabled || (isSubOption && !parentEnabled) ? 0.5 : 1,
           transition: "opacity 0.2s ease",
         }}
@@ -193,7 +173,6 @@ const Settings = () => {
     );
   };
 
-  // Render select-type setting
   const renderSelectSetting = (item) => {
     const stateKey = item.stateKey;
     const settingsKey = item.settingsKey;
@@ -202,7 +181,6 @@ const Settings = () => {
       ? t(item.descriptionKey)
       : item.description;
 
-    // Special handling for language select
     if (item.id === "language") {
       return (
         <SettingItem
@@ -216,7 +194,7 @@ const Settings = () => {
           onSelectChange={(e) => {
             const value = e.target.value;
             updateSetting(stateKey, value);
-            handleLanguageChange(value); // Use dedicated language handler
+            handleLanguageChange(value);
           }}
           colors={colors}
           disabled={item.disabled}
@@ -247,7 +225,6 @@ const Settings = () => {
     );
   };
 
-  // Render button-type setting
   const renderButtonSetting = (item) => {
     const title = item.titleKey ? t(item.titleKey) : item.title;
     const description = item.descriptionKey
@@ -273,14 +250,12 @@ const Settings = () => {
     );
   };
 
-  // Render navigation-type setting
   const renderNavigationSetting = (item) => {
     const title = item.titleKey ? t(item.titleKey) : item.title;
     const description = item.descriptionKey
       ? t(item.descriptionKey)
       : item.description;
 
-    // Check if this item should show status (notification settings)
     const shouldShowStatus =
       item.showStatus && item.id === "notificationSettings";
     const masterEnabled = notificationPreferences?.masterEnabled ?? false;
@@ -318,7 +293,6 @@ const Settings = () => {
     );
   };
 
-  // Render slider-type setting
   const renderSliderSetting = (item) => {
     const stateKey = item.stateKey;
     const settingsKey = item.settingsKey;
@@ -349,7 +323,6 @@ const Settings = () => {
     );
   };
 
-  // Render text-type setting (e.g. exportDirectoryPath)
   const renderTextSetting = (item) => {
     const stateKey = item.stateKey;
     const settingsKey = item.settingsKey;
@@ -407,11 +380,9 @@ const Settings = () => {
     );
   };
 
-  // Render setting item based on type with highlight support
   const renderSettingItem = (item) => {
     const isHighlighted = isItemHighlighted(item.id);
 
-    // Wrapper with ID and highlight styles
     const wrapWithHighlight = (component) => (
       <Box
         id={`setting-${item.id}`}
@@ -432,7 +403,6 @@ const Settings = () => {
       </Box>
     );
 
-    // Special handling for theme toggle
     if (item.id === "theme") {
       return wrapWithHighlight(
         <SettingItem
@@ -483,7 +453,6 @@ const Settings = () => {
     return wrapWithHighlight(component);
   };
 
-  // Render settings section with highlight support
   const renderSection = (section) => {
     if (section.type === "info") {
       return <AppInfoSection key={section.id} colors={colors} />;
@@ -549,14 +518,13 @@ const Settings = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <SettingsHeader
         colors={colors}
         isSmallScreen={isSmallScreen}
         onBack={() => navigate(-1)}
       />
 
-      {/* Content - Scrollable */}
       <Box
         sx={{
           flex: 1,
@@ -567,14 +535,13 @@ const Settings = () => {
         className="custom-scrollbar"
       >
         <Box sx={{ maxWidth: 900, mx: "auto" }}>
-          {/* Render all sections dynamically */}
+
           {Object.values(SETTINGS_SECTIONS).map((section) =>
             renderSection(section),
           )}
         </Box>
       </Box>
 
-      {/* Delete Account Dialog */}
       <DeleteAccountDialog
         open={deleteDialogOpen}
         onClose={closeDeleteDialog}
@@ -582,7 +549,6 @@ const Settings = () => {
         onDeletionCancelled={handleDeletionCancelled}
       />
 
-      {/* Change Password Dialog */}
       <ChangePasswordDialog
         open={passwordDialogOpen}
         onClose={closePasswordDialog}
@@ -594,7 +560,6 @@ const Settings = () => {
         isSmallScreen={isSmallScreen}
       />
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}
@@ -603,7 +568,6 @@ const Settings = () => {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       />
 
-      {/* Custom Scrollbar Styles + Highlight Animation */}
       <style>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 8px;
@@ -620,8 +584,7 @@ const Settings = () => {
           background: ${colors.primary_accent};
           opacity: 0.8;
         }
-        
-        /* Highlight animation for search results */
+
         @keyframes settingHighlightPulse {
           0% {
             box-shadow: 0 0 0 0 ${colors.primary_accent}66;
@@ -633,11 +596,11 @@ const Settings = () => {
             box-shadow: 0 0 0 0 ${colors.primary_accent}00;
           }
         }
-        
+
         .setting-item-highlighted {
           animation: settingHighlightPulse 1s ease-in-out 3;
         }
-        
+
         .setting-section-highlighted {
           animation: settingHighlightPulse 0.8s ease-in-out 2;
         }

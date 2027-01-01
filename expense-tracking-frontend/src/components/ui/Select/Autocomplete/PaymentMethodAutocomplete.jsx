@@ -14,34 +14,6 @@ import { getPaymentMethodIcon } from "../../../../utils/ui/iconMapping";
 import HighlightedText from "../../../common/HighlightedText";
 import { createFuzzyFilterOptions } from "../../../../utils/data/fuzzyMatchUtils";
 
-/**
- * PaymentMethodAutocomplete - A reusable payment method selection component
- *
- * Features:
- * - Automatic payment method fetching from API
- * - Filtering by transaction type (loss/gain = expense/income)
- * - Fallback to default payment methods
- * - Smart normalization and formatting
- * - Customizable styling and behavior
- * - Loading and error states
- *
- * @param {string} value - The selected payment method value
- * @param {function} onChange - Callback when payment method selection changes (value)
- * @param {string} transactionType - "loss" (expense) or "gain" (income)
- * @param {string} friendId - Optional friend ID for fetching friend-specific payment methods
- * @param {string} placeholder - Placeholder text for the input
- * @param {boolean} error - Whether to show error state
- * @param {string} helperText - Helper text to display below the input
- * @param {boolean} disabled - Whether the input is disabled
- * @param {boolean} required - Whether the field is required
- * @param {object} sx - Additional MUI sx styles
- * @param {string} size - Input size: "small", "medium"
- * @param {function} onPaymentMethodChange - Callback with full payment method object (optional)
- * @param {boolean} autoFocus - Whether to auto-focus the input
- * @param {string} label - Label for the autocomplete (if used standalone)
- * @param {boolean} showLabel - Whether to show the label
- * @param {boolean} autofetch - Whether to automatically fetch payment methods (default: true)
- */
 const PaymentMethodAutocomplete = ({
   value,
   onChange,
@@ -62,7 +34,6 @@ const PaymentMethodAutocomplete = ({
 }) => {
   const { colors } = useTheme();
 
-  // Fuzzy filter that searches both label and value
   const filterOptions = useMemo(() => {
     return createFuzzyFilterOptions({
       getOptionLabel: (opt) => opt?.label || "",
@@ -70,14 +41,12 @@ const PaymentMethodAutocomplete = ({
     });
   }, []);
 
-  // Use custom hook for payment method management
   const {
     processedPaymentMethods,
     loading: paymentMethodsLoading,
     error: paymentMethodsError,
   } = usePaymentMethods(friendId, transactionType, autofetch);
 
-  // Find the selected payment method option
   const selectedPaymentMethod = useMemo(() => {
     return findPaymentMethodByValue(processedPaymentMethods, value);
   }, [value, processedPaymentMethods]);
@@ -100,9 +69,8 @@ const PaymentMethodAutocomplete = ({
   const handleClose = () => {
   };
 
-  // Custom render option with highlighting and icon
   const renderOption = (props, option, { inputValue }) => {
-    // Get icon from original payment method object
+
     const iconKey = option?.original?.icon || option?.value || "";
     const iconColor = option?.original?.color || colors.secondary_accent;
 

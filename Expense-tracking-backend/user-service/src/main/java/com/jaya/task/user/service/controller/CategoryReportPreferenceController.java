@@ -27,10 +27,6 @@ public class CategoryReportPreferenceController {
 
     private final CategoryReportPreferenceService categoryReportPreferenceService;
 
-    
-
-
-
     @GetMapping
     public ResponseEntity<Object> getCategoryReportPreference(
             @RequestHeader("Authorization") String jwt) {
@@ -47,9 +43,6 @@ public class CategoryReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to fetch category report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @PostMapping
     public ResponseEntity<Object> saveCategoryReportPreference(
@@ -70,9 +63,6 @@ public class CategoryReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to save category report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @DeleteMapping
     public ResponseEntity<Object> resetCategoryReportPreference(

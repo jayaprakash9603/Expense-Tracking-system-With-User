@@ -1,7 +1,3 @@
-/**
- * Theme tokens — derived from the unified MUI theme builder.
- */
-
 import buildAppTheme from "../shared/theme/buildAppTheme";
 import { legacyColorsFromTheme } from "../shared/theme/legacyColorMap";
 

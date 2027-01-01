@@ -5,14 +5,6 @@ import com.jaya.automation.core.ui.UiEngine;
 
 import java.util.Map;
 
-/**
- * Per-scenario test context holding configuration, scenario state, UI engine,
- * and domain-specific convenience accessors backed by {@link ScenarioContext}.
- *
- * Pattern reference: company AbstractTaskDefinition / TestContext — typed
- * fields
- * for domain entities alongside a generic key-value store.
- */
 public final class TestContext {
     private static final String KEY_USER_ID = "ctx.userId";
     private static final String KEY_EXPENSE_ID = "ctx.expenseId";
@@ -52,8 +44,6 @@ public final class TestContext {
     public void setUiEngine(UiEngine uiEngine) {
         this.uiEngine = uiEngine;
     }
-
-    // ── Domain-specific convenience accessors (backed by ScenarioContext) ──
 
     public void setUserId(String userId) {
         scenarioContext.put(KEY_USER_ID, userId);
@@ -159,10 +149,6 @@ public final class TestContext {
         return stringValue(KEY_REUSE_ID);
     }
 
-    /**
-     * Bulk-set context values from a DataTable column map.
-     * Keys are mapped to domain fields where recognized, remainder stored as-is.
-     */
     public void applyDataTableColumns(Map<String, String> columns) {
         columns.forEach((key, value) -> {
             if (value == null || value.isBlank()) {
@@ -186,9 +172,6 @@ public final class TestContext {
         });
     }
 
-    /**
-     * Copy reusable state from another TestContext (for REUSE_ID flows).
-     */
     public void copyFrom(TestContext source) {
         source.scenarioContext().snapshot().forEach((key, value) -> scenarioContext.put(key, value));
     }

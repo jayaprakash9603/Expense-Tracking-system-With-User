@@ -7,7 +7,6 @@ function nextRowId() {
 
 const toText = (value) => (value === null || value === undefined ? "" : String(value));
 
-// Rows are kept as text so the edit inputs stay controlled while the user types.
 export function prepareBudgetRows(list = []) {
   return list.map((item, index) => ({
     rowId: nextRowId(),
@@ -37,7 +36,6 @@ export function removeBudgetRow(rows, rowId) {
   return rows.filter((row) => row.rowId !== rowId);
 }
 
-// Mirrors the backend rules: a name, a positive amount and a start date on or before the end date.
 export function isValidBudgetRow(row) {
   const amount = Number(row.amount);
   return (

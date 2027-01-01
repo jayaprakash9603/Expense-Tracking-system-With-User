@@ -6,7 +6,7 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.3.4</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
 	<groupId>com.jaya</groupId>
 	<artifactId>User-service</artifactId>
@@ -77,7 +77,6 @@
 			<scope>test</scope>
 		</dependency>
 
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -143,21 +142,18 @@
 			<version>13.5</version>
 		</dependency>
 
-		<!-- Google OAuth2 Client for ID Token Verification -->
 		<dependency>
 			<groupId>com.google.api-client</groupId>
 			<artifactId>google-api-client</artifactId>
 			<version>2.2.0</version>
 		</dependency>
 
-		<!-- TOTP (Google Authenticator) Support -->
 		<dependency>
 			<groupId>dev.samstevens.totp</groupId>
 			<artifactId>totp</artifactId>
 			<version>1.7.1</version>
 		</dependency>
 
-		<!-- QR Code Generation -->
 		<dependency>
 			<groupId>com.google.zxing</groupId>
 			<artifactId>core</artifactId>
@@ -169,7 +165,6 @@
 			<version>3.5.2</version>
 		</dependency>
 
-		<!-- Common Library - Shared exceptions, DTOs, Kafka events, utilities -->
 		<dependency>
 			<groupId>com.jaya.common</groupId>
 			<artifactId>expense-common-library</artifactId>
@@ -189,7 +184,6 @@
 		</dependencies>
 	</dependencyManagement>
 
-
 	<build>
 		<plugins>
 			<plugin>
@@ -199,7 +193,6 @@
 					<classifier>exec</classifier>
 				</configuration>
 			</plugin>
-
 
 			<plugin>
 				<groupId>org.sonarsource.scanner.maven</groupId>
@@ -226,10 +219,8 @@
 					</execution>
 				</executions>
 			</plugin>
-			<!-- JaCoCo Maven Plugin -->
-			
+
 		</plugins>
 	</build>
-
 
 </project>

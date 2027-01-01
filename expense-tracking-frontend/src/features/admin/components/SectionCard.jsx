@@ -1,16 +1,6 @@
 import React from "react";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * Reusable Section Card Component
- * Provides a consistent container for sections within admin pages
- * 
- * @param {Object} props
- * @param {string} props.title - Section title
- * @param {React.ReactNode} props.children - Section content
- * @param {React.ReactNode} props.actions - Optional action buttons in header
- * @param {string} props.className - Additional CSS classes
- */
 const SectionCard = ({ title, children, actions = null, className = "" }) => {
   const { colors } = useTheme();
 

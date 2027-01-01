@@ -1,4 +1,3 @@
-
 package com.jaya.dto;
 
 import com.jaya.models.AccessLevel;
@@ -19,7 +18,6 @@ public class FriendshipResponseDTO {
     private AccessLevel recipientAccess;
     private boolean directionSwapped;
 
-    
     public FriendshipResponseDTO(Integer id, UserSummaryDTO requester, UserSummaryDTO recipient,
                                  FriendshipStatus status, AccessLevel requesterAccess, AccessLevel recipientAccess) {
         this.id = id;
@@ -31,7 +29,6 @@ public class FriendshipResponseDTO {
         this.directionSwapped = false;
     }
 
-    
     public UserSummaryDTO getCurrentUser(Integer userId) {
         if (requester.getId().equals(userId)) {
             return requester;
@@ -50,36 +47,36 @@ public class FriendshipResponseDTO {
 
     public AccessLevel getMyAccessLevel(Integer userId) {
         if (directionSwapped) {
-            
+
             if (requester.getId().equals(userId)) {
                 return requesterAccess;
             } else {
                 return recipientAccess;
             }
         } else {
-            
+
             if (requester.getId().equals(userId)) {
-                return recipientAccess; 
+                return recipientAccess;
             } else {
-                return requesterAccess; 
+                return requesterAccess;
             }
         }
     }
 
     public AccessLevel getTheirAccessLevel(Integer userId) {
         if (directionSwapped) {
-            
+
             if (requester.getId().equals(userId)) {
                 return recipientAccess;
             } else {
                 return requesterAccess;
             }
         } else {
-            
+
             if (requester.getId().equals(userId)) {
-                return requesterAccess; 
+                return requesterAccess;
             } else {
-                return recipientAccess; 
+                return recipientAccess;
             }
         }
     }

@@ -36,9 +36,9 @@ import {
 
 const initialState = {
   budgets: [],
-  budget: {}, // For single budget
-  detailedReport: null, // For detailed budget report
-  filteredBudgetsReport: null, // For filtered budgets report with expenses
+  budget: {},
+  detailedReport: null,
+  filteredBudgetsReport: null,
   loading: false,
   error: null,
   budgetExpenses: [],

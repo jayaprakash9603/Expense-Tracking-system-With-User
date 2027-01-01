@@ -1,17 +1,9 @@
 import * as actionTypes from "./notification.actionType";
 
-// ==========================================
-// PERFORMANCE CONFIGURATION
-// ==========================================
-// Limit duplicate check to recent notifications for O(1) performance
 const DUPLICATE_CHECK_LIMIT = 50;
 
-// Maximum notifications to keep in Redux to prevent memory bloat
 const MAX_NOTIFICATIONS_IN_STORE = 500;
 
-// ==========================================
-// INITIAL STATE
-// ==========================================
 const initialState = {
   notifications: [],
   unreadNotifications: [],
@@ -19,15 +11,13 @@ const initialState = {
   preferences: null,
   loading: false,
   error: null,
-  filter: "all", // all, read, unread
+  filter: "all",
   lastFetched: null,
 };
 
 export const notificationReducer = (state = initialState, action) => {
   switch (action.type) {
-    // ==========================================
-    // FETCH NOTIFICATIONS
-    // ==========================================
+
     case actionTypes.FETCH_NOTIFICATIONS_REQUEST:
     case actionTypes.FETCH_UNREAD_NOTIFICATIONS_REQUEST:
     case actionTypes.FETCH_UNREAD_COUNT_REQUEST:
@@ -73,9 +63,6 @@ export const notificationReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // ==========================================
-    // MARK AS READ
-    // ==========================================
     case actionTypes.MARK_NOTIFICATION_READ_REQUEST:
     case actionTypes.MARK_ALL_READ_REQUEST:
       return {
@@ -126,9 +113,6 @@ export const notificationReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // ==========================================
-    // DELETE NOTIFICATIONS
-    // ==========================================
     case actionTypes.DELETE_NOTIFICATION_REQUEST:
     case actionTypes.DELETE_ALL_NOTIFICATIONS_REQUEST:
       return {
@@ -176,9 +160,6 @@ export const notificationReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // ==========================================
-    // PREFERENCES
-    // ==========================================
     case actionTypes.UPDATE_PREFERENCES_REQUEST:
       return {
         ...state,
@@ -202,9 +183,6 @@ export const notificationReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // ==========================================
-    // TEST NOTIFICATION
-    // ==========================================
     case actionTypes.SEND_TEST_NOTIFICATION_REQUEST:
       return {
         ...state,
@@ -226,14 +204,9 @@ export const notificationReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // ==========================================
-    // REALTIME NOTIFICATIONS
-    // ==========================================
     case actionTypes.REALTIME_NOTIFICATION_RECEIVED:
     case actionTypes.ADD_NOTIFICATION:
-      // ✅ OPTIMIZED: Check only first few notifications for duplicates
-      // Most recent notifications are at the start, so check first N
-      // This prevents O(n) search through thousands of notifications
+
       const recentNotifications = state.notifications.slice(
         0,
         DUPLICATE_CHECK_LIMIT
@@ -243,11 +216,9 @@ export const notificationReducer = (state = initialState, action) => {
       );
 
       if (notificationExists) {
-        return state; // Duplicate found, skip
+        return state;
       }
 
-      // ✅ OPTIMIZED: Limit total notifications in Redux to prevent memory bloat
-      // Keep only most recent N notifications in memory
       const currentNotifications =
         state.notifications.length >= MAX_NOTIFICATIONS_IN_STORE
           ? state.notifications.slice(0, MAX_NOTIFICATIONS_IN_STORE - 1)
@@ -264,9 +235,6 @@ export const notificationReducer = (state = initialState, action) => {
           : state.unreadCount,
       };
 
-    // ==========================================
-    // FILTER & CLEAR
-    // ==========================================
     case actionTypes.FILTER_NOTIFICATIONS:
       return {
         ...state,
@@ -281,7 +249,6 @@ export const notificationReducer = (state = initialState, action) => {
   }
 };
 
-// Selectors
 export const selectAllNotifications = (state) =>
   state.notifications.notifications;
 

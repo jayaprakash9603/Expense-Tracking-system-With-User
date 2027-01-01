@@ -15,7 +15,6 @@ public class ErrorDetails {
         this.path = path;
     }
 
-    
     public LocalDateTime getTimestamp() {
         return timestamp;
     }

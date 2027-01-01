@@ -1,20 +1,6 @@
-/**
- * useNotifications Hook
- * Custom React hook for managing real-time notifications
- * Handles WebSocket connection, subscriptions, and notification state
- */
-
 import { useState, useEffect, useCallback, useRef } from "react";
 import notificationWebSocketService from "../services/notificationWebSocket";
 
-/**
- * Custom hook for managing notifications
- * @param {Object} options - Hook options
- * @param {number|string} options.userId - User ID for subscriptions
- * @param {boolean} options.autoConnect - Auto-connect on mount (default: true)
- * @param {function} options.onNewNotification - Callback when new notification arrives
- * @returns {Object} Notification state and methods
- */
 const useNotifications = ({
   userId,
   autoConnect = true,
@@ -26,9 +12,6 @@ const useNotifications = ({
   const [unreadCount, setUnreadCount] = useState(0);
   const subscriptionsRef = useRef([]);
 
-  /**
-   * Add a new notification to the list
-   */
   const addNotification = useCallback(
     (notification) => {
       const formattedNotification = {
@@ -48,7 +31,6 @@ const useNotifications = ({
         onNewNotification(formattedNotification);
       }
 
-      // Show browser notification if permitted
       if (Notification.permission === "granted") {
         new Notification(formattedNotification.title || "New Notification", {
           body: formattedNotification.message || "",
@@ -60,9 +42,6 @@ const useNotifications = ({
     [onNewNotification]
   );
 
-  /**
-   * Mark notification as read
-   */
   const markAsRead = useCallback((notificationId) => {
     setNotifications((prev) =>
       prev.map((n) => {
@@ -75,17 +54,11 @@ const useNotifications = ({
     );
   }, []);
 
-  /**
-   * Mark all notifications as read
-   */
   const markAllAsRead = useCallback(() => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
     setUnreadCount(0);
   }, []);
 
-  /**
-   * Delete a notification
-   */
   const deleteNotification = useCallback((notificationId) => {
     setNotifications((prev) => {
       const notification = prev.find((n) => n.id === notificationId);
@@ -96,17 +69,11 @@ const useNotifications = ({
     });
   }, []);
 
-  /**
-   * Clear all notifications
-   */
   const clearAll = useCallback(() => {
     setNotifications([]);
     setUnreadCount(0);
   }, []);
 
-  /**
-   * Connect to WebSocket
-   */
   const connect = useCallback(() => {
     if (!userId) return;
 
@@ -118,11 +85,8 @@ const useNotifications = ({
     });
   }, [userId]);
 
-  /**
-   * Disconnect from WebSocket
-   */
   const disconnect = useCallback(() => {
-    // Unsubscribe from all topics
+
     subscriptionsRef.current.forEach((subscription) => {
       if (subscription && subscription.unsubscribe) {
         subscription.unsubscribe();
@@ -134,9 +98,6 @@ const useNotifications = ({
     setIsConnected(false);
   }, []);
 
-  /**
-   * Subscribe to all notification topics for the user
-   */
   const subscribeToAllTopics = useCallback(() => {
     if (!userId || !isConnected) return;
 
@@ -159,9 +120,6 @@ const useNotifications = ({
     subscriptionsRef.current = [userNotifSub].filter(Boolean);
   }, [userId, isConnected, addNotification]);
 
-  /**
-   * Request browser notification permission
-   */
   const requestNotificationPermission = useCallback(async () => {
     if (!("Notification" in window)) return false;
 
@@ -177,9 +135,6 @@ const useNotifications = ({
     return false;
   }, []);
 
-  /**
-   * Effect: Auto-connect on mount
-   */
   useEffect(() => {
     if (!enabled) {
       disconnect();
@@ -197,30 +152,23 @@ const useNotifications = ({
     };
   }, [enabled, autoConnect, userId, connect, disconnect]);
 
-  /**
-   * Effect: Subscribe to topics when connected
-   */
   useEffect(() => {
     if (isConnected && userId) {
       subscribeToAllTopics();
     }
   }, [isConnected, userId, subscribeToAllTopics]);
 
-  /**
-   * Effect: Calculate unread count
-   */
   useEffect(() => {
     const count = notifications.filter((n) => !n.read).length;
     setUnreadCount(count);
   }, [notifications]);
 
   return {
-    // State
+
     notifications,
     isConnected,
     unreadCount,
 
-    // Actions
     addNotification,
     markAsRead,
     markAllAsRead,
@@ -230,7 +178,6 @@ const useNotifications = ({
     disconnect,
     requestNotificationPermission,
 
-    // Service reference (for advanced usage)
     service: notificationWebSocketService,
   };
 };

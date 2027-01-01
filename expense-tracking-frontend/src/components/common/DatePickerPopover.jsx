@@ -5,23 +5,6 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Reusable DatePicker Popover Component
- *
- * @param {Object} props
- * @param {boolean} props.open - Whether the popover is open
- * @param {HTMLElement} props.anchorEl - Element to anchor the popover to
- * @param {Function} props.onClose - Callback when popover closes
- * @param {dayjs.Dayjs} props.value - Current selected date (dayjs object)
- * @param {Function} props.onChange - Callback when date is selected
- * @param {string} props.format - Date format string (e.g., "DD/MM/YYYY")
- * @param {Array<string>} props.availableDates - Array of available dates in YYYY-MM-DD format (optional)
- * @param {dayjs.Dayjs} props.minDate - Minimum selectable date (optional)
- * @param {dayjs.Dayjs} props.maxDate - Maximum selectable date (optional)
- * @param {Function} props.onMonthChange - Callback when the displayed month changes (optional)
- * @param {Object} props.anchorOrigin - Popover anchor origin (optional)
- * @param {Object} props.transformOrigin - Popover transform origin (optional)
- */
 const DatePickerPopover = ({
   open,
   anchorEl,
@@ -44,7 +27,6 @@ const DatePickerPopover = ({
 }) => {
   const { colors } = useTheme();
 
-  // Function to check if a date should be disabled
   const shouldDisableDate = (date) => {
     if (!availableDates || availableDates.length === 0) return false;
     const dateString = date.format("YYYY-MM-DD");

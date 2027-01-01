@@ -1,4 +1,3 @@
-// components/FilterInput.jsx
 import React, { useRef } from "react";
 import "./FilterComponent.css";
 const FilterInput = ({

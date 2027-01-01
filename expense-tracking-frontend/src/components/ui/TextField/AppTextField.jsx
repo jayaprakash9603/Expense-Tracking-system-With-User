@@ -3,20 +3,6 @@ import { TextField as MuiTextField } from "@mui/material";
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppTextField - Base wrapper for MUI TextField component
- *
- * Provides consistent theming across the application.
- * Built on the same patterns as the existing ReusableTextField.
- *
- * @example
- * // Basic usage
- * <AppTextField
- *   value={name}
- *   onChange={(e) => setName(e.target.value)}
- *   placeholder="Enter name"
- * />
- */
 const AppTextField = React.forwardRef(
   (
     {
@@ -48,7 +34,6 @@ const AppTextField = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Size configurations
     const sizeConfig = {
       small: {
         height: "40px",
@@ -66,7 +51,6 @@ const AppTextField = React.forwardRef(
 
     const currentSize = sizeConfig[size] || sizeConfig.medium;
 
-    // Theme-aware colors
     const bgColor = colors.active_bg || colors.secondary_bg || "#29282b";
     const textColor = colors.primary_text || "#fff";
     const borderColor = colors.border_color || "rgb(75, 85, 99)";
@@ -162,49 +146,49 @@ const AppTextField = React.forwardRef(
 AppTextField.displayName = "AppTextField";
 
 AppTextField.propTypes = {
-  /** Input value */
+
   value: PropTypes.any,
-  /** Change handler */
+
   onChange: PropTypes.func,
-  /** Placeholder text */
+
   placeholder: PropTypes.string,
-  /** Error state */
+
   error: PropTypes.bool,
-  /** Helper text below input */
+
   helperText: PropTypes.string,
-  /** Disabled state */
+
   disabled: PropTypes.bool,
-  /** Input size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** MUI variant */
+
   variant: PropTypes.oneOf(["outlined", "filled", "standard"]),
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
-  /** Additional InputProps */
+
   InputProps: PropTypes.object,
-  /** Additional native input props */
+
   inputProps: PropTypes.object,
-  /** Multiline text area */
+
   multiline: PropTypes.bool,
-  /** Number of rows for multiline */
+
   rows: PropTypes.number,
-  /** Max rows for multiline */
+
   maxRows: PropTypes.number,
-  /** Input type */
+
   type: PropTypes.string,
-  /** Full width */
+
   fullWidth: PropTypes.bool,
-  /** Input ID */
+
   id: PropTypes.string,
-  /** Input name */
+
   name: PropTypes.string,
-  /** Auto focus on mount */
+
   autoFocus: PropTypes.bool,
-  /** Required field */
+
   required: PropTypes.bool,
-  /** Input label */
+
   label: PropTypes.string,
-  /** Max width constraint */
+
   maxWidth: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 

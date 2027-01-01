@@ -3,20 +3,6 @@ import PropTypes from "prop-types";
 import AppDialog from "./AppDialog";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
-/**
- * ConfirmDialog - Semantic dialog for confirmation actions
- *
- * Use for "Are you sure?" type confirmations.
- *
- * @example
- * <ConfirmDialog
- *   open={showConfirm}
- *   onClose={() => setShowConfirm(false)}
- *   onConfirm={handleConfirm}
- *   title="Confirm Action"
- *   message="Are you sure you want to proceed?"
- * />
- */
 const ConfirmDialog = ({
   open,
   onClose,
@@ -65,27 +51,27 @@ const ConfirmDialog = ({
 };
 
 ConfirmDialog.propTypes = {
-  /** Whether the dialog is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Confirm handler */
+
   onConfirm: PropTypes.func.isRequired,
-  /** Dialog title */
+
   title: PropTypes.string,
-  /** Confirmation message */
+
   message: PropTypes.node,
-  /** Additional content */
+
   children: PropTypes.node,
-  /** Text for confirm button */
+
   confirmText: PropTypes.string,
-  /** Text for cancel button */
+
   cancelText: PropTypes.string,
-  /** Loading state for confirm button */
+
   confirmLoading: PropTypes.bool,
-  /** Disabled state for confirm button */
+
   confirmDisabled: PropTypes.bool,
-  /** Max width of dialog */
+
   maxWidth: PropTypes.oneOf(["xs", "sm", "md", "lg", "xl", false]),
 };
 

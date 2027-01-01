@@ -52,10 +52,6 @@ class CategoryServiceTest {
         testUser = CategoryTestDataFactory.buildUser();
     }
 
-    // =========================================================================
-    // create
-    // =========================================================================
-
     @Nested
     @DisplayName("create")
     class Create {
@@ -141,13 +137,9 @@ class CategoryServiceTest {
 
             Category result = categoryService.create(input, CategoryTestDataFactory.TEST_USER_ID);
 
-            assertThat(result).isNotNull(); // no exception propagated
+            assertThat(result).isNotNull();
         }
     }
-
-    // =========================================================================
-    // getById
-    // =========================================================================
 
     @Nested
     @DisplayName("getById")
@@ -213,10 +205,6 @@ class CategoryServiceTest {
         }
     }
 
-    // =========================================================================
-    // getAll
-    // =========================================================================
-
     @Nested
     @DisplayName("getAll")
     class GetAll {
@@ -276,10 +264,6 @@ class CategoryServiceTest {
         }
     }
 
-    // =========================================================================
-    // update
-    // =========================================================================
-
     @Nested
     @DisplayName("update")
     class Update {
@@ -329,10 +313,6 @@ class CategoryServiceTest {
         }
     }
 
-    // =========================================================================
-    // adminUpdateGlobalCategory
-    // =========================================================================
-
     @Nested
     @DisplayName("adminUpdateGlobalCategory")
     class AdminUpdateGlobalCategory {
@@ -369,7 +349,7 @@ class CategoryServiceTest {
         @DisplayName("throws AccessDeniedException when admin is not in ADMIN mode")
         void throwsAccess_whenNotInAdminMode() {
             UserDTO admin = CategoryTestDataFactory.buildAdminUser();
-            admin.setCurrentMode("USER"); // not in admin mode
+            admin.setCurrentMode("USER");
 
             assertThatThrownBy(() ->
                     categoryService.adminUpdateGlobalCategory(1, new Category(), admin))
@@ -389,10 +369,6 @@ class CategoryServiceTest {
                     .isInstanceOf(BusinessException.class);
         }
     }
-
-    // =========================================================================
-    // delete
-    // =========================================================================
 
     @Nested
     @DisplayName("delete")
@@ -449,10 +425,6 @@ class CategoryServiceTest {
                     .isInstanceOf(ResourceNotFoundException.class);
         }
     }
-
-    // =========================================================================
-    // createMultiple
-    // =========================================================================
 
     @Nested
     @DisplayName("createMultiple")

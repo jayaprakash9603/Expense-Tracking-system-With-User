@@ -1,20 +1,3 @@
-/**
- * =============================================================================
- * ShareConfigStep - Step 2: Configure Share Settings
- * =============================================================================
- *
- * Second step in the share creation flow allowing users to:
- * - Set a share name (optional)
- * - Choose visibility (Link Only, Public, Friends Only, Specific Friends)
- * - Choose permission level (View Only / Edit Access)
- * - Set share expiry duration
- * - Select specific friends (when visibility is SPECIFIC_USERS)
- *
- * @author Expense Tracking System
- * @version 1.3
- * =============================================================================
- */
-
 import React, { useState, useMemo } from "react";
 import {
   Box,
@@ -22,7 +5,6 @@ import {
   Paper,
   Grid,
   TextField,
-  Checkbox,
   List,
   ListItem,
   ListItemAvatar,
@@ -34,6 +16,7 @@ import {
   Alert,
   ButtonBase,
 } from "@mui/material";
+import { AppCheckbox } from "../ui";
 import {
   Lock as LockIcon,
   LockOpen as LockOpenIcon,
@@ -53,83 +36,71 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Visibility Config with Colors
-// =============================================================================
-
 const VISIBILITY_CONFIG = {
   LINK_ONLY: {
     icon: LinkIcon,
-    color: "#6366f1", // Indigo
+    color: "#6366f1",
     bgLight: "rgba(99, 102, 241, 0.1)",
     bgSelected: "rgba(99, 102, 241, 0.2)",
   },
   PUBLIC: {
     icon: PublicIcon,
-    color: "#10b981", // Emerald
+    color: "#10b981",
     bgLight: "rgba(16, 185, 129, 0.1)",
     bgSelected: "rgba(16, 185, 129, 0.2)",
   },
   FRIENDS_ONLY: {
     icon: PeopleIcon,
-    color: "#f59e0b", // Amber
+    color: "#f59e0b",
     bgLight: "rgba(245, 158, 11, 0.1)",
     bgSelected: "rgba(245, 158, 11, 0.2)",
   },
   SPECIFIC_USERS: {
     icon: PersonAddIcon,
-    color: "#ec4899", // Pink
+    color: "#ec4899",
     bgLight: "rgba(236, 72, 153, 0.1)",
     bgSelected: "rgba(236, 72, 153, 0.2)",
   },
 };
 
-// =============================================================================
-// Expiry Config with Icons and Colors
-// =============================================================================
-
 const EXPIRY_CONFIG = {
   never: {
     icon: AllInclusiveIcon,
-    color: "#8b5cf6", // Purple
+    color: "#8b5cf6",
     bgLight: "rgba(139, 92, 246, 0.1)",
     bgSelected: "rgba(139, 92, 246, 0.2)",
   },
   "1day": {
     icon: TodayIcon,
-    color: "#ef4444", // Red
+    color: "#ef4444",
     bgLight: "rgba(239, 68, 68, 0.1)",
     bgSelected: "rgba(239, 68, 68, 0.2)",
   },
   "7days": {
     icon: EventIcon,
-    color: "#f97316", // Orange
+    color: "#f97316",
     bgLight: "rgba(249, 115, 22, 0.1)",
     bgSelected: "rgba(249, 115, 22, 0.2)",
   },
   "30days": {
     icon: DateRangeIcon,
-    color: "#0ea5e9", // Sky Blue
+    color: "#0ea5e9",
     bgLight: "rgba(14, 165, 233, 0.1)",
     bgSelected: "rgba(14, 165, 233, 0.2)",
   },
   "90days": {
     icon: CalendarMonthIcon,
-    color: "#14b8a6", // Teal
+    color: "#14b8a6",
     bgLight: "rgba(20, 184, 166, 0.1)",
     bgSelected: "rgba(20, 184, 166, 0.2)",
   },
   custom: {
     icon: EditCalendarIcon,
-    color: "#ec4899", // Pink
+    color: "#ec4899",
     bgLight: "rgba(236, 72, 153, 0.1)",
     bgSelected: "rgba(236, 72, 153, 0.2)",
   },
 };
-
-// =============================================================================
-// Component
-// =============================================================================
 
 const ShareConfigStep = ({
   shareName,
@@ -152,7 +123,6 @@ const ShareConfigStep = ({
   const { colors, isDark } = useTheme();
   const [friendSearchTerm, setFriendSearchTerm] = useState("");
 
-  // Filter friends by search term
   const filteredFriends = useMemo(() => {
     if (!friends || !Array.isArray(friends)) return [];
     if (!friendSearchTerm) return friends;
@@ -165,16 +135,14 @@ const ShareConfigStep = ({
     );
   }, [friends, friendSearchTerm]);
 
-  // Handle visibility change
   const handleVisibilityChange = (newVisibility) => {
     onVisibilityChange(newVisibility);
-    // Clear selected friends when switching away from SPECIFIC_USERS
+
     if (newVisibility !== "SPECIFIC_USERS" && selectedFriends.length > 0) {
       onSelectedFriendsChange([]);
     }
   };
 
-  // Handle friend toggle
   const handleFriendToggle = (friend) => {
     const isSelected = selectedFriends.some((f) => f.id === friend.id);
     if (isSelected) {
@@ -201,7 +169,6 @@ const ShareConfigStep = ({
         Set visibility, permission level, and expiry duration.
       </Typography>
 
-      {/* Share Name */}
       <TextField
         fullWidth
         size="medium"
@@ -222,7 +189,6 @@ const ShareConfigStep = ({
         }}
       />
 
-      {/* Visibility Selection - Compact Colorful Cards */}
       <Typography
         variant="subtitle1"
         sx={{
@@ -278,7 +244,7 @@ const ShareConfigStep = ({
                     : {},
                 }}
               >
-                {/* Selected Checkmark */}
+
                 {isSelected && (
                   <CheckCircleIcon
                     sx={{
@@ -339,7 +305,6 @@ const ShareConfigStep = ({
         })}
       </Grid>
 
-      {/* Friend Selector (for SPECIFIC_USERS) */}
       <Collapse in={visibility === "SPECIFIC_USERS"}>
         <Paper
           sx={{
@@ -411,7 +376,6 @@ const ShareConfigStep = ({
             </Alert>
           )}
 
-          {/* Search Friends */}
           <TextField
             fullWidth
             size="medium"
@@ -435,7 +399,6 @@ const ShareConfigStep = ({
             }}
           />
 
-          {/* Friends List */}
           {loadingFriends ? (
             <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
               <CircularProgress
@@ -461,7 +424,7 @@ const ShareConfigStep = ({
               sx={{
                 maxHeight: 220,
                 overflow: "auto",
-                // Custom themed scrollbar
+
                 "&::-webkit-scrollbar": {
                   width: 8,
                 },
@@ -507,13 +470,11 @@ const ShareConfigStep = ({
                       },
                     }}
                   >
-                    <Checkbox
+                    <AppCheckbox
                       checked={isSelected}
+                      color={VISIBILITY_CONFIG.SPECIFIC_USERS.color}
                       sx={{
                         color: "var(--color-secondary-text)",
-                        "&.Mui-checked": {
-                          color: VISIBILITY_CONFIG.SPECIFIC_USERS.color,
-                        },
                         p: 1,
                       }}
                     />
@@ -572,9 +533,8 @@ const ShareConfigStep = ({
         </Paper>
       </Collapse>
 
-      {/* Permission & Expiry Row */}
       <Grid container spacing={3}>
-        {/* Permission Selection - Left Column */}
+
         <Grid item xs={12} sm={6}>
           <Typography
             variant="subtitle1"
@@ -588,7 +548,7 @@ const ShareConfigStep = ({
             Permission
           </Typography>
           <Box sx={{ display: "flex", gap: 1.5 }}>
-            {/* View Only */}
+
             <ButtonBase
               onClick={() => onPermissionChange("VIEW")}
               sx={{
@@ -648,7 +608,6 @@ const ShareConfigStep = ({
               </Typography>
             </ButtonBase>
 
-            {/* Edit Access */}
             <ButtonBase
               onClick={() => onPermissionChange("EDIT")}
               sx={{
@@ -710,7 +669,6 @@ const ShareConfigStep = ({
           </Box>
         </Grid>
 
-        {/* Expiry Selection - Right Column */}
         <Grid item xs={12} sm={6}>
           <Typography
             variant="subtitle1"
@@ -785,7 +743,6 @@ const ShareConfigStep = ({
         </Grid>
       </Grid>
 
-      {/* Custom Expiry Date */}
       <Collapse in={expiryOption === "custom"}>
         <TextField
           fullWidth

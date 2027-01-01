@@ -63,8 +63,7 @@ public class ChatServiceImpl implements ChatService {
         Chat chat = toEntity(request, userId);
         Chat savedChat = chatRepository.save(chat);
         ChatResponse response = toResponse(savedChat, userId);
-        
-        // Pass through tempId for optimistic update matching on frontend
+
         if (request.getTempId() != null) {
             response.setTempId(request.getTempId());
         }
@@ -99,13 +98,11 @@ public class ChatServiceImpl implements ChatService {
     @Override
     public List<ChatResponse> getChatsForGroup(Integer groupId, Integer userId) {
         validateGroup(groupId, userId);
-        
-        // Use optimized query with fetch joins to avoid N+1 on collections
+
         List<Chat> chats = chatRepository.findByGroupIdOptimized(groupId, userId);
-        
-        // Preload all sender info to avoid N+1 HTTP calls
+
         userCacheService.preloadUsers(userCacheService.extractSenderIds(chats));
-        
+
         return chats.stream()
                 .map(chat -> toResponseCached(chat, userId))
                 .toList();
@@ -124,10 +121,8 @@ public class ChatServiceImpl implements ChatService {
         validateUsers(List.of(userId1, userId2));
         validateFriendship(userId1, userId2);
 
-        // Use optimized query with fetch joins to avoid N+1 on collections
         List<Chat> chats = chatRepository.findConversationBetweenUsersOptimized(userId1, userId2);
-        
-        // Preload all sender info to avoid N+1 HTTP calls
+
         userCacheService.preloadUsers(userCacheService.extractSenderIds(chats));
 
         return chats.stream()
@@ -232,15 +227,13 @@ public class ChatServiceImpl implements ChatService {
             return 0;
         }
         validateUsers(List.of(userId));
-        
-        // Use batch update - single query instead of N queries
+
         int updatedCount = chatRepository.batchMarkAsRead(chatIds);
-        
-        // If any messages were updated, send a single notification
+
         if (updatedCount > 0) {
             logger.debug("Batch marked {} messages as read for user {}", updatedCount, userId);
         }
-        
+
         return updatedCount;
     }
 
@@ -250,18 +243,16 @@ public class ChatServiceImpl implements ChatService {
         if (chatIds == null || chatIds.isEmpty()) {
             return java.util.Collections.emptyMap();
         }
-        
-        // Single query to get sender-message pairs
+
         List<Object[]> pairs = chatRepository.findSenderIdAndChatIdPairs(chatIds);
-        
-        // Group message IDs by sender ID
+
         Map<Integer, List<Integer>> senderToMessages = new java.util.HashMap<>();
         for (Object[] pair : pairs) {
             Integer senderId = (Integer) pair[0];
             Integer messageId = (Integer) pair[1];
             senderToMessages.computeIfAbsent(senderId, k -> new java.util.ArrayList<>()).add(messageId);
         }
-        
+
         return senderToMessages;
     }
 
@@ -269,19 +260,17 @@ public class ChatServiceImpl implements ChatService {
     @org.springframework.transaction.annotation.Transactional
     public int markConversationAsRead(Integer senderId, Integer recipientId) {
         validateUsers(List.of(senderId, recipientId));
-        
-        // Find all unread message IDs in one query
+
         List<Integer> unreadChatIds = chatRepository.findUnreadChatIdsBySenderAndRecipient(senderId, recipientId);
-        
+
         if (unreadChatIds.isEmpty()) {
             return 0;
         }
-        
-        // Batch update in single query
+
         int updatedCount = chatRepository.batchMarkAsRead(unreadChatIds);
-        
+
         logger.debug("Marked {} messages from user {} to user {} as read", updatedCount, senderId, recipientId);
-        
+
         return updatedCount;
     }
 
@@ -292,12 +281,11 @@ public class ChatServiceImpl implements ChatService {
             return 0;
         }
         validateUsers(List.of(userId));
-        
-        // Use batch update - single query
+
         int updatedCount = chatRepository.batchMarkAsDelivered(chatIds, java.time.LocalDateTime.now());
-        
+
         logger.debug("Batch marked {} messages as delivered for user {}", updatedCount, userId);
-        
+
         return updatedCount;
     }
 
@@ -307,15 +295,13 @@ public class ChatServiceImpl implements ChatService {
         if (groupId == null || userId == null) {
             return 0;
         }
-        
-        // Find unread group chat IDs for this user
+
         List<Integer> unreadChatIds = chatRepository.findUnreadGroupChatIdsForUser(groupId, userId);
-        
+
         if (unreadChatIds == null || unreadChatIds.isEmpty()) {
             return 0;
         }
-        
-        // Batch load all chats at once to add user to readByUsers
+
         List<Chat> chats = chatRepository.findByIdInOptimized(unreadChatIds);
         for (Chat chat : chats) {
             if (chat.getReadByUsers() == null) {
@@ -324,9 +310,9 @@ public class ChatServiceImpl implements ChatService {
             chat.getReadByUsers().add(userId);
         }
         chatRepository.saveAll(chats);
-        
+
         logger.debug("Batch marked {} group messages as read for user {} in group {}", chats.size(), userId, groupId);
-        
+
         return chats.size();
     }
 
@@ -594,11 +580,10 @@ public class ChatServiceImpl implements ChatService {
 
         List<Object[]> recentOneToOneChats = chatRepository.findRecentOneToOneConversations(userId);
         List<Object[]> recentGroupChats = chatRepository.findRecentGroupConversations(userId);
-        
-        // Collect all chat IDs and friend IDs for batch fetching
+
         Set<Integer> chatIds = new HashSet<>();
         Set<Integer> friendIds = new HashSet<>();
-        
+
         for (Object[] row : recentOneToOneChats) {
             friendIds.add((Integer) row[0]);
             chatIds.add((Integer) row[1]);
@@ -606,8 +591,7 @@ public class ChatServiceImpl implements ChatService {
         for (Object[] row : recentGroupChats) {
             chatIds.add((Integer) row[1]);
         }
-        
-        // Batch fetch all chats with their collections
+
         Map<Integer, Chat> chatMap = new HashMap<>();
         if (!chatIds.isEmpty()) {
             List<Chat> chats = chatRepository.findByIdInOptimized(new java.util.ArrayList<>(chatIds));
@@ -618,11 +602,9 @@ public class ChatServiceImpl implements ChatService {
                 }
             }
         }
-        
-        // Preload all users to avoid N+1 HTTP calls
+
         userCacheService.preloadUsers(friendIds);
-        
-        // Process one-to-one conversations
+
         for (Object[] row : recentOneToOneChats) {
             Integer friendId = (Integer) row[0];
             Integer chatId = (Integer) row[1];
@@ -637,7 +619,6 @@ public class ChatServiceImpl implements ChatService {
             conversation.put("unreadCount", unreadCount);
             conversation.put("timestamp", lastChat.getTimestamp());
 
-            // Use cached user info
             UserDTO friendInfo = userCacheService.getUser(friendId);
             if (friendInfo != null) {
                 conversation.put("friendName", friendInfo.getFirstName() + " " + friendInfo.getLastName());
@@ -651,7 +632,6 @@ public class ChatServiceImpl implements ChatService {
             conversations.add(conversation);
         }
 
-        // Process group conversations
         for (Object[] row : recentGroupChats) {
             Integer groupId = (Integer) row[0];
             Integer chatId = (Integer) row[1];
@@ -1545,7 +1525,6 @@ public class ChatServiceImpl implements ChatService {
         response.setPinnedBy(chat.getPinnedBy());
         response.setPinnedAt(chat.getPinnedAt());
 
-        // Safely copy reactions to avoid LazyInitializationException
         try {
             Map<String, List<Integer>> reactions = chat.getReactions();
             if (reactions != null && !reactions.isEmpty()) {
@@ -1562,7 +1541,7 @@ public class ChatServiceImpl implements ChatService {
             response.setIsDelivered(chat.getIsDelivered() != null ? chat.getIsDelivered() : false);
             response.setDeliveredAt(chat.getDeliveredAt());
         } else if (chat.isGroupChat()) {
-            // Safely copy collections to avoid LazyInitializationException
+
             try {
                 response.setReadByUsers(chat.getReadByUsers() != null ? new HashSet<>(chat.getReadByUsers()) : new HashSet<>());
                 response.setDeliveredToUsers(chat.getDeliveredToUsers() != null ? new HashSet<>(chat.getDeliveredToUsers()) : new HashSet<>());
@@ -1590,11 +1569,6 @@ public class ChatServiceImpl implements ChatService {
         return toResponse(chat, null);
     }
 
-    /**
-     * Convert Chat entity to ChatResponse using cached user data.
-     * This method should be used when processing batch operations to avoid N+1 HTTP calls.
-     * Call userCacheService.preloadUsers() before using this method.
-     */
     private ChatResponse toResponseCached(Chat chat, Integer currentUserId) {
         ChatResponse response = new ChatResponse();
         response.setId(chat.getId());
@@ -1603,7 +1577,6 @@ public class ChatServiceImpl implements ChatService {
         response.setGroupId(chat.getGroupId());
         response.setTimestamp(chat.getTimestamp());
 
-        // Use cached user data instead of making HTTP call
         if (chat.getSenderId() != null) {
             var sender = userCacheService.getUser(chat.getSenderId());
             if (sender != null) {
@@ -1643,7 +1616,6 @@ public class ChatServiceImpl implements ChatService {
         response.setPinnedBy(chat.getPinnedBy());
         response.setPinnedAt(chat.getPinnedAt());
 
-        // Collections are already fetched with fetch joins, safe to access
         Map<String, List<Integer>> reactions = chat.getReactions();
         response.setReactions(reactions != null ? new HashMap<>(reactions) : new HashMap<>());
 

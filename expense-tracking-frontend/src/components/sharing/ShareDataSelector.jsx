@@ -1,23 +1,3 @@
-/**
- * =============================================================================
- * ShareDataSelector - Step 1: Select Data Type and Items
- * =============================================================================
- *
- * First step in the share creation flow allowing users to:
- * - Switch between data types (Expenses, Categories, Budgets)
- * - Search and filter items
- * - Select multiple items to share
- *
- * UI/UX Improvements:
- * - Segmented control style tabs
- * - Sleek search bar
- * - Selectable tile design for cards without bulky checkboxes
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useRef, useCallback, useState } from "react";
 import {
   Box,
@@ -51,10 +31,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Icon Mapping
-// =============================================================================
-
 const ICONS = {
   EXPENSE: <ReceiptIcon />,
   CATEGORY: <CategoryIcon />,
@@ -62,10 +38,6 @@ const ICONS = {
   BILL: <BillIcon />,
   BUDGET: <BudgetIcon />,
 };
-
-// =============================================================================
-// Component
-// =============================================================================
 
 const ShareDataSelector = ({
   activeTab,
@@ -82,12 +54,12 @@ const ShareDataSelector = ({
   isSmallScreen = false,
   hasPreSelectedItems = false,
   preSelectedType,
-  // Pagination props
+
   onLoadMore,
   isLoadingMore = false,
   hasMore = false,
   totalItems = 0,
-  // Filter props (optional)
+
   filterOptions,
   activeFilters,
   onFilterChange,
@@ -96,13 +68,12 @@ const ShareDataSelector = ({
   const scrollContainerRef = useRef(null);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
-  // Handle scroll for infinite loading
   const handleScroll = useCallback(
     (e) => {
       if (isLoadingMore || !hasMore || hasPreSelectedItems) return;
 
       const { scrollTop, scrollHeight, clientHeight } = e.target;
-      // Load more when user scrolls to 80% of the container
+
       if (scrollTop + clientHeight >= scrollHeight * 0.8) {
         onLoadMore?.();
       }
@@ -110,7 +81,6 @@ const ShareDataSelector = ({
     [isLoadingMore, hasMore, hasPreSelectedItems, onLoadMore],
   );
 
-  // Get the label for the pre-selected type
   const preSelectedTypeLabel =
     hasPreSelectedItems && preSelectedType
       ? dataTypeOptions.find((opt) => opt.value === preSelectedType)?.label ||
@@ -129,7 +99,7 @@ const ShareDataSelector = ({
         gap: 2,
       }}
     >
-      {/* Segmented Control Tabs */}
+
       {!hasPreSelectedItems ? (
         <Paper
           sx={{
@@ -197,8 +167,8 @@ const ShareDataSelector = ({
                       transition: "transform 0.2s ease",
                     },
                     "&.Mui-selected .MuiSvgIcon-root": {
-                      transform: option.value === "EXPENSE" ? "translateY(2px)" 
-                                : option.value === "BUDGET" ? "translateY(-2px)" 
+                      transform: option.value === "EXPENSE" ? "translateY(2px)"
+                                : option.value === "BUDGET" ? "translateY(-2px)"
                                 : "rotate(360deg)",
                     },
                   }}
@@ -208,7 +178,7 @@ const ShareDataSelector = ({
           </Tabs>
         </Paper>
       ) : (
-        // Pre-selected mode header
+
         <Paper
           elevation={0}
           sx={{
@@ -256,7 +226,6 @@ const ShareDataSelector = ({
         </Paper>
       )}
 
-      {/* Toolbar: Search & Select All */}
       <Box
         sx={{
           display: "flex",
@@ -396,7 +365,6 @@ const ShareDataSelector = ({
         </Button>
       </Box>
 
-      {/* Items Grid */}
       <Box
         ref={scrollContainerRef}
         onScroll={handleScroll}
@@ -516,7 +484,7 @@ const ShareDataSelector = ({
                         }
                       }}
                     >
-                      {/* Selection Badge */}
+
                       {isSelected && (
                         <Box
                           sx={{
@@ -602,7 +570,6 @@ const ShareDataSelector = ({
           </Grid>
         )}
 
-        {/* Loading indicator for infinite scroll */}
         {isLoadingMore && (
           <Box sx={{ display: "flex", justifyContent: "center", py: 3, gap: 1.5 }}>
             <CircularProgress size={20} sx={{ color: "var(--color-primary-accent)" }} />
@@ -613,7 +580,6 @@ const ShareDataSelector = ({
         )}
       </Box>
 
-      {/* Selection Footer */}
       <Paper
         elevation={0}
         sx={{

@@ -15,13 +15,12 @@ public class ChatRequest {
 
     @NotBlank(message = "Content cannot be empty")
     private String content;
-    
+
     private Integer replyToMessageId;
-    
+
     private Integer forwardedFromMessageId;
-    
+
     private List<Integer> forwardToUserIds;
-    
-    // Client-generated ID for optimistic update matching
+
     private String tempId;
 }

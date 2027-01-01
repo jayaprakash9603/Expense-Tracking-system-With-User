@@ -7,18 +7,15 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class RecentActivityDTO {
-    private String type; 
-    private String icon; 
-    private String title; 
-    private String timeLabel; 
-    private long count; 
+    private String type;
+    private String icon;
+    private String title;
+    private String timeLabel;
+    private long count;
     private LocalDateTime timestamp;
 }

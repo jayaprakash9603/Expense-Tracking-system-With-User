@@ -16,10 +16,6 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
-
-
-
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -29,14 +25,8 @@ public class AuditEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    
-
-
     @Builder.Default
     private String eventId = UUID.randomUUID().toString();
-
-    
-
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @JsonSerialize(using = LocalDateTimeSerializer.class)
@@ -44,24 +34,20 @@ public class AuditEvent implements Serializable {
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
 
-    
     private Integer userId;
     private String username;
     private String userEmail;
     private String userRole;
 
-    
     private String action;
     private String entityType;
     private Long entityId;
     private String entityName;
 
-    
     private String sourceService;
     private String serviceVersion;
     private String environment;
 
-    
     private String ipAddress;
     private String userAgent;
     private String sessionId;
@@ -71,23 +57,19 @@ public class AuditEvent implements Serializable {
     private String endpoint;
     private Long executionTimeMs;
 
-    
     private Map<String, Object> oldValues;
     private Map<String, Object> newValues;
     private String requestBody;
     private String responseBody;
 
-    
     @Builder.Default
     private String status = Status.SUCCESS;
     private String errorMessage;
     private Integer responseCode;
 
-    
     @Builder.Default
     private String severity = Severity.INFO;
 
-    
     public static class Status {
         public static final String SUCCESS = "SUCCESS";
         public static final String FAILURE = "FAILURE";

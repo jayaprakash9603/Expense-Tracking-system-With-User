@@ -8,17 +8,11 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 
-
-
-
 @Component
 public class JwtTokenProvider {
 
     @Value("${jwt.secret:your-256-bit-secret-key-here-for-production}")
     private String jwtSecret;
-
-    
-
 
     public String getEmailFromToken(String token) {
         try {
@@ -36,9 +30,6 @@ public class JwtTokenProvider {
             return null;
         }
     }
-
-    
-
 
     public Integer getUserIdFromToken(String token) {
         try {
@@ -64,9 +55,6 @@ public class JwtTokenProvider {
             return null;
         }
     }
-
-    
-
 
     public boolean validateToken(String token) {
         try {

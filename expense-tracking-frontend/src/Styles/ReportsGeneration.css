@@ -3,7 +3,7 @@
   margin-top: 1vw;
   width: 18vw;
   height: 6vh;
-  /* background-color: aqua; */
+
 }
 .select-div select {
   border: none;
@@ -23,13 +23,13 @@
   left: 20vw;
   height: 100vh;
   position: absolute;
-  /* background-color: bisque; */
+
 }
 .main-container {
   display: flex;
   width: 20vw;
   height: 100vh;
-  /* z-index: 100; */
+
   position: relative;
-  /* background-color: yellow; */
+
 }

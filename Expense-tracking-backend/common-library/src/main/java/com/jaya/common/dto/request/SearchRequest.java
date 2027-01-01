@@ -12,11 +12,6 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -24,45 +19,22 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SearchRequest {
 
-    
-
-
     @Size(max = 500, message = "Search query must not exceed 500 characters")
     private String query;
 
-    
-
-
     private Map<String, Object> filters;
-
-    
-
 
     private String dateFrom;
 
-    
-
-
     private String dateTo;
 
-    
-
-
     private List<String> fields;
-
-    
-
 
     @Builder.Default
     private boolean fuzzyMatch = false;
 
-    
-
-
     @Builder.Default
     private boolean matchAll = true;
-
-    
 
     @Min(value = 0, message = "Page number must be non-negative")
     @Builder.Default
@@ -78,28 +50,17 @@ public class SearchRequest {
     @Builder.Default
     private String sortDirection = "DESC";
 
-    
-
-    
-
-
     public static SearchRequest textSearch(String query) {
         SearchRequest request = new SearchRequest();
         request.setQuery(query);
         return request;
     }
 
-    
-
-
     public static SearchRequest filtered(Map<String, Object> filters) {
         SearchRequest request = new SearchRequest();
         request.setFilters(filters);
         return request;
     }
-
-    
-
 
     public static SearchRequest dateRange(String dateFrom, String dateTo) {
         SearchRequest request = new SearchRequest();
@@ -108,22 +69,13 @@ public class SearchRequest {
         return request;
     }
 
-    
-
-
     public boolean hasQuery() {
         return query != null && !query.isBlank();
     }
 
-    
-
-
     public boolean hasFilters() {
         return filters != null && !filters.isEmpty();
     }
-
-    
-
 
     public boolean hasDateRange() {
         return dateFrom != null || dateTo != null;

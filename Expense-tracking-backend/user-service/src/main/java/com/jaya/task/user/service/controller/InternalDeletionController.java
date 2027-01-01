@@ -18,12 +18,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.Instant;
 import java.util.Optional;
 
-/**
- * Internal service-to-service endpoints for the user-service participant step.
- * Protected by the {@code ROLE_SERVICE} authority granted by
- * {@link com.jaya.common.security.InternalServiceAuthFilter}; end-user
- * JWTs cannot reach these routes.
- */
 @RestController
 @RequestMapping("/api/internal/users")
 @RequiredArgsConstructor
@@ -34,11 +28,6 @@ public class InternalDeletionController {
     private final RoleRepository roleRepository;
     private final AccountDeletionService accountDeletionService;
 
-    /**
-     * Direct-call synchronous participant purge for user-owned auxiliary data
-     * (roles, OAuth links, MFA state). The identity row itself is anonymized
-     * during saga finalization, not here.
-     */
     @PostMapping("/{userId}/purge")
     @PreAuthorize("hasAuthority('ROLE_SERVICE')")
     @Transactional
@@ -92,7 +81,6 @@ public class InternalDeletionController {
         }
     }
 
-    /** Health probe for the orchestrator to verify a participant is reachable. */
     @GetMapping("/purge/ping")
     @PreAuthorize("hasAuthority('ROLE_SERVICE')")
     public ResponseEntity<Void> ping() {

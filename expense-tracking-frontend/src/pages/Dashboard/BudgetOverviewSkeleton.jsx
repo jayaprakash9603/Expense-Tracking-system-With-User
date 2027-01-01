@@ -3,7 +3,6 @@ import TrackChangesIcon from "@mui/icons-material/TrackChanges";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import { useTheme } from "../../hooks/useTheme";
 
-// Inject skeleton keyframes once into document head
 const SKELETON_STYLE_ID = "skeleton-keyframes-style";
 const injectSkeletonStyles = () => {
   if (typeof document !== "undefined" && !document.getElementById(SKELETON_STYLE_ID)) {
@@ -27,10 +26,6 @@ const injectSkeletonStyles = () => {
   }
 };
 
-// BudgetOverviewSkeleton supports two modes:
-//  summary: circle progress + two metric lines (Remaining / Total Spent)
-//  list: multiple budget rows with bar + metrics (count controls rows)
-// isCompact: boolean - if true, uses compact sizing for smaller layouts
 const BudgetOverviewSkeleton = ({
   mode = "summary",
   count = 4,
@@ -39,7 +34,6 @@ const BudgetOverviewSkeleton = ({
   const { colors, theme } = useTheme();
   const effectiveCount = isCompact ? Math.min(count, 3) : count;
 
-  // Theme-aware shimmer colors
   const shimmerBase =
     theme === "dark" ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)";
   const shimmerHighlight =
@@ -49,7 +43,6 @@ const BudgetOverviewSkeleton = ({
   const ringColor =
     theme === "dark" ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.08)";
 
-  // Inject skeleton styles on mount
   useEffect(() => {
     injectSkeletonStyles();
   }, []);
@@ -64,7 +57,6 @@ const BudgetOverviewSkeleton = ({
     animation: "skeletonPulse 1.6s ease-in-out infinite",
   };
 
-  // Common container styles
   const containerStyle = {
     backgroundColor: "var(--color-secondary-bg)",
     border: "1px solid var(--color-border-color)",
@@ -81,7 +73,7 @@ const BudgetOverviewSkeleton = ({
         className={`budget-overview skeleton summary ${isCompact ? "compact" : ""}`}
         style={containerStyle}
       >
-          {/* Header */}
+
           <div
             style={{
               display: "flex",
@@ -101,7 +93,6 @@ const BudgetOverviewSkeleton = ({
             />
           </div>
 
-          {/* Circle Progress */}
           <div
             style={{
               display: "flex",
@@ -118,7 +109,7 @@ const BudgetOverviewSkeleton = ({
                 height: isCompact ? 140 : 180,
               }}
             >
-              {/* Outer ring with gradient */}
+
               <svg
                 width="100%"
                 height="100%"
@@ -162,7 +153,7 @@ const BudgetOverviewSkeleton = ({
                   strokeLinecap="round"
                 />
               </svg>
-              {/* Center content */}
+
               <div
                 style={{
                   position: "absolute",
@@ -202,7 +193,6 @@ const BudgetOverviewSkeleton = ({
             </div>
           </div>
 
-          {/* Budget Details Cards */}
           <div
             style={{
               display: "flex",
@@ -267,13 +257,12 @@ const BudgetOverviewSkeleton = ({
     );
   }
 
-  // List mode skeleton
   return (
     <div
       className={`budget-overview skeleton list ${isCompact ? "compact" : ""}`}
       style={containerStyle}
     >
-        {/* Header */}
+
         <div
           style={{
             display: "flex",
@@ -303,7 +292,6 @@ const BudgetOverviewSkeleton = ({
           />
         </div>
 
-        {/* Budget List Items */}
         <div
           style={{
             display: "flex",
@@ -326,7 +314,7 @@ const BudgetOverviewSkeleton = ({
                 animationDelay: `${i * 0.1}s`,
               }}
             >
-              {/* Budget Header Row */}
+
               <div
                 style={{
                   display: "flex",
@@ -365,7 +353,6 @@ const BudgetOverviewSkeleton = ({
                 />
               </div>
 
-              {/* Progress Bar */}
               <div
                 style={{
                   width: "100%",
@@ -386,7 +373,6 @@ const BudgetOverviewSkeleton = ({
                 />
               </div>
 
-              {/* Metrics Row */}
               <div
                 style={{
                   display: "flex",

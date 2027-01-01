@@ -32,7 +32,6 @@ public class FriendActivityProducer extends NotificationEventProducer<FriendActi
         return "FriendActivity";
     }
 
-    
     @Override
     protected String generatePartitionKey(FriendActivityEvent event) {
         return event.getTargetUserId() != null

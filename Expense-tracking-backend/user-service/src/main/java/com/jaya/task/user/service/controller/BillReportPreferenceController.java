@@ -8,10 +8,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-
-
-
-
 @Deprecated
 @RestController
 @RequestMapping("/api/user/bill-report-preferences")
@@ -26,12 +22,6 @@ public class BillReportPreferenceController {
         this.preferenceService = preferenceService;
         this.userProfileCacheService = userProfileCacheService;
     }
-
-    
-
-
-
-
 
     @GetMapping
     public ResponseEntity<BillReportPreferenceDTO> getPreferences(
@@ -49,13 +39,6 @@ public class BillReportPreferenceController {
         return ResponseEntity.ok(preferences);
     }
 
-    
-
-
-
-
-
-
     @PostMapping
     public ResponseEntity<BillReportPreferenceDTO> savePreferences(
             @RequestHeader("Authorization") String authHeader,
@@ -70,13 +53,6 @@ public class BillReportPreferenceController {
         return ResponseEntity.ok(saved);
     }
 
-    
-
-
-
-
-
-
     @DeleteMapping
     public ResponseEntity<Void> resetPreferences(
             @RequestHeader("Authorization") String authHeader) {
@@ -89,13 +65,6 @@ public class BillReportPreferenceController {
         preferenceService.resetPreferences(userId);
         return ResponseEntity.noContent().build();
     }
-
-    
-
-
-
-
-
 
     private Integer extractUserId(String authHeader) {
         return userProfileCacheService.resolveUserId(authHeader);

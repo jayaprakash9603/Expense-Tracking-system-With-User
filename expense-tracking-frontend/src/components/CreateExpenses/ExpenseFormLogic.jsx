@@ -1,4 +1,3 @@
-// ExpenseFormLogic.js
 import { useState, useEffect } from "react";
 
 const ExpenseFormLogic = (initialState) => {
@@ -16,10 +15,10 @@ const ExpenseFormLogic = (initialState) => {
     let salaryDate = lastDayOfMonth;
 
     if (salaryDate.getDay() === 6) {
-      // If it's Saturday, adjust to Friday
+
       salaryDate.setDate(salaryDate.getDate() - 1);
     } else if (salaryDate.getDay() === 0) {
-      // If it's Sunday, adjust to Friday
+
       salaryDate.setDate(salaryDate.getDate() - 2);
     }
 
@@ -28,7 +27,7 @@ const ExpenseFormLogic = (initialState) => {
 
     setFormState((prevState) => ({
       ...prevState,
-      date: today.toISOString().split("T")[0], // Default to today's date
+      date: today.toISOString().split("T")[0],
       type: isSalary ? "gain" : prevState.type,
     }));
   }, []);
@@ -52,4 +51,3 @@ const ExpenseFormLogic = (initialState) => {
 };
 
 export default ExpenseFormLogic;
-

@@ -10,10 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
-
-
-
 @RestController
 @RequestMapping("/api/admin/analytics")
 @RequiredArgsConstructor
@@ -21,12 +17,6 @@ import java.util.List;
 public class AdminAnalyticsController {
 
     private final AdminAnalyticsService adminAnalyticsService;
-
-    
-
-
-
-
 
     @GetMapping("/overview")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")
@@ -37,13 +27,6 @@ public class AdminAnalyticsController {
         AdminAnalyticsOverviewDTO overview = adminAnalyticsService.getAnalyticsOverview(timeRange);
         return ResponseEntity.ok(overview);
     }
-
-    
-
-
-
-
-
 
     @GetMapping("/top-categories")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")
@@ -56,12 +39,6 @@ public class AdminAnalyticsController {
         return ResponseEntity.ok(categories);
     }
 
-    
-
-
-
-
-
     @GetMapping("/recent-activity")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")
     public ResponseEntity<List<RecentActivityDTO>> getRecentActivity(
@@ -71,13 +48,6 @@ public class AdminAnalyticsController {
         List<RecentActivityDTO> activities = adminAnalyticsService.getRecentActivity(hours);
         return ResponseEntity.ok(activities);
     }
-
-    
-
-
-
-
-
 
     @GetMapping("/top-users")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")
@@ -90,11 +60,6 @@ public class AdminAnalyticsController {
         return ResponseEntity.ok(topUsers);
     }
 
-    
-
-
-
-
     @GetMapping("/user-stats")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")
     public ResponseEntity<UserStatsDTO> getUserStats() {
@@ -102,12 +67,6 @@ public class AdminAnalyticsController {
         UserStatsDTO stats = adminAnalyticsService.getUserStats();
         return ResponseEntity.ok(stats);
     }
-
-    
-
-
-
-
 
     @GetMapping("/dashboard")
     @PreAuthorize("hasAnyAuthority('ADMIN', 'ROLE_ADMIN')")

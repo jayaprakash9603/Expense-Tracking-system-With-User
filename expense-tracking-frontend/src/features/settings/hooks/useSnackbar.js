@@ -1,9 +1,5 @@
 import { useState, useCallback } from "react";
 
-/**
- * Custom hook for managing snackbar notifications
- * Follows Single Responsibility Principle - handles only snackbar state
- */
 export const useSnackbar = () => {
   const [snackbar, setSnackbar] = useState({
     open: false,

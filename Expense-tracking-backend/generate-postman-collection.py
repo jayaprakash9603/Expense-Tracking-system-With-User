@@ -53,7 +53,6 @@ def auto_test(method, name):
 
     return [{"listen": "test", "script": {"type": "text/javascript", "exec": lines}}]
 
-
 def req(name, method, raw_url, path_parts, query=None, body=None, auth=None, events=None):
     r = {"name": name, "request": {"method": method, "header": [], "url": url(raw_url, path_parts, query)}}
     if body is not None:
@@ -129,10 +128,6 @@ def folder(name, items):
 
 def body_json(obj):
     return json.dumps(obj, indent=2)
-
-# ============================================================
-# 1. USER SERVICE
-# ============================================================
 
 def user_service_auth():
     return folder("01. Auth", [
@@ -265,11 +260,6 @@ def user_service_report_prefs():
             req(f"Reset {label} Preferences", "DELETE", f"{BASE}/api/user/{path_seg}", ["api","user",path_seg]),
         ]))
     return folder("08. Report Preferences", items)
-
-
-# ============================================================
-# 2. EXPENSE SERVICE
-# ============================================================
 
 def expense_service_crud():
     items = [
@@ -613,11 +603,6 @@ def expense_service_kafka():
         req("List Topics", "GET", f"{BASE}/kafka/topics", ["kafka","topics"]),
     ])
 
-
-# ============================================================
-# 3. FINANCIAL SERVICES
-# ============================================================
-
 def budget_service():
     return folder("16. Budgets", [
         req("Create Budget", "POST", f"{BASE}/api/budgets", ["api","budgets"],
@@ -745,11 +730,6 @@ def payment_service():
         req("Search Payment Methods", "GET", f"{BASE}/api/payment-methods/search?query=cash&limit=20", ["api","payment-methods","search"],
             query=[q("query","cash"),q("limit","20")]),
     ])
-
-
-# ============================================================
-# 4. SOCIAL SERVICES
-# ============================================================
 
 def friendship_service():
     return folder("20. Friendships", [
@@ -916,11 +896,6 @@ def share_service():
         req("Untrack Item", "DELETE", f"{BASE}/api/shares/TOKEN_HERE/added-items/exp-1", ["api","shares","TOKEN_HERE","added-items","exp-1"]),
     ])
 
-
-# ============================================================
-# 5. COMMUNICATION SERVICES
-# ============================================================
-
 def notification_service():
     return folder("24. Notifications", [
         req("Get All Notifications", "GET", f"{BASE}/api/notifications?page=0&size=20", ["api","notifications"],
@@ -1015,11 +990,6 @@ def presence_service():
         req("Heartbeat", "POST", f"{BASE}/api/chats/presence/heartbeat", ["api","chats","presence","heartbeat"]),
         req("Online Users", "GET", f"{BASE}/api/chats/presence/online", ["api","chats","presence","online"]),
     ])
-
-
-# ============================================================
-# 6. ADMIN/ANALYTICS SERVICES
-# ============================================================
 
 def audit_service():
     return folder("28. Audit Logs", [
@@ -1160,11 +1130,6 @@ def event_service():
     ]
     return folder("35. Events", items)
 
-
-# ============================================================
-# ASSEMBLE COLLECTION
-# ============================================================
-
 def build_collection():
     return {
         "info": {
@@ -1248,7 +1213,7 @@ def build_collection():
             }
         ],
         "item": [
-            # User Service
+
             user_service_auth(),
             user_service_oauth2(),
             user_service_mfa(),
@@ -1257,7 +1222,7 @@ def build_collection():
             user_service_admin(),
             user_service_admin_analytics(),
             user_service_report_prefs(),
-            # Expense Service
+
             folder("09. Expenses", [
                 expense_service_crud(),
                 expense_service_summaries(),
@@ -1274,22 +1239,22 @@ def build_collection():
             expense_service_investment(),
             expense_service_email_logs(),
             expense_service_kafka(),
-            # Financial Services
+
             budget_service(),
             category_service(),
             bill_service(),
             payment_service(),
-            # Social Services
+
             friendship_service(),
             group_service(),
             friend_activity_service(),
             share_service(),
-            # Communication Services
+
             notification_service(),
             notification_preferences_service(),
             chat_service(),
             presence_service(),
-            # Admin/Analytics
+
             audit_service(),
             analytics_service(),
             search_service(),
@@ -1299,7 +1264,6 @@ def build_collection():
             event_service(),
         ]
     }
-
 
 if __name__ == "__main__":
     import os

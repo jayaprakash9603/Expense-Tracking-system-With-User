@@ -1,0 +1,11 @@
+---
+description: Do not add comments to application source code
+alwaysApply: true
+---
+
+# No Code Comments
+
+- Do not add inline, block, JSX, or documentation comments to source code.
+- Keep implementation intent clear through naming, structure, and small focused functions.
+- Do not preserve or reintroduce comments while editing existing source files.
+- Documentation files may contain prose; this rule applies to code and configuration files.

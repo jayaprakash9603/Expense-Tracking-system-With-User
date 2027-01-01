@@ -40,7 +40,7 @@ const matchesCategory = (expense, selectedCategories) => {
   }
   const category = getExpenseCategory(expense);
   if (!category) {
-    return true; // keep items without explicit category metadata
+    return true;
   }
   return selectedCategories.has(category);
 };

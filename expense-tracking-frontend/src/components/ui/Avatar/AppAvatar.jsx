@@ -4,13 +4,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS } from "@shared/theme/tokens";
 
-/**
- * AppAvatar — theme-aware user/entity avatar.
- *
- * @example
- * <AppAvatar alt="Jane Doe" src={photoUrl} />
- * <AppAvatar>{initials}</AppAvatar>
- */
 const AppAvatar = React.forwardRef(
   (
     {

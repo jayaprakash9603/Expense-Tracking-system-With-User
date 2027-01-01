@@ -1,12 +1,8 @@
 import { api } from "../../config/api";
 import * as actionTypes from "./notification.actionType";
 
-// Base URL for notification service endpoints
 const NOTIFICATION_BASE_PATH = "/api/notifications";
 
-// ==========================================
-// FETCH ALL NOTIFICATIONS
-// ==========================================
 export const fetchNotifications = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_NOTIFICATIONS_REQUEST });
 
@@ -34,9 +30,6 @@ export const fetchNotifications = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// FETCH UNREAD NOTIFICATIONS
-// ==========================================
 export const fetchUnreadNotifications = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_UNREAD_NOTIFICATIONS_REQUEST });
 
@@ -64,9 +57,6 @@ export const fetchUnreadNotifications = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// FETCH UNREAD COUNT
-// ==========================================
 export const fetchUnreadCount = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_UNREAD_COUNT_REQUEST });
 
@@ -94,9 +84,6 @@ export const fetchUnreadCount = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// MARK NOTIFICATION AS READ
-// ==========================================
 export const markNotificationAsRead = (notificationId) => async (dispatch) => {
   dispatch({ type: actionTypes.MARK_NOTIFICATION_READ_REQUEST });
 
@@ -110,7 +97,6 @@ export const markNotificationAsRead = (notificationId) => async (dispatch) => {
       payload: notificationId,
     });
 
-    // Also update the unread count
     dispatch(fetchUnreadCount());
 
     return data;
@@ -129,9 +115,6 @@ export const markNotificationAsRead = (notificationId) => async (dispatch) => {
   }
 };
 
-// ==========================================
-// MARK ALL NOTIFICATIONS AS READ
-// ==========================================
 export const markAllNotificationsAsRead = () => async (dispatch) => {
   dispatch({ type: actionTypes.MARK_ALL_READ_REQUEST });
 
@@ -142,7 +125,6 @@ export const markAllNotificationsAsRead = () => async (dispatch) => {
       type: actionTypes.MARK_ALL_READ_SUCCESS,
     });
 
-    // Refresh notifications and unread count
     dispatch(fetchNotifications());
     dispatch(fetchUnreadCount());
 
@@ -162,9 +144,6 @@ export const markAllNotificationsAsRead = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// DELETE NOTIFICATION
-// ==========================================
 export const deleteNotification = (notificationId) => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_NOTIFICATION_REQUEST });
 
@@ -178,7 +157,6 @@ export const deleteNotification = (notificationId) => async (dispatch) => {
       payload: notificationId,
     });
 
-    // Update unread count
     dispatch(fetchUnreadCount());
 
     return data;
@@ -197,9 +175,6 @@ export const deleteNotification = (notificationId) => async (dispatch) => {
   }
 };
 
-// ==========================================
-// DELETE ALL NOTIFICATIONS
-// ==========================================
 export const deleteAllNotifications = () => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_ALL_NOTIFICATIONS_REQUEST });
 
@@ -210,7 +185,6 @@ export const deleteAllNotifications = () => async (dispatch) => {
       type: actionTypes.DELETE_ALL_NOTIFICATIONS_SUCCESS,
     });
 
-    // Reset unread count
     dispatch({
       type: actionTypes.FETCH_UNREAD_COUNT_SUCCESS,
       payload: 0,
@@ -232,9 +206,6 @@ export const deleteAllNotifications = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// FETCH NOTIFICATION PREFERENCES
-// ==========================================
 export const fetchNotificationPreferences = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_PREFERENCES_REQUEST });
 
@@ -262,9 +233,6 @@ export const fetchNotificationPreferences = () => async (dispatch) => {
   }
 };
 
-// ==========================================
-// UPDATE NOTIFICATION PREFERENCES
-// ==========================================
 export const updateNotificationPreferences =
   (preferences) => async (dispatch) => {
     dispatch({ type: actionTypes.UPDATE_PREFERENCES_REQUEST });
@@ -296,9 +264,6 @@ export const updateNotificationPreferences =
     }
   };
 
-// ==========================================
-// SEND TEST NOTIFICATION
-// ==========================================
 export const sendTestNotification =
   (message, alertType = "TEST") =>
   async (dispatch) => {
@@ -330,42 +295,27 @@ export const sendTestNotification =
     }
   };
 
-// ==========================================
-// ADD NOTIFICATION (FROM WEBSOCKET)
-// ==========================================
 export const addNotification = (notification) => (dispatch) => {
   dispatch({
     type: actionTypes.ADD_NOTIFICATION,
     payload: notification,
   });
 
-  // ✅ NO API CALL! Redux reducer handles unread count automatically
-  // The reducer increments unreadCount if notification.isRead === false
 };
 
-// ==========================================
-// REALTIME NOTIFICATION RECEIVED
-// ==========================================
 export const realtimeNotificationReceived = (notification) => (dispatch) => {
   dispatch({
     type: actionTypes.REALTIME_NOTIFICATION_RECEIVED,
     payload: notification,
   });
 
-  // Add to notifications list
   dispatch(addNotification(notification));
 };
 
-// ==========================================
-// CLEAR NOTIFICATIONS
-// ==========================================
 export const clearNotifications = () => (dispatch) => {
   dispatch({ type: actionTypes.CLEAR_NOTIFICATIONS });
 };
 
-// ==========================================
-// FILTER NOTIFICATIONS
-// ==========================================
 export const filterNotifications = (filterType) => (dispatch) => {
   dispatch({
     type: actionTypes.FILTER_NOTIFICATIONS,
@@ -373,9 +323,6 @@ export const filterNotifications = (filterType) => (dispatch) => {
   });
 };
 
-// ==========================================
-// FETCH FILTERED NOTIFICATIONS
-// ==========================================
 export const fetchFilteredNotifications =
   (isRead = null, limit = 20, offset = 0) =>
   async (dispatch) => {

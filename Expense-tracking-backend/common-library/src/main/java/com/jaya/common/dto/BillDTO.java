@@ -14,10 +14,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -65,7 +61,6 @@ public class BillDTO implements Serializable {
     @Builder.Default
     private Set<Integer> budgetIds = new HashSet<>();
 
-    
     private String status;
 
     private boolean paid;
@@ -75,11 +70,6 @@ public class BillDTO implements Serializable {
     private boolean recurring;
 
     private String recurrencePattern;
-
-    
-
-    
-
 
     @Data
     @Builder
@@ -100,17 +90,10 @@ public class BillDTO implements Serializable {
         private String description;
     }
 
-    
-
     public static final String STATUS_PENDING = "PENDING";
     public static final String STATUS_PAID = "PAID";
     public static final String STATUS_OVERDUE = "OVERDUE";
     public static final String STATUS_CANCELLED = "CANCELLED";
-
-    
-
-    
-
 
     public static BillDTO minimal(Integer id, Integer userId) {
         return BillDTO.builder()
@@ -118,9 +101,6 @@ public class BillDTO implements Serializable {
                 .userId(userId)
                 .build();
     }
-
-    
-
 
     public static BillDTO basic(Integer id, String name, Double amount, LocalDate dueDate, Integer userId) {
         return BillDTO.builder()
@@ -133,15 +113,9 @@ public class BillDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public boolean isOverdue() {
         return !paid && dueDate != null && LocalDate.now().isAfter(dueDate);
     }
-
-    
-
 
     public String getStatusString() {
         if (paid)

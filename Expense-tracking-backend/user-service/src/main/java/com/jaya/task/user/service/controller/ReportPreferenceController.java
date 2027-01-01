@@ -24,13 +24,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Locale;
 
-/**
- * Unified report-preference endpoint that consolidates the seven previously duplicated
- * per-domain controllers (bill, budget, category, expense, friendship, payment, dashboard)
- * behind a single path: {@code /api/user/report-preferences/{type}}.
- *
- * The legacy per-domain controllers remain available (deprecated) for backward compatibility.
- */
 @RestController
 @RequestMapping("/api/user/report-preferences")
 public class ReportPreferenceController {
@@ -104,9 +97,6 @@ public class ReportPreferenceController {
         return ResponseEntity.ok(saved);
     }
 
-    /**
-     * Backward-compatible alias for clients that still issue {@code POST} to save preferences.
-     */
     @PostMapping(value = "/{type}", consumes = MediaType.ALL_VALUE)
     public ResponseEntity<Object> savePreferencesViaPost(
             @PathVariable String type,

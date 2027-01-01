@@ -119,8 +119,6 @@ function buildMonthGroups(dateGroups) {
   return Array.from(monthMap.values());
 }
 
-// Flow rows name the category either `categoryName` (drill-down) or `category`
-// (cashflow rows), and `category` may be a plain string or an object with `name`.
 function resolveFlowCategoryName(row) {
   const category = row.categoryName || row.category;
   if (category && typeof category === "object") return category.name || "";
@@ -144,8 +142,6 @@ function expenseMatchesSearchQuery(expense, rawQuery) {
   return getFuzzyMatchIndices(blob, q) != null;
 }
 
-// Adapts a normalized flow row to the shape the Expenses list uses, so the
-// drill-down renders the exact same ExpenseCard as the Expenses tab.
 function toExpenseCardItem(row) {
   return {
     id: row.id,
@@ -721,9 +717,6 @@ export function FlowExpenseCards({
               <div className="flex-1 h-0.5 bg-gradient-to-l from-transparent to-primary/40" />
             </div>
 
-            {/* Column count follows the available width: every card is at least 220px
-                wide and they share the row equally, so cards keep a consistent size
-                on every screen (1 on phones, more on larger screens). */}
             <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 items-start">
               {group.expenses.map((expense) => {
                 const cardId = expense.id ?? expense.expenseId;

@@ -10,10 +10,6 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -28,7 +24,6 @@ public class ActivityDTO implements Serializable {
 
     private String eventId;
 
-    
     private Integer actorId;
 
     private String actorName;
@@ -37,21 +32,18 @@ public class ActivityDTO implements Serializable {
 
     private String actorType;
 
-    
     private Integer targetId;
 
     private String targetName;
 
     private String targetImage;
 
-    
     private String entityType;
 
     private String entityId;
 
     private String entityName;
 
-    
     private String action;
 
     private String title;
@@ -62,20 +54,15 @@ public class ActivityDTO implements Serializable {
 
     private String color;
 
-    
     private LocalDateTime timestamp;
 
     private String relativeTime;
 
-    
     private boolean isPublic;
 
     private boolean visibleToFriends;
 
-    
     private Object metadata;
-
-    
 
     public static final String ACTION_CREATED = "CREATED";
     public static final String ACTION_UPDATED = "UPDATED";
@@ -85,19 +72,12 @@ public class ActivityDTO implements Serializable {
     public static final String ACTION_COMMENTED = "COMMENTED";
     public static final String ACTION_ACHIEVED = "ACHIEVED";
 
-    
-
     public static final String ENTITY_EXPENSE = "EXPENSE";
     public static final String ENTITY_BUDGET = "BUDGET";
     public static final String ENTITY_BILL = "BILL";
     public static final String ENTITY_CATEGORY = "CATEGORY";
     public static final String ENTITY_FRIENDSHIP = "FRIENDSHIP";
     public static final String ENTITY_ACHIEVEMENT = "ACHIEVEMENT";
-
-    
-
-    
-
 
     public static ActivityDTO expenseActivity(Integer actorId, String actorName, String action, String expenseId,
             String expenseName, Double amount) {
@@ -116,9 +96,6 @@ public class ActivityDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public static ActivityDTO budgetActivity(Integer actorId, String actorName, String action, String budgetId,
             String budgetName) {
         return ActivityDTO.builder()
@@ -134,9 +111,6 @@ public class ActivityDTO implements Serializable {
                 .visibleToFriends(true)
                 .build();
     }
-
-    
-
 
     public static ActivityDTO friendshipActivity(Integer actorId, String actorName, Integer targetId, String targetName,
             String action) {

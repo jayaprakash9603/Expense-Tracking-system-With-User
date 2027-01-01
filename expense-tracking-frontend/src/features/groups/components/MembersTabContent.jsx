@@ -14,7 +14,7 @@ const MembersTabContent = ({
   userId,
 }) => (
   <div className="space-y-6">
-    {/* Members List */}
+
     <div style={{ background: "#1b1b1b" }} className="p-6 rounded-xl">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-xl font-semibold text-white">
@@ -57,7 +57,6 @@ const MembersTabContent = ({
         </div>
       </div>
 
-      {/* Increased height for members container */}
       <div
         className="max-h-[450px] overflow-y-auto space-y-3 pr-2"
         style={{

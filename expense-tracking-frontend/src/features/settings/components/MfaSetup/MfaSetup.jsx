@@ -1,19 +1,3 @@
-/**
- * =============================================================================
- * MfaSetup - Multi-Factor Authentication Setup Page
- * =============================================================================
- *
- * Production-grade MFA setup flow following GitHub/Google patterns:
- * 1. Display QR code for Google Authenticator
- * 2. Show secret key for manual entry
- * 3. Verify first TOTP code
- * 4. Display backup codes (show once!)
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -55,14 +39,6 @@ import { useTranslation } from "../../../../hooks/useTranslation";
 import { getProfileAction } from "../../../../Redux/Auth/auth.action";
 import Modal from "../../../../shared/ui/overlays/Modal";
 
-// =============================================================================
-// Constants
-// =============================================================================
-
-// =============================================================================
-// Main Component
-// =============================================================================
-
 const MfaSetup = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -71,16 +47,11 @@ const MfaSetup = () => {
   const { user } = useSelector((state) => state.auth);
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
 
-  // Steps array (translated in render)
   const STEPS = [
     t("mfa.setup.steps.scanQr"),
     t("mfa.setup.steps.verifyCode"),
     t("mfa.setup.steps.saveBackup"),
   ];
-
-  // ---------------------------------------------------------------------------
-  // State Management
-  // ---------------------------------------------------------------------------
 
   const [activeStep, setActiveStep] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -98,13 +69,6 @@ const MfaSetup = () => {
   const [statusLoading, setStatusLoading] = useState(true);
   const [showRegeneratedCodes, setShowRegeneratedCodes] = useState(false);
 
-  // ---------------------------------------------------------------------------
-  // API Calls
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Fetch current MFA status
-   */
   const fetchMfaStatus = useCallback(async () => {
     try {
       setStatusLoading(true);
@@ -121,9 +85,6 @@ const MfaSetup = () => {
     }
   }, [t]);
 
-  /**
-   * Initiate MFA setup - generates QR code and secret
-   */
   const initiateSetup = async () => {
     try {
       setLoading(true);
@@ -147,9 +108,6 @@ const MfaSetup = () => {
     }
   };
 
-  /**
-   * Verify the TOTP code and enable MFA
-   */
   const verifyAndEnable = async () => {
     if (verificationCode.length !== 6) {
       setError(
@@ -175,7 +133,6 @@ const MfaSetup = () => {
       setActiveStep(2);
       toast.success(t("mfa.setup.mfaEnabledSuccess"));
 
-      // Refresh user profile to update MFA status
       dispatch(getProfileAction(token));
     } catch (error) {
       console.error("Error enabling MFA:", error);
@@ -188,9 +145,6 @@ const MfaSetup = () => {
     }
   };
 
-  /**
-   * Disable MFA
-   */
   const disableMfa = async () => {
     try {
       setLoading(true);
@@ -211,7 +165,6 @@ const MfaSetup = () => {
       setDisableOtp("");
       fetchMfaStatus();
 
-      // Refresh user profile
       dispatch(getProfileAction(token));
     } catch (error) {
       console.error("Error disabling MFA:", error);
@@ -223,9 +176,6 @@ const MfaSetup = () => {
     }
   };
 
-  /**
-   * Regenerate backup codes
-   */
   const regenerateBackupCodes = async () => {
     const otp = prompt(t("mfa.setup.enterCodeToRegenerate"));
     if (!otp) return;
@@ -252,17 +202,9 @@ const MfaSetup = () => {
     }
   };
 
-  // ---------------------------------------------------------------------------
-  // Effects
-  // ---------------------------------------------------------------------------
-
   useEffect(() => {
     fetchMfaStatus();
   }, [fetchMfaStatus]);
-
-  // ---------------------------------------------------------------------------
-  // Utility Functions
-  // ---------------------------------------------------------------------------
 
   const copyToClipboard = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -307,13 +249,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     setError("");
   };
 
-  // ---------------------------------------------------------------------------
-  // Render Functions
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Render MFA Already Enabled View
-   */
   const renderMfaEnabled = () => (
     <Box sx={{ textAlign: "center", py: 4 }}>
       <CheckIcon sx={{ fontSize: 80, color: "var(--color-success)", mb: 2 }} />
@@ -384,9 +319,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     </Box>
   );
 
-  /**
-   * Step 1: QR Code Display
-   */
   const renderQrCodeStep = () => (
     <Box sx={{ textAlign: "center" }}>
       <Typography
@@ -402,7 +334,6 @@ If you lose your authenticator device, use one of these codes to sign in.
         {t("mfa.setup.step1Description")}
       </Typography>
 
-      {/* Warning for users who might be re-enabling MFA */}
       <Alert
         severity="info"
         sx={{
@@ -522,9 +453,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     </Box>
   );
 
-  /**
-   * Step 2: Code Verification
-   */
   const renderVerifyStep = () => (
     <Box sx={{ textAlign: "center" }}>
       <Typography variant="h6" gutterBottom sx={{ color: "var(--color-primary-text)" }}>
@@ -608,9 +536,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     </Box>
   );
 
-  /**
-   * Step 3: Backup Codes Display
-   */
   const renderBackupCodesStep = () => (
     <Box sx={{ textAlign: "center" }}>
       <CheckIcon sx={{ fontSize: 48, color: "var(--color-success)", mb: 1 }} />
@@ -727,9 +652,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     </Box>
   );
 
-  /**
-   * Render Regenerated Backup Codes Dialog
-   */
   const renderRegeneratedCodesDialog = () => {
     if (!showRegeneratedCodes) return null;
 
@@ -747,7 +669,7 @@ If you lose your authenticator device, use one of these codes to sign in.
             color: "var(--color-primary-text)",
           }}
         >
-          {/* Header */}
+
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <CheckIcon sx={{ color: "var(--color-success)" }} />
@@ -767,7 +689,6 @@ If you lose your authenticator device, use one of these codes to sign in.
             </button>
           </div>
 
-          {/* Content */}
           <div className="mt-4">
             <Alert
               severity="warning"
@@ -881,9 +802,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     );
   };
 
-  /**
-   * Render Disable MFA Dialog
-   */
   const renderDisableDialog = () => {
     if (!showDisableDialog) return null;
 
@@ -901,7 +819,7 @@ If you lose your authenticator device, use one of these codes to sign in.
             color: "var(--color-primary-text)",
           }}
         >
-          {/* Header */}
+
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <WarningIcon sx={{ color: "#ed6c02" }} />
@@ -921,7 +839,6 @@ If you lose your authenticator device, use one of these codes to sign in.
             </button>
           </div>
 
-          {/* Content */}
           <div className="space-y-4 mt-4">
             <Typography sx={{ mb: 2, color: "var(--color-secondary-text)" }}>
               {t("mfa.setup.disableMfaWarning")}
@@ -1058,7 +975,6 @@ If you lose your authenticator device, use one of these codes to sign in.
             )}
           </div>
 
-          {/* Actions */}
           <div className="flex justify-end gap-4 mt-6">
             <Button
               onClick={() => setShowDisableDialog(false)}
@@ -1094,10 +1010,6 @@ If you lose your authenticator device, use one of these codes to sign in.
     );
   };
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
-
   if (statusLoading) {
     return (
       <Box
@@ -1128,7 +1040,7 @@ If you lose your authenticator device, use one of these codes to sign in.
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -1165,7 +1077,6 @@ If you lose your authenticator device, use one of these codes to sign in.
         </Box>
       </Box>
 
-      {/* Content - Scrollable */}
       <Box
         sx={{
           flex: 1,
@@ -1176,7 +1087,7 @@ If you lose your authenticator device, use one of these codes to sign in.
         className="custom-scrollbar"
       >
         <Box sx={{ maxWidth: 600, mx: "auto" }}>
-          {/* Main Content Card */}
+
           <Paper
             elevation={0}
             sx={{
@@ -1190,7 +1101,7 @@ If you lose your authenticator device, use one of these codes to sign in.
               renderMfaEnabled()
             ) : setupData ? (
               <>
-                {/* Stepper */}
+
                 <Stepper activeStep={activeStep} sx={{ mb: 2 }}>
                   {STEPS.map((label) => (
                     <Step key={label}>
@@ -1213,13 +1124,12 @@ If you lose your authenticator device, use one of these codes to sign in.
                   ))}
                 </Stepper>
 
-                {/* Step Content */}
                 {activeStep === 0 && renderQrCodeStep()}
                 {activeStep === 1 && renderVerifyStep()}
                 {activeStep === 2 && renderBackupCodesStep()}
               </>
             ) : (
-              /* Initial Setup View */
+
               <Box sx={{ textAlign: "center", py: 4 }}>
                 <QrCodeIcon
                   sx={{ fontSize: 80, color: colors.primary, mb: 2 }}
@@ -1296,13 +1206,10 @@ If you lose your authenticator device, use one of these codes to sign in.
         </Box>
       </Box>
 
-      {/* Disable Dialog */}
       {renderDisableDialog()}
 
-      {/* Regenerated Backup Codes Dialog */}
       {renderRegeneratedCodesDialog()}
 
-      {/* Custom Scrollbar Styles */}
       <style>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 8px;

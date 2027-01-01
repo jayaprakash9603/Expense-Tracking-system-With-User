@@ -1,4 +1,3 @@
-// hooks/useFilter.js
 import { useState, useEffect } from "react";
 
 const useFilter = (inputData) => {

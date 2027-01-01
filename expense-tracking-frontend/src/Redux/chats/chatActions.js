@@ -154,7 +154,6 @@ export const editChatMessage = (chatId, content) => async (dispatch) => {
   }
 };
 
-// Reply to a chat message
 export const replyToChat = (chatId, content) => async (dispatch) => {
   dispatch({ type: REPLY_CHAT });
   try {
@@ -232,19 +231,16 @@ export const receiveOneToOneMessage = (message) => ({
   payload: message,
 });
 
-// Batch receive messages for better performance during rapid messaging
 export const receiveMessagesBatch = (messages) => ({
   type: RECEIVE_MESSAGES_BATCH,
   payload: messages,
 });
 
-// Add optimistic message for instant UI feedback
 export const addOptimisticMessage = (message, conversationId) => ({
   type: ADD_OPTIMISTIC_MESSAGE,
   payload: { message, conversationId },
 });
 
-// Confirm optimistic message after server response
 export const confirmOptimisticMessage = (
   tempId,
   confirmedMessage,
@@ -347,7 +343,6 @@ export const updateReadReceipt = (messageId, readBy) => ({
   payload: { messageId, readBy },
 });
 
-// Update message status (sent/delivered/read) - for tick indicators
 export const updateMessageStatus = (messageId, conversationId, status) => ({
   type: UPDATE_MESSAGE_STATUS,
   payload: { messageId, conversationId, status },

@@ -38,20 +38,6 @@ const copyToClipboard = async (text) => {
   }
 };
 
-/**
- * CopyExportActions
- * Generic copy/export buttons with:
- * - clipboard fallback
- * - status feedback (Copied / Copy failed)
- * - text file download helper
- *
- * Usage:
- * <CopyExportActions
- *   getCopyText={() => buildTsvForClipboard({ rows })}
- *   getExportText={() => buildCsv({ rows })}
- *   getExportFilename={() => `report-${dateLabel}.csv`}
- * />
- */
 const CopyExportActions = ({
   getCopyText,
   getExportText,

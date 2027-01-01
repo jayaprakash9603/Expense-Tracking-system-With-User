@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "notification".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const NOTIFICATION_ENDPOINTS = {
   "notifications.delete": { key: "notifications.delete", service: "notification", method: "DELETE", path: "/api/notifications/{id}", auth: true },
   "notifications.list": { key: "notifications.list", service: "notification", method: "GET", path: "/api/notifications", auth: true },

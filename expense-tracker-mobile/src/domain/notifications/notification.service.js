@@ -1,14 +1,5 @@
 import { notificationApi } from "@/infrastructure/api";
 
-/**
- * @typedef {import('@/shared/contracts/api').ApiResult<any>} ApiResult
- */
-
-/**
- * Normalizes notification payloads from API and websocket events.
- * @param {any} notification
- * @returns {any}
- */
 export function normalizeNotification(notification) {
   if (!notification) return null;
 

@@ -10,10 +10,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Local implementation for Friendship Service client in monolithic mode.
- * Calls the local FriendshipService bean directly instead of making HTTP calls.
- */
 @Component
 @Profile("monolithic")
 @Slf4j
@@ -47,7 +43,7 @@ public class LocalFriendshipServiceClient implements IFriendshipServiceClient {
 
     @Override
     public boolean canUserAccessExpenses(Integer targetUserId, Integer requesterId) {
-        log.debug("LocalFriendshipServiceClient: Checking access for target: {}, requester: {}", 
+        log.debug("LocalFriendshipServiceClient: Checking access for target: {}, requester: {}",
                   targetUserId, requesterId);
         try {
             Object service = getFriendshipService();
@@ -62,7 +58,7 @@ public class LocalFriendshipServiceClient implements IFriendshipServiceClient {
 
     @Override
     public boolean canUserModifyExpenses(Integer targetUserId, Integer requesterId) {
-        log.debug("LocalFriendshipServiceClient: Checking modify permission for target: {}, requester: {}", 
+        log.debug("LocalFriendshipServiceClient: Checking modify permission for target: {}, requester: {}",
                   targetUserId, requesterId);
         try {
             Object service = getFriendshipService();
@@ -104,7 +100,7 @@ public class LocalFriendshipServiceClient implements IFriendshipServiceClient {
 
     @Override
     public String getUserAccessLevel(Integer userId, Integer viewerId) {
-        log.debug("LocalFriendshipServiceClient: Getting access level for user: {} viewed by: {}", 
+        log.debug("LocalFriendshipServiceClient: Getting access level for user: {} viewed by: {}",
                   userId, viewerId);
         try {
             Object service = getFriendshipService();

@@ -9,26 +9,9 @@ import java.util.Optional;
 @Repository
 public interface ExpenseReportPreferenceRepository extends JpaRepository<ExpenseReportPreference, Long> {
 
-    
-
-
-
-
-
     Optional<ExpenseReportPreference> findByUserId(Integer userId);
 
-    
-
-
-
-
-
     boolean existsByUserId(Integer userId);
-
-    
-
-
-
 
     void deleteByUserId(Integer userId);
 }

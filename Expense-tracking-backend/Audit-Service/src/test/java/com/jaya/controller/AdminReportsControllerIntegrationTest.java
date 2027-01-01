@@ -52,8 +52,6 @@ class AdminReportsControllerIntegrationTest {
         testReportDTO = buildAdminReportDTO();
     }
 
-    // ─── GET /api/admin/reports ─────────────────────────────────────
-
     @Nested
     @DisplayName("GET /api/admin/reports")
     class GetAllReportsTests {
@@ -120,8 +118,6 @@ class AdminReportsControllerIntegrationTest {
         }
     }
 
-    // ─── POST /api/admin/reports/generate ───────────────────────────
-
     @Nested
     @DisplayName("POST /api/admin/reports/generate")
     class GenerateReportTests {
@@ -172,8 +168,6 @@ class AdminReportsControllerIntegrationTest {
         }
     }
 
-    // ─── GET /api/admin/reports/{reportId} ──────────────────────────
-
     @Nested
     @DisplayName("GET /api/admin/reports/{reportId}")
     class GetReportByIdTests {
@@ -200,8 +194,6 @@ class AdminReportsControllerIntegrationTest {
         }
     }
 
-    // ─── DELETE /api/admin/reports/{reportId} ───────────────────────
-
     @Nested
     @DisplayName("DELETE /api/admin/reports/{reportId}")
     class DeleteReportTests {
@@ -227,8 +219,6 @@ class AdminReportsControllerIntegrationTest {
                     .andExpect(jsonPath("$.error").value("Report not found"));
         }
     }
-
-    // ─── GET /api/admin/reports/{reportId}/download ─────────────────
 
     @Nested
     @DisplayName("GET /api/admin/reports/{reportId}/download")

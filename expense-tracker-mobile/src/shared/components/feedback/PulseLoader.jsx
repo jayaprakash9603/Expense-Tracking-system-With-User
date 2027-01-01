@@ -2,9 +2,6 @@ import { cn } from "@/lib/utils";
 
 const DOT_DELAYS_MS = [0, 200, 400];
 
-/**
- * Full-screen bouncing-dot loader (mirrors the web PulseLoader).
- */
 export function PulseLoader({ message, className }) {
   return (
     <div

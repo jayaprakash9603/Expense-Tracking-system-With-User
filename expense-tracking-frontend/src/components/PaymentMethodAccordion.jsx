@@ -23,43 +23,6 @@ const getNormalizedAmount = (row) => {
   return details?.amount ?? details?.netAmount ?? row?.amount ?? 0;
 };
 
-/**
- * Generic accordion group component for displaying grouped expenses by a key (e.g. payment method).
- * Each accordion item header shows summary (paymentMethod, totalAmount, expenseCount).
- * On expand it shows two tabs (Loss / Gain) and filters the expenses accordingly.
- * Reusable: supply any grouping objects matching the shape below.
- *
- * Item shape (method object expected): {
- *   method: string;               // group name (e.g. payment method)
- *   totalAmount: number;          // aggregated amount for the group
- *   transactions|expenseCount: number; // number of expenses
- *   expenses: [
- *     {
- *       id: (string|number),
- *       date: string (YYYY-MM-DD) | Date,
- *       details: {
- *         expenseName: string,
- *         amount?: number,
- *         netAmount?: number,     // may be negative for loss
- *         type?: 'loss'|'profit'|string,
- *         comments?: string,
- *         paymentMethod?: string,
- *         creditDue?: number
- *       }
- *     }
- *   ]
- * }
- *
- * Props:
- *  - methods: array of method objects (see above)
- *  - currencySymbol: optional currency symbol (default '₹')
- *  - defaultOpen: index or method string to open initially
- *  - onToggle?: (method, isOpen) => void
- *  - renderExpenseRow?: custom renderer
- */
-// Usage Example:
-// <PaymentMethodAccordionGroup methods={methodsData} defaultOpen={0} />
-// where methodsData = [{ method:'cash', totalAmount: 1200, transactions: 5, expenses:[...] }, ...]
 export default function PaymentMethodAccordionGroup({
   methods = [],
   currencySymbol,
@@ -76,7 +39,6 @@ export default function PaymentMethodAccordionGroup({
   const displayCurrency = currencySymbol || settings.getCurrency().symbol;
   const selectedGlobalIds = useSelector(state => state.sharedSelection?.selectedExpenses || []);
 
-  // Clear selections on unmount
   useEffect(() => {
     return () => {
       dispatch(setExpenseSelection([]));
@@ -99,7 +61,6 @@ export default function PaymentMethodAccordionGroup({
     [dispatch]
   );
 
-  // Navigate to view expense page
   const handleNameClick = useCallback(
     (e, expenseId) => {
       e.preventDefault();
@@ -111,12 +72,10 @@ export default function PaymentMethodAccordionGroup({
     [navigate],
   );
 
-  // Generate full URL for tooltip
   const getViewExpenseUrl = useCallback((expenseId) => {
     return `${window.location.origin}/expenses/view/${expenseId}`;
   }, []);
 
-  // Compute grand total for percentage calculation
   const grandTotal = methods.reduce(
     (sum, m) => sum + Number(m.totalAmount || 0),
     0,

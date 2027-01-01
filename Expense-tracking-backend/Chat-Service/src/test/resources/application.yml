@@ -22,8 +22,7 @@ spring:
     show-sql: false
     properties:
       hibernate:
-        # MySQL dialect over H2's MySQL mode: repository queries use MySQL-only
-        # functions such as DATE(), which H2Dialect cannot type-check.
+
         dialect: org.hibernate.dialect.MySQLDialect
   autoconfigure:
     exclude:

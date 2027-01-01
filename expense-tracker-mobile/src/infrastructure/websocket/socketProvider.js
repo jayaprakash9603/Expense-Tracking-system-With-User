@@ -29,7 +29,6 @@ export function connectSocket(token) {
       const allCbs = listeners.get("message") || [];
       allCbs.forEach((cb) => cb(data));
     } catch {
-      /* non-JSON message */
     }
   };
 

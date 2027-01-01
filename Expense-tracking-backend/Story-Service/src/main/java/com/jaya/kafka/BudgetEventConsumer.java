@@ -72,11 +72,11 @@ public class BudgetEventConsumer {
 
     private void handleBudgetCreated(JsonNode event) {
         log.debug("Budget created event received - no story generated for this event type");
-        
+
     }
 
     private void handleBudgetUpdated(JsonNode event) {
         log.debug("Budget updated event received - no story generated for this event type");
-        
+
     }
 }

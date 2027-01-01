@@ -22,7 +22,7 @@ const initialState = {
   loading: false,
   user: null,
   imageUrl: null,
-  currentMode: null, // USER or ADMIN
+  currentMode: null,
 };
 
 export const authReducer = (state = initialState, action) => {
@@ -71,7 +71,7 @@ export const authReducer = (state = initialState, action) => {
       return {
         ...state,
         jwt: action.payload,
-        // Keep loading until profile hydration finishes (GET_PROFILE_*).
+
         loading: Boolean(action.payload),
         error: null,
       };

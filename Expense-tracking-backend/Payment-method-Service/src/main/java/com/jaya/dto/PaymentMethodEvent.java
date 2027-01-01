@@ -10,12 +10,11 @@ public class PaymentMethodEvent implements Serializable {
     private String description;
     private String icon;
     private String color;
-    private String eventType; 
-    private Boolean notifyUser; 
+    private String eventType;
+    private Boolean notifyUser;
 
-    
     public PaymentMethodEvent() {
-        this.notifyUser = false; 
+        this.notifyUser = false;
     }
 
     public PaymentMethodEvent(Integer userId, Integer expenseId, String paymentMethodName,
@@ -29,7 +28,7 @@ public class PaymentMethodEvent implements Serializable {
         this.icon = icon;
         this.color = color;
         this.eventType = eventType;
-        this.notifyUser = false; 
+        this.notifyUser = false;
     }
 
     public PaymentMethodEvent(Integer userId, Integer expenseId, String paymentMethodName,
@@ -46,7 +45,6 @@ public class PaymentMethodEvent implements Serializable {
         this.notifyUser = notifyUser;
     }
 
-    
     public Integer getUserId() {
         return userId;
     }

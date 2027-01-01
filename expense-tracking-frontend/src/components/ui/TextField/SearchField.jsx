@@ -5,18 +5,6 @@ import SearchIcon from "@mui/icons-material/Search";
 import AppTextField from "./AppTextField";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * SearchField - Semantic text field with search icon
- *
- * Use for search inputs throughout the application.
- *
- * @example
- * <SearchField
- *   value={searchQuery}
- *   onChange={(e) => setSearchQuery(e.target.value)}
- *   placeholder="Search expenses..."
- * />
- */
 const SearchField = React.forwardRef(
   (
     {

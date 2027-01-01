@@ -8,11 +8,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-/**
- * Transactional-outbox entry. Written in the same DB transaction that
- * mutates saga/step state; a background publisher relays it to Kafka and
- * only marks {@code published_at} once the broker acks.
- */
 @Entity
 @Table(name = "deletion_outbox", indexes = {
         @Index(name = "idx_deletion_outbox_pending", columnList = "published_at, next_attempt_at")

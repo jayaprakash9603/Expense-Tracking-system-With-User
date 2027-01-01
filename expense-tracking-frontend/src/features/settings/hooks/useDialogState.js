@@ -1,10 +1,5 @@
 import { useState, useCallback } from "react";
 
-/**
- * Custom hook for managing dialog states
- * Follows Single Responsibility Principle - handles only dialog state
- * Implements DRY principle - reusable dialog management
- */
 export const useDialogState = () => {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);

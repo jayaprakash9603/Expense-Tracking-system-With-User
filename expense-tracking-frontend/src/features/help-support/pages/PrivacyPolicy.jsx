@@ -35,11 +35,6 @@ import {
 import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 
-/**
- * Privacy Policy Page Component
- * Learn about how we protect your data
- */
-
 const SECTIONS = [
   {
     id: "introduction",
@@ -300,7 +295,7 @@ const PrivacyPolicy = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -328,7 +323,6 @@ const PrivacyPolicy = () => {
         </Box>
       </Box>
 
-      {/* Content */}
       <Box
         sx={{
           flex: 1,
@@ -343,7 +337,7 @@ const PrivacyPolicy = () => {
           },
         }}
       >
-        {/* Table of Contents - Sidebar */}
+
         {!isSmallScreen && (
           <Paper
             sx={{
@@ -402,7 +396,6 @@ const PrivacyPolicy = () => {
           </Paper>
         )}
 
-        {/* Main Content */}
         <Box
           sx={{
             flex: 1,
@@ -410,7 +403,7 @@ const PrivacyPolicy = () => {
             overflow: "auto",
           }}
         >
-          {/* Last Updated & Trust Badge */}
+
           <Paper
             sx={{
               p: 2,
@@ -465,7 +458,6 @@ const PrivacyPolicy = () => {
             </Typography>
           </Paper>
 
-          {/* Sections Grid */}
           <Grid container spacing={3}>
             {SECTIONS.map((section) => {
               const SectionIcon = section.icon;

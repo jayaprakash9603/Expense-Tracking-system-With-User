@@ -1,12 +1,5 @@
-/**
- * Keyboard Shortcuts Redux Actions
- *
- * Actions for syncing keyboard shortcuts with the backend.
- */
-
 import { api } from "../../config/api";
 
-// Action Types
 export const SHORTCUTS_FETCH_REQUEST = "SHORTCUTS_FETCH_REQUEST";
 export const SHORTCUTS_FETCH_SUCCESS = "SHORTCUTS_FETCH_SUCCESS";
 export const SHORTCUTS_FETCH_FAILURE = "SHORTCUTS_FETCH_FAILURE";
@@ -23,9 +16,6 @@ export const RECOMMENDATIONS_FETCH_REQUEST = "RECOMMENDATIONS_FETCH_REQUEST";
 export const RECOMMENDATIONS_FETCH_SUCCESS = "RECOMMENDATIONS_FETCH_SUCCESS";
 export const RECOMMENDATIONS_FETCH_FAILURE = "RECOMMENDATIONS_FETCH_FAILURE";
 
-/**
- * Fetch user's shortcut configurations
- */
 export const fetchShortcuts = () => async (dispatch) => {
   dispatch({ type: SHORTCUTS_FETCH_REQUEST });
 
@@ -51,9 +41,6 @@ export const fetchShortcuts = () => async (dispatch) => {
   }
 };
 
-/**
- * Update shortcut configurations
- */
 export const updateShortcuts = (updates) => async (dispatch) => {
   dispatch({ type: SHORTCUTS_UPDATE_REQUEST });
 
@@ -81,9 +68,6 @@ export const updateShortcuts = (updates) => async (dispatch) => {
   }
 };
 
-/**
- * Reset shortcuts to defaults
- */
 export const resetShortcuts = () => async (dispatch) => {
   dispatch({ type: SHORTCUTS_RESET_REQUEST });
 
@@ -109,9 +93,6 @@ export const resetShortcuts = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch shortcut recommendations
- */
 export const fetchRecommendations = () => async (dispatch) => {
   dispatch({ type: RECOMMENDATIONS_FETCH_REQUEST });
 
@@ -137,9 +118,6 @@ export const fetchRecommendations = () => async (dispatch) => {
   }
 };
 
-/**
- * Track shortcut usage
- */
 export const trackShortcutUsage = (actionId) => async () => {
   try {
     await api.post(
@@ -150,9 +128,6 @@ export const trackShortcutUsage = (actionId) => async () => {
   }
 };
 
-/**
- * Accept a recommendation
- */
 export const acceptRecommendation = (actionId) => async (dispatch) => {
   try {
     const { data } = await api.post(
@@ -171,9 +146,6 @@ export const acceptRecommendation = (actionId) => async (dispatch) => {
   }
 };
 
-/**
- * Reject a recommendation
- */
 export const rejectRecommendation = (actionId) => async (dispatch) => {
   try {
     const { data } = await api.post(

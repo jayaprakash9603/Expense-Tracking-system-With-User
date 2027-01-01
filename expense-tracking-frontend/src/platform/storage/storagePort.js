@@ -1,14 +1,3 @@
-/**
- * @typedef {Object} StoragePort
- * @property {(key: string) => string|null} getItem
- * @property {(key: string, value: string) => void} setItem
- * @property {(key: string) => void} removeItem
- */
-
-/**
- * localStorage-backed storage adapter.
- * @returns {StoragePort}
- */
 export const createLocalStorageAdapter = () => {
   const safe = () => typeof window !== "undefined" && window.localStorage;
 
@@ -26,7 +15,6 @@ export const createLocalStorageAdapter = () => {
       try {
         window.localStorage.setItem(key, value);
       } catch {
-        /* ignore quota / private mode */
       }
     },
     removeItem: (key) => {
@@ -34,16 +22,11 @@ export const createLocalStorageAdapter = () => {
       try {
         window.localStorage.removeItem(key);
       } catch {
-        /* ignore */
       }
     },
   });
 };
 
-/**
- * In-memory storage for tests / mock transport.
- * @returns {StoragePort}
- */
 export const createMemoryStorageAdapter = () => {
   const map = new Map();
   return Object.freeze({

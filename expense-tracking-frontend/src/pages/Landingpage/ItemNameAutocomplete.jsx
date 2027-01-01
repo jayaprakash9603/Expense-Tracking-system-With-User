@@ -19,12 +19,10 @@ const ItemNameAutocomplete = ({
   const [loading, setLoading] = useState(false);
   const [inputValue, setInputValue] = useState(value);
 
-  // Update input value when value prop changes
   useEffect(() => {
     setInputValue(value);
   }, [value]);
 
-  // Load initial items from service (service may use local dummy list or API)
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -42,7 +40,6 @@ const ItemNameAutocomplete = ({
     };
   }, []);
 
-  // Future API integration function
   const fetchItemNames = async (searchTerm = "") => {
     setLoading(true);
     try {
@@ -61,25 +58,22 @@ const ItemNameAutocomplete = ({
     }
   };
 
-  // Handle input change with debouncing for future API calls
   const handleInputChange = (event, newInputValue, reason) => {
     setInputValue(newInputValue);
     fetchItemNames(newInputValue);
   };
 
-  // Handle selection change
   const handleChange = (event, newValue) => {
-    // Update local state immediately
+
     const finalValue = typeof newValue === "string" ? newValue : newValue || "";
     setInputValue(finalValue);
 
     if (onChange) {
-      // Call the parent's onChange handler
+
       onChange(event, finalValue);
     }
   };
 
-  // Custom render option with highlighting
   const renderOption = (props, option, { inputValue }) => {
     const { key, ...optionProps } = props;
     return (

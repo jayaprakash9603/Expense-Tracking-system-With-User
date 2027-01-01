@@ -9,14 +9,9 @@ import useUserSettings from "../hooks/useUserSettings";
 import { useTheme } from "../hooks/useTheme";
 import AccordionToolbar from "./accordion/AccordionToolbar";
 import NoDataPlaceholder from "./NoDataPlaceholder";
-import { AppSelect } from "./ui";
+import { AppSelect, AppCheckbox } from "./ui";
 import { applyColumnFilter } from "../utils/data/filterLogic";
 
-/**
- * GenericAccordionGroup
- * Configurable accordion + tabbed table component for grouped datasets.
- * Supports light/dark theme via useTheme hook.
- */
 const DEFAULT_TABS = [
   { key: "all", label: "All" },
   { key: "loss", label: "Loss" },
@@ -35,7 +30,7 @@ export function GenericAccordionGroup({
   defaultPageSize = 5,
   pageSizeOptions = [5, 10, 20, 50],
   onToggle,
-  // Optional UX features
+
   enableGroupSearch = false,
   enableGroupSort = false,
   enableRowSearch = false,
@@ -45,7 +40,7 @@ export function GenericAccordionGroup({
   getRowKey,
   onSelectionChange,
   selectedGlobalIds,
-  // Group-level pagination configuration
+
   groupPaginationThreshold = 8,
   defaultGroupsPerPage = 8,
   groupPageSizeOptions = [8, 16, 24, 50],
@@ -97,7 +92,7 @@ export function GenericAccordionGroup({
       const entry = normalizedGroups[defaultOpen];
       return entry ? entry.key : null;
     }
-    // defaultOpen can be a label or key
+
     const match = normalizedGroups.find(
       (e) => e.key === defaultOpen || e.group?.label === defaultOpen,
     );
@@ -118,7 +113,6 @@ export function GenericAccordionGroup({
   const [rowSearchByGroup, setRowSearchByGroup] = useState({});
   const [rowSortUiByGroup, setRowSortUiByGroup] = useState({});
 
-  // Column filtering state
   const [columnFiltersByGroup, setColumnFiltersByGroup] = useState({});
   const [filterPopover, setFilterPopover] = useState({
     open: false,
@@ -188,10 +182,8 @@ export function GenericAccordionGroup({
     return out;
   }, [enableGroupSearch, normalizedGroups]);
 
-  // Selection state: { [groupKey]: { [rowKey]: true } }
   const [selectedRowsByGroup, setSelectedRowsByGroup] = useState({});
 
-  // Sync with global IDs if provided
   useEffect(() => {
     if (selectedGlobalIds && Array.isArray(selectedGlobalIds)) {
       const next = {};
@@ -219,7 +211,6 @@ export function GenericAccordionGroup({
     }
   }, [selectedGlobalIds, normalizedGroups, resolveRowKey]);
 
-  // Pagination state
   const [groupsPage, setGroupsPage] = useState(1);
   const [groupsPerPage, setGroupsPerPage] = useState(defaultGroupsPerPage);
 
@@ -342,7 +333,6 @@ export function GenericAccordionGroup({
       return 0;
     };
 
-    // Stable sort via originalIndex tie-breaker
     return [...filtered].sort((a, b) => {
       const va = getVal(a);
       const vb = getVal(b);
@@ -368,11 +358,9 @@ export function GenericAccordionGroup({
     ? filteredSortedGroups.slice(startGroup, endGroup)
     : filteredSortedGroups.slice(0, groupsPerPage);
 
-  // Placeholders only if using base layout of 8 and fewer groups visible
   const BASE_GROUPS_PER_PAGE = 8;
   const totalGroups = filteredSortedGroups.length;
-  // If total groups < BASE_GROUPS_PER_PAGE we no longer render placeholders and allow container to shrink.
-  // Also, if groupsPerPage is set to 5 (as in budget report), don't add placeholders
+
   const missingPlaceholders =
     totalGroups < BASE_GROUPS_PER_PAGE || groupsPerPage <= 5
       ? 0
@@ -383,10 +371,9 @@ export function GenericAccordionGroup({
               Math.min(BASE_GROUPS_PER_PAGE, visibleGroups.length),
           )
         : 0;
-  // Scroll mode when larger page size selected; keep viewport height fixed to 8 items.
+
   const scrollMode = groupsPerPage > BASE_GROUPS_PER_PAGE;
 
-  // Close open accordion if it leaves current page after page change.
   useEffect(() => {
     if (!showGroupPagination) return;
     if (openGroupKey == null) return;
@@ -394,7 +381,6 @@ export function GenericAccordionGroup({
     if (!onPage) setOpenGroupKey(null);
   }, [showGroupPagination, startGroup, endGroup, openGroupKey, visibleGroups]);
 
-  // Close if search/sort removes the open group from the current filtered list.
   useEffect(() => {
     if (openGroupKey == null) return;
     const exists = filteredSortedGroups.some((e) => e.key === openGroupKey);
@@ -414,7 +400,6 @@ export function GenericAccordionGroup({
 
   const formatAmount = (v) => fmt(v, { currencySymbol: displayCurrency });
 
-  // Calculate total items count across all groups for Select All functionality
   const totalItemsCount = useMemo(() => {
     return filteredSortedGroups.reduce((total, { group }) => {
       const items = Array.isArray(group.items || group.expenses)
@@ -424,7 +409,6 @@ export function GenericAccordionGroup({
     }, 0);
   }, [filteredSortedGroups]);
 
-  // Check if all items across all groups are selected
   const isGlobalAllSelected = useMemo(() => {
     if (!enableSelection || totalItemsCount === 0) return false;
     return filteredSortedGroups.every(({ group, key: groupKey }) => {
@@ -445,28 +429,25 @@ export function GenericAccordionGroup({
     resolveRowKey,
   ]);
 
-  // Check if some (but not all) items are selected
   const isGlobalSomeSelected = useMemo(() => {
     if (!enableSelection || totalItemsCount === 0 || isGlobalAllSelected)
       return false;
     return selectedCount > 0;
   }, [enableSelection, totalItemsCount, isGlobalAllSelected, selectedCount]);
 
-  // Select/deselect all items across all groups
   const handleSelectAll = useCallback(
     (checked) => {
       if (!enableSelection) return;
 
       setSelectedRowsByGroup((prev) => {
         if (!checked) {
-          // Deselect all
+
           if (onSelectionChange) {
             onSelectionChange([]);
           }
           return {};
         }
 
-        // Select all items across all groups
         const next = {};
         const allSelectedIds = [];
         filteredSortedGroups.forEach(({ group, key: groupKey }) => {
@@ -499,7 +480,6 @@ export function GenericAccordionGroup({
     [enableSelection, filteredSortedGroups, resolveRowKey, onSelectionChange],
   );
 
-  // Theme-aware styles
   const themeStyles = {
     accordionGroup: {
       "--pm-bg-primary": colors.primary_bg,
@@ -601,7 +581,6 @@ export function GenericAccordionGroup({
             return false;
           });
 
-          // Apply column filters
           const columnFilters = columnFiltersByGroup[groupKey] || {};
           const columnFiltered = appliedFiltered.filter((row) => {
             return Object.entries(columnFilters).every(([key, filter]) => {
@@ -619,10 +598,8 @@ export function GenericAccordionGroup({
                 ? colDef.value(row)
                 : (row.details?.[colDef.key] ?? row[colDef.key]);
 
-              // Determine type
               const type = detectColumnType(colDef);
 
-              // Use centralized filter logic
               return applyColumnFilter(cellVal, filter, type);
             });
           });
@@ -633,7 +610,7 @@ export function GenericAccordionGroup({
           const searched =
             enableRowSearch && rowSearch
               ? columnFiltered.filter((row) => {
-                  // Use columns as primary search surface; fallback to stringified row
+
                   const parts = [];
                   (columns || []).forEach((col) => {
                     const v = col.value
@@ -646,19 +623,13 @@ export function GenericAccordionGroup({
                 })
               : columnFiltered;
 
-          // Row sorting (managed by GroupedDataTable or via props)
-          // We pass 'searched' (unsorted) data to GroupedDataTable, which handles sorting.
           const working = searched;
 
-          // Pagination stats (Group level)
           const totalFiltered = working.length;
 
-          // Selection helpers
           const selectedForGroup = selectedRowsByGroup[groupKey] || {};
           const isRowSelected = (row, rowIndex) => {
-            // Note: index passed here might be original index or sorted, depending on caller
-            // In GroupedDataTable, we pass actual sorted index.
-            // Here we just accept what comes.
+
             const rowKey = resolveRowKey(row, groupKey, rowIndex);
             return !!selectedForGroup[rowKey];
           };
@@ -677,8 +648,7 @@ export function GenericAccordionGroup({
                 (acc, m) => acc + Object.keys(m).length,
                 0,
               );
-              
-              // Map the next state to a flat array of selected IDs
+
               if (onSelectionChange) {
                 const allSelectedIds = [];
                 Object.values(next).forEach(groupSelected => {
@@ -699,8 +669,8 @@ export function GenericAccordionGroup({
               const next = { ...prev };
               const bucket = { ...(next[groupKey] || {}) };
               rows.forEach((row, i) => {
-                const rowKey = resolveRowKey(row, groupKey, i); // fallback index issue?
-                // GroupedDataTable should pass row with stable identity or we use row.id
+                const rowKey = resolveRowKey(row, groupKey, i);
+
                 if (checked) bucket[rowKey] = true;
                 else delete bucket[rowKey];
               });
@@ -711,8 +681,7 @@ export function GenericAccordionGroup({
                 (acc, m) => acc + Object.keys(m).length,
                 0,
               );
-              
-              // Map the next state to a flat array of selected IDs
+
               if (onSelectionChange) {
                 const allSelectedIds = [];
                 Object.values(next).forEach(groupSelected => {
@@ -728,7 +697,6 @@ export function GenericAccordionGroup({
             });
           };
 
-          // Group level selection status (for the header checkbox)
           const groupAllSelected =
             enableSelection &&
             totalFiltered > 0 &&
@@ -746,22 +714,19 @@ export function GenericAccordionGroup({
               {enableSelection ? (
                 <div className="pm-accordion-header-row">
                   <div className="pm-accordion-select-wrap">
-                    <input
-                      type="checkbox"
-                      className="pm-select-checkbox"
+                    <AppCheckbox
+                      size="small"
                       checked={!!groupAllSelected}
-                      ref={(el) => {
-                        if (el) el.indeterminate = !!groupSomeSelected;
-                      }}
+                      indeterminate={!!groupSomeSelected && !groupAllSelected}
                       onClick={(e) => {
                         e.stopPropagation();
                       }}
                       onChange={(e) => {
                         const checked = e.target.checked;
-                        // Select all rows in the current filtered set
+
                         selectMany(working, checked);
                       }}
-                      aria-label={`Select ${group.label}`}
+                      inputProps={{ "aria-label": `Select ${group.label}` }}
                     />
                   </div>
                   <div className="pm-accordion-header-content">
@@ -995,21 +960,21 @@ export function GenericAccordionGroup({
                     currencySymbol={displayCurrency}
                     activeTab={activeTab}
                     group={group}
-                    // Controlled Sort via Header
+
                     sort={sortByGroupKey[groupKey]}
                     onSortChange={(newSort) => {
                       setSortByGroupKey((prev) => ({
                         ...prev,
                         [groupKey]: newSort,
                       }));
-                      // Note: We don't reset 'currentPage' here as GroupedDataTable manages it internally.
+
                     }}
-                    // Filtering
+
                     columnFilters={columnFilters}
                     onFilterClick={(e, col) =>
                       handleFilterClick(e, col, groupKey)
                     }
-                    // Selection
+
                     enableSelection={enableSelection}
                     selectedRows={selectedForGroup}
                     onRowSelect={(row, checked, idx) =>
@@ -1018,7 +983,7 @@ export function GenericAccordionGroup({
                     onSelectAll={(rows, checked) => selectMany(rows, checked)}
                     resolveRowKey={(row, i) => resolveRowKey(row, groupKey, i)}
                     rowRender={rowRender}
-                    // Pagination config
+
                     defaultPageSize={defaultPageSize}
                     pageSizeOptions={pageSizeOptions}
                   />

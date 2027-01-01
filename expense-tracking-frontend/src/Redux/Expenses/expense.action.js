@@ -108,7 +108,6 @@ export const getExpensesAction =
     }
   };
 
-// Paginated expenses action for share page - fetches 100 at a time
 export const getPaginatedExpensesAction =
   (page = 0, size = 100, sortOrder = "desc", targetId, append = false) =>
   async (dispatch) => {
@@ -146,7 +145,6 @@ export const getPaginatedExpensesAction =
     }
   };
 
-// Reset paginated expenses
 export const resetPaginatedExpenses = () => ({
   type: "RESET_PAGINATED_EXPENSES",
 });
@@ -248,7 +246,7 @@ export const getExpensesSummaryAction = (targetId) => async (dispatch) => {
   try {
     const { data } = await api.get(`/api/expenses/summary-expenses`, {
       params: {
-        targetId: targetId || "", // Include targetId if provided
+        targetId: targetId || "",
       },
     });
 
@@ -265,7 +263,7 @@ export const getExpenseAction = (id, targetId) => async (dispatch) => {
   try {
     const { data } = await api.get(`/api/expenses/expense/${id}`, {
       params: {
-        targetId: targetId || "", // Include targetId if provided
+        targetId: targetId || "",
       },
     });
     dispatch({ type: GET_EXPENSE_SUCCESS, payload: data });
@@ -299,7 +297,7 @@ export const getExpenseHistory = (targetId) => async (dispatch) => {
   try {
     const { data } = await api.get(`/api/audit-logs/all`, {
       params: {
-        targetId: targetId || "", // Include targetId if provided
+        targetId: targetId || "",
       },
     });
     dispatch({ type: GET_EXPENSES_HISTORY_SUCCESS, payload: data });
@@ -329,7 +327,7 @@ export const copyExpenseAction = (expenseId, targetId) => async (dispatch) => {
   dispatch({ type: COPY_EXPENSE_REQUEST });
 
   try {
-    // Add targetId to the URL if it's provided
+
     const endpoint = targetId
       ? `/api/expenses/${expenseId}/copy?targetId=${targetId}`
       : `/api/expenses/${expenseId}/copy`;
@@ -357,7 +355,7 @@ export const editExpenseAction =
             targetId: targetId || "",
           },
         },
-      ); // Adjust the API endpoint
+      );
       dispatch({ type: EDIT_EXPENSE_SUCCESS, payload: response.data });
       console.log("Expense edited successfully:", response.data);
       return { success: true, data: response.data };
@@ -381,7 +379,7 @@ export const editMultipleExpenseAction =
             targetId: targetId || "",
           },
         },
-      ); // Adjust the API endpoint
+      );
       dispatch({
         type: EDIT_MUTLTIPLE_EXPENSE_SUCCESS,
         payload: response.data,
@@ -443,7 +441,7 @@ export const fetchPreviousExpenses =
         `/api/expenses/before/${expenseName}/${date}`,
         {
           params: {
-            targetId: targetId || "", // Include targetId if provided
+            targetId: targetId || "",
           },
         },
       );
@@ -457,7 +455,6 @@ export const fetchPreviousExpenses =
     } catch (error) {
       console.log("Error fetching previous expenses:", error);
 
-      // Extract error message safely
       const errorMessage =
         typeof error.response?.data === "string"
           ? error.response.data
@@ -503,7 +500,6 @@ export const resetUploadState = () => ({
   type: RESET_UPLOAD_STATE,
 });
 
-// Upload categories Excel (Category Summary sheet) and get preview list
 export const uploadCategoriesFile = (file, targetId) => async (dispatch) => {
   dispatch({ type: UPLOAD_CATEGORIES_REQUEST });
 
@@ -573,14 +569,13 @@ export const saveExpenses = (expenses, targetId) => {
 
 import { submitJob, pollJobProgress } from "../../platform/jobs/jobIntegration";
 
-// Start a tracked bulk save and return jobId
 export const startTrackedSaveExpenses = (expenses, targetId) => async () => {
   try {
-    // Attempt to use the new Job API
+
     const job = await submitJob("BULK_EXPENSE_UPLOAD", { expenses, targetId }, { idempotencyKey: `upload-${Date.now()}` });
     return job?.jobId;
   } catch (error) {
-    // Fallback to legacy endpoint if Job API not yet fully rolled out
+
     console.warn("Job API failed, falling back to legacy tracked upload", error);
     const { data } = await api.post(
       `/api/expenses/add-multiple/tracked`,
@@ -593,22 +588,21 @@ export const startTrackedSaveExpenses = (expenses, targetId) => async () => {
   }
 };
 
-// Poll progress for a jobId; returns the ProgressStatus
 export const pollSaveProgress = async (jobId) => {
   try {
-    // Attempt standard job status
+
     const jobStatus = await pollJobProgress(jobId);
     if (jobStatus && jobStatus.status) {
       return jobStatus;
     }
   } catch (error) {
-    // Ignore and fallback
+
   }
 
   const { data } = await api.get(
     `/api/expenses/add-multiple/progress/${jobId}`,
   );
-  return data; // { jobId, total, processed, percent, status, message }
+  return data;
 };
 export const fetchExpenses =
   (from, to, sortOrder = "desc", targetId) =>
@@ -621,7 +615,7 @@ export const fetchExpenses =
           from,
           to,
           sortOrder,
-          targetId: targetId || "", // optional, only if backend supports it
+          targetId: targetId || "",
         },
       });
 
@@ -642,7 +636,7 @@ export const getExpensesByBudget =
         params: {
           startDate: startDate,
           endDate: endDate,
-          targetId: targetId || "", // optional, only if backend supports it
+          targetId: targetId || "",
         },
       });
 
@@ -653,11 +647,7 @@ export const getExpensesByBudget =
       dispatch({ type: GET_SELECTED_EXPENSE_BUDGET_FAILURE, payload: error });
     }
   };
-// Update the existing fetchCashflowExpenses function
-// Enhanced cashflow fetch supporting explicit dates, type and grouping
-// Usage examples:
-//  fetchCashflowExpenses({ range:'month', offset:0 })
-//  fetchCashflowExpenses({ startDate:'2025-09-01', endDate:'2025-09-30', type:'loss', groupBy:true })
+
 export const fetchCashflowExpenses =
   ({
     range,
@@ -778,7 +768,7 @@ export const getExpensesByParticularDate =
         `/api/expenses/particular-date?date=${date}`,
         {
           params: {
-            targetId: targetId || "", // Include targetId if provided
+            targetId: targetId || "",
           },
         },
       );
@@ -862,12 +852,6 @@ export const fetchCategoriesWithExpenses =
     }
   };
 
-/**
- * Get detailed expense view with budget, category, payment, and occurrence info.
- * @param {string|number} expenseId - The expense ID to fetch
- * @param {string} [targetId] - Optional friend ID for friend access
- * @returns {Function} Async thunk action
- */
 export const getExpenseDetailedView =
   (expenseId, targetId) => async (dispatch) => {
     dispatch({ type: GET_EXPENSE_DETAILED_VIEW_REQUEST });
@@ -905,16 +889,10 @@ export const getExpenseDetailedView =
     }
   };
 
-/**
- * Clear the detailed expense view from state.
- */
 export const clearExpenseDetailedView = () => ({
   type: CLEAR_EXPENSE_DETAILED_VIEW,
 });
 
-/**
- * Invalidate cashflow cache to trigger refetch (e.g. after bill delete).
- */
 export const invalidateCashflow = () => ({
   type: INVALIDATE_CASHFLOW,
 });

@@ -65,11 +65,11 @@ public class ExpenseEventConsumer {
 
     private void handleLargeExpense(JsonNode event) {
         log.debug("Large expense event received - could create alert story if desired");
-        
+
     }
 
     private void handleRecurringExpense(JsonNode event) {
         log.debug("Recurring expense detected - could create insight story if desired");
-        
+
     }
 }

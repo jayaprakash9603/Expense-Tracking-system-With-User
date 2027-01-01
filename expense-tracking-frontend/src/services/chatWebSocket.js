@@ -28,7 +28,7 @@ class ChatWebSocketService {
 
     this.userId = userId;
     const token = localStorage.getItem("jwt") || "";
-    // Include userId in URL for reliable handshake identification (SockJS headers unreliable)
+
     const wsUrlWithUserId = `${WS_URL}?userId=${userId}`;
 
     this.client = new Client({
@@ -43,7 +43,7 @@ class ChatWebSocketService {
       onConnect: () => {
         this.connected = true;
         this.reconnectAttempts = 0;
-        // Register user session with backend
+
         this.client.publish({
           destination: "/app/connect",
           body: JSON.stringify({ userId: this.userId }),
@@ -176,7 +176,6 @@ class ChatWebSocketService {
       payload.replyToMessageId = replyToId;
     }
 
-    // Include tempId so backend can return it for optimistic update matching
     if (tempId) {
       payload.tempId = tempId;
     }
@@ -250,7 +249,6 @@ class ChatWebSocketService {
 
     if (validIds.length === 0) return;
 
-    // Send all message IDs in a single batch request to avoid N+1 queries
     this.client.publish({
       destination: "/app/mark-read-batch",
       body: JSON.stringify({

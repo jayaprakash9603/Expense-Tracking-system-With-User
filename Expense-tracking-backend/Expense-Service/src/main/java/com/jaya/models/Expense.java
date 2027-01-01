@@ -42,7 +42,6 @@ public class Expense {
 
     private String categoryName = "";
 
-    
     @OneToOne(mappedBy = "expense", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonManagedReference
     @ToString.Exclude

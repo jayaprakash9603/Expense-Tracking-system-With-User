@@ -1,4 +1,3 @@
-// ...existing code...
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 import { CHAT_WS_URL } from "../config/api";
@@ -19,7 +18,6 @@ export function createStompClient({ token } = {}) {
   return {
     client,
 
-    // activate with connection logging and safe onConnect invocation
     activate: (onConnect) => {
       client.onConnect = (frame) => {
         try {
@@ -68,7 +66,7 @@ export function createStompClient({ token } = {}) {
             const payload = msg.body ? JSON.parse(msg.body) : undefined;
             callback(payload, msg);
           } catch (e) {
-            // fallback to raw body if JSON parse fails
+
             callback(msg.body, msg);
           }
         },
@@ -76,4 +74,3 @@ export function createStompClient({ token } = {}) {
       ),
   };
 }
-// ...existing

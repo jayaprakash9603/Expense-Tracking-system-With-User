@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "group".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const GROUP_ENDPOINTS = {
   "groups.by-id": { key: "groups.by-id", service: "group", method: "GET", path: "/api/groups/{id}", auth: true },
   "groups.create": { key: "groups.create", service: "group", method: "POST", path: "/api/groups", auth: true },

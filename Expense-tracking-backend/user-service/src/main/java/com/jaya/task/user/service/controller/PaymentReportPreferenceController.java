@@ -13,11 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-
-
-
-
-
 @Deprecated
 @RestController
 @RequestMapping("/api/user/payment-report-preferences")
@@ -31,10 +26,6 @@ public class PaymentReportPreferenceController {
     private static final String PREFERENCE_KEY = "preference";
 
     private final PaymentReportPreferenceService paymentReportPreferenceService;
-
-    
-
-
 
     @GetMapping
     public ResponseEntity<Object> getPaymentReportPreference(
@@ -52,9 +43,6 @@ public class PaymentReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to fetch payment report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @PostMapping
     public ResponseEntity<Object> savePaymentReportPreference(
@@ -75,9 +63,6 @@ public class PaymentReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to save payment report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @DeleteMapping
     public ResponseEntity<Object> resetPaymentReportPreference(

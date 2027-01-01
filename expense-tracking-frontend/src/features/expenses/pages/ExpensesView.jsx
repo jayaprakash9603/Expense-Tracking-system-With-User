@@ -33,7 +33,7 @@ const ExpensesView = () => {
 
   return (
     <>
-      {/* <div className="w-[calc(100vw-350px)] h-[50px] bg-[#1b1b1b]"></div> */}
+
       <Box
         sx={{
           bgcolor: "#0b0b0b",
@@ -122,7 +122,7 @@ const ExpensesView = () => {
                 gap: 2,
                 flexWrap: "wrap",
                 width: "100%",
-                justifyContent: "flex-end", // Align plus icon to the right
+                justifyContent: "flex-end",
               },
             }}
           >

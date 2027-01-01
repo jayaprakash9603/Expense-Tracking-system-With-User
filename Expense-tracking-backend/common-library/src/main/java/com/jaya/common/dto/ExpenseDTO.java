@@ -12,10 +12,6 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -61,11 +57,6 @@ public class ExpenseDTO implements Serializable {
     @Builder.Default
     private Set<Integer> budgetIds = new HashSet<>();
 
-    
-
-    
-
-
     @Data
     @Builder
     @NoArgsConstructor
@@ -95,32 +86,18 @@ public class ExpenseDTO implements Serializable {
         @Builder.Default
         private boolean masked = false;
 
-        
-
-
         public double getAmountSafe() {
             return amount != null ? amount : 0.0;
         }
-
-        
-
 
         public double getNetAmountSafe() {
             return netAmount != null ? netAmount : 0.0;
         }
 
-        
-
-
         public double getCreditDueSafe() {
             return creditDue != null ? creditDue : 0.0;
         }
     }
-
-    
-
-    
-
 
     public static ExpenseDTO minimal(Integer id, Integer userId) {
         return ExpenseDTO.builder()
@@ -128,9 +105,6 @@ public class ExpenseDTO implements Serializable {
                 .userId(userId)
                 .build();
     }
-
-    
-
 
     public static ExpenseDTO basic(Integer id, Integer userId, Integer categoryId, Double amount) {
         return ExpenseDTO.builder()

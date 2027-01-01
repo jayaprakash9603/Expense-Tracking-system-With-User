@@ -9,26 +9,9 @@ import java.util.Optional;
 @Repository
 public interface DashboardPreferenceRepository extends JpaRepository<DashboardPreference, Long> {
 
-    
-
-
-
-
-
     Optional<DashboardPreference> findByUserId(Integer userId);
 
-    
-
-
-
-
-
     boolean existsByUserId(Integer userId);
-
-    
-
-
-
 
     void deleteByUserId(Integer userId);
 }

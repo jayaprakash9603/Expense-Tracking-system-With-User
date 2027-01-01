@@ -1,7 +1,3 @@
-/**
- * useTranslation Hook
- * Custom hook to access translation functions
- */
 import { useContext } from "react";
 import { LanguageContext } from "../i18n/LanguageContext";
 

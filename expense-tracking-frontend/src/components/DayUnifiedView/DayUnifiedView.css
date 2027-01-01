@@ -1,4 +1,3 @@
-/* Light theme */
 .light .day-unified-scroll {
   scrollbar-color: #14b8a6 #f5f5f5;
 }
@@ -10,7 +9,6 @@
   border: 2px solid #f5f5f5;
 }
 
-/* Dark theme */
 .dark .day-unified-scroll {
   scrollbar-color: #14b8a6 #101010;
 }
@@ -22,7 +20,6 @@
   border: 2px solid #101010;
 }
 
-/* Default (dark) */
 .day-unified-scroll {
   scrollbar-width: thin;
   scrollbar-color: #14b8a6 #101010;

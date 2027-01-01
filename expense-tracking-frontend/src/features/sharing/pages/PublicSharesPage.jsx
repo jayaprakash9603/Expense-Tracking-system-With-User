@@ -1,19 +1,3 @@
-/**
- * =============================================================================
- * PublicSharesPage - View All Public Shared QR Codes
- * =============================================================================
- *
- * Production-grade Public Shares page following the MySharesPage pattern:
- * 1. Display all publicly available shares from all users
- * 2. Show share status (active, expired)
- * 3. Quick actions (view, copy link, download QR)
- * 4. Statistics dashboard with SharedOverviewCards
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -76,10 +60,6 @@ import {
 import QrDisplayScreen from "../../../components/sharing/QrDisplayScreen";
 import BackButton from "../../../components/common/BackButton";
 
-// =============================================================================
-// Constants
-// =============================================================================
-
 const STATUS_COLORS = {
   active: "#10b981",
   expired: "#f59e0b",
@@ -92,24 +72,18 @@ const RESOURCE_ICONS = {
   BUDGET: <BudgetIcon sx={{ fontSize: 20 }} />,
 };
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
 const PublicSharesPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { colors } = useTheme();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
 
-  // Redux state
   const {
     publicShares = [],
     publicSharesLoading,
     publicSharesError,
   } = useSelector((state) => state.shares);
 
-  // Local state
   const [viewMode, setViewMode] = useState("grid");
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState(0);
@@ -120,10 +94,6 @@ const PublicSharesPage = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [menuShareId, setMenuShareId] = useState(null);
 
-  // ---------------------------------------------------------------------------
-  // Data Fetching
-  // ---------------------------------------------------------------------------
-
   const loadData = useCallback(() => {
     dispatch(fetchPublicShares());
   }, [dispatch]);
@@ -131,10 +101,6 @@ const PublicSharesPage = () => {
   useEffect(() => {
     loadData();
   }, [loadData]);
-
-  // ---------------------------------------------------------------------------
-  // Utility Functions
-  // ---------------------------------------------------------------------------
 
   const getShareStatus = (share) => {
     if (!share.isActive) return "revoked";
@@ -169,10 +135,6 @@ const PublicSharesPage = () => {
       toast.error("Failed to copy link");
     }
   };
-
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
 
   const handleViewQr = async (share) => {
     handleMenuClose();
@@ -248,10 +210,6 @@ const PublicSharesPage = () => {
     setViewMode(viewMode === "grid" ? "list" : "grid");
   };
 
-  // ---------------------------------------------------------------------------
-  // Filtered Data & Statistics
-  // ---------------------------------------------------------------------------
-
   const activeCount = useMemo(
     () => publicShares.filter((s) => getShareStatus(s) === "active").length,
     [publicShares],
@@ -262,11 +220,9 @@ const PublicSharesPage = () => {
     [publicShares],
   );
 
-  // Filter shares based on active tab and search term
   const filteredShares = useMemo(() => {
     let filtered = [...publicShares];
 
-    // Filter by search term
     if (searchTerm) {
       const search = searchTerm.toLowerCase();
       filtered = filtered.filter(
@@ -280,7 +236,6 @@ const PublicSharesPage = () => {
       );
     }
 
-    // Filter by tab
     if (activeTab === 1) {
       filtered = filtered.filter((s) => getShareStatus(s) === "active");
     } else if (activeTab === 2) {
@@ -290,7 +245,6 @@ const PublicSharesPage = () => {
     return filtered;
   }, [publicShares, searchTerm, activeTab]);
 
-  // Prepare data for SharedOverviewCards
   const overviewCardsData = useMemo(
     () => [
       {
@@ -305,10 +259,6 @@ const PublicSharesPage = () => {
     ],
     [publicShares.length, activeCount, expiredCount],
   );
-
-  // ---------------------------------------------------------------------------
-  // Render Functions
-  // ---------------------------------------------------------------------------
 
   const renderShareCard = (share) => {
     const status = getShareStatus(share);
@@ -337,7 +287,7 @@ const PublicSharesPage = () => {
         onClick={() => !isDisabled && handleAccessShare(share)}
       >
         <CardContent sx={{ pb: 1, pt: 1.5, px: 2 }}>
-          {/* Header */}
+
           <Box
             sx={{
               display: "flex",
@@ -422,7 +372,6 @@ const PublicSharesPage = () => {
             </IconButton>
           </Box>
 
-          {/* Owner Info */}
           {share.owner && (
             <Box
               sx={{
@@ -460,7 +409,6 @@ const PublicSharesPage = () => {
             </Box>
           )}
 
-          {/* Info Row */}
           <Box
             sx={{
               display: "flex",
@@ -498,7 +446,6 @@ const PublicSharesPage = () => {
             />
           </Box>
 
-          {/* Stats Row */}
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
               <TimeIcon sx={{ fontSize: 14, color: "var(--color-secondary-text)" }} />
@@ -520,7 +467,6 @@ const PublicSharesPage = () => {
             </Box>
           </Box>
 
-          {/* Share URL - Compact */}
           <Box
             sx={{
               display: "flex",
@@ -688,10 +634,6 @@ const PublicSharesPage = () => {
     </Box>
   );
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
-
   if (publicSharesLoading && publicShares.length === 0) {
     return (
       <Box
@@ -756,7 +698,7 @@ const PublicSharesPage = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header Section */}
+
       <Box
         sx={{
           display: "flex",
@@ -782,7 +724,6 @@ const PublicSharesPage = () => {
           </Typography>
         </Box>
 
-        {/* Action Buttons */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <Tooltip title="Refresh">
             <IconButton
@@ -830,17 +771,14 @@ const PublicSharesPage = () => {
 
       <Divider sx={{ borderColor: "var(--color-border-color)", mb: 1.5 }} />
 
-      {/* Error Alert */}
       {publicSharesError && (
         <Alert severity="error" sx={{ mb: 1.5 }} onClose={() => {}}>
           {publicSharesError}
         </Alert>
       )}
 
-      {/* Statistics Cards */}
       <SharedOverviewCards data={overviewCardsData} mode="shares" />
 
-      {/* Tabs */}
       <Box
         sx={{
           mb: 1.5,
@@ -887,7 +825,6 @@ const PublicSharesPage = () => {
         </Tabs>
       </Box>
 
-      {/* Search & Filter Bar */}
       <Box
         sx={{
           background: `linear-gradient(135deg, ${colors.card_bg} 0%, ${colors.secondary_bg} 100%)`,
@@ -942,7 +879,6 @@ const PublicSharesPage = () => {
         />
       </Box>
 
-      {/* Shares Grid/List - Scrollable Area */}
       <Box
         sx={{
           flex: 1,
@@ -983,7 +919,6 @@ const PublicSharesPage = () => {
         )}
       </Box>
 
-      {/* Context Menu */}
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
@@ -1042,7 +977,6 @@ const PublicSharesPage = () => {
         </MenuItem>
       </Menu>
 
-      {/* QR Display Modal */}
       <QrDisplayScreen
         open={showQrModal}
         onClose={() => {

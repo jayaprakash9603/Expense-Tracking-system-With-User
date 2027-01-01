@@ -31,8 +31,6 @@ public class ExpenseDetails {
     private String comments;
     private double creditDue;
 
-    
-    
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumn(name = "expense_id")
     @JsonBackReference

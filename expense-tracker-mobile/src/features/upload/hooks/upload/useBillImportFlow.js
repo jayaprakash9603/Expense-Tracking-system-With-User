@@ -137,7 +137,7 @@ export function useBillImportFlow({ targetId = "" }) {
       pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {
-      // Clear the preview so a second tap cannot re-import the same bills.
+
       dispatch(fetchBillsAction());
       setBills([]);
       setSearch("");

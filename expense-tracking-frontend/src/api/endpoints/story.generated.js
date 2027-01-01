@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "story".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const STORY_ENDPOINTS = {
   "stories.admin-create": { key: "stories.admin-create", service: "story", method: "POST", path: "/api/admin/stories", auth: true },
   "stories.admin-delete": { key: "stories.admin-delete", service: "story", method: "DELETE", path: "/api/admin/stories/{id}", auth: true },

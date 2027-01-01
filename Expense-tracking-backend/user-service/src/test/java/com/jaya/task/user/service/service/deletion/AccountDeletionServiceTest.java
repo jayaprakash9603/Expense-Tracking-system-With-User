@@ -127,7 +127,7 @@ class AccountDeletionServiceTest {
     void handleResult_marksSuccessAndFinalizesWhenAllStepsDone() {
         DeletionSaga saga = purgingSaga(9);
         DeletionStep step = saga.getSteps().get(0);
-        // Second step already succeeded so this result should finalize the saga.
+
         saga.getSteps().get(1).setStatus(DeletionStep.Status.SUCCEEDED);
         when(stepRepository.findByIdempotencyKey(step.getIdempotencyKey())).thenReturn(Optional.of(step));
         User user = newUser(9);
@@ -151,8 +151,7 @@ class AccountDeletionServiceTest {
         DeletionSaga saga = purgingSaga(11);
         DeletionStep step = saga.getSteps().get(0);
         step.setAttemptCount(properties.getMaxAttempts());
-        // Second step already succeeded so a terminal failure here should
-        // mark the whole saga FAILED.
+
         saga.getSteps().get(1).setStatus(DeletionStep.Status.SUCCEEDED);
         when(stepRepository.findByIdempotencyKey(step.getIdempotencyKey())).thenReturn(Optional.of(step));
         User user = newUser(11);
@@ -168,7 +167,7 @@ class AccountDeletionServiceTest {
         assertThat(step.getStatus()).isEqualTo(DeletionStep.Status.FAILED);
         assertThat(saga.getState()).isEqualTo(DeletionSaga.State.FAILED);
         assertThat(user.getAccountStatus()).isEqualTo(AccountStatus.FAILED);
-        // DLQ + failure lifecycle event should have been written.
+
         ArgumentCaptor<DeletionOutbox> captor = ArgumentCaptor.forClass(DeletionOutbox.class);
         verify(outboxRepository, Mockito.atLeast(2)).save(captor.capture());
         assertThat(captor.getAllValues())

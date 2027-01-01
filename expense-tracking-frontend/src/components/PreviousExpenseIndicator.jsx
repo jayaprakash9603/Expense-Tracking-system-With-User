@@ -4,40 +4,19 @@ import PropTypes from "prop-types";
 import { useTheme } from "../hooks/useTheme";
 import useUserSettings from "../hooks/useUserSettings";
 
-/**
- * PreviousExpenseIndicator Component
- *
- * A reusable indicator that displays information about a previously created expense.
- * Shows the date when the expense was last added and provides additional details on hover.
- *
- * @component
- * @example
- * ```jsx
- * <PreviousExpenseIndicator
- *   expense={previousExpenseData}
- *   isLoading={false}
- *   position="right"
- *   showTooltip={true}
- *   dateFormat="DD MMM YYYY"
- * />
- * ```
- */
 const PreviousExpenseIndicator = ({
-  // Main data
+
   expense = null,
   isLoading = false,
 
-  // Display configuration
-  position = "right", // "left" | "right"
+  position = "right",
   showTooltip = true,
   dateFormat = "DD MMM YYYY",
 
-  // Text customization
   label = "Previously Added",
-  labelPosition = "top", // "top" | "left" | "none"
+  labelPosition = "top",
 
-  // Styling options
-  variant = "gradient", // "gradient" | "solid" | "outline"
+  variant = "gradient",
   colorScheme = {
     primary: "#00dac6",
     secondary: "#00b8a0",
@@ -45,26 +24,21 @@ const PreviousExpenseIndicator = ({
     subtext: "#00dac6",
   },
 
-  // Tooltip configuration
   tooltipConfig = {},
 
-  // Additional features
-  icon = "calendar", // "calendar" | "clock" | "info" | "custom" | null
-  customIcon = null, // React component or JSX
+  icon = "calendar",
+  customIcon = null,
   className = "",
-  onClick = null, // Click handler for the entire component
+  onClick = null,
 
-  // Accessibility
   ariaLabel = "Previously added expense information",
 }) => {
   const { colors } = useTheme();
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Don't render if no expense data
   if (!expense) return null;
 
-  // Merge tooltip config with defaults
   const defaultTooltipConfig = {
     showAmount: true,
     showPaymentMethod: true,
@@ -80,7 +54,6 @@ const PreviousExpenseIndicator = ({
     ...tooltipConfig,
   };
 
-  // Icon components
   const CalendarIcon = () => (
     <svg
       width="16"
@@ -127,7 +100,6 @@ const PreviousExpenseIndicator = ({
     </svg>
   );
 
-  // Select icon based on prop
   const renderIcon = () => {
     if (customIcon) return customIcon;
     if (icon === null) return null;
@@ -144,7 +116,6 @@ const PreviousExpenseIndicator = ({
     }
   };
 
-  // Get variant styles
   const getVariantStyles = () => {
     const baseStyles = {
       borderLeftWidth: "4px",
@@ -181,19 +152,16 @@ const PreviousExpenseIndicator = ({
     }
   };
 
-  // Format payment method using custom formatter or default
   const formatPaymentMethod = (paymentMethod) => {
     if (mergedTooltipConfig.paymentMethodFormatter) {
       return mergedTooltipConfig.paymentMethodFormatter(paymentMethod);
     }
 
-    // Default formatter
     const formatted = String(paymentMethod || "")
       .replace(/([A-Z])/g, " $1")
       .replace(/^./, (str) => str.toUpperCase())
       .trim();
 
-    // Handle specific cases
     const lower = String(paymentMethod || "")
       .toLowerCase()
       .trim();
@@ -209,7 +177,6 @@ const PreviousExpenseIndicator = ({
     return formatted;
   };
 
-  // Format type using custom formatter or default
   const formatType = (type) => {
     if (mergedTooltipConfig.typeFormatter) {
       return mergedTooltipConfig.typeFormatter(type);
@@ -217,12 +184,10 @@ const PreviousExpenseIndicator = ({
     return type === "loss" ? "Loss" : "Gain";
   };
 
-  // Get tooltip position class
   const getTooltipPosition = () => {
     return position === "left" ? "left-0" : "right-0";
   };
 
-  // Get tooltip arrow position
   const getTooltipArrow = () => {
     return position === "left" ? "left-4" : "right-4";
   };
@@ -237,9 +202,9 @@ const PreviousExpenseIndicator = ({
     >
       <div
         className={`
-          flex items-center gap-2 
-          px-4 py-2 
-          shadow-lg 
+          flex items-center gap-2
+          px-4 py-2
+          shadow-lg
           transition-all duration-300
           ${onClick ? "cursor-pointer" : ""}
         `}
@@ -250,7 +215,7 @@ const PreviousExpenseIndicator = ({
         }}
       >
         <div className="flex items-center gap-2">
-          {/* Icon with glow effect */}
+
           {renderIcon() && (
             <div className="relative">
               <div
@@ -261,7 +226,6 @@ const PreviousExpenseIndicator = ({
             </div>
           )}
 
-          {/* Text content */}
           <div
             className={`flex ${
               labelPosition === "left"
@@ -286,14 +250,13 @@ const PreviousExpenseIndicator = ({
           </div>
         </div>
 
-        {/* Hover tooltip with details */}
         {showTooltip && (
           <div
             className={`
-              absolute ${getTooltipPosition()} top-full mt-2 w-64 
-              rounded-lg shadow-xl p-3 
-              opacity-0 invisible 
-              group-hover:opacity-100 group-hover:visible 
+              absolute ${getTooltipPosition()} top-full mt-2 w-64
+              rounded-lg shadow-xl p-3
+              opacity-0 invisible
+              group-hover:opacity-100 group-hover:visible
               transition-all duration-200 z-50
             `}
             style={{
@@ -303,7 +266,7 @@ const PreviousExpenseIndicator = ({
             }}
           >
             <div className="space-y-2">
-              {/* Amount */}
+
               {mergedTooltipConfig.showAmount &&
                 expense.expense?.amount !== undefined && (
                   <div className="flex justify-between items-center">
@@ -324,7 +287,6 @@ const PreviousExpenseIndicator = ({
                   </div>
                 )}
 
-              {/* Payment Method */}
               {mergedTooltipConfig.showPaymentMethod &&
                 expense.expense?.paymentMethod && (
                   <div className="flex justify-between items-center">
@@ -343,7 +305,6 @@ const PreviousExpenseIndicator = ({
                   </div>
                 )}
 
-              {/* Type */}
               {mergedTooltipConfig.showType && expense.expense?.type && (
                 <div className="flex justify-between items-center">
                   <span
@@ -365,7 +326,6 @@ const PreviousExpenseIndicator = ({
               )}
             </div>
 
-            {/* Tooltip Arrow */}
             <div
               className={`absolute -top-1 ${getTooltipArrow()} w-2 h-2 transform rotate-45`}
               style={{
@@ -381,9 +341,8 @@ const PreviousExpenseIndicator = ({
   );
 };
 
-// PropTypes for type checking and documentation
 PreviousExpenseIndicator.propTypes = {
-  // Main data
+
   expense: PropTypes.shape({
     date: PropTypes.string.isRequired,
     expense: PropTypes.shape({
@@ -394,16 +353,13 @@ PreviousExpenseIndicator.propTypes = {
   }),
   isLoading: PropTypes.bool,
 
-  // Display configuration
   position: PropTypes.oneOf(["left", "right"]),
   showTooltip: PropTypes.bool,
   dateFormat: PropTypes.string,
 
-  // Text customization
   label: PropTypes.string,
   labelPosition: PropTypes.oneOf(["top", "left", "none"]),
 
-  // Styling options
   variant: PropTypes.oneOf(["gradient", "solid", "outline"]),
   colorScheme: PropTypes.shape({
     primary: PropTypes.string,
@@ -412,7 +368,6 @@ PreviousExpenseIndicator.propTypes = {
     subtext: PropTypes.string,
   }),
 
-  // Tooltip configuration
   tooltipConfig: PropTypes.shape({
     showAmount: PropTypes.bool,
     showPaymentMethod: PropTypes.bool,
@@ -422,13 +377,11 @@ PreviousExpenseIndicator.propTypes = {
     typeFormatter: PropTypes.func,
   }),
 
-  // Additional features
   icon: PropTypes.oneOf(["calendar", "clock", "info", "custom", null]),
   customIcon: PropTypes.node,
   className: PropTypes.string,
   onClick: PropTypes.func,
 
-  // Accessibility
   ariaLabel: PropTypes.string,
 };
 

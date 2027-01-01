@@ -36,14 +36,14 @@ public class TypingIndicatorController {
         Integer senderId = extractUserId(payload, headerAccessor);
         if (senderId == null) return;
 
-        Integer recipientId = payload.get("recipientId") != null 
-            ? Integer.parseInt(payload.get("recipientId").toString()) 
+        Integer recipientId = payload.get("recipientId") != null
+            ? Integer.parseInt(payload.get("recipientId").toString())
             : null;
-        Integer groupId = payload.get("groupId") != null 
-            ? Integer.parseInt(payload.get("groupId").toString()) 
+        Integer groupId = payload.get("groupId") != null
+            ? Integer.parseInt(payload.get("groupId").toString())
             : null;
-        Boolean isTyping = payload.get("isTyping") != null 
-            ? Boolean.parseBoolean(payload.get("isTyping").toString()) 
+        Boolean isTyping = payload.get("isTyping") != null
+            ? Boolean.parseBoolean(payload.get("isTyping").toString())
             : false;
 
         Map<String, Object> response = new HashMap<>();
@@ -82,25 +82,22 @@ public class TypingIndicatorController {
     }
 
     private Integer extractUserId(Map<String, Object> payload, SimpMessageHeaderAccessor headerAccessor) {
-        // First try to get from session map (most reliable)
+
         String sessionId = headerAccessor.getSessionId();
         Integer userId = webSocketConfig.getUserIdBySession(sessionId);
         if (userId != null) {
             return userId;
         }
 
-        // Then try payload
         if (payload.containsKey("senderId")) {
             return Integer.parseInt(payload.get("senderId").toString());
         }
 
-        // Finally try session attributes
         Map<String, Object> sessionAttributes = headerAccessor.getSessionAttributes();
         if (sessionAttributes != null && sessionAttributes.containsKey("userId")) {
             return (Integer) sessionAttributes.get("userId");
         }
 
-        // Last resort - try JWT
         String jwt = null;
         if (headerAccessor.getNativeHeader("Authorization") != null) {
             jwt = headerAccessor.getNativeHeader("Authorization").get(0);

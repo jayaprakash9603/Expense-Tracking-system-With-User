@@ -6,20 +6,6 @@ import AppDialog from "./AppDialog";
 import { DangerButton, SecondaryButton } from "../Button";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * DeleteDialog - Semantic dialog for delete confirmations
- *
- * Use for destructive actions that require user confirmation.
- *
- * @example
- * <DeleteDialog
- *   open={showDelete}
- *   onClose={() => setShowDelete(false)}
- *   onDelete={handleDelete}
- *   itemName="Monthly Budget"
- *   itemType="budget"
- * />
- */
 const DeleteDialog = ({
   open,
   onClose,
@@ -42,7 +28,6 @@ const DeleteDialog = ({
     onDelete?.();
   };
 
-  // Generate default message if not provided
   const defaultMessage = itemName
     ? `Are you sure you want to delete "${itemName}"? This action cannot be undone.`
     : `Are you sure you want to delete this ${itemType}? This action cannot be undone.`;
@@ -104,31 +89,31 @@ const DeleteDialog = ({
 };
 
 DeleteDialog.propTypes = {
-  /** Whether the dialog is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Delete handler */
+
   onDelete: PropTypes.func.isRequired,
-  /** Dialog title */
+
   title: PropTypes.string,
-  /** Custom message (overrides default) */
+
   message: PropTypes.node,
-  /** Name of item being deleted (for default message) */
+
   itemName: PropTypes.string,
-  /** Type of item being deleted (for default message) */
+
   itemType: PropTypes.string,
-  /** Text for delete button */
+
   deleteText: PropTypes.string,
-  /** Text for cancel button */
+
   cancelText: PropTypes.string,
-  /** Loading state for delete button */
+
   deleteLoading: PropTypes.bool,
-  /** Disabled state for delete button */
+
   deleteDisabled: PropTypes.bool,
-  /** Show warning icon */
+
   showWarningIcon: PropTypes.bool,
-  /** Max width of dialog */
+
   maxWidth: PropTypes.oneOf(["xs", "sm", "md", "lg", "xl", false]),
 };
 

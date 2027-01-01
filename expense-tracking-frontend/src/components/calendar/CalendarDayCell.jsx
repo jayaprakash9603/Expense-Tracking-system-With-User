@@ -80,7 +80,7 @@ export default function CalendarDayCell({
   const canClick = !disabled && typeof onClick === "function";
 
   const tooltipContent = useMemo(() => {
-    // Keep tooltips lightweight + helpful, shown only on hover.
+
     if (disabled) {
       return (
         <Typography variant="caption" sx={{ color: "var(--color-primary-text)" }}>
@@ -291,7 +291,7 @@ export default function CalendarDayCell({
             height: "100%",
           }}
         >
-          {/* Salary Day Indicator */}
+
           {isSalaryDay && (
             <DateIndicator
               type="salary"
@@ -302,7 +302,6 @@ export default function CalendarDayCell({
             />
           )}
 
-          {/* Today Indicator */}
           {isToday && (
             <DateIndicator
               type="today"
@@ -313,7 +312,6 @@ export default function CalendarDayCell({
             />
           )}
 
-          {/* Salary lock marker (visual only; avoids adding edit UX in calendar) */}
           {isSalaryDay && (
             <Box
               sx={{
@@ -336,7 +334,6 @@ export default function CalendarDayCell({
             </Box>
           )}
 
-          {/* Day number */}
           <Typography
             variant="body1"
             fontWeight={700}
@@ -348,7 +345,6 @@ export default function CalendarDayCell({
             {dayNumber}
           </Typography>
 
-          {/* Amounts */}
           {!showIcons && (spending !== 0 || income !== 0) && (
             <Box
               sx={{
@@ -453,7 +449,6 @@ export default function CalendarDayCell({
             </Box>
           )}
 
-          {/* Icon mode (categories/payment methods) */}
           {showIcons && (
             <Box
               sx={{

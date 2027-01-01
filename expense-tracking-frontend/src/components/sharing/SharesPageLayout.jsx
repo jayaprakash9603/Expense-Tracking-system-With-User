@@ -1,26 +1,3 @@
-/**
- * =============================================================================
- * SharesPageLayout - Reusable Layout Component for Share Pages
- * =============================================================================
- *
- * A reusable layout component that provides consistent structure for:
- * - MySharesPage
- * - PublicSharesPage
- * - SharedWithMePage
- *
- * Features:
- * - Header with title, refresh, and action buttons
- * - Statistics overview cards
- * - Tab navigation for filtering
- * - Search bar
- * - Grid/List view toggle
- * - Loading and empty states
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import {
   Box,
@@ -48,50 +25,42 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import SharedOverviewCards from "../charts/SharedOverviewCards";
 
-// =============================================================================
-// Component
-// =============================================================================
-
 const SharesPageLayout = ({
-  // Page configuration
+
   title,
   subtitle,
-  // Data
+
   shares = [],
   loading,
   error,
-  // Statistics
+
   overviewCardsData,
-  // Tabs
+
   tabs = [],
   activeTab,
   onTabChange,
-  // Search
+
   searchTerm,
   onSearchChange,
   searchPlaceholder = "Search by name, type, or token...",
-  // View mode
+
   viewMode,
   onViewModeToggle,
-  // Actions
+
   onRefresh,
   showCreateButton = false,
   createButtonText = "New Share",
   onCreateClick,
-  // Custom action buttons
+
   actionButtons,
-  // Render content
+
   renderCard,
   renderEmptyState,
-  // Additional content
+
   children,
 }) => {
   const { colors } = useTheme();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
-
-  // ---------------------------------------------------------------------------
-  // Loading State
-  // ---------------------------------------------------------------------------
 
   if (loading && shares.length === 0) {
     return (
@@ -142,10 +111,6 @@ const SharesPageLayout = ({
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Default Empty State
-  // ---------------------------------------------------------------------------
-
   const defaultEmptyState = (
     <Box
       sx={{
@@ -191,10 +156,6 @@ const SharesPageLayout = ({
     </Box>
   );
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
-
   return (
     <Box
       sx={{
@@ -210,7 +171,7 @@ const SharesPageLayout = ({
         overflow: "hidden",
       }}
     >
-      {/* Header Section */}
+
       <Box
         sx={{
           display: "flex",
@@ -234,7 +195,6 @@ const SharesPageLayout = ({
           </Typography>
         </Box>
 
-        {/* Action Buttons */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           {onRefresh && (
             <IconButton
@@ -307,19 +267,16 @@ const SharesPageLayout = ({
 
       <Divider sx={{ borderColor: "var(--color-border-color)", mb: 1.5 }} />
 
-      {/* Error Alert */}
       {error && (
         <Alert severity="error" sx={{ mb: 1.5 }} onClose={() => {}}>
           {error}
         </Alert>
       )}
 
-      {/* Statistics Cards */}
       {overviewCardsData && (
         <SharedOverviewCards data={overviewCardsData} mode="shares" />
       )}
 
-      {/* Tabs */}
       {tabs.length > 0 && (
         <Box
           sx={{
@@ -368,7 +325,6 @@ const SharesPageLayout = ({
         </Box>
       )}
 
-      {/* Search & Filter Bar */}
       {onSearchChange && (
         <Box
           sx={{
@@ -427,7 +383,6 @@ const SharesPageLayout = ({
         </Box>
       )}
 
-      {/* Content Area - Scrollable */}
       <Box
         sx={{
           flex: 1,
@@ -472,7 +427,6 @@ const SharesPageLayout = ({
         )}
       </Box>
 
-      {/* Additional Children (Modals, Menus, etc.) */}
       {children}
     </Box>
   );

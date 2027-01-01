@@ -77,7 +77,6 @@ export function ThemeProvider({ children }) {
         applyUserSettingsEnhancements(JSON.parse(stored));
       }
     } catch {
-      /* ignore */
     }
   }, []);
 

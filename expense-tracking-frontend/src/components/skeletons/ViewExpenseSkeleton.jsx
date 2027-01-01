@@ -3,9 +3,6 @@ import { Skeleton, Box, useMediaQuery } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 import PageHeader from "../PageHeader";
 
-/**
- * ViewExpenseSkeleton - Loading skeleton for ViewExpense component
- */
 const ViewExpenseSkeleton = ({ onClose, containerStyle }) => {
   const { colors } = useTheme();
   const isMobile = useMediaQuery("(max-width:600px)");

@@ -6,10 +6,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-/**
- * Confirms the shared static JWT secret meets minimum length.
- * Secret source of truth: {@link JwtSecretConstants#SECRET}.
- */
 @Component
 @Profile("!test")
 public class ProductionJwtSecretValidator implements ApplicationRunner {

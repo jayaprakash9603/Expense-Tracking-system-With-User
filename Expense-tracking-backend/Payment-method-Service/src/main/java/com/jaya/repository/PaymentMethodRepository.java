@@ -1,4 +1,3 @@
-
 package com.jaya.repository;
 
 import com.jaya.dto.PaymentMethodSearchDTO;
@@ -17,29 +16,24 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, In
 
     Optional<PaymentMethod> findByUserIdAndId(Integer userId, Integer id);
 
-    
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT pm FROM PaymentMethod pm WHERE pm.userId = :userId AND pm.id = :id")
     Optional<PaymentMethod> findByUserIdAndIdWithDetails(@Param("userId") Integer userId, @Param("id") Integer id);
 
     List<PaymentMethod> findByUserId(@Param("userId") Integer userId);
 
-    
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT DISTINCT pm FROM PaymentMethod pm WHERE pm.userId = :userId")
     List<PaymentMethod> findByUserIdWithDetails(@Param("userId") Integer userId);
 
-    
     List<PaymentMethod> findByUserIdAndNameAndType(Integer userId, String name, String type);
 
     List<PaymentMethod> findByName(String name);
 
-    
     List<PaymentMethod> findByNameAndType(String name, String type);
 
     List<PaymentMethod> findByUserIdAndName(Integer userId, String name);
 
-    
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT DISTINCT pm FROM PaymentMethod pm WHERE pm.userId = :userId AND pm.name = :name")
     List<PaymentMethod> findByUserIdAndNameWithDetails(@Param("userId") Integer userId, @Param("name") String name);
@@ -55,19 +49,13 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, In
 
     List<PaymentMethod> findByIsGlobalTrue();
 
-    
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT DISTINCT pm FROM PaymentMethod pm WHERE pm.isGlobal = true")
     List<PaymentMethod> findByIsGlobalTrueWithDetails();
 
-    
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT pm FROM PaymentMethod pm WHERE pm.id = :id")
     Optional<PaymentMethod> findByIdWithDetails(@Param("id") Integer id);
-
-    
-
-
 
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT DISTINCT pm FROM PaymentMethod pm WHERE pm.userId = :userId AND " +
@@ -75,12 +63,6 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, In
             "LOWER(pm.type) LIKE LOWER(CONCAT('%', :query, '%'))) " +
             "ORDER BY pm.name ASC")
     List<PaymentMethod> searchPaymentMethodsFuzzy(@Param("userId") Integer userId, @Param("query") String query);
-
-    
-
-
-
-
 
     @Query("SELECT new com.jaya.dto.PaymentMethodSearchDTO(pm.id, pm.name, pm.description, pm.type, pm.amount, pm.isGlobal, pm.icon, pm.color, pm.userId) "
             +
@@ -90,9 +72,6 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, In
             "ORDER BY pm.name ASC")
     List<PaymentMethodSearchDTO> searchPaymentMethodsFuzzyWithLimit(@Param("userId") Integer userId,
             @Param("query") String query);
-
-    
-
 
     @EntityGraph(attributePaths = { "userIds", "editUserIds", "expenseIds" })
     @Query("SELECT DISTINCT pm FROM PaymentMethod pm WHERE (pm.userId = :userId OR pm.isGlobal = true) AND " +

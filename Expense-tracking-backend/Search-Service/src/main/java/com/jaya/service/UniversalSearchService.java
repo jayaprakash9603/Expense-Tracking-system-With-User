@@ -161,7 +161,7 @@ public class UniversalSearchService {
                 })
                 .timeout(Duration.ofMillis(searchTimeoutMs))
                 .map(response -> {
-                    // Extract data from ApiResponse wrapper
+
                     List<Map<String, Object>> categories = extractListFromApiResponse(response);
                     Map<Integer, Map<String, Object>> categoryMap = new HashMap<>();
                     for (Map<String, Object> cat : categories) {
@@ -257,7 +257,7 @@ public class UniversalSearchService {
                 })
                 .timeout(Duration.ofMillis(searchTimeoutMs))
                 .map(response -> {
-                    // Extract data from ApiResponse wrapper
+
                     List<Map<String, Object>> categories = extractListFromApiResponse(response);
                     return mapCategoryResults(categories, limit);
                 })
@@ -692,26 +692,17 @@ public class UniversalSearchService {
         return dateStr;
     }
 
-    /**
-     * Extracts the list from an ApiResponse wrapper.
-     * ApiResponse format: { "success": true, "data": [...], ... }
-     * Falls back to empty list if extraction fails.
-     */
     @SuppressWarnings("unchecked")
     private List<Map<String, Object>> extractListFromApiResponse(Map<String, Object> response) {
         if (response == null) {
             return Collections.emptyList();
         }
 
-        // Try to extract the 'data' field from ApiResponse wrapper
         Object data = response.get("data");
         if (data instanceof List) {
             return (List<Map<String, Object>>) data;
         }
 
-        // If no 'data' field or not a list, check if response itself is a list
-        // structure
-        // (this handles non-wrapped responses gracefully)
         log.warn("Could not extract list from ApiResponse, data field was: {}",
                 data != null ? data.getClass().getSimpleName() : "null");
         return Collections.emptyList();

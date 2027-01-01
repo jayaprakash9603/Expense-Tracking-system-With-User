@@ -15,7 +15,6 @@ export function paymentToneClass(paymentMethod) {
   return "bg-slate-500";
 }
 
-/** Collapsed accordion header: payment icon, name, date, and total amount (mirrors the web card). */
 export function BillImportSummary({ bill }) {
   const { t } = useLanguage();
   const { format } = useMoneyFormatter();

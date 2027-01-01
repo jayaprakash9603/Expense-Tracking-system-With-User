@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { AppCheckbox } from "../../../components/ui";
 import { useDispatch, useSelector } from "react-redux";
 import {
   BarChart,
@@ -47,7 +48,6 @@ import {
 import { setBillSelection } from "../../../Redux/SharedSelection/sharedSelection.action";
 import NoDataPlaceholder from "../../../components/NoDataPlaceholder";
 
-// Skeleton Components (type-specific)
 const BarChartSkeletonInner = () => (
   <div className="skeleton-chart">
     <div className="skeleton-bars">
@@ -484,8 +484,7 @@ const BillsTable = ({
   timeframeLabel,
 }) => {
   const dispatch = useDispatch();
-  
-  // Clear selections on unmount
+
   useEffect(() => {
     return () => {
       dispatch(setBillSelection([]));
@@ -554,14 +553,12 @@ const BillsTable = ({
             <thead>
               <tr>
                 <th style={{ width: '40px', textAlign: 'center' }}>
-                  <input 
-                    type="checkbox" 
+                  <AppCheckbox
+                    size="small"
                     checked={allSelected}
-                    ref={input => {
-                      if (input) input.indeterminate = someSelected;
-                    }}
+                    indeterminate={someSelected}
                     onChange={(e) => handleSelectAll(e.target.checked)}
-                    style={{ cursor: 'pointer' }}
+                    inputProps={{ "aria-label": "Select all bills" }}
                   />
                 </th>
                 <th>Date</th>
@@ -576,11 +573,10 @@ const BillsTable = ({
               {filteredBills.map((bill) => (
                 <tr key={bill.id}>
                   <td style={{ textAlign: 'center' }}>
-                    <input 
-                      type="checkbox" 
+                    <AppCheckbox
+                      size="small"
                       checked={selectedBills.includes(bill.id)}
                       onChange={(e) => handleCheckboxChange(bill.id, e.target.checked)}
-                      style={{ cursor: 'pointer' }}
                     />
                   </td>
                   <td>{formatDate(bill.date, dateFormat)}</td>
@@ -760,10 +756,8 @@ const BillReport = () => {
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Theme hook must be called unconditionally at top-level (before any early returns)
   const { colors, mode } = useTheme();
 
-  // Section customization hook for layout preferences
   const {
     sections: layoutSections,
     visibleSections,
@@ -772,7 +766,6 @@ const BillReport = () => {
     isSaving: isLayoutSaving,
   } = useBillReportLayout();
 
-  // Customize modal state
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
 
   const billQueryParams = useMemo(() => {
@@ -1037,7 +1030,7 @@ const BillReport = () => {
     let series = [];
 
     if (isYearLike) {
-      // Aggregate by month for year/all views
+
       const buckets = points.reduce((acc, p) => {
         const y = p.dateObj.getFullYear();
         const m = p.dateObj.getMonth();
@@ -1134,11 +1127,9 @@ const BillReport = () => {
 
   const renderRadialLabel = (entry) => `${currencySymbol}${entry.amount}`;
 
-  // Helper to check if a section is visible
   const isSectionVisible = (sectionId) =>
     visibleSections.some((s) => s.id === sectionId && s.visible);
 
-  // Helper to render a section by its ID
   const renderSection = (sectionId) => {
     switch (sectionId) {
       case "overview-cards":
@@ -1279,7 +1270,6 @@ const BillReport = () => {
     }
   };
 
-  // Get sections for rendering in order - separate grid and non-grid sections
   const gridSectionIds = [
     "category-chart",
     "payment-method-chart",
@@ -1365,7 +1355,6 @@ const BillReport = () => {
         showExportButton={false}
       />
 
-      {/* Render sections in user-defined order */}
       {filteredBills.length === 0 ? (
         <>
           {isSectionVisible("overview-cards") &&
@@ -1374,17 +1363,17 @@ const BillReport = () => {
         </>
       ) : (
         <>
-          {/* Render sections in the exact order defined by visibleSections */}
+
           {(() => {
             const elements = [];
             let gridSectionsBuffer = [];
 
             visibleSections.forEach((section, index) => {
               if (gridSectionIds.includes(section.id)) {
-                // Collect consecutive grid sections
+
                 gridSectionsBuffer.push(section);
               } else {
-                // If we have grid sections buffered, render them first as a grid
+
                 if (gridSectionsBuffer.length > 0) {
                   elements.push(
                     <div key={`grid-${index}`} className="chart-report-grid">
@@ -1393,12 +1382,11 @@ const BillReport = () => {
                   );
                   gridSectionsBuffer = [];
                 }
-                // Render the non-grid section
+
                 elements.push(renderSection(section.id));
               }
             });
 
-            // Render any remaining grid sections
             if (gridSectionsBuffer.length > 0) {
               elements.push(
                 <div key="grid-final" className="chart-report-grid">
@@ -1421,7 +1409,6 @@ const BillReport = () => {
         onReset={handleResetFilters}
       />
 
-      {/* Section Customization Modal */}
       <SectionCustomizationModal
         open={isCustomizeOpen}
         onClose={() => setIsCustomizeOpen(false)}

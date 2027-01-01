@@ -18,36 +18,13 @@ import DroppableColumn from "./DroppableColumn";
 import BulkMoveControls from "./BulkMoveControls";
 import { getDialogStyles } from "./customizationStyles";
 
-/**
- * SectionCustomizationModal - Main reusable customization modal
- * Composes smaller components following Composition over Inheritance
- *
- * Props:
- * - open: boolean - Modal visibility
- * - onClose: () => void - Close handler
- * - sections: Array<{id, name, type, visible}> - Section configuration
- * - onSaveLayout: (sections) => void - Save handler
- * - onResetLayout: () => void - Reset handler
- *
- * Customization Props:
- * - title: string - Modal title
- * - subtitle: string - Modal subtitle
- * - icon: Component - Header icon
- * - typeLabels: {full, half, bottom} - Labels for section types
- * - labels: object - Custom labels for all text
- * - showReset: boolean - Show reset button
- * - availableTitle: string - Available column title
- * - availableSubtitle: string - Available column subtitle
- * - activeTitle: string - Active column title
- * - activeSubtitle: string - Active column subtitle
- */
 const SectionCustomizationModal = ({
   open,
   onClose,
   sections,
   onSaveLayout,
   onResetLayout,
-  // Customization props with defaults
+
   title = "Customize Layout",
   subtitle = "Drag sections between columns • Reorder active sections",
   icon: HeaderIcon = DashboardIcon,
@@ -65,9 +42,8 @@ const SectionCustomizationModal = ({
   const isDark = mode === "dark";
   const muiTheme = useMuiTheme();
 
-  // Responsive breakpoints
-  const isMobile = useMediaQuery(muiTheme.breakpoints.down("sm")); // < 600px
-  const isTablet = useMediaQuery(muiTheme.breakpoints.between("sm", "md")); // 600-900px
+  const isMobile = useMediaQuery(muiTheme.breakpoints.down("sm"));
+  const isTablet = useMediaQuery(muiTheme.breakpoints.between("sm", "md"));
   const isSmallScreen = isMobile || isTablet;
 
   const {

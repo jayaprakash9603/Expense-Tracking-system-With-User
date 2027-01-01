@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "budget".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const BUDGET_ENDPOINTS = {
   "budgets.budgets-for-expense": { key: "budgets.budgets-for-expense", service: "budget", method: "GET", path: "/api/budgets/expenses", auth: true },
   "budgets.by-id": { key: "budgets.by-id", service: "budget", method: "GET", path: "/api/budgets/{budgetId}", auth: true },

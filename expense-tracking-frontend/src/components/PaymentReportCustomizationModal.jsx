@@ -2,11 +2,6 @@ import React from "react";
 import { CreditCard as PaymentIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * PaymentReportCustomizationModal
- * Payment Report-specific wrapper around the generic SectionCustomizationModal.
- * Follows Open/Closed Principle: Extends base component without modification.
- */
 export default function PaymentReportCustomizationModal({
   open,
   onClose,
@@ -23,7 +18,7 @@ export default function PaymentReportCustomizationModal({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Payment Report-specific customization
+
       title="Customize Payment Report"
       subtitle="Drag sections between columns • Reorder active sections"
       icon={PaymentIcon}

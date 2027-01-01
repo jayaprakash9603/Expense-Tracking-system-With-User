@@ -41,10 +41,9 @@ public class AdminController {
         try {
             List<User> allUsers = userService.getAllUsers();
 
-            
             List<User> filteredUsers = allUsers.stream()
                     .filter(user -> {
-                        
+
                         if (search != null && !search.isEmpty()) {
                             String searchLower = search.toLowerCase();
                             return (user.getFullName() != null
@@ -54,7 +53,7 @@ public class AdminController {
                         return true;
                     })
                     .filter(user -> {
-                        
+
                         if (role != null && !role.isEmpty() && !role.equals("ALL")) {
                             return user.getRoles() != null && user.getRoles().contains("ROLE_" + role);
                         }
@@ -62,7 +61,6 @@ public class AdminController {
                     })
                     .collect(Collectors.toList());
 
-            
             int total = filteredUsers.size();
             int start = page * size;
             int end = Math.min(start + size, total);
@@ -122,9 +120,6 @@ public class AdminController {
                 return ResponseEntity.notFound().build();
             }
 
-            
-            
-
             return ResponseEntity.ok(Map.of(
                     "message", "User status updated successfully",
                     "userId", userId,
@@ -183,7 +178,7 @@ public class AdminController {
                         case "SUSPEND":
                         case "ACTIVATE":
                         case "DEACTIVATE":
-                            
+
                             break;
                     }
                     successCount++;
@@ -262,7 +257,6 @@ public class AdminController {
         return getAllUsers(jwt, 0, 1000, null, null, null);
     }
 
-    
     @lombok.Data
     public static class BulkActionRequest {
         private List<Integer> userIds;

@@ -1,16 +1,8 @@
-/**
- * Story Redux Actions
- * API calls and state mutations for Stories feature
- */
 import { api } from "../../config/api";
 import { STORY_ACTION_TYPES } from "./story.actionTypes";
 
-// Base URL for story service
 const STORY_API_BASE = "/api/stories";
 
-/**
- * Fetch active stories for the current user
- */
 export const fetchStories = (userId) => async (dispatch) => {
   dispatch({ type: STORY_ACTION_TYPES.FETCH_STORIES_REQUEST });
 
@@ -37,9 +29,6 @@ export const fetchStories = (userId) => async (dispatch) => {
   }
 };
 
-/**
- * Mark a story as seen
- */
 export const markStorySeen = (storyId, userId) => async (dispatch) => {
   try {
     await api.post(`${STORY_API_BASE}/${storyId}/seen?userId=${userId}`);
@@ -50,13 +39,10 @@ export const markStorySeen = (storyId, userId) => async (dispatch) => {
     });
   } catch (error) {
     console.error("Mark story seen error:", error);
-    // Non-critical, don't throw
+
   }
 };
 
-/**
- * Mark CTA as clicked
- */
 export const markCtaClicked = (storyId, ctaId, userId) => async (dispatch) => {
   try {
     await api.post(
@@ -69,13 +55,10 @@ export const markCtaClicked = (storyId, ctaId, userId) => async (dispatch) => {
     });
   } catch (error) {
     console.error("Mark CTA clicked error:", error);
-    // Non-critical, don't throw
+
   }
 };
 
-/**
- * Dismiss a story
- */
 export const dismissStory = (storyId, userId) => async (dispatch) => {
   try {
     await api.post(`${STORY_API_BASE}/${storyId}/dismiss?userId=${userId}`);
@@ -90,9 +73,6 @@ export const dismissStory = (storyId, userId) => async (dispatch) => {
   }
 };
 
-/**
- * WebSocket event handlers
- */
 export const storyReceived = (story) => ({
   type: STORY_ACTION_TYPES.STORY_RECEIVED,
   payload: story,
@@ -108,16 +88,10 @@ export const storyDeleted = (storyId) => ({
   payload: { storyId },
 });
 
-/**
- * Trigger a refresh of all stories (called from WebSocket REFRESH_STORIES event)
- */
 export const refreshStories = () => ({
   type: STORY_ACTION_TYPES.REFRESH_STORIES,
 });
 
-/**
- * Viewing state actions
- */
 export const setCurrentStoryIndex = (index) => ({
   type: STORY_ACTION_TYPES.SET_CURRENT_STORY_INDEX,
   payload: index,
@@ -132,9 +106,6 @@ export const closeStoryViewer = () => ({
   type: STORY_ACTION_TYPES.CLOSE_STORY_VIEWER,
 });
 
-/**
- * WebSocket connection state
- */
 export const wsConnected = () => ({
   type: STORY_ACTION_TYPES.WS_CONNECTED,
 });
@@ -143,15 +114,8 @@ export const wsDisconnected = () => ({
   type: STORY_ACTION_TYPES.WS_DISCONNECTED,
 });
 
-// ==========================================
-// ADMIN API Actions
-// ==========================================
-
 const ADMIN_STORY_API_BASE = "/api/admin/stories";
 
-/**
- * Fetch all stories for admin (includes all statuses)
- */
 export const fetchAdminStories =
   (status = null, page = 0, size = 10) =>
   async (dispatch) => {
@@ -174,9 +138,6 @@ export const fetchAdminStories =
     }
   };
 
-/**
- * Create a new story (admin only)
- */
 export const createStory = (storyData) => async (dispatch) => {
   try {
     const { data } = await api.post(ADMIN_STORY_API_BASE, storyData);
@@ -195,9 +156,6 @@ export const createStory = (storyData) => async (dispatch) => {
   }
 };
 
-/**
- * Update an existing story (admin only)
- */
 export const updateStory = (storyId, storyData) => async (dispatch) => {
   try {
     const { data } = await api.put(
@@ -219,9 +177,6 @@ export const updateStory = (storyId, storyData) => async (dispatch) => {
   }
 };
 
-/**
- * Delete a story (admin only)
- */
 export const deleteStory = (storyId) => async (dispatch) => {
   try {
     await api.delete(`${ADMIN_STORY_API_BASE}/${storyId}`);
@@ -240,9 +195,6 @@ export const deleteStory = (storyId) => async (dispatch) => {
   }
 };
 
-/**
- * Update story status (admin only) - ACTIVE, PAUSED, etc.
- */
 export const updateStoryStatus = (storyId, status) => async (dispatch) => {
   try {
     const { data } = await api.patch(
@@ -263,9 +215,6 @@ export const updateStoryStatus = (storyId, status) => async (dispatch) => {
   }
 };
 
-/**
- * Archive a story (admin only)
- */
 export const archiveStory = (storyId) => async (dispatch) => {
   try {
     const { data } = await api.post(
@@ -286,9 +235,6 @@ export const archiveStory = (storyId) => async (dispatch) => {
   }
 };
 
-/**
- * Get story statistics for admin dashboard
- */
 export const getStoryStats = () => async () => {
   try {
     const { data } = await api.get(`${ADMIN_STORY_API_BASE}/stats`);

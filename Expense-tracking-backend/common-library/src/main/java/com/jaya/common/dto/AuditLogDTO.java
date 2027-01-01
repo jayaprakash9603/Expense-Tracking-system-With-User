@@ -11,10 +11,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -53,22 +49,16 @@ public class AuditLogDTO implements Serializable {
 
     private String correlationId;
 
-    
     private Map<String, Object> oldValues;
 
     private Map<String, Object> newValues;
 
-    
     private Map<String, Object> metadata;
-
-    
 
     public static final String SEVERITY_INFO = "INFO";
     public static final String SEVERITY_WARNING = "WARNING";
     public static final String SEVERITY_ERROR = "ERROR";
     public static final String SEVERITY_CRITICAL = "CRITICAL";
-
-    
 
     public static final String ACTION_CREATE = "CREATE";
     public static final String ACTION_UPDATE = "UPDATE";
@@ -78,11 +68,6 @@ public class AuditLogDTO implements Serializable {
     public static final String ACTION_LOGOUT = "LOGOUT";
     public static final String ACTION_EXPORT = "EXPORT";
     public static final String ACTION_IMPORT = "IMPORT";
-
-    
-
-    
-
 
     public static AuditLogDTO basic(String serviceName, Integer userId, String action, String entityType,
             String entityId) {
@@ -97,9 +82,6 @@ public class AuditLogDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public static AuditLogDTO create(String serviceName, Integer userId, String entityType, String entityId,
             Map<String, Object> newValues) {
         return AuditLogDTO.builder()
@@ -113,9 +95,6 @@ public class AuditLogDTO implements Serializable {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static AuditLogDTO update(String serviceName, Integer userId, String entityType, String entityId,
             Map<String, Object> oldValues, Map<String, Object> newValues) {
@@ -132,9 +111,6 @@ public class AuditLogDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public static AuditLogDTO delete(String serviceName, Integer userId, String entityType, String entityId,
             Map<String, Object> oldValues) {
         return AuditLogDTO.builder()
@@ -148,9 +124,6 @@ public class AuditLogDTO implements Serializable {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static AuditLogDTO login(String serviceName, Integer userId, String ipAddress, String userAgent) {
         return AuditLogDTO.builder()

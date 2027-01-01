@@ -43,12 +43,6 @@ const buildHighlightedNodes = (text, indices, highlightStyle) => {
   return out;
 };
 
-/**
- * HighlightedText
- *
- * - `mode="fuzzy"` highlights VS Code-like subsequence matches.
- * - `mode="exact"` highlights contiguous substring matches.
- */
 const HighlightedText = ({
   text,
   query,
@@ -96,7 +90,6 @@ const HighlightedText = ({
       );
     }
 
-    // fuzzy
     const needle = normalizeFuzzyQuery(q);
     const indices = getFuzzyMatchIndices(s, needle);
     if (!indices) return s;

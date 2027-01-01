@@ -1,18 +1,3 @@
-/**
- * =============================================================================
- * ShareModal - Step-wise Share Creation Modal with QR Code
- * =============================================================================
- *
- * Production-grade share creation flow following MFA setup patterns:
- * Step 1: Select data type and items to share
- * Step 2: Configure permissions and expiry
- * Step 3: Review and generate QR code
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -25,7 +10,6 @@ import {
   Select,
   MenuItem,
   TextField,
-  Checkbox,
   FormControlLabel,
   Typography,
   Box,
@@ -46,6 +30,7 @@ import {
   Grid,
   InputAdornment,
 } from "@mui/material";
+import { AppCheckbox } from "../ui";
 import {
   Close as CloseIcon,
   Receipt as ReceiptIcon,
@@ -65,10 +50,6 @@ import {
   createShare,
   clearShareError,
 } from "../../Redux/Shares/shares.actions";
-
-// =============================================================================
-// Constants
-// =============================================================================
 
 const STEPS = ["Select Data", "Configure Access", "Review & Generate"];
 
@@ -107,21 +88,6 @@ const EXPIRY_OPTIONS = [
   { value: "custom", label: "Custom Date", description: "Pick specific date" },
 ];
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
-/**
- * Step-wise Modal for creating a new share with QR code.
- * Allows selecting data (expenses, categories, budgets),
- * permission level (VIEW/EDIT), and expiry duration.
- *
- * @param {boolean} open - Whether the modal is open
- * @param {function} onClose - Callback when modal closes
- * @param {function} onShareCreated - Callback when share is created
- * @param {string} preSelectedType - Pre-select resource type (EXPENSE, CATEGORY, BUDGET)
- * @param {Array} preSelectedItems - Pre-selected items from parent component
- */
 const ShareModal = ({
   open,
   onClose,
@@ -133,17 +99,12 @@ const ShareModal = ({
   const { colors, mode } = useTheme();
   const isDark = mode === "dark";
 
-  // Redux state
   const { createShareLoading, createShareError, currentShare } = useSelector(
     (state) => state.shares,
   );
   const { expenses } = useSelector((state) => state.expenses);
   const { categories } = useSelector((state) => state.categories);
   const { budgets } = useSelector((state) => state.budgets);
-
-  // ---------------------------------------------------------------------------
-  // State Management
-  // ---------------------------------------------------------------------------
 
   const [activeStep, setActiveStep] = useState(0);
   const [resourceType, setResourceType] = useState("EXPENSE");
@@ -155,11 +116,6 @@ const ShareModal = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [error, setError] = useState("");
 
-  // ---------------------------------------------------------------------------
-  // Effects
-  // ---------------------------------------------------------------------------
-
-  // Handle pre-selected items when modal opens
   useEffect(() => {
     if (open) {
       if (preSelectedType) {
@@ -183,7 +139,6 @@ const ShareModal = ({
     }
   }, [open, preSelectedType, preSelectedItems]);
 
-  // Reset on close
   useEffect(() => {
     if (!open) {
       setActiveStep(0);
@@ -197,11 +152,6 @@ const ShareModal = ({
     }
   }, [open, dispatch]);
 
-  // ---------------------------------------------------------------------------
-  // Computed Values
-  // ---------------------------------------------------------------------------
-
-  // Get available items based on resource type
   const availableItems = useMemo(() => {
     const expenseList = Array.isArray(expenses)
       ? expenses
@@ -283,7 +233,6 @@ const ShareModal = ({
     }
   }, [resourceType, expenses, categories, budgets]);
 
-  // Filter items by search
   const filteredItems = useMemo(() => {
     if (!searchTerm) return availableItems;
     const search = searchTerm.toLowerCase();
@@ -293,10 +242,6 @@ const ShareModal = ({
         item.subtitle?.toLowerCase().includes(search),
     );
   }, [availableItems, searchTerm]);
-
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
 
   const handleToggleItem = useCallback((item) => {
     setSelectedItems((prev) => {
@@ -367,13 +312,6 @@ const ShareModal = ({
     onClose();
   };
 
-  // ---------------------------------------------------------------------------
-  // Render Functions
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Step 1: Select Data Type & Items
-   */
   const renderSelectDataStep = () => (
     <Box>
       <Typography
@@ -389,7 +327,6 @@ const ShareModal = ({
         Choose the type of data and select specific items to share.
       </Typography>
 
-      {/* Data Type Selection Cards */}
       <Grid container spacing={1.5} sx={{ mb: 2 }}>
         {DATA_TYPE_OPTIONS.map((option) => (
           <Grid item xs={4} key={option.value}>
@@ -445,7 +382,6 @@ const ShareModal = ({
         ))}
       </Grid>
 
-      {/* Search and Select All */}
       <Box sx={{ display: "flex", gap: 2, mb: 1.5, alignItems: "center" }}>
         <TextField
           size="small"
@@ -466,7 +402,7 @@ const ShareModal = ({
         />
         <FormControlLabel
           control={
-            <Checkbox
+            <AppCheckbox
               checked={
                 selectedItems.length === filteredItems.length &&
                 filteredItems.length > 0
@@ -488,7 +424,6 @@ const ShareModal = ({
         />
       </Box>
 
-      {/* Items List */}
       <Paper
         variant="outlined"
         sx={{
@@ -542,7 +477,7 @@ const ShareModal = ({
                   }}
                 >
                   <ListItemIcon sx={{ minWidth: 36 }}>
-                    <Checkbox checked={isSelected} size="small" />
+                    <AppCheckbox checked={isSelected} size="small" />
                   </ListItemIcon>
                   <ListItemIcon sx={{ minWidth: 36, color: colors.primary }}>
                     {item.icon}
@@ -564,7 +499,6 @@ const ShareModal = ({
         )}
       </Paper>
 
-      {/* Selection Count */}
       <Box sx={{ mt: 1.5, display: "flex", alignItems: "center", gap: 1 }}>
         <CheckIcon
           sx={{
@@ -595,9 +529,6 @@ const ShareModal = ({
     </Box>
   );
 
-  /**
-   * Step 2: Configure Permissions & Expiry
-   */
   const renderConfigureAccessStep = () => (
     <Box>
       <Typography
@@ -613,7 +544,6 @@ const ShareModal = ({
         Set the permission level and how long this share will be active.
       </Typography>
 
-      {/* Share Name */}
       <TextField
         fullWidth
         label="Share Name (Optional)"
@@ -629,7 +559,6 @@ const ShareModal = ({
         }}
       />
 
-      {/* Permission Selection */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1, fontWeight: 600 }}
@@ -723,7 +652,6 @@ const ShareModal = ({
         </Grid>
       </Grid>
 
-      {/* Expiry Selection */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1, fontWeight: 600 }}
@@ -759,7 +687,6 @@ const ShareModal = ({
         ))}
       </Box>
 
-      {/* Custom Expiry Date */}
       {expiryOption === "custom" && (
         <TextField
           fullWidth
@@ -778,9 +705,6 @@ const ShareModal = ({
     </Box>
   );
 
-  /**
-   * Step 3: Review & Generate
-   */
   const renderReviewStep = () => (
     <Box>
       <Typography
@@ -796,7 +720,6 @@ const ShareModal = ({
         Confirm the details below and generate your QR code.
       </Typography>
 
-      {/* Summary Card */}
       <Paper
         variant="outlined"
         sx={{
@@ -807,7 +730,7 @@ const ShareModal = ({
           mb: 2,
         }}
       >
-        {/* Share Name */}
+
         {shareName && (
           <Box sx={{ mb: 1.5 }}>
             <Typography
@@ -825,7 +748,6 @@ const ShareModal = ({
           </Box>
         )}
 
-        {/* Data Type */}
         <Box sx={{ mb: 1.5 }}>
           <Typography
             variant="caption"
@@ -844,7 +766,6 @@ const ShareModal = ({
           </Box>
         </Box>
 
-        {/* Items Count */}
         <Box sx={{ mb: 1.5 }}>
           <Typography
             variant="caption"
@@ -862,7 +783,6 @@ const ShareModal = ({
 
         <Divider sx={{ my: 1.5, borderColor: isDark ? "#333333" : colors.border }} />
 
-        {/* Permission */}
         <Box sx={{ mb: 1.5 }}>
           <Typography
             variant="caption"
@@ -881,7 +801,6 @@ const ShareModal = ({
           </Box>
         </Box>
 
-        {/* Expiry */}
         <Box>
           <Typography
             variant="caption"
@@ -905,7 +824,6 @@ const ShareModal = ({
         </Box>
       </Paper>
 
-      {/* Selected Items Preview */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1, fontWeight: 600, fontSize: "0.8rem" }}
@@ -941,7 +859,6 @@ const ShareModal = ({
         )}
       </Box>
 
-      {/* Error Display */}
       {(error || createShareError) && (
         <Alert severity="error" sx={{ mt: 1.5 }}>
           {error || createShareError}
@@ -949,10 +866,6 @@ const ShareModal = ({
       )}
     </Box>
   );
-
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
 
   return (
     <Dialog
@@ -988,7 +901,7 @@ const ShareModal = ({
         },
       }}
     >
-      {/* Header */}
+
       <DialogTitle
         sx={{
           display: "flex",
@@ -1010,7 +923,6 @@ const ShareModal = ({
         </IconButton>
       </DialogTitle>
 
-      {/* Stepper */}
       <Box
         sx={{
           px: 3,
@@ -1053,7 +965,6 @@ const ShareModal = ({
         </Stepper>
       </Box>
 
-      {/* Content */}
       <DialogContent
         sx={{
           px: 3,
@@ -1067,7 +978,6 @@ const ShareModal = ({
         {activeStep === 2 && renderReviewStep()}
       </DialogContent>
 
-      {/* Actions */}
       <Box
         sx={{
           display: "flex",

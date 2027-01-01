@@ -1,5 +1,3 @@
-   
-
 package com.jaya.repository;
 
 import com.jaya.models.GroupInvitation;
@@ -35,10 +33,6 @@ public interface GroupInvitationRepository extends JpaRepository<GroupInvitation
 
  @Query("SELECT gi FROM GroupInvitation gi WHERE gi.groupId = :groupId")
     List<GroupInvitation> findSentInvitationsByGroupId(@Param("groupId") Integer groupId);
-
-
-
-
 
 List<GroupInvitation> findByGroupIdAndStatusIn(Integer groupId, List<InvitationStatus> statuses);
 }

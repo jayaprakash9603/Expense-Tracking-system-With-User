@@ -2,16 +2,6 @@ import React from "react";
 import { Box, Skeleton, Typography } from "@mui/material";
 import { useTheme } from "../hooks/useTheme";
 
-/**
- * DayViewSkeleton - Reusable loader/empty placeholder for day-based views (transactions, bills)
- * Props:
- *  loading: boolean - whether data is being fetched
- *  isEmpty: boolean - whether there is no data after loading
- *  showAddHint: boolean - whether to display the hint to add a new item (only for users with write access)
- *  emptyTitle?: string - main empty state title (default: 'No records')
- *  emptySubtitle?: string - optional subtitle below the title
- *  iconSrc?: string - optional image path for empty state illustration
- */
 const DayViewSkeleton = ({
   loading,
   isEmpty,

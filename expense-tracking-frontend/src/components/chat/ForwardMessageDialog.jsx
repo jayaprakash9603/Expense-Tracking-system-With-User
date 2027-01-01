@@ -10,13 +10,13 @@ import {
   ListItemAvatar,
   ListItemText,
   Avatar,
-  Checkbox,
   TextField,
   Box,
   Typography,
   InputAdornment,
   IconButton,
 } from "@mui/material";
+import { AppCheckbox } from "../ui";
 import SearchIcon from "@mui/icons-material/Search";
 import CloseIcon from "@mui/icons-material/Close";
 import ForwardIcon from "@mui/icons-material/Forward";
@@ -201,13 +201,10 @@ function ForwardMessageDialog({
                       : "transparent",
                   }}
                 >
-                  <Checkbox
+                  <AppCheckbox
                     checked={isSelected}
                     sx={{
                       color: "var(--color-secondary-text)",
-                      "&.Mui-checked": {
-                        color: "var(--color-primary-accent)",
-                      },
                     }}
                   />
                   <ListItemAvatar>

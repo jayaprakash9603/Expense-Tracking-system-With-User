@@ -10,13 +10,6 @@ import {
   Percent,
 } from "lucide-react";
 
-/**
- * Budget Overview Grid Component
- * Displays budget information in a card grid format
- * Supports dark/light theme and follows DRY principles
- *
- * @param {Array} budgets - Array of budget objects with name, totalSpent, allocated, expenses, etc.
- */
 const BudgetOverviewGrid = ({ budgets = [] }) => {
   const { colors, mode } = useTheme();
   const isDark = mode === "dark";
@@ -30,7 +23,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
       return null;
     }
 
-    // Normalize to midnight to avoid DST/timezone artifacts.
     start.setHours(0, 0, 0, 0);
     end.setHours(0, 0, 0, 0);
 
@@ -39,31 +31,21 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
     return Math.max(1, diffDays);
   };
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const [cardsPerPage, setCardsPerPage] = useState(8); // Default 8 cards
+  const [cardsPerPage, setCardsPerPage] = useState(8);
 
-  /**
-   * Calculate utilization percentage for a budget
-   */
   const calculateUtilization = (spent, allocated) => {
     if (!allocated || allocated === 0) return 0;
     return Math.min((spent / allocated) * 100, 999.99);
   };
 
-  /**
-   * Get status color based on utilization percentage
-   */
   const getStatusColor = (utilization) => {
-    if (utilization >= 100) return "#ff6b6b"; // Over budget - Red
-    if (utilization >= 80) return "#ffa94d"; // Warning - Orange
-    if (utilization >= 50) return "#4ecdc4"; // Good - Cyan
-    return "#51cf66"; // Excellent - Green
+    if (utilization >= 100) return "#ff6b6b";
+    if (utilization >= 80) return "#ffa94d";
+    if (utilization >= 50) return "#4ecdc4";
+    return "#51cf66";
   };
 
-  /**
-   * Format currency
-   */
   const formatCurrency = (amount) => {
     return `₹${Number(amount || 0).toLocaleString("en-IN", {
       minimumFractionDigits: 2,
@@ -71,11 +53,8 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
     })}`;
   };
 
-  /**
-   * Render individual budget card
-   */
   const BudgetCard = ({ budget }) => {
-    // Use correct field names from backend
+
     const spent = budget.totalLoss || budget.totalSpent || 0;
     const allocated = budget.allocatedAmount || 0;
     const transactionCount =
@@ -110,7 +89,7 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           overflow: "hidden",
         }}
       >
-        {/* Color indicator bar at top */}
+
         <div
           style={{
             position: "absolute",
@@ -122,7 +101,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           }}
         />
 
-        {/* Budget Header */}
         <div
           style={{
             marginBottom: "12px",
@@ -185,7 +163,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
             )}
           </div>
 
-          {/* Spend velocity */}
           <div
             style={{
               marginTop: "6px",
@@ -225,7 +202,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           </div>
         </div>
 
-        {/* Progress Bar */}
         <div style={{ marginBottom: "10px" }}>
           <div
             style={{
@@ -275,7 +251,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           </div>
         </div>
 
-        {/* Stats Grid */}
         <div
           style={{
             display: "grid",
@@ -284,7 +259,7 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
             marginBottom: "8px",
           }}
         >
-          {/* Spent */}
+
           <div
             style={{
               background: isDark ? "#1a1a1a" : "#f8f9fa",
@@ -316,7 +291,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
             </div>
           </div>
 
-          {/* Allocated */}
           <div
             style={{
               background: isDark ? "#1a1a1a" : "#f8f9fa",
@@ -349,7 +323,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           </div>
         </div>
 
-        {/* Remaining Amount */}
         <div
           style={{
             display: "flex",
@@ -393,7 +366,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
           </span>
         </div>
 
-        {/* Transaction Count */}
         <div
           style={{
             marginTop: "8px",
@@ -441,19 +413,16 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
     );
   }
 
-  // Pagination logic
   const totalBudgets = budgets.length;
   const totalPages = Math.ceil(totalBudgets / cardsPerPage);
   const startIndex = (currentPage - 1) * cardsPerPage;
   const endIndex = startIndex + cardsPerPage;
   const currentBudgets = budgets.slice(startIndex, endIndex);
 
-  // Show pagination only if more than 8 cards
   const showPagination = totalBudgets > 8;
 
-  // Enable scroll when per page > 8 to keep container size fixed
   const enableScroll = cardsPerPage > 8;
-  // Fixed height for approximately 2-3 rows (8 cards)
+
   const maxHeight = enableScroll ? "750px" : "auto";
 
   return (
@@ -483,7 +452,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
         ))}
       </div>
 
-      {/* Custom Scrollbar Styles */}
       {enableScroll && (
         <style>
           {`
@@ -505,7 +473,6 @@ const BudgetOverviewGrid = ({ budgets = [] }) => {
         </style>
       )}
 
-      {/* Pagination Controls */}
       {showPagination && (
         <div
           style={{

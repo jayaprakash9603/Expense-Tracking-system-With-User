@@ -13,10 +13,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
-/**
- * Read-through user profile cache: L1 per-request + L2 Caffeine + DB.
- * Safe to inject from the security filter chain (no security-bean dependencies).
- */
 @Service
 public class UserProfileCacheService {
 

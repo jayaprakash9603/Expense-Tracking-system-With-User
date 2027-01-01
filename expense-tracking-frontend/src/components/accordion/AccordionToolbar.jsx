@@ -1,7 +1,6 @@
 import React from "react";
 import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import { AppAutocomplete, AppSelect } from "../ui";
+import { AppAutocomplete, AppSelect, AppCheckbox } from "../ui";
 
 export default function AccordionToolbar({
   showGroupSearch,
@@ -13,7 +12,7 @@ export default function AccordionToolbar({
   onGroupSortChange,
   showClearSelection,
   onClearSelection,
-  // New props for Select All functionality
+
   showSelectAll = false,
   isAllSelected = false,
   isSomeSelected = false,
@@ -44,21 +43,13 @@ export default function AccordionToolbar({
               background: "var(--pm-bg-secondary, rgba(255,255,255,0.05))",
             }}
           >
-            <Checkbox
+            <AppCheckbox
               checked={isAllSelected}
               indeterminate={isSomeSelected && !isAllSelected}
               onChange={(e) => onSelectAll?.(e.target.checked)}
               size="small"
-              sx={{
-                padding: "4px",
-                color: "var(--pm-text-secondary, #888)",
-                "&.Mui-checked": {
-                  color: "var(--pm-accent-color, #14b8a6)",
-                },
-                "&.MuiCheckbox-indeterminate": {
-                  color: "var(--pm-accent-color, #14b8a6)",
-                },
-              }}
+              color="var(--pm-accent-color, #14b8a6)"
+              sx={{ color: "var(--pm-text-secondary, #888)" }}
             />
             <span
               style={{

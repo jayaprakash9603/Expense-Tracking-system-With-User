@@ -17,17 +17,17 @@
 
 .custom-th:nth-child(1),
 .custom-td:nth-child(1) {
-  width: 100px; /* First column */
+  width: 100px;
 }
 
 .custom-th:nth-child(2),
 .custom-td:nth-child(2) {
-  width: 200px; /* Second column */
+  width: 200px;
 }
 
 .custom-th:nth-child(3),
 .custom-td:nth-child(3) {
-  width: 50px; /* Third column */
+  width: 50px;
 }
 
 .custom-tr {

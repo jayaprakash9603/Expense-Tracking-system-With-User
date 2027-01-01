@@ -1,5 +1,6 @@
 import React from "react";
-import { Box, Checkbox, Typography, FormControl } from "@mui/material";
+import { Box, Typography, FormControl } from "@mui/material";
+import { AppCheckbox } from "../../../components/ui";
 
 export default function GlobalCheckbox({
   checked,
@@ -12,16 +13,13 @@ export default function GlobalCheckbox({
   return (
     <FormControl>
       <Box sx={{ display: "flex", alignItems: "center" }}>
-        <Checkbox
+        <AppCheckbox
           id={name}
           name={name}
           checked={checked}
           onChange={onChange}
-          sx={{
-            color: accentColor,
-            "&.Mui-checked": { color: accentColor },
-            p: 0.5,
-          }}
+          color={accentColor}
+          sx={{ color: accentColor, p: 0.5 }}
         />
         <Typography
           sx={{ color: colors.primary_text, ml: 0.5, fontSize: "0.875rem" }}

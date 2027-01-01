@@ -14,7 +14,6 @@ import org.springframework.web.context.request.WebRequest;
 @ControllerAdvice
 public class GlobalExceptions {
 
-	
 	@ExceptionHandler(UserException.class)
 	public ResponseEntity<ErrorDetails>userExceptionHandler(UserException ue,WebRequest req)
 	{
@@ -52,13 +51,10 @@ public class GlobalExceptions {
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ErrorDetails>otherExceptionHandler(Exception ue,WebRequest req)
 	{
-		
+
 		ErrorDetails error=new ErrorDetails(ue.getMessage(),req.getDescription(false),LocalDateTime.now());
-		
+
 		return new ResponseEntity<ErrorDetails>(error,HttpStatus.BAD_REQUEST);
 	}
-
-
-
 
 }

@@ -2,5 +2,7 @@ export const DASHBOARD_PIE_HEIGHT = 384;
 export const DASHBOARD_PIE_INNER_RADIUS = 58;
 export const DASHBOARD_PIE_OUTER_RADIUS = 108;
 export const DASHBOARD_AREA_CHART_HEIGHT = 320;
+export const SPENDING_TREND_CHART_HEIGHT = 180;
+export const SPENDING_TREND_CHART_MARGIN = { top: 20, right: 8, left: 0, bottom: 8 };
 export const DASHBOARD_COMPOSED_CHART_HEIGHT = 384;
 export const DASHBOARD_BUDGET_RADIAL_HEIGHT = 228;

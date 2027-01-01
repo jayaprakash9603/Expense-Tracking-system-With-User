@@ -1,5 +1,3 @@
-// src/components/ErrorMessage.jsx
-
 const ErrorMessage = ({ error }) => {
   const errorMessage =
     error?.response?.data?.message ||

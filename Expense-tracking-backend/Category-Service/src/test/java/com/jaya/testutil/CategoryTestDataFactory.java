@@ -22,10 +22,6 @@ public final class CategoryTestDataFactory {
     private CategoryTestDataFactory() {
     }
 
-    // -------------------------------------------------------------------------
-    // UserDTO builders
-    // -------------------------------------------------------------------------
-
     public static UserDTO buildUser() {
         return UserDTO.builder()
                 .id(TEST_USER_ID)
@@ -68,10 +64,6 @@ public final class CategoryTestDataFactory {
                 .build();
     }
 
-    // -------------------------------------------------------------------------
-    // Category entity builders
-    // -------------------------------------------------------------------------
-
     public static Category buildCategory() {
         Category category = new Category();
         category.setId(101);
@@ -84,7 +76,7 @@ public final class CategoryTestDataFactory {
         category.setUserId(TEST_USER_ID);
         category.setEditCount(0);
         category.setIsEdited(false);
-        // null LONGBLOB fields to avoid H2 compatibility issues
+
         category.setExpenseIds(null);
         category.setUserIds(null);
         category.setEditUserIds(null);
@@ -151,10 +143,6 @@ public final class CategoryTestDataFactory {
         return category;
     }
 
-    // -------------------------------------------------------------------------
-    // CreateCategoryRequest builders
-    // -------------------------------------------------------------------------
-
     public static CreateCategoryRequest buildCreateRequest() {
         return CreateCategoryRequest.builder()
                 .name("Food")
@@ -205,10 +193,6 @@ public final class CategoryTestDataFactory {
                 .build();
     }
 
-    // -------------------------------------------------------------------------
-    // UpdateCategoryRequest builders
-    // -------------------------------------------------------------------------
-
     public static UpdateCategoryRequest buildUpdateRequest() {
         return UpdateCategoryRequest.builder()
                 .name("Food & Dining")
@@ -230,10 +214,6 @@ public final class CategoryTestDataFactory {
                 .description("Updated description only")
                 .build();
     }
-
-    // -------------------------------------------------------------------------
-    // CategoryDTO builders
-    // -------------------------------------------------------------------------
 
     public static CategoryDTO buildCategoryDTO() {
         CategoryDTO dto = new CategoryDTO();
@@ -260,10 +240,6 @@ public final class CategoryTestDataFactory {
         dto.setUserId(GLOBAL_USER_ID);
         return dto;
     }
-
-    // -------------------------------------------------------------------------
-    // ExpenseDTO builders
-    // -------------------------------------------------------------------------
 
     public static ExpenseDTO buildExpenseDTO() {
         ExpenseDTO.ExpenseDetailsDTO details = ExpenseDTO.ExpenseDetailsDTO.builder()

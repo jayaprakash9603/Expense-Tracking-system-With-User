@@ -5,11 +5,9 @@ import importPlugin from "eslint-plugin-import";
 
 export default [
   {
-    ignores: ["dist/**", "node_modules/**", "coverage/**", "e2e/**"],
-  },
-  js.configs.recommended,
-  {
-    files: ["src/**/*.{js,jsx}"],
+    ignores: ["dist
+
+*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

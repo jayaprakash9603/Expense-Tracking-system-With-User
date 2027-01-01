@@ -7,10 +7,6 @@ import {
   SummaryCardSkeleton,
 } from "@/shared/components/display/SummaryCard";
 
-/**
- * KPI row shown on the Details view of a flow page: item count, income total,
- * expense total and net flow. Same card style as the bills and budget overviews.
- */
 export function FlowKpiCards({ countLabel, count = 0, income = 0, expense = 0, loading = false, className }) {
   const { t } = useLanguage();
 

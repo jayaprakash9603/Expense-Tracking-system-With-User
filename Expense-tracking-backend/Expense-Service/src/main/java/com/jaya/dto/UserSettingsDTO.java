@@ -8,14 +8,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-
-
-
-
-
-
-
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -28,7 +20,6 @@ public class UserSettingsDTO {
     @JsonProperty("userId")
     private Integer userId;
 
-    
     @JsonProperty("themeMode")
     private String themeMode;
 
@@ -44,7 +35,6 @@ public class UserSettingsDTO {
     @JsonProperty("highContrast")
     private Boolean highContrast;
 
-    
     @JsonProperty("emailNotifications")
     private Boolean emailNotifications;
 
@@ -60,7 +50,6 @@ public class UserSettingsDTO {
     @JsonProperty("friendRequestNotifications")
     private Boolean friendRequestNotifications;
 
-    
     @JsonProperty("language")
     private String language;
 
@@ -73,7 +62,6 @@ public class UserSettingsDTO {
     @JsonProperty("timeFormat")
     private String timeFormat;
 
-    
     @JsonProperty("profileVisibility")
     private String profileVisibility;
 
@@ -86,7 +74,6 @@ public class UserSettingsDTO {
     @JsonProperty("maskSensitiveData")
     private Boolean maskSensitiveData;
 
-    
     @JsonProperty("autoBackup")
     private Boolean autoBackup;
 
@@ -96,7 +83,6 @@ public class UserSettingsDTO {
     @JsonProperty("cloudSync")
     private Boolean cloudSync;
 
-    
     @JsonProperty("autoCategorize")
     private Boolean autoCategorize;
 
@@ -112,7 +98,6 @@ public class UserSettingsDTO {
     @JsonProperty("predictiveAnalytics")
     private Boolean predictiveAnalytics;
 
-    
     @JsonProperty("screenReader")
     private Boolean screenReader;
 
@@ -131,7 +116,6 @@ public class UserSettingsDTO {
     @JsonProperty("exportDirectoryPath")
     private String exportDirectoryPath;
 
-    
     @JsonProperty("createdAt")
     private LocalDateTime createdAt;
 

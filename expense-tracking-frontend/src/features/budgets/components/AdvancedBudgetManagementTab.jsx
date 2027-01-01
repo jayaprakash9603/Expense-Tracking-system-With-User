@@ -16,7 +16,7 @@ const AdvancedBudgetManagementTab = ({
   setOpenCategoryDialog,
 }) => (
   <div className="space-y-6">
-    {/* Budget Templates */}
+
     <Card
       sx={{
         backgroundColor: "#1a1a1a",
@@ -65,7 +65,6 @@ const AdvancedBudgetManagementTab = ({
       </CardContent>
     </Card>
 
-    {/* Recurring Expenses Management */}
     <Card
       sx={{
         backgroundColor: "#1a1a1a",

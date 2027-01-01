@@ -2,10 +2,6 @@ package com.jaya.task.user.service.dto;
 
 import java.time.LocalDateTime;
 
-
-
-
-
 public class BudgetReportPreferenceDTO {
 
     private Long id;
@@ -26,7 +22,6 @@ public class BudgetReportPreferenceDTO {
         this.updatedAt = updatedAt;
     }
 
-    
     public Long getId() {
         return id;
     }

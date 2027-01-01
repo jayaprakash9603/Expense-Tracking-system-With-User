@@ -4,7 +4,7 @@ const ActivityTabContent = () => (
   <div className="space-y-6">
     <div style={{ background: "#1b1b1b" }} className="p-6 rounded-xl">
       <h3 className="text-xl font-semibold text-white mb-4">Activity Log</h3>
-      {/* Add scrollable container for activity logs */}
+
       <div
         className="max-h-[450px] overflow-y-auto space-y-3 pr-2"
         style={{

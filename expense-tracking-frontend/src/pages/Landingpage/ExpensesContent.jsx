@@ -11,12 +11,12 @@ const ExpensesContent = ({ friendId }) => {
   const [message, setMessage] = useState("");
 
   const handleSuccess = (message) => {
-    setMessage(message); // Set the message to be shown
-    setOpen(true); // Open the Snackbar
+    setMessage(message);
+    setOpen(true);
   };
 
   const handleCloseSnackbar = () => {
-    setOpen(false); // Close the Snackbar
+    setOpen(false);
   };
 
   useEffect(() => {
@@ -33,11 +33,10 @@ const ExpensesContent = ({ friendId }) => {
 
   return (
     <div className="bg-[#1b1b1b]">
-      {/* <div className="w-[calc(100vw-350px)] h-[50px] bg-[#1b1b1b]"></div> */}
 
       <Snackbar
         open={open}
-        autoHideDuration={3000} // Hide after 3 seconds
+        autoHideDuration={3000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       >

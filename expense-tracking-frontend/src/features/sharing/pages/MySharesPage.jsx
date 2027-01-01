@@ -1,19 +1,3 @@
-/**
- * =============================================================================
- * MySharesPage - View and Manage All Shared QR Codes
- * =============================================================================
- *
- * Production-grade My Shares page following the Budget.jsx pattern:
- * 1. Display all shared QR codes in card/list view
- * 2. Show share status (active, expired, revoked)
- * 3. Quick actions (view QR, copy link, revoke)
- * 4. Statistics dashboard with SharedOverviewCards
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -91,11 +75,6 @@ import {
 } from "../../../Redux/Shares/shares.actions";
 import QrDisplayScreen from "../../../components/sharing/QrDisplayScreen";
 import BackButton from "../../../components/common/BackButton";
-// ShareModal removed - now using CreateSharePage route
-
-// =============================================================================
-// Constants
-// =============================================================================
 
 const STATUS_COLORS = {
   active: "#10b981",
@@ -109,10 +88,6 @@ const RESOURCE_ICONS = {
   BUDGET: <BudgetIcon />,
 };
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
 const MySharesPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -122,7 +97,6 @@ const MySharesPage = () => {
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(min-width: 769px) and (max-width: 1024px)");
 
-  // Redux state
   const {
     myShares = [],
     mySharesLoading,
@@ -131,7 +105,6 @@ const MySharesPage = () => {
     revokeLoading,
   } = useSelector((state) => state.shares);
 
-  // Local state
   const [viewMode, setViewMode] = useState("grid");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedShare, setSelectedShare] = useState(null);
@@ -144,10 +117,6 @@ const MySharesPage = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [qrLoading, setQrLoading] = useState(false);
 
-  // ---------------------------------------------------------------------------
-  // Data Fetching
-  // ---------------------------------------------------------------------------
-
   const loadData = useCallback(() => {
     dispatch(fetchMyShares(false));
     dispatch(fetchShareStats());
@@ -156,10 +125,6 @@ const MySharesPage = () => {
   useEffect(() => {
     loadData();
   }, [loadData]);
-
-  // ---------------------------------------------------------------------------
-  // Utility Functions
-  // ---------------------------------------------------------------------------
 
   const getShareStatus = (share) => {
     if (!share.isActive) return "revoked";
@@ -206,10 +171,6 @@ const MySharesPage = () => {
     }
   };
 
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
-
   const handleMenuOpen = (event, shareId) => {
     setAnchorEl(event.currentTarget);
     setMenuShareId(shareId);
@@ -225,7 +186,7 @@ const MySharesPage = () => {
     setQrLoading(true);
 
     try {
-      // Generate QR code on-demand
+
       const result = await dispatch(regenerateQr(share.token));
 
       if (result.success) {
@@ -269,7 +230,7 @@ const MySharesPage = () => {
     handleMenuClose();
 
     try {
-      // Generate QR code first if not available
+
       let qrCodeDataUri = share.qrCodeDataUri;
       let shareUrl =
         share.shareUrl || `${window.location.origin}/share/${share.token}`;
@@ -289,7 +250,7 @@ const MySharesPage = () => {
       }
 
       if (qrCodeDataUri) {
-        // Download as PNG
+
         const link = document.createElement("a");
         link.href = qrCodeDataUri;
         link.download = `share-qr-${share.shareName || share.token?.substring(0, 8) || "code"}.png`;
@@ -302,10 +263,6 @@ const MySharesPage = () => {
       toast.error("Failed to download QR code");
     }
   };
-
-  // ---------------------------------------------------------------------------
-  // Filtered Data & Statistics
-  // ---------------------------------------------------------------------------
 
   const activeCount = useMemo(
     () => myShares.filter((s) => getShareStatus(s) === "active").length,
@@ -320,11 +277,9 @@ const MySharesPage = () => {
     [myShares],
   );
 
-  // Filter shares based on active tab and search term
   const filteredShares = useMemo(() => {
     let filtered = [...myShares];
 
-    // Filter by search term
     if (searchTerm) {
       const search = searchTerm.toLowerCase();
       filtered = filtered.filter(
@@ -335,7 +290,6 @@ const MySharesPage = () => {
       );
     }
 
-    // Filter by tab
     if (activeTab === 1) {
       filtered = filtered.filter((s) => getShareStatus(s) === "active");
     } else if (activeTab === 2) {
@@ -347,7 +301,6 @@ const MySharesPage = () => {
     return filtered;
   }, [myShares, searchTerm, activeTab]);
 
-  // Prepare data for SharedOverviewCards (shares mode)
   const overviewCardsData = useMemo(
     () => [
       {
@@ -367,10 +320,6 @@ const MySharesPage = () => {
   const handleViewModeToggle = () => {
     setViewMode(viewMode === "grid" ? "list" : "grid");
   };
-
-  // ---------------------------------------------------------------------------
-  // Render Functions
-  // ---------------------------------------------------------------------------
 
   const renderShareCard = (share) => {
     const status = getShareStatus(share);
@@ -399,7 +348,7 @@ const MySharesPage = () => {
         }}
       >
         <CardContent sx={{ pb: 1, pt: 1.5, px: 2 }}>
-          {/* Header */}
+
           <Box
             sx={{
               display: "flex",
@@ -453,7 +402,6 @@ const MySharesPage = () => {
             </IconButton>
           </Box>
 
-          {/* Info Row */}
           <Box
             sx={{
               display: "flex",
@@ -491,7 +439,6 @@ const MySharesPage = () => {
             />
           </Box>
 
-          {/* Stats Row */}
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
               <TimeIcon sx={{ fontSize: 14, color: "var(--color-secondary-text)" }} />
@@ -513,7 +460,6 @@ const MySharesPage = () => {
             </Box>
           </Box>
 
-          {/* Share URL - Compact */}
           <Box
             sx={{
               display: "flex",
@@ -676,10 +622,6 @@ const MySharesPage = () => {
     </Box>
   );
 
-  // ---------------------------------------------------------------------------
-  // Main Render
-  // ---------------------------------------------------------------------------
-
   if (mySharesLoading && myShares.length === 0) {
     return (
       <Box
@@ -744,7 +686,7 @@ const MySharesPage = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header Section */}
+
       <Box
         sx={{
           display: "flex",
@@ -769,7 +711,6 @@ const MySharesPage = () => {
           </Typography>
         </Box>
 
-        {/* Action Buttons */}
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
           <Tooltip title="Refresh">
             <IconButton
@@ -839,17 +780,14 @@ const MySharesPage = () => {
 
       <Divider sx={{ borderColor: "var(--color-border-color)", mb: 1.5 }} />
 
-      {/* Error Alert */}
       {mySharesError && (
         <Alert severity="error" sx={{ mb: 1.5 }} onClose={() => {}}>
           {mySharesError}
         </Alert>
       )}
 
-      {/* Statistics Cards */}
       <SharedOverviewCards data={overviewCardsData} mode="shares" />
 
-      {/* Tabs */}
       <Box
         sx={{
           mb: 1.5,
@@ -897,7 +835,6 @@ const MySharesPage = () => {
         </Tabs>
       </Box>
 
-      {/* Search & Filter Bar */}
       <Box
         sx={{
           background: `linear-gradient(135deg, ${colors.card_bg} 0%, ${colors.secondary_bg} 100%)`,
@@ -952,7 +889,6 @@ const MySharesPage = () => {
         />
       </Box>
 
-      {/* Shares Grid/List - Scrollable Area */}
       <Box
         sx={{
           flex: 1,
@@ -993,7 +929,6 @@ const MySharesPage = () => {
         )}
       </Box>
 
-      {/* Context Menu */}
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
@@ -1053,7 +988,6 @@ const MySharesPage = () => {
         )}
       </Menu>
 
-      {/* QR Display Modal */}
       <QrDisplayScreen
         open={showQrModal}
         onClose={() => {
@@ -1063,7 +997,6 @@ const MySharesPage = () => {
         share={selectedShare}
       />
 
-      {/* Revoke Confirmation Dialog */}
       <Dialog
         open={showRevokeConfirm}
         onClose={() => setShowRevokeConfirm(false)}

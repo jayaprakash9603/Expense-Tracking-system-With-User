@@ -43,12 +43,12 @@ const CreateGroup = () => {
   const [formData, setFormData] = useState({
     name: "",
     description: "",
-    createdBy: 1, // This should come from auth context
-    memberIds: [1], // Always include creator
-    memberRoles: { 1: "ADMIN" }, // Creator is always admin
+    createdBy: 1,
+    memberIds: [1],
+    memberRoles: { 1: "ADMIN" },
     avatar: "👥",
   });
-  const [selectedMembers, setSelectedMembers] = useState(new Set([1])); // Creator pre-selected
+  const [selectedMembers, setSelectedMembers] = useState(new Set([1]));
   const [searchQuery, setSearchQuery] = useState("");
   const [popoverSearchQuery, setPopoverSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,7 +58,6 @@ const CreateGroup = () => {
   const [avatarTabValue, setAvatarTabValue] = useState(0);
   const [avatarPage, setAvatarPage] = useState(0);
 
-  // Available roles
   const availableRoles = [
     {
       value: "ADMIN",
@@ -82,12 +81,10 @@ const CreateGroup = () => {
     },
   ];
 
-  // Fetch friends from API on mount
   useEffect(() => {
     dispatch(fetchFriends());
   }, [dispatch]);
 
-  // Helper functions
   const getFriendDisplayName = (friendship) => {
     const friend =
       friendship.recipient.id === 1
@@ -107,8 +104,6 @@ const CreateGroup = () => {
     return friend.email;
   };
 
-  // Removed unused getFriendImage function
-
   const getFriendId = (friendship) => {
     const friend =
       friendship.recipient.id === 1
@@ -117,7 +112,6 @@ const CreateGroup = () => {
     return friend.id;
   };
 
-  // Get selected friends details (excluding creator)
   const selectedFriendsDetails = Array.from(selectedMembers)
     .filter((id) => id !== 1)
     .map((memberId) => {
@@ -134,7 +128,6 @@ const CreateGroup = () => {
     })
     .filter(Boolean);
 
-  // Filter friends based on search query
   const filteredFriends = friends.filter((friendship) => {
     const displayName = getFriendDisplayName(friendship).toLowerCase();
     const email = getFriendEmail(friendship).toLowerCase();
@@ -144,7 +137,6 @@ const CreateGroup = () => {
     );
   });
 
-  // Handle member selection
   const handleMemberToggle = (friendshipData) => {
     const friendId = getFriendId(friendshipData);
     const newSelectedMembers = new Set(selectedMembers);
@@ -166,7 +158,6 @@ const CreateGroup = () => {
     }));
   };
 
-  // Handle role change for a member
   const handleRoleChange = (memberId, newRole) => {
     setFormData((prev) => ({
       ...prev,
@@ -174,7 +165,6 @@ const CreateGroup = () => {
     }));
   };
 
-  // Handle form input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -183,18 +173,15 @@ const CreateGroup = () => {
     }
   };
 
-  // Handle avatar selection
   const handleAvatarSelect = (avatar) => {
     setFormData((prev) => ({ ...prev, avatar }));
   };
 
-  // Handle tab change
   const handleTabChange = (event, newValue) => {
     setAvatarTabValue(newValue);
-    setAvatarPage(0); // Reset page when changing category
+    setAvatarPage(0);
   };
 
-  // Validate form
   const validateForm = () => {
     const newErrors = {};
     if (!formData.name.trim()) {
@@ -215,14 +202,13 @@ const CreateGroup = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setLoading(true);
     try {
-      // Prepare DTO for backend
+
       const requestData = {
         name: formData.name.trim(),
         description: formData.description.trim(),
@@ -246,13 +232,11 @@ const CreateGroup = () => {
     }
   };
 
-  // Get current category avatars
   const categoryNames = Object.keys(avatarCategories);
   const currentCategoryAvatars =
     avatarCategories[categoryNames[avatarTabValue]] || [];
 
-  // Pagination logic for avatars
-  const AVATARS_PER_PAGE = 40; // Remove one row (8 emojis) for a more compact grid
+  const AVATARS_PER_PAGE = 40;
   const totalAvatarPages = Math.ceil(
     currentCategoryAvatars.length / AVATARS_PER_PAGE
   );
@@ -260,7 +244,7 @@ const CreateGroup = () => {
     avatarPage * AVATARS_PER_PAGE,
     (avatarPage + 1) * AVATARS_PER_PAGE
   );
-  // Create rows for table display (5 avatars per row)
+
   const createAvatarRows = (avatars) => {
     const rows = [];
     for (let i = 0; i < avatars.length; i += 5) {
@@ -281,7 +265,7 @@ const CreateGroup = () => {
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Custom Scrollbar Styles */}
+
       <style jsx>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 6px;
@@ -303,7 +287,6 @@ const CreateGroup = () => {
         }
       `}</style>
 
-      {/* Compact Header - Reduced Height */}
       <div className="px-4 py-3 flex-shrink-0">
         <div className="flex items-center justify-between">
           <div>
@@ -338,10 +321,9 @@ const CreateGroup = () => {
         </div>
       </div>
 
-      {/* Two Column Layout */}
       <div className="flex-1 overflow-hidden">
         <form onSubmit={handleSubmit} className="h-full flex">
-          {/* Left Column - Group Info */}
+
           <div
             className="w-1/2 p-4 overflow-y-auto custom-scrollbar"
             style={{ borderRight: `1px solid ${colors.border_color}` }}
@@ -354,9 +336,8 @@ const CreateGroup = () => {
                 Group Information
               </h2>
 
-              {/* Group Name and Description */}
               <div className="space-y-3">
-                {/* Group Name */}
+
                 <div>
                   <label
                     className="block text-sm font-medium mb-1"
@@ -419,7 +400,6 @@ const CreateGroup = () => {
                   />
                 </div>
 
-                {/* Group Description */}
                 <div>
                   <label
                     className="block text-sm font-medium mb-1"
@@ -451,7 +431,6 @@ const CreateGroup = () => {
                 </div>
               </div>
 
-              {/* Avatar Selection with Tabs */}
               <div>
                 <label
                   className="block text-sm font-medium mb-2"
@@ -460,7 +439,6 @@ const CreateGroup = () => {
                   Choose Avatar
                 </label>
 
-                {/* Category Tabs - Default MUI Tabs/Tab */}
                 <Box sx={{ borderBottom: 1, borderColor: "var(--color-border-color)", mb: 2 }}>
                   <Tabs
                     value={avatarTabValue}
@@ -532,7 +510,6 @@ const CreateGroup = () => {
                   </Tabs>
                 </Box>
 
-                {/* Avatar Table */}
                 <div
                   className="rounded-lg p-3 relative"
                   style={{
@@ -579,7 +556,7 @@ const CreateGroup = () => {
                       </button>
                     ))}
                   </div>
-                  {/* Pagination Controls - fixed at bottom */}
+
                   {totalAvatarPages > 1 && (
                     <div
                       className="flex justify-center items-center gap-2 w-full absolute left-0 bottom-2"
@@ -658,9 +635,8 @@ const CreateGroup = () => {
             </div>
           </div>
 
-          {/* Right Column - Members */}
           <div className="w-1/2 p-4 flex flex-col">
-            {/* Selected Members Avatar Group Section */}
+
             <div className="mb-4">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-semibold text-white">
@@ -688,7 +664,7 @@ const CreateGroup = () => {
                   position: "relative",
                 }}
               >
-                {/* Avatar Group Format */}
+
                 <div
                   style={{
                     display: "flex",
@@ -699,7 +675,7 @@ const CreateGroup = () => {
                     width: "100%",
                   }}
                 >
-                  {/* Creator Avatar */}
+
                   <div
                     className="flex items-center bg-teal-600 rounded-full px-2 py-1 min-w-[40px] h-8"
                     style={{ zIndex: 2 }}
@@ -709,7 +685,7 @@ const CreateGroup = () => {
                     </div>
                     <span className="text-white text-xs font-medium">You</span>
                   </div>
-                  {/* Selected Friends Avatars */}
+
                   {Array.from(selectedMembers)
                     .filter((id) => id !== 1)
                     .map((memberId, idx) => {
@@ -718,7 +694,7 @@ const CreateGroup = () => {
                       );
                       if (!friendship) return null;
                       const displayName = getFriendDisplayName(friendship);
-                      // If more than 8, show only avatar, not text
+
                       if (selectedMembers.size > 8) {
                         return (
                           <div
@@ -771,7 +747,7 @@ const CreateGroup = () => {
                         );
                       }
                     })}
-                  {/* If too many, show a count at the end */}
+
                   {selectedMembers.size > 8 && (
                     <div
                       className="flex items-center bg-gray-800 rounded-full px-2 py-1 min-w-[40px] h-8 ml-2"
@@ -783,8 +759,7 @@ const CreateGroup = () => {
                     </div>
                   )}
                 </div>
-                {/* ...existing code... */}
-                {/* Popover for Selected Members Details */}
+
                 {showSelectedDetails && (
                   <div
                     className="fixed inset-0 flex items-center justify-center z-50"
@@ -818,7 +793,7 @@ const CreateGroup = () => {
                       <h2 className="text-xl font-bold mb-2 text-teal-400">
                         Selected Friends Details
                       </h2>
-                      {/* Search Bar for Popover */}
+
                       <div className="mb-3">
                         <input
                           type="text"
@@ -842,7 +817,7 @@ const CreateGroup = () => {
                           marginRight: "-8px",
                         }}
                       >
-                        {/* Custom Scrollbar Styles for Popover */}
+
                         <style>{`
                           .custom-scrollbar::-webkit-scrollbar {
                             width: 8px;
@@ -932,7 +907,7 @@ const CreateGroup = () => {
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      // Remove member from selectedMembers and memberRoles
+
                                       const newSelectedMembers = new Set(
                                         selectedMembers
                                       );
@@ -970,7 +945,6 @@ const CreateGroup = () => {
               </span>
             </div>
 
-            {/* Search Friends */}
             <div className="relative mb-3">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg
@@ -997,7 +971,6 @@ const CreateGroup = () => {
               />
             </div>
 
-            {/* Friends List - Two Column Grid */}
             <div
               className="flex-1 overflow-y-auto custom-scrollbar"
               style={{ maxHeight: "440px" }}
@@ -1024,7 +997,7 @@ const CreateGroup = () => {
                           backgroundColor: isSelected ? "#1a4a47" : "#2a2a2a",
                         }}
                       >
-                        {/* Friend Info */}
+
                         <div className="flex items-center space-x-2 mb-2">
                           <div className="w-6 h-6 rounded-full bg-teal-600 flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
                             {displayName.charAt(0).toUpperCase()}
@@ -1039,7 +1012,6 @@ const CreateGroup = () => {
                           </div>
                         </div>
 
-                        {/* Role Selection and Add/Remove Button - Same Line */}
                         <div className="flex items-center space-x-1">
                           {isSelected && (
                             <AppSelect
@@ -1091,12 +1063,10 @@ const CreateGroup = () => {
               <div className="text-xs text-red-400 mt-2">{errors.members}</div>
             )}
 
-            {/* ...existing code... */}
           </div>
         </form>
       </div>
 
-      {/* Floating Action Buttons - Bottom Right Corner */}
       <div className="absolute bottom-4 right-4 flex space-x-2">
         {errors.submit && (
           <div className="absolute bottom-16 right-0 bg-red-600 text-white text-xs px-3 py-2 rounded-lg">

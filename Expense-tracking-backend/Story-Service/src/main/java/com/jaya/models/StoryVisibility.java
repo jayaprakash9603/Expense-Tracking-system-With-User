@@ -7,10 +7,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-
-
-
-
 @Entity
 @Table(name = "story_visibility", uniqueConstraints = @UniqueConstraint(columnNames = { "story_id",
         "user_id" }), indexes = {
@@ -42,12 +38,10 @@ public class StoryVisibility {
     @Column(name = "seen_at")
     private LocalDateTime seenAt;
 
-    
     @Column(name = "view_count", nullable = false)
     @Builder.Default
     private Integer viewCount = 0;
 
-    
     @Column(name = "cta_clicked", nullable = false)
     @Builder.Default
     private Boolean ctaClicked = false;
@@ -58,7 +52,6 @@ public class StoryVisibility {
     @Column(name = "clicked_cta_id")
     private UUID clickedCtaId;
 
-    
     @Column(name = "dismissed", nullable = false)
     @Builder.Default
     private Boolean dismissed = false;
@@ -70,7 +63,6 @@ public class StoryVisibility {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    
     public void markAsSeen() {
         if (!this.seen) {
             this.seen = true;

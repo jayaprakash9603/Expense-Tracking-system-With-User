@@ -34,8 +34,6 @@ class AuditMapperTest {
         auditMapper = new AuditMapper(objectMapper);
     }
 
-    // ─── toAuditExpense ─────────────────────────────────────────────
-
     @Nested
     @DisplayName("toAuditExpense")
     class ToAuditExpenseTests {
@@ -219,8 +217,6 @@ class AuditMapperTest {
             assertThat(result.getExpenseId()).isNull();
         }
     }
-
-    // ─── toAuditEvent ───────────────────────────────────────────────
 
     @Nested
     @DisplayName("toAuditEvent")

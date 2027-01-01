@@ -62,7 +62,6 @@ const DailySpendingDrilldownDrawer = ({
     listGapPx,
   });
 
-  // Determine entityType from breakdownLabel
   const entityType = useMemo(() => {
     const labelLower = String(breakdownLabel || "").toLowerCase();
     if (labelLower.includes("categor")) return "category";

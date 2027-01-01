@@ -17,7 +17,7 @@ import {
 import { getRoleColor } from "../utils/adminUtils";
 
 const RoleManagement = () => {
-  // Static roles data
+
   const roles = [
     {
       id: 1,
@@ -87,7 +87,7 @@ const RoleManagement = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Page Header */}
+
       <AdminPageHeader
         title="Role Management"
         description="Manage roles and permissions for the system"
@@ -105,7 +105,6 @@ const RoleManagement = () => {
         }
       />
 
-      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <StatCard label="Total Roles" value={roles.length.toString()} />
         <StatCard
@@ -125,11 +124,10 @@ const RoleManagement = () => {
         />
       </div>
 
-      {/* Roles List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         {roles.map((role) => (
           <SectionCard key={role.id}>
-            {/* Role Header */}
+
             <div className="flex justify-between items-start mb-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
@@ -161,7 +159,6 @@ const RoleManagement = () => {
               </div>
             </div>
 
-            {/* Permissions */}
             <div>
               <p className="text-sm font-semibold mb-3">
                 Permissions ({role.permissions.length})
@@ -184,7 +181,6 @@ const RoleManagement = () => {
         ))}
       </div>
 
-      {/* Available Permissions */}
       <SectionCard title="Available Permissions">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {availablePermissions.map((permission, index) => (

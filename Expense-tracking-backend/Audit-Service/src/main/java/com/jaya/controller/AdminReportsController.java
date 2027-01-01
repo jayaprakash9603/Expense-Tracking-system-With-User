@@ -156,10 +156,6 @@ public class AdminReportsController {
         }
     }
 
-    /**
-     * @deprecated Use {@code GET /api/admin/reports/{reportId}?download=true} instead.
-     * Retained for backward compatibility only.
-     */
     @Deprecated
     @GetMapping("/{reportId}/download")
     public ResponseEntity<Map<String, Object>> downloadReport(@PathVariable Long reportId) {

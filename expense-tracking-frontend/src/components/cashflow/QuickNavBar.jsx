@@ -3,10 +3,6 @@ import { createPortal } from "react-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { getAsset } from "../../assests/assetLoader";
 
-/**
- * Reusable navigation bar with shortcut buttons and an optional Add New popover.
- * Props allow reuse in other pages with different routes or icons.
- */
 export default function QuickNavBar({
   items = [],
   isMobile,
@@ -21,7 +17,6 @@ export default function QuickNavBar({
   const { colors } = useTheme();
   const localBtnRef = useRef(null);
 
-  // If caller doesn't provide external ref setter, still handle internally
   const assignRef = (node) => {
     localBtnRef.current = node;
     if (typeof setAddNewBtnRef === "function") setAddNewBtnRef(node);

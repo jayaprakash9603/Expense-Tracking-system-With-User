@@ -15,10 +15,6 @@ import useUserSettings from "../../hooks/useUserSettings";
 import { useTheme } from "../../hooks/useTheme";
 import NoDataPlaceholder from "../NoDataPlaceholder";
 
-// Payment Methods Usage Analysis (Pareto-like: amount bars + cumulative % + transactions)
-// Expects data: [{ method, totalAmount, transactions, cumulative(optional) }]
-// We compute cumulative internally if not provided.
-// title prop allows customization (e.g., "Category Usage Analysis" vs "Payment Methods Usage Analysis")
 const PaymentUsageChart = ({
   data = [],
   title = "Payment Methods Usage Analysis",

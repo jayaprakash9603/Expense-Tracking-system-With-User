@@ -1,11 +1,3 @@
-/**
- * Hand-written endpoint overlays:
- * - Frontend-only paths not present in Automation YAMLs
- * - Per-transport path rewrites for the snow simulator
- * - Path normalisation aliases for legacy callers
- */
-
-/** Endpoints used by the SPA but missing from Automation YAML catalogs. */
 export const FRONTEND_ONLY_ENDPOINTS = Object.freeze({
   "audit.logs.all": {
     key: "audit.logs.all",
@@ -142,20 +134,10 @@ export const FRONTEND_ONLY_ENDPOINTS = Object.freeze({
   },
 });
 
-/**
- * Optional path rewrites when transport === "snow".
- * Keyed by endpoint catalog key.
- */
 export const SNOW_PATH_REWRITES = Object.freeze({
-  // Example:
-  // "expenses.list": { path: "/simulator/expenses" },
+
 });
 
-/**
- * Normalise legacy path conventions to catalog form.
- * - "api/bills" -> "/api/bills"
- * - keeps "/audit-logs/..." as-is
- */
 export const normalizePath = (path) => {
   if (!path || typeof path !== "string") return path;
   if (path.startsWith("http://") || path.startsWith("https://")) return path;

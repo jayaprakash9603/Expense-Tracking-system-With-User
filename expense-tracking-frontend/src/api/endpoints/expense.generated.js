@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "expense".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const EXPENSE_ENDPOINTS = {
   "bulk.expenses-budgets.create": { key: "bulk.expenses-budgets.create", service: "expense", method: "POST", path: "/api/bulk/expenses-budgets", auth: true },
   "bulk.expenses-budgets.progress": { key: "bulk.expenses-budgets.progress", service: "expense", method: "GET", path: "/api/bulk/expenses-budgets/progress/{jobId}", auth: true },

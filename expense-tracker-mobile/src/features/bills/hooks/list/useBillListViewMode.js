@@ -8,7 +8,6 @@ export function useBillListViewMode() {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === "overview" || stored === "analytics") return stored;
     } catch {
-      /* ignore */
     }
     return "analytics";
   });
@@ -17,8 +16,8 @@ export function useBillListViewMode() {
     try {
       localStorage.setItem(STORAGE_KEY, mode);
     } catch {
-      /* ignore */
     }
+
   }, [mode]);
 
   return [mode, setMode];

@@ -1,8 +1,3 @@
-/**
- * Friend Activity Actions
- * Redux actions for fetching and managing friend activity data.
- */
-
 import { api } from "../../config/api";
 import {
   FETCH_FRIEND_ACTIVITIES_REQUEST,
@@ -42,9 +37,6 @@ import {
 
 const API_BASE = "/api/activities";
 
-/**
- * Fetch all activities for the authenticated user.
- */
 export const fetchFriendActivities = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIEND_ACTIVITIES_REQUEST });
 
@@ -68,11 +60,6 @@ export const fetchFriendActivities = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch paginated activities.
- * @param {number} page - Page number (0-indexed)
- * @param {number} size - Page size
- */
 export const fetchFriendActivitiesPaged =
   (page = 0, size = 20) =>
   async (dispatch) => {
@@ -100,9 +87,6 @@ export const fetchFriendActivitiesPaged =
     }
   };
 
-/**
- * Fetch unread activities for the authenticated user.
- */
 export const fetchUnreadActivities = () => async (dispatch) => {
   dispatch({ type: FETCH_UNREAD_ACTIVITIES_REQUEST });
 
@@ -126,9 +110,6 @@ export const fetchUnreadActivities = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch unread activity count.
- */
 export const fetchUnreadCount = () => async (dispatch) => {
   dispatch({ type: FETCH_UNREAD_COUNT_REQUEST });
 
@@ -152,10 +133,6 @@ export const fetchUnreadCount = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch activities by service type.
- * @param {string} service - Service name (EXPENSE, BILL, BUDGET, CATEGORY, PAYMENT)
- */
 export const fetchActivitiesByService = (service) => async (dispatch) => {
   dispatch({ type: FETCH_ACTIVITIES_BY_SERVICE_REQUEST, payload: service });
 
@@ -179,10 +156,6 @@ export const fetchActivitiesByService = (service) => async (dispatch) => {
   }
 };
 
-/**
- * Fetch activities by a specific friend.
- * @param {number} friendId - Friend's user ID
- */
 export const fetchActivitiesByFriend = (friendId) => async (dispatch) => {
   dispatch({ type: FETCH_ACTIVITIES_BY_FRIEND_REQUEST, payload: friendId });
 
@@ -206,10 +179,6 @@ export const fetchActivitiesByFriend = (friendId) => async (dispatch) => {
   }
 };
 
-/**
- * Fetch recent activities (last N days).
- * @param {number} days - Number of days to look back
- */
 export const fetchRecentActivities =
   (days = 7) =>
   async (dispatch) => {
@@ -237,10 +206,6 @@ export const fetchRecentActivities =
     }
   };
 
-/**
- * Mark a specific activity as read.
- * @param {number} activityId - Activity ID to mark as read
- */
 export const markActivityAsRead = (activityId) => async (dispatch) => {
   dispatch({ type: MARK_ACTIVITY_READ_REQUEST, payload: activityId });
 
@@ -264,9 +229,6 @@ export const markActivityAsRead = (activityId) => async (dispatch) => {
   }
 };
 
-/**
- * Mark all activities as read.
- */
 export const markAllActivitiesAsRead = () => async (dispatch) => {
   dispatch({ type: MARK_ALL_ACTIVITIES_READ_REQUEST });
 
@@ -290,9 +252,6 @@ export const markAllActivitiesAsRead = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch activity summary.
- */
 export const fetchActivitySummary = () => async (dispatch) => {
   dispatch({ type: FETCH_ACTIVITY_SUMMARY_REQUEST });
 
@@ -316,25 +275,15 @@ export const fetchActivitySummary = () => async (dispatch) => {
   }
 };
 
-/**
- * Clear friend activities state.
- */
 export const clearFriendActivities = () => ({
   type: CLEAR_FRIEND_ACTIVITIES,
 });
 
-/**
- * Set activity filters.
- * @param {Object} filters - Filter configuration object
- */
 export const setActivityFilters = (filters) => ({
   type: SET_ACTIVITY_FILTERS,
   payload: filters,
 });
 
-/**
- * Reset all activity filters.
- */
 export const resetActivityFilters = () => ({
   type: RESET_ACTIVITY_FILTERS,
 });

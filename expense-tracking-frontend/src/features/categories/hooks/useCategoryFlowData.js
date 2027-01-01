@@ -96,16 +96,6 @@ const persistViewState = (key, state) => {
   }
 };
 
-/**
- * useCategoryFlowData
- * Handles fetching and transforming category + expense data for CategoryFlow.
- * Mirrors patterns from useCashflowData for consistency & reusability.
- *
- * Inputs: friendId, isFriendView, search
- * Outputs: activeRange, setActiveRange, offset, setOffset, flowTab, setFlowTab,
- *          loading, rawCategoryExpenses, pieData, categoryCards, stackedChartData,
- *          barSegments, xAxisKey, totals, rangeLabel.
- */
 export default function useCategoryFlowData({
   friendId,
   isFriendView,
@@ -238,7 +228,6 @@ export default function useCategoryFlowData({
     return categoryExpenses || {};
   }, [categoryExpenses, isMismatchedOwner]);
 
-  // Compute totals (inflow/outflow) aggregated across all category expenses
   const totals = useMemo(() => {
     let inflow = 0;
     let outflow = 0;
@@ -262,9 +251,6 @@ export default function useCategoryFlowData({
     return { inflow, outflow, total: inflow + outflow };
   }, [categoryExpenses]);
 
-  // Deterministic color utility now imported (deterministicColor)
-
-  // Derive pieData & categoryCards from categoryExpenses
   const { pieData, categoryCards } = useMemo(() => {
     if (!effectiveCategoryExpenses || !effectiveCategoryExpenses.summary) {
       return { pieData: [], categoryCards: [] };
@@ -296,7 +282,6 @@ export default function useCategoryFlowData({
     };
   }, [categoryExpenses]);
 
-  // Build stacked multi-bar data using shared utility
   const { barSegments, stackedChartData, xAxisKey } = useMemo(
     () =>
       buildStackedChartData({

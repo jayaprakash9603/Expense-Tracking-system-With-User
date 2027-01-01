@@ -8,10 +8,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -33,17 +29,9 @@ public class PageRequest {
     @Builder.Default
     private String sortDirection = "DESC";
 
-    
-
-    
-
-
     public static PageRequest defaults() {
         return PageRequest.builder().build();
     }
-
-    
-
 
     public static PageRequest of(int page, int size) {
         return PageRequest.builder()
@@ -51,9 +39,6 @@ public class PageRequest {
                 .size(size)
                 .build();
     }
-
-    
-
 
     public static PageRequest of(int page, int size, String sortBy, String sortDirection) {
         return PageRequest.builder()
@@ -63,9 +48,6 @@ public class PageRequest {
                 .sortDirection(sortDirection)
                 .build();
     }
-
-    
-
 
     public org.springframework.data.domain.PageRequest toSpringPageRequest() {
         if (sortBy != null && !sortBy.isBlank()) {
@@ -77,9 +59,6 @@ public class PageRequest {
         }
         return org.springframework.data.domain.PageRequest.of(page, size);
     }
-
-    
-
 
     public boolean isAscending() {
         return "ASC".equalsIgnoreCase(sortDirection);

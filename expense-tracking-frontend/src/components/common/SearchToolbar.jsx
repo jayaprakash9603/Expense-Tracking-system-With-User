@@ -5,12 +5,6 @@ import SearchIcon from "@mui/icons-material/Search";
 import { useTheme } from "../../hooks/useTheme";
 import { AppAutocomplete } from "../ui";
 
-/**
- * VS Code-like fuzzy sequence matching
- * Matches characters in sequence (not necessarily consecutive)
- * e.g., "dfm" matches "Dry Fruits For Mother" (d...f...m)
- * Returns match score for sorting (lower is better match)
- */
 const fuzzyMatch = (text, pattern) => {
   if (!pattern) return { matches: true, score: 0 };
   if (!text) return { matches: false, score: Infinity };
@@ -29,15 +23,15 @@ const fuzzyMatch = (text, pattern) => {
     i++
   ) {
     if (textLower[i] === patternLower[patternIdx]) {
-      // Bonus for consecutive matches
+
       if (lastMatchIdx === i - 1) {
         consecutiveBonus += 1;
       }
-      // Bonus for matching at word start
+
       if (i === 0 || /\s/.test(text[i - 1])) {
         score -= 10;
       }
-      // Penalty for gaps between matches
+
       if (lastMatchIdx >= 0) {
         score += i - lastMatchIdx - 1;
       }
@@ -46,22 +40,15 @@ const fuzzyMatch = (text, pattern) => {
     }
   }
 
-  // All pattern characters must be found
   if (patternIdx !== patternLower.length) {
     return { matches: false, score: Infinity };
   }
 
-  // Apply consecutive bonus
   score -= consecutiveBonus * 5;
 
   return { matches: true, score };
 };
 
-/**
- * Generic search + filter toolbar with autocomplete support.
- * Features VS Code-like fuzzy matching for suggestions.
- * Search is triggered only when an option is selected from dropdown.
- */
 const SearchToolbar = ({
   search,
   setSearch,
@@ -74,18 +61,15 @@ const SearchToolbar = ({
 }) => {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
-  const [inputValue, setInputValue] = useState(search || ""); // Local input state for typing
+  const [inputValue, setInputValue] = useState(search || "");
 
-  // Convert options to label/value format (supports both string arrays and object arrays)
   const options = useMemo(() => {
     if (!autocompleteOptions || autocompleteOptions.length === 0) return [];
 
-    // If it's already an array of strings (from API), just map to label/value
     if (typeof autocompleteOptions[0] === "string") {
       return autocompleteOptions.map((label) => ({ label, value: label }));
     }
 
-    // Legacy support: extract unique names from object arrays
     const uniqueOptionsMap = new Map();
 
     const addOption = (value) => {
@@ -108,13 +92,11 @@ const SearchToolbar = ({
       .map((label) => ({ label, value: label }));
   }, [autocompleteOptions]);
 
-  // VS Code-like fuzzy filter with scoring
   const filterOptions = useCallback((options, { inputValue }) => {
     if (!inputValue || !inputValue.trim()) return options;
 
     const pattern = inputValue.trim();
 
-    // Filter and score options
     const scored = options
       .map((opt) => {
         const label = typeof opt === "string" ? opt : opt?.label || "";
@@ -127,13 +109,11 @@ const SearchToolbar = ({
     return scored.map((item) => item.opt);
   }, []);
 
-  // Check if we have matching options for the current input
   const hasMatchingOptions = useMemo(() => {
     if (!inputValue || !inputValue.trim()) return options.length > 0;
     return filterOptions(options, { inputValue }).length > 0;
   }, [options, inputValue, filterOptions]);
 
-  // Handle selection from dropdown - this triggers the actual search
   const handleChange = useCallback(
     (event, newValue) => {
       if (typeof newValue === "string") {
@@ -151,17 +131,14 @@ const SearchToolbar = ({
     [setSearch],
   );
 
-  // Handle typing - only updates local input, doesn't trigger search
-  // Clears search when input is empty or when no matching options exist
   const handleInputChange = useCallback(
     (event, newInputValue, reason) => {
       if (reason === "input") {
         setInputValue(newInputValue);
 
-        // If input is completely cleared, reset search and show all options
         if (!newInputValue || newInputValue.trim() === "") {
           setSearch("");
-          // Keep dropdown open to show all available options
+
           if (options.length > 0) {
             setOpen(true);
           }
@@ -171,10 +148,10 @@ const SearchToolbar = ({
           });
 
           if (matchingOptions.length > 0) {
-            // Open dropdown if there are matching options
+
             setOpen(true);
           } else {
-            // No matching options - clear search to show all expenses
+
             setSearch("");
             setOpen(false);
           }
@@ -182,7 +159,7 @@ const SearchToolbar = ({
       } else if (reason === "clear") {
         setInputValue("");
         setSearch("");
-        // Show all options after clearing
+
         if (options.length > 0) {
           setOpen(true);
         }
@@ -191,11 +168,10 @@ const SearchToolbar = ({
     [options, filterOptions, setSearch],
   );
 
-  // Handle Enter key to search with current input
   const handleKeyDown = useCallback(
     (event) => {
       if (event.key === "Enter" && !open) {
-        // If dropdown is closed, trigger search with current input
+
         setSearch(inputValue);
       }
     },

@@ -3,14 +3,7 @@ package com.jaya.service.excel.util;
 import java.util.HashSet;
 import java.util.Set;
 
-
-
-
-
 public class DataParser {
-
-    
-
 
     public static Double parseDouble(String value, Double defaultValue) {
         if (value == null || value.trim().isEmpty()) {
@@ -25,9 +18,6 @@ public class DataParser {
         }
     }
 
-    
-
-
     public static Integer parseInteger(String value, Integer defaultValue) {
         if (value == null || value.trim().isEmpty()) {
             return defaultValue;
@@ -38,7 +28,7 @@ public class DataParser {
             return Integer.parseInt(cleaned);
         } catch (NumberFormatException e) {
             try {
-                
+
                 Double d = Double.parseDouble(cleaned);
                 return d.intValue();
             } catch (NumberFormatException ex2) {
@@ -46,9 +36,6 @@ public class DataParser {
             }
         }
     }
-
-    
-
 
     public static Boolean parseBoolean(String value, Boolean defaultValue) {
         if (value == null || value.trim().isEmpty()) {
@@ -65,10 +52,6 @@ public class DataParser {
         return defaultValue;
     }
 
-    
-
-
-
     public static Set<Integer> parseIntegerSet(String value) {
         Set<Integer> result = new HashSet<>();
 
@@ -77,7 +60,7 @@ public class DataParser {
         }
 
         String cleaned = value.trim();
-        
+
         if (cleaned.startsWith("[") && cleaned.endsWith("]")) {
             cleaned = cleaned.substring(1, cleaned.length() - 1);
         }
@@ -92,10 +75,6 @@ public class DataParser {
 
         return result;
     }
-
-    
-
-
 
     public static String normalizeHeader(String header) {
         return header == null ? "" : header.trim().toLowerCase().replaceAll("[ _-]", "");

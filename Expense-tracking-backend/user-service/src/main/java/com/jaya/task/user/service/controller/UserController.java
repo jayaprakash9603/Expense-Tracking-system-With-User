@@ -96,7 +96,6 @@ public class UserController {
         }
         User currentUser = userService.getUserProfile(jwt);
 
-        
         boolean isAdmin = currentUser.getRoles() != null &&
                 currentUser.getRoles().contains("ADMIN");
         boolean isOwnProfile = currentUser.getId().equals(id);
@@ -136,7 +135,7 @@ public class UserController {
             @Valid @RequestBody TwoFactorUpdateRequest request) {
 
         try {
-            // Fetch a fresh (uncached) entity: this is a write flow and must not mutate the shared cached instance.
+
             User user = userService.findByEmail(JwtProvider.getEmailFromJwt(jwt));
             if (user == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -170,9 +169,6 @@ public class UserController {
                 return new ResponseEntity<>("User not found", HttpStatus.NOT_FOUND);
             }
 
-            // Legacy endpoint now schedules a five-day deletion instead of
-            // hard-deleting the user. Clients should migrate to
-            // /api/user/me/deletion-request (self) or the admin equivalent.
             DeletionInitiator initiator = reqUser.getId().equals(id)
                     ? DeletionInitiator.SELF : DeletionInitiator.ADMIN;
             accountDeletionService.requestDeletion(id, initiator, reqUser.getId());
@@ -239,7 +235,6 @@ public class UserController {
             User user = userOpt.get();
             Role role = roleOpt.get();
 
-            
             String normalizedRoleName = role.getName().toUpperCase().trim();
             Set<String> userRoles = user.getRoles() != null ? user.getRoles() : new HashSet<>();
 
@@ -248,26 +243,22 @@ public class UserController {
                         .body(Map.of(ERROR_KEY, "User already has role: " + role.getName()));
             }
 
-            
             userRoles.add(normalizedRoleName);
             user.setRoles(userRoles);
             user.setUpdatedAt(LocalDateTime.now());
 
-            
             User savedUser = userRepository.save(user);
 
-            
             Set<Integer> roleUsers = role.getUsers() != null ? role.getUsers() : new HashSet<>();
             roleUsers.add(savedUser.getId());
             role.setUsers(roleUsers);
             roleRepository.save(role);
 
-            
             String currentUserEmail = JwtProvider.getEmailFromJwt(jwt);
             String newToken = null;
 
             if (savedUser.getEmail().equals(currentUserEmail)) {
-                
+
                 UserDetails userDetails = customUserService.loadUserByUsername(savedUser.getEmail());
                 Authentication authentication = new UsernamePasswordAuthenticationToken(
                         userDetails.getUsername(),
@@ -316,29 +307,25 @@ public class UserController {
             Role role = roleOpt.get();
 
             Set<String> userRoles = user.getRoles();
-            
+
             if (userRoles == null || userRoles.size() <= 1) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body(Map.of(ERROR_KEY, "Cannot remove the last role from user"));
             }
 
-            
             String normalizedRoleName = role.getName().toUpperCase().trim();
             if (!userRoles.contains(normalizedRoleName)) {
                 return ResponseEntity.status(HttpStatus.CONFLICT)
                         .body(Map.of(ERROR_KEY, "User doesn't have role: " + role.getName()));
             }
 
-            
             Set<String> updatedRoles = new HashSet<>(userRoles);
             updatedRoles.remove(normalizedRoleName);
             user.setRoles(updatedRoles);
             user.setUpdatedAt(LocalDateTime.now());
 
-            
             User savedUser = userRepository.save(user);
 
-            
             if (role.getUsers() != null) {
                 role.getUsers().remove(savedUser.getId());
                 roleRepository.save(role);
@@ -360,7 +347,7 @@ public class UserController {
             @RequestParam @NotNull String mode) {
 
         try {
-            
+
             if (!"USER".equals(mode) && !"ADMIN".equals(mode)) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body(Map.of(ERROR_KEY, "Invalid mode. Must be USER or ADMIN"));

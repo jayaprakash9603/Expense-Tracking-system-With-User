@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createAxiosHttpAdapter } from "../adapters/axiosHttpAdapter";
 
-// Mock axios so we can test the adapter logic
 vi.mock("axios", () => {
   const instance = {
     request: vi.fn(),
@@ -35,7 +34,7 @@ describe("axiosHttpAdapter", () => {
     });
 
     const adapter = createAxiosHttpAdapter();
-    
+
     await adapter.request({
       path: "/test",
       method: "POST",
@@ -58,7 +57,7 @@ describe("axiosHttpAdapter", () => {
     });
 
     const adapter = createAxiosHttpAdapter();
-    
+
     const response = await adapter.request({
       path: "/test",
     });
@@ -76,7 +75,7 @@ describe("axiosHttpAdapter", () => {
     });
 
     const adapter = createAxiosHttpAdapter();
-    
+
     const response = await adapter.request({
       path: "/test",
     });

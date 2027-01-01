@@ -1,14 +1,7 @@
-/**
- * ActivitySkeleton Component
- * Loading skeleton for activity components.
- * Matches the actual design of each component for smooth loading transitions.
- */
-
 import React from "react";
 import { Box, Skeleton, keyframes } from "@mui/material";
 import { useTheme } from "../../../../hooks/useTheme";
 
-// Shimmer animation for enhanced loading effect
 const shimmer = keyframes`
   0% {
     background-position: -200% 0;
@@ -18,9 +11,6 @@ const shimmer = keyframes`
   }
 `;
 
-/**
- * Skeleton for individual activity card
- */
 const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
   const { colors } = useTheme();
 
@@ -44,7 +34,7 @@ const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Avatar */}
+
       {showAvatar && (
         <Skeleton
           variant="circular"
@@ -55,9 +45,8 @@ const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
         />
       )}
 
-      {/* Content */}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        {/* Header - Entity Type & Action Chips */}
+
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
           <Skeleton
             variant="rounded"
@@ -83,7 +72,6 @@ const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
           />
         </Box>
 
-        {/* Description */}
         <Skeleton
           variant="text"
           width="95%"
@@ -99,7 +87,6 @@ const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
           animation="wave"
         />
 
-        {/* Footer - Amount & Timestamp */}
         <Box
           sx={{
             display: "flex",
@@ -137,9 +124,6 @@ const ActivityCardSkeleton = ({ compact = false, showAvatar = true }) => {
   );
 };
 
-/**
- * Skeleton for accordion group - Date/Service view
- */
 const AccordionSkeleton = ({ variant = "default" }) => {
   const { colors } = useTheme();
 
@@ -160,7 +144,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -170,7 +154,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-          {/* Label */}
+
           <Skeleton
             variant="text"
             width={130}
@@ -178,7 +162,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
             sx={skeletonStyle}
             animation="wave"
           />
-          {/* Item Count Chip */}
+
           <Skeleton
             variant="rounded"
             width={65}
@@ -186,7 +170,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
             sx={{ ...skeletonStyle, borderRadius: "12px" }}
             animation="wave"
           />
-          {/* Unread Badge */}
+
           <Skeleton
             variant="rounded"
             width={55}
@@ -196,7 +180,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
           />
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          {/* Amount */}
+
           <Skeleton
             variant="text"
             width={90}
@@ -204,7 +188,7 @@ const AccordionSkeleton = ({ variant = "default" }) => {
             sx={skeletonStyle}
             animation="wave"
           />
-          {/* Expand Icon */}
+
           <Skeleton
             variant="circular"
             width={28}
@@ -218,10 +202,6 @@ const AccordionSkeleton = ({ variant = "default" }) => {
   );
 };
 
-/**
- * Skeleton for accordion group - Friend view with avatar and details
- * Matches the actual FriendActivityPage design with avatar, name, badges, and details
- */
 const FriendAccordionSkeleton = () => {
   const { colors } = useTheme();
 
@@ -242,7 +222,7 @@ const FriendAccordionSkeleton = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -252,7 +232,7 @@ const FriendAccordionSkeleton = () => {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-          {/* Friend Avatar - 40x40 as per actual component */}
+
           <Skeleton
             variant="circular"
             width={40}
@@ -261,11 +241,10 @@ const FriendAccordionSkeleton = () => {
             animation="wave"
           />
 
-          {/* Friend Info */}
           <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
-            {/* Name and badges row */}
+
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              {/* Friend Name */}
+
               <Skeleton
                 variant="text"
                 width={110}
@@ -273,7 +252,7 @@ const FriendAccordionSkeleton = () => {
                 sx={skeletonStyle}
                 animation="wave"
               />
-              {/* Items count chip */}
+
               <Skeleton
                 variant="rounded"
                 width={55}
@@ -281,7 +260,7 @@ const FriendAccordionSkeleton = () => {
                 sx={{ ...skeletonStyle, borderRadius: "11px" }}
                 animation="wave"
               />
-              {/* Unread badge */}
+
               <Skeleton
                 variant="rounded"
                 width={50}
@@ -291,9 +270,8 @@ const FriendAccordionSkeleton = () => {
               />
             </Box>
 
-            {/* Friend details row - email, phone, username */}
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-              {/* Email */}
+
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <Skeleton
                   variant="circular"
@@ -310,7 +288,7 @@ const FriendAccordionSkeleton = () => {
                   animation="wave"
                 />
               </Box>
-              {/* Phone */}
+
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <Skeleton
                   variant="circular"
@@ -327,7 +305,7 @@ const FriendAccordionSkeleton = () => {
                   animation="wave"
                 />
               </Box>
-              {/* Username */}
+
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <Skeleton
                   variant="circular"
@@ -349,7 +327,7 @@ const FriendAccordionSkeleton = () => {
         </Box>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          {/* Amount - larger text */}
+
           <Skeleton
             variant="text"
             width={100}
@@ -357,7 +335,7 @@ const FriendAccordionSkeleton = () => {
             sx={skeletonStyle}
             animation="wave"
           />
-          {/* Expand Icon */}
+
           <Skeleton
             variant="rounded"
             width={24}
@@ -371,9 +349,6 @@ const FriendAccordionSkeleton = () => {
   );
 };
 
-/**
- * Skeleton for stats section - matches ActivityStats layout
- */
 const StatsSkeleton = () => {
   const { colors } = useTheme();
 
@@ -385,7 +360,6 @@ const StatsSkeleton = () => {
     },
   };
 
-  // Service items skeleton
   const services = [1, 2, 3, 4, 5];
 
   return (
@@ -398,7 +372,7 @@ const StatsSkeleton = () => {
         width: "100%",
       }}
     >
-      {/* Header Row - Title and Total Amount */}
+
       <Box
         sx={{
           display: "flex",
@@ -423,7 +397,6 @@ const StatsSkeleton = () => {
         />
       </Box>
 
-      {/* Service Breakdown - Horizontal Layout */}
       <Box
         sx={{
           display: "flex",
@@ -442,7 +415,7 @@ const StatsSkeleton = () => {
               backgroundColor: "var(--color-secondary-bg)",
             }}
           >
-            {/* Icon and Label */}
+
             <Box
               sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 0.5 }}
             >
@@ -461,14 +434,14 @@ const StatsSkeleton = () => {
                 animation="wave"
               />
             </Box>
-            {/* Progress Bar */}
+
             <Skeleton
               variant="rounded"
               height={4}
               sx={{ ...skeletonStyle, borderRadius: "2px", mb: 0.25 }}
               animation="wave"
             />
-            {/* Count */}
+
             <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
               <Skeleton
                 variant="text"
@@ -485,9 +458,6 @@ const StatsSkeleton = () => {
   );
 };
 
-/**
- * Skeleton for filters section
- */
 const FiltersSkeleton = () => {
   const { colors } = useTheme();
 
@@ -512,7 +482,7 @@ const FiltersSkeleton = () => {
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Search */}
+
       <Skeleton
         variant="rounded"
         width={280}
@@ -521,7 +491,6 @@ const FiltersSkeleton = () => {
         animation="wave"
       />
 
-      {/* Filter dropdowns */}
       <Skeleton
         variant="rounded"
         width={130}
@@ -544,7 +513,6 @@ const FiltersSkeleton = () => {
         animation="wave"
       />
 
-      {/* Action buttons */}
       <Box sx={{ display: "flex", gap: 0.5, ml: "auto" }}>
         <Skeleton
           variant="circular"
@@ -572,9 +540,6 @@ const FiltersSkeleton = () => {
   );
 };
 
-/**
- * Skeleton for pagination
- */
 const PaginationSkeleton = () => {
   const { colors } = useTheme();
 
@@ -597,7 +562,7 @@ const PaginationSkeleton = () => {
         borderTop: `1px solid ${colors.border_color}`,
       }}
     >
-      {/* Previous arrow */}
+
       <Skeleton
         variant="circular"
         width={32}
@@ -605,7 +570,7 @@ const PaginationSkeleton = () => {
         sx={skeletonStyle}
         animation="wave"
       />
-      {/* Page numbers */}
+
       {[1, 2, 3].map((_, index) => (
         <Skeleton
           key={index}
@@ -616,7 +581,7 @@ const PaginationSkeleton = () => {
           animation="wave"
         />
       ))}
-      {/* Next arrow */}
+
       <Skeleton
         variant="circular"
         width={32}
@@ -628,9 +593,6 @@ const PaginationSkeleton = () => {
   );
 };
 
-/**
- * Full page skeleton for initial load
- */
 const PageSkeleton = ({ groupView = "LIST" }) => {
   const skeletonType =
     groupView === "FRIEND"
@@ -641,30 +603,24 @@ const PageSkeleton = ({ groupView = "LIST" }) => {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      {/* Stats */}
+
       <StatsSkeleton />
 
-      {/* Filters */}
       <FiltersSkeleton />
 
-      {/* Content based on view */}
       <ActivitySkeleton variant={skeletonType} count={5} />
 
-      {/* Pagination */}
       <PaginationSkeleton />
     </Box>
   );
 };
 
-/**
- * Main ActivitySkeleton component
- */
 const ActivitySkeleton = ({
-  variant = "list", // list, accordion, accordion-friend, filters, stats, page
+  variant = "list",
   count = 5,
   compact = false,
   showAvatar = true,
-  groupView = "LIST", // Used for page variant
+  groupView = "LIST",
 }) => {
   switch (variant) {
     case "card":
@@ -716,7 +672,6 @@ const ActivitySkeleton = ({
   }
 };
 
-// Export individual skeletons for granular use
 export {
   ActivityCardSkeleton,
   AccordionSkeleton,

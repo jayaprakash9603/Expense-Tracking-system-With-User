@@ -48,7 +48,7 @@ import {
 const AnalyticsDashboard = ({ dummyStats }) => {
   return (
     <div className="space-y-8">
-      {/* Analytics Header with Quick Stats */}
+
       <div className="flex items-center justify-between mb-6">
         <div>
           <Typography
@@ -107,7 +107,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </div>
       </div>
 
-      {/* Key Performance Indicators */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         {[
           {
@@ -193,7 +192,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                 {kpi.subtitle}
               </Typography>
             </CardContent>
-            {/* Animated background gradient */}
+
             <div
               className="absolute bottom-0 left-0 right-0 h-1"
               style={{
@@ -205,9 +204,8 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         ))}
       </div>
 
-      {/* Advanced Spending Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Spending Heatmap */}
+
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -229,7 +227,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </Tooltip>
             </div>
 
-            {/* Heatmap Grid */}
             <div className="space-y-2">
               <div className="grid grid-cols-7 gap-1 text-xs text-center text-gray-400 mb-2">
                 {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
@@ -267,7 +264,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               ))}
             </div>
 
-            {/* Legend */}
             <div className="flex items-center justify-between mt-4 text-xs">
               <span className="text-gray-400">Less</span>
               <div className="flex gap-1">
@@ -284,7 +280,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Expense Velocity Chart */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -313,7 +308,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Velocity Gauge */}
             <div className="relative flex items-center justify-center mb-4">
               <Box position="relative" display="inline-flex">
                 <CircularProgress
@@ -364,7 +358,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </Box>
             </div>
 
-            {/* Velocity Metrics */}
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center">
                 <Typography
@@ -393,9 +386,8 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </Card>
       </div>
 
-      {/* Predictive Analytics & Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Spending Forecast */}
+
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -413,7 +405,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </Typography>
             </div>
 
-            {/* Forecast Chart Simulation */}
             <div className="space-y-3">
               {[
                 { period: "Next Week", amount: 425, confidence: 92 },
@@ -457,7 +448,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Anomaly Detection */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -529,7 +519,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Optimization Suggestions */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -603,7 +592,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </Card>
       </div>
 
-      {/* Detailed Category Analysis */}
       <Card
         sx={{
           backgroundColor: "#1a1a1a",
@@ -637,7 +625,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Category Performance Matrix */}
+
             <div>
               <Typography
                 variant="subtitle1"
@@ -692,7 +680,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                         </div>
                       </div>
 
-                      {/* Multi-layer progress bar */}
                       <div className="relative">
                         <LinearProgress
                           variant="determinate"
@@ -713,7 +700,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                             },
                           }}
                         />
-                        {/* Trend indicator */}
+
                         <div className="absolute -top-1 -right-1">
                           {Math.random() > 0.5 ? (
                             <TrendingUp
@@ -727,7 +714,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                         </div>
                       </div>
 
-                      {/* Micro insights */}
                       <div className="flex justify-between text-xs">
                         <span className="text-gray-400">
                           Avg: ${(category.amount / 30).toFixed(2)}/day
@@ -742,7 +728,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Category Insights */}
             <div>
               <Typography
                 variant="subtitle1"
@@ -821,9 +806,8 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </CardContent>
       </Card>
 
-      {/* Advanced Comparison Analytics */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Peer Comparison */}
+
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -886,7 +870,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                         },
                       }}
                     />
-                    {/* Peer average line */}
+
                     <div
                       className="absolute top-0 bottom-0 w-0.5 bg-white opacity-60"
                       style={{ left: `${comparison.peers}%` }}
@@ -898,7 +882,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Seasonal Analysis */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -989,7 +972,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </Card>
       </div>
 
-      {/* Interactive Financial Health Radar */}
       <Card
         sx={{
           backgroundColor: "#1a1a1a",
@@ -1014,15 +996,14 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Radar Chart Simulation */}
+
             <div className="relative">
               <div className="w-64 h-64 mx-auto relative">
-                {/* Radar background */}
+
                 <div className="absolute inset-0 rounded-full border-2 border-gray-600 opacity-30" />
                 <div className="absolute inset-4 rounded-full border border-gray-600 opacity-20" />
                 <div className="absolute inset-8 rounded-full border border-gray-600 opacity-10" />
 
-                {/* Radar points */}
                 {[
                   { label: "Savings", value: 85, angle: 0 },
                   { label: "Budget", value: 72, angle: 60 },
@@ -1039,7 +1020,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
 
                   return (
                     <div key={index}>
-                      {/* Point */}
+
                       <div
                         className="absolute w-3 h-3 bg-teal-500 rounded-full transform -translate-x-1/2 -translate-y-1/2"
                         style={{
@@ -1047,7 +1028,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
                           top: `calc(50% + ${y}px)`,
                         }}
                       />
-                      {/* Label */}
+
                       <div
                         className="absolute text-xs text-white transform -translate-x-1/2 -translate-y-1/2"
                         style={{
@@ -1063,7 +1044,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Health Metrics */}
             <div className="space-y-4">
               {[
                 {
@@ -1169,9 +1149,8 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </CardContent>
       </Card>
 
-      {/* Smart Notifications & Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Real-time Alerts */}
+
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -1252,7 +1231,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Scheduled Reports */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -1331,7 +1309,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </CardContent>
         </Card>
 
-        {/* Data Sync Status */}
         <Card
           sx={{
             backgroundColor: "#1a1a1a",
@@ -1418,7 +1395,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </Card>
       </div>
 
-      {/* Advanced Analytics Controls */}
       <Card
         sx={{
           backgroundColor: "#1a1a1a",
@@ -1444,7 +1420,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Data Visibility */}
+
             <div>
               <Typography
                 variant="subtitle2"
@@ -1486,7 +1462,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Notification Preferences */}
             <div>
               <Typography
                 variant="subtitle2"
@@ -1528,7 +1503,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* AI Features */}
             <div>
               <Typography
                 variant="subtitle2"
@@ -1570,7 +1544,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Export Options */}
             <div>
               <Typography
                 variant="subtitle2"
@@ -1609,7 +1582,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
         </CardContent>
       </Card>
 
-      {/* Achievement & Gamification */}
       <Card
         sx={{
           backgroundColor: "#1a1a1a",
@@ -1632,7 +1604,7 @@ const AnalyticsDashboard = ({ dummyStats }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Recent Achievements */}
+
             <div>
               <Typography
                 variant="subtitle2"
@@ -1694,7 +1666,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Progress Tracking */}
             <div>
               <Typography
                 variant="subtitle2"
@@ -1762,7 +1733,6 @@ const AnalyticsDashboard = ({ dummyStats }) => {
               </div>
             </div>
 
-            {/* Leaderboard */}
             <div>
               <Typography
                 variant="subtitle2"

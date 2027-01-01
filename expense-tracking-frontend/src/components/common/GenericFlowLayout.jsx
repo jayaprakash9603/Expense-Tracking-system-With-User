@@ -11,7 +11,6 @@ import recentPng from "../../assests/recent.png";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-// Flexible layout wrapper used by CashFlow to integrate multi-selection and bulk deletion.
 const GenericFlowLayout = ({
   flowData: {
     activeRange,
@@ -78,7 +77,7 @@ const GenericFlowLayout = ({
     DeleteSelectedButton,
     ShareSelectedButton,
   },
-  // Extra props passed through to individual components
+
   cardsExtraProps = {},
   summaryExtraProps = {},
   deleteButtonExtraProps = {},
@@ -215,7 +214,7 @@ const GenericFlowLayout = ({
           paddingRight: isMobile ? 8 : isTablet ? 24 : 60,
           height: isMobile ? 120 : isTablet ? 160 : 220,
           minWidth: 0,
-          // Allow chart tooltips to paint above cards below (overflow:hidden clips them)
+
           overflow: "visible",
           position: "relative",
           zIndex: 20,
@@ -269,7 +268,7 @@ const GenericFlowLayout = ({
         navigate={navigate}
         addNewOptions={addNewOptions}
         placeholder={t("cashflow.searchPlaceholder")}
-        // Use 'expenses' as origin so other flows back button returns to the main expenses view
+
         currentFlow="expenses"
         autocompleteOptions={autocompleteOptions}
         clearSelection={clearSelection}
@@ -304,19 +303,19 @@ const GenericFlowLayout = ({
       />
       </div>
       <style>{`
-				.custom-scrollbar::-webkit-scrollbar { 
-          width: 8px; 
-          background: ${colors.hover_bg}; 
+				.custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+          background: ${colors.hover_bg};
         }
-				.custom-scrollbar::-webkit-scrollbar-thumb { 
+				.custom-scrollbar::-webkit-scrollbar-thumb {
           background: ${
             flowTab === "outflow"
               ? "#ff4d4f"
               : flowTab === "inflow"
                 ? "#06d6a0"
                 : "#5b7fff"
-          }; 
-          border-radius: 6px; 
+          };
+          border-radius: 6px;
         }
 			`}</style>
     </div>

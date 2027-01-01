@@ -25,8 +25,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class VisualReportGeneratorTest {
 
-    // ─── Helper builders ────────────────────────────────────────
-
     private ReportData buildMinimalReportData() {
         return ReportData.builder()
                 .reportTitle("Test Report")
@@ -98,8 +96,6 @@ class VisualReportGeneratorTest {
                                 .build()))
                 .build();
     }
-
-    // ─── generateReport Tests ───────────────────────────────────
 
     @Nested
     @DisplayName("generateReport")
@@ -245,8 +241,6 @@ class VisualReportGeneratorTest {
             }
         }
     }
-
-    // ─── Helper ─────────────────────────────────────────────────
 
     private SheetCreator createStubCreator(String name, int order,
                                             boolean shouldCreate,

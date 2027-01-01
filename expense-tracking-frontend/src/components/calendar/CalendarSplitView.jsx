@@ -1,19 +1,13 @@
 import React from "react";
 import { Box } from "@mui/material";
 
-/**
- * Reusable animated split-view for calendar pages.
- * - Desktop: calendar left, details sidebar right (animates open/closed)
- * - Mobile: stacks vertically
- */
 export default function CalendarSplitView({
   isSmallScreen,
   sidebarOpen,
   sidebar,
   calendar,
   sidebarWidth = 420,
-  // Use CSS pixels (not theme spacing) to avoid unexpected huge gaps.
-  // Example: desktopGap={20} means 20px (NOT 20 * theme.spacing).
+
   desktopGap = 10,
   mobileGap = 2,
   height,

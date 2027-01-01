@@ -6,17 +6,12 @@ import fetchDailySpending, {
   fetchCategoriesSummary,
 } from "../../utils/api/Api";
 
-// DashboardDataRefetcher
-// Two modes:
-// 1. Periodic mode (provide refetchFns[]) -> runs each immediately then at interval.
-// 2. Orchestrated trigger mode (provide 'trigger' plus individual state setters & timeframe props).
-// If both are provided, both behaviors run.
 const DashboardDataRefetcher = ({
-  // periodic mode props
+
   refetchFns = [],
   intervalMs = 60000,
   active = true,
-  // orchestrated trigger mode props
+
   trigger,
   timeframe,
   categoryTimeframe,
@@ -35,7 +30,7 @@ const DashboardDataRefetcher = ({
   setMonthlyTrendData,
   setPaymentMethodsData,
 }) => {
-  // Periodic simple mode
+
   useEffect(() => {
     if (!active || !Array.isArray(refetchFns) || refetchFns.length === 0)
       return;
@@ -58,9 +53,8 @@ const DashboardDataRefetcher = ({
     return () => clearInterval(id);
   }, [refetchFns, intervalMs, active]);
 
-  // Orchestrated trigger mode (replicates previous inline logic)
   useEffect(() => {
-    if (trigger == null) return; // allow zero trigger
+    if (trigger == null) return;
 
     const fmtDate = (d) => {
       const y = d.getFullYear();
@@ -69,7 +63,6 @@ const DashboardDataRefetcher = ({
       return `${y}-${m}-${day}`;
     };
 
-    // Daily Spending (no type here; dailyType handled separately in dashboard effects)
     if (setDailyLoading && setDailySpendingData) {
       (async () => {
         setDailyLoading(true);
@@ -100,7 +93,6 @@ const DashboardDataRefetcher = ({
       })();
     }
 
-    // Categories
     if (setCategoryLoading && setCategoryDistribution) {
       (async () => {
         setCategoryLoading(true);
@@ -156,7 +148,6 @@ const DashboardDataRefetcher = ({
       })();
     }
 
-    // Analytics Summary
     if (setMetricsLoading && setAnalyticsSummary) {
       (async () => {
         setMetricsLoading(true);
@@ -186,7 +177,6 @@ const DashboardDataRefetcher = ({
       })();
     }
 
-    // Monthly Trend
     if (setMonthlyTrendLoading && setMonthlyTrendData && trendYear != null) {
       (async () => {
         setMonthlyTrendLoading(true);
@@ -262,7 +252,6 @@ const DashboardDataRefetcher = ({
       })();
     }
 
-    // Payment Methods
     if (setPaymentMethodsLoading && setPaymentMethodsData) {
       (async () => {
         setPaymentMethodsLoading(true);

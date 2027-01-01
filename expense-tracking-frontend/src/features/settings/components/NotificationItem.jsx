@@ -7,8 +7,8 @@ import {
   IconButton,
   Collapse,
   FormControlLabel,
-  Checkbox,
 } from "@mui/material";
+import { AppCheckbox } from "../../../components/ui";
 import {
   ExpandMore as ExpandMoreIcon,
   Email as EmailIcon,
@@ -22,18 +22,6 @@ import {
 } from "../constants/notificationConfig";
 import { AppSelect } from "../../../components/ui";
 
-/**
- * Individual Notification Item Component
- * Displays a single notification type with toggle, frequency, and delivery methods
- *
- * @param {Object} notification - Notification configuration
- * @param {Object} preferences - Current notification preferences
- * @param {Function} onToggle - Callback when toggle changes
- * @param {Function} onFrequencyChange - Callback when frequency changes
- * @param {Function} onMethodToggle - Callback when delivery method changes
- * @param {Object} colors - Theme colors
- * @param {boolean} serviceEnabled - Whether parent service is enabled
- */
 const NotificationItem = ({
   notification,
   preferences,
@@ -79,15 +67,15 @@ const NotificationItem = ({
         border: "1px solid var(--color-border-color)",
         borderRadius: "8px",
         overflow: "hidden",
-        opacity: serviceEnabled ? (isEnabled ? 1 : 0.6) : 0.5, // Lower opacity when service disabled
+        opacity: serviceEnabled ? (isEnabled ? 1 : 0.6) : 0.5,
         transition: "all 0.2s ease",
-        pointerEvents: serviceEnabled ? "auto" : "none", // Disable interaction when service is off
+        pointerEvents: serviceEnabled ? "auto" : "none",
         "&:hover": {
           borderColor: serviceEnabled ? serviceColor : colors.border_color,
         },
       }}
     >
-      {/* Main Notification Row */}
+
       <Box
         sx={{
           p: 1.5,
@@ -96,7 +84,7 @@ const NotificationItem = ({
           gap: 1.5,
         }}
       >
-        {/* Icon */}
+
         <Box
           sx={{
             width: 36,
@@ -113,7 +101,6 @@ const NotificationItem = ({
           <NotificationIcon sx={{ fontSize: 20 }} />
         </Box>
 
-        {/* Content */}
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.3 }}>
             <Typography
@@ -152,11 +139,10 @@ const NotificationItem = ({
           </Typography>
         </Box>
 
-        {/* Toggle */}
         <Switch
-          checked={serviceEnabled ? isEnabled : false} // Show as OFF when parent service is disabled
+          checked={serviceEnabled ? isEnabled : false}
           onChange={(e) => onToggle(e.target.checked)}
-          disabled={!serviceEnabled} // Disable when parent service is disabled
+          disabled={!serviceEnabled}
           size="small"
           sx={{
             "& .MuiSwitch-switchBase.Mui-checked": {
@@ -171,7 +157,6 @@ const NotificationItem = ({
           }}
         />
 
-        {/* Expand Button */}
         {isEnabled && serviceEnabled && (
           <IconButton
             size="small"
@@ -192,7 +177,6 @@ const NotificationItem = ({
         )}
       </Box>
 
-      {/* Expanded Details */}
       <Collapse in={expanded && isEnabled && serviceEnabled}>
         <Box
           sx={{
@@ -203,7 +187,7 @@ const NotificationItem = ({
             borderTop: `1px solid ${colors.border_color}`,
           }}
         >
-          {/* Frequency Selector */}
+
           <Box sx={{ mb: 2 }}>
             <Typography
               variant="caption"
@@ -237,7 +221,6 @@ const NotificationItem = ({
             />
           </Box>
 
-          {/* Delivery Methods */}
           <Box>
             <Typography
               variant="caption"
@@ -262,25 +245,20 @@ const NotificationItem = ({
                   [NOTIFICATION_METHODS.SMS]: "SMS",
                 };
 
-                // Convert snake_case method key to camelCase for methods object
                 const methodKey = method === "in_app" ? "inApp" : method;
 
                 return (
                   <FormControlLabel
                     key={method}
                     control={
-                      <Checkbox
+                      <AppCheckbox
                         checked={methods[methodKey] ?? false}
                         onChange={(e) =>
                           onMethodToggle(method, e.target.checked)
                         }
                         size="small"
-                        sx={{
-                          color: colors.text_muted,
-                          "&.Mui-checked": {
-                            color: serviceColor,
-                          },
-                        }}
+                        color={serviceColor}
+                        sx={{ color: colors.text_muted }}
                       />
                     }
                     label={

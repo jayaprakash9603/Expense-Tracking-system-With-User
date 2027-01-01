@@ -22,11 +22,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Reads budgets from an uploaded workbook. The "Budgets" sheet written by the report export is preferred,
- * otherwise the first sheet is used. Columns are matched by header name, so their order does not matter.
- * Rows that cannot become a valid budget are counted as skipped instead of failing the whole file.
- */
 @Component
 public class BudgetExcelParser {
 
@@ -42,9 +37,6 @@ public class BudgetExcelParser {
 
     private static final List<String> REQUIRED_FIELDS = List.of("name", "amount", "startDate", "endDate");
 
-    /**
-     * Budgets that passed the checks, plus the number of non-empty rows that were skipped.
-     */
     public record ParseResult(List<Budget> budgets, int skippedRows) {
     }
 

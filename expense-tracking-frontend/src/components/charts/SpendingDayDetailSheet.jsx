@@ -108,10 +108,6 @@ const normalizeExpense = (expense, fallbackCategory = "") => {
   return { name, category, amount };
 };
 
-/**
- * Full-screen day detail for small screens — same visual language as
- * SpendingChartTooltip, sized for touch and readable transaction lists.
- */
 const SpendingDayDetailSheet = ({
   open,
   onClose,
@@ -344,7 +340,7 @@ const SpendingDayDetailSheet = ({
         },
       }}
     >
-      {/* Colored header matching desktop tooltip */}
+
       <div
         style={{
           background: headerGradient,
@@ -503,7 +499,6 @@ const SpendingDayDetailSheet = ({
         </div>
       </div>
 
-      {/* Scrollable body */}
       <div
         style={{
           flex: 1,

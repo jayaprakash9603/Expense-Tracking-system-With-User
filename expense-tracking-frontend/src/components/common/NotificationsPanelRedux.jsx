@@ -24,22 +24,6 @@ import {
   formatRelativeTime,
 } from "../../utils/messaging/notificationUtils";
 
-/**
- * NotificationsPanel Component - Modern UI with Theme Support
- *
- * Features:
- * - Real-time notifications via WebSocket
- * - Redux state management
- * - Dark/Light theme support
- * - Mark as read/unread
- * - Delete notifications
- * - Navigate to related items
- * - Modern, user-friendly design
- *
- * @param {boolean} isOpen - Whether the panel is open (controlled by parent)
- * @param {function} onClose - Callback to close the panel
- * @param {function} onNotificationRead - Callback with unread count when notifications change
- */
 const NotificationsPanel = ({
   isOpen: isOpenProp,
   onClose,
@@ -48,7 +32,6 @@ const NotificationsPanel = ({
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Redux state
   const { notifications, unreadCount, loading, error } = useSelector(
     (state) => state.notifications,
   );
@@ -62,13 +45,10 @@ const NotificationsPanel = ({
   const { mode, colors: themeColorsPalette } = useTheme();
   const isDark = mode === "dark";
 
-  // Local state - use prop if provided, otherwise manage internally
   const [internalIsOpen, setInternalIsOpen] = useState(false);
 
-  // Determine if panel should be open
   const isOpen = isOpenProp !== undefined ? isOpenProp : internalIsOpen;
 
-  // Handle close
   const handleClose = () => {
     if (onClose) {
       onClose();
@@ -77,26 +57,24 @@ const NotificationsPanel = ({
     }
   };
 
-  // WebSocket hook for real-time notifications with callback
   const { isConnected } = useNotifications({
     userId: user?.id,
     autoConnect: notificationsEnabled,
     enabled: notificationsEnabled,
     onNewNotification: useCallback(
       (notification) => {
-        // ? OPTIMIZED: Add single notification to Redux instead of fetching all
+
         console.log(
           "? WebSocket notification received - adding to Redux store:",
           notification,
         );
         dispatch(addNotification(notification));
-        // No need to fetch all notifications or unread count - reducer handles it!
+
       },
       [dispatch],
     ),
   });
 
-  // Fetch notifications on mount
   useEffect(() => {
     if (user?.id && notificationsEnabled) {
       dispatch(fetchNotifications());
@@ -104,17 +82,15 @@ const NotificationsPanel = ({
     }
   }, [user?.id, notificationsEnabled, dispatch]);
 
-  // Notify parent of unread count changes
   useEffect(() => {
     if (onNotificationRead) {
       onNotificationRead(unreadCount);
     }
   }, [unreadCount, onNotificationRead]);
 
-  // Handle single click - mark as read only
   const handleNotificationClick = useCallback(
     async (notification) => {
-      // Mark as read on single click
+
       if (!notification.isRead) {
         await dispatch(markNotificationAsRead(notification.id));
       }
@@ -122,15 +98,13 @@ const NotificationsPanel = ({
     [dispatch],
   );
 
-  // Handle double click - mark as read and navigate
   const handleNotificationDoubleClick = useCallback(
     async (notification) => {
-      // Mark as read if not already
+
       if (!notification.isRead) {
         await dispatch(markNotificationAsRead(notification.id));
       }
 
-      // Navigate based on notification type
       handleNotificationNavigation(notification);
     },
     [dispatch],
@@ -147,7 +121,6 @@ const NotificationsPanel = ({
     [featureFlags, navigate],
   );
 
-  // Navigate to related content
   const handleNotificationNavigation = (notification) => {
     try {
       const metadata = notification.metadata
@@ -218,10 +191,9 @@ const NotificationsPanel = ({
     }
   };
 
-  // Handle delete notification
   const handleDeleteNotification = useCallback(
     async (e, notificationId) => {
-      e.stopPropagation(); // Prevent notification click
+      e.stopPropagation();
       try {
         await dispatch(deleteNotification(notificationId));
       } catch (error) {
@@ -231,7 +203,6 @@ const NotificationsPanel = ({
     [dispatch],
   );
 
-  // Handle mark all as read
   const handleMarkAllAsRead = useCallback(async () => {
     try {
       await dispatch(markAllNotificationsAsRead());
@@ -240,7 +211,6 @@ const NotificationsPanel = ({
     }
   }, [dispatch]);
 
-  // Handle clear all notifications
   const handleClearAll = useCallback(async () => {
     if (window.confirm("Are you sure you want to delete all notifications?")) {
       try {
@@ -251,28 +221,25 @@ const NotificationsPanel = ({
     }
   }, [dispatch]);
 
-  // Filter notifications - removed tabs, show all or filter by unread
   const filteredNotifications = notifications;
 
-  // Don't render anything if not open
   if (!isOpen) return null;
 
-  // Theme colors - Enhanced for better UI/UX
   const themeColors = {
-    // Panel background with subtle gradient
+
     panelBg: isDark ? "#1a1a1a" : "#ffffff",
-    // Header background
+
     headerBg: isDark ? "#101010" : "#f8f9fa",
-    // Border color with better contrast
+
     borderColor: isDark ? "#2d2d2d" : "#e5e7eb",
-    // Card background
+
     cardBg: isDark ? "#232323" : "#fafafa",
     cardBgHover: isDark ? "#2a2a2a" : "#f0f0f0",
-    // Text colors with improved contrast
+
     primaryText: isDark ? "#f5f5f5" : "#111827",
     secondaryText: isDark ? "#9ca3af" : "#6b7280",
     mutedText: isDark ? "#6b7280" : "#9ca3af",
-    // Accent colors
+
     accent: "#14b8a6",
     accentHover: "#0d9488",
     accentLight: isDark
@@ -281,20 +248,20 @@ const NotificationsPanel = ({
     accentBorder: isDark
       ? "rgba(20, 184, 166, 0.3)"
       : "rgba(20, 184, 166, 0.2)",
-    // Unread state
+
     unreadBg: isDark ? "rgba(20, 184, 166, 0.08)" : "rgba(20, 184, 166, 0.05)",
     unreadBorder: isDark
       ? "rgba(20, 184, 166, 0.2)"
       : "rgba(20, 184, 166, 0.15)",
-    // Icon background gradients
+
     iconBgGradient: "linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)",
     iconBgMuted: isDark ? "#2d2d2d" : "#e5e7eb",
-    // Status colors
+
     success: "#10b981",
     warning: "#f59e0b",
     error: "#ef4444",
     info: "#3b82f6",
-    // Shadows
+
     shadow: isDark
       ? "0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)"
       : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
@@ -305,7 +272,7 @@ const NotificationsPanel = ({
 
   return (
     <>
-      {/* Custom Scrollbar Styles */}
+
       <style>{`
         .notification-scroll::-webkit-scrollbar {
           width: 8px;
@@ -332,8 +299,7 @@ const NotificationsPanel = ({
             isDark ? "#1a1a1a" : "#f8f9fa"
           };
         }
-        
-        /* Smooth animations */
+
         @keyframes slideIn {
           from {
             opacity: 0;
@@ -344,16 +310,14 @@ const NotificationsPanel = ({
             transform: translateY(0);
           }
         }
-        
+
         .notification-scroll > div > div {
           animation: slideIn 0.3s ease-out forwards;
         }
       `}</style>
 
-      {/* Backdrop */}
       <div className="fixed inset-0 z-40" onClick={handleClose} />
 
-      {/* Notifications Panel */}
       <div
         className="absolute right-0 mt-2 w-[380px] rounded-xl shadow-2xl z-50 max-h-[600px] overflow-hidden flex flex-col"
         style={{
@@ -361,7 +325,7 @@ const NotificationsPanel = ({
           border: `1px solid ${themeColors.borderColor}`,
         }}
       >
-        {/* Header */}
+
         <div
           className="p-3 border-b"
           style={{
@@ -399,7 +363,7 @@ const NotificationsPanel = ({
               )}
             </div>
             <div className="flex items-center gap-1">
-              {/* Settings Button */}
+
               {notificationPreferencesEnabled && (
               <button
                 onClick={() => {
@@ -470,7 +434,6 @@ const NotificationsPanel = ({
             </div>
           </div>
 
-          {/* Action Buttons - Enhanced design */}
           {notifications.length > 0 && (
             <div className="space-y-2 mt-3">
               <div className="flex gap-2">
@@ -573,7 +536,6 @@ const NotificationsPanel = ({
           )}
         </div>
 
-        {/* Notifications List */}
         <div
           className="notification-scroll overflow-y-auto flex-1"
           style={{
@@ -584,7 +546,7 @@ const NotificationsPanel = ({
           }}
         >
           {loading && notifications.length === 0 ? (
-            // Loading State
+
             <div className="flex flex-col items-center justify-center py-10">
               <div
                 className="animate-spin rounded-full h-8 w-8 border-3 border-t-transparent"
@@ -600,7 +562,7 @@ const NotificationsPanel = ({
               </p>
             </div>
           ) : error ? (
-            // Error State
+
             <div className="p-6 text-center">
               <svg
                 className="w-12 h-12 mx-auto mb-3"
@@ -633,7 +595,7 @@ const NotificationsPanel = ({
               </button>
             </div>
           ) : filteredNotifications.length === 0 ? (
-            // Empty State - Enhanced design
+
             <div className="p-12 text-center">
               <div
                 className="w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center"
@@ -681,7 +643,7 @@ const NotificationsPanel = ({
               </div>
             </div>
           ) : (
-            // Notifications List
+
             <div className="divide-y-0 space-y-2 p-2">
               {filteredNotifications.map((notification) => {
                 const isUnread = !notification.isRead;
@@ -719,7 +681,7 @@ const NotificationsPanel = ({
                       e.currentTarget.style.transform = "translateY(0)";
                     }}
                   >
-                    {/* Unread indicator bar */}
+
                     {isUnread && (
                       <div
                         className="absolute left-0 top-0 bottom-0 w-1 rounded-l-xl"
@@ -730,7 +692,7 @@ const NotificationsPanel = ({
                     )}
 
                     <div className="flex items-start gap-3 p-3">
-                      {/* Icon with enhanced gradient and shadow */}
+
                       <div className="flex-shrink-0 relative">
                         <div
                           className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110"
@@ -743,7 +705,7 @@ const NotificationsPanel = ({
                             {getNotificationIcon(notification.type)}
                           </div>
                         </div>
-                        {/* Animated pulse ring for unread */}
+
                         {isUnread && (
                           <div
                             className="absolute -top-1 -right-1 w-3 h-3 rounded-full animate-pulse"
@@ -755,7 +717,6 @@ const NotificationsPanel = ({
                         )}
                       </div>
 
-                      {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-1">
                           <h4
@@ -779,10 +740,9 @@ const NotificationsPanel = ({
                           {notification.message}
                         </p>
 
-                        {/* Footer with time and action buttons */}
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            {/* Time badge */}
+
                             <span
                               className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold"
                               style={{
@@ -806,7 +766,6 @@ const NotificationsPanel = ({
                               {formatRelativeTime(notification.createdAt)}
                             </span>
 
-                            {/* Type badge */}
                             <span
                               className="inline-flex items-center px-2 py-0.5 rounded-md text-[9px] font-medium uppercase tracking-wide"
                               style={{
@@ -826,7 +785,6 @@ const NotificationsPanel = ({
                             </span>
                           </div>
 
-                          {/* Delete Button with enhanced styling */}
                           <button
                             onClick={(e) =>
                               handleDeleteNotification(e, notification.id)
@@ -875,7 +833,6 @@ const NotificationsPanel = ({
           )}
         </div>
 
-        {/* Footer */}
         {filteredNotifications.length > 0 && (
           <div
             className="p-2 border-t text-center"

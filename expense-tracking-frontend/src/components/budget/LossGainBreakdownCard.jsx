@@ -33,7 +33,6 @@ const formatSignedAmount = (value, opts) => {
   return `-${fmt(Math.abs(num), opts)}`;
 };
 
-// Match existing repo usage (e.g., card-change.positive/negative)
 const LOSS_COLOR = "#ef4444";
 const GAIN_COLOR = "#10b981";
 
@@ -209,7 +208,6 @@ export default function LossGainBreakdownCard({
           </div>
         </div>
 
-        {/* Summary row below the chart (single row) */}
         <div
           style={{
             display: "flex",

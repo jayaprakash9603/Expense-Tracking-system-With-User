@@ -16,17 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -34,13 +23,6 @@ public class UnifiedActivityService {
 
     private final UnifiedActivityEventProducer eventProducer;
     private final ObjectMapper objectMapper;
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodCreatedEvent(PaymentMethod paymentMethod, UserDTO actorUser, UserDTO targetUser) {
@@ -86,9 +68,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendBulkPaymentMethodsCreatedEvent(List<PaymentMethod> paymentMethods, UserDTO actorUser,
             UserDTO targetUser) {
@@ -129,13 +108,6 @@ public class UnifiedActivityService {
             log.error("Failed to send bulk payment methods created event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodUpdatedEvent(PaymentMethod paymentMethod, PaymentMethod oldPaymentMethod,
@@ -180,13 +152,6 @@ public class UnifiedActivityService {
             log.error("Failed to send payment method updated event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
-
-    
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodDeletedEvent(Integer pmId, String pmName, String pmType, UserDTO actorUser,
@@ -236,9 +201,6 @@ public class UnifiedActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendAllPaymentMethodsDeletedEvent(int count, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -278,10 +240,6 @@ public class UnifiedActivityService {
             log.error("Failed to send all payment methods deleted event: {}", e.getMessage(), e);
         }
     }
-
-    
-    
-    
 
     private UserInfo buildUserInfo(UserDTO user) {
         if (user == null)

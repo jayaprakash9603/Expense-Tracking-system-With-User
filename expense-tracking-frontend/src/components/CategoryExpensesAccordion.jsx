@@ -21,15 +21,6 @@ const getNormalizedAmount = (row) => {
   return details?.amount ?? details?.netAmount ?? row?.amount ?? 0;
 };
 
-/**
- * CategoryExpensesAccordion
- * Standalone reusable accordion component for category expense breakdown.
- * Mirrors the structure used for PaymentMethodAccordionGroup for consistency.
- *
- * Props:
- * - categories: Array of category spending objects (name, amount, transactions, expenses, percentage, avgPerTransaction)
- * - currencySymbol: String currency symbol displayed with amounts (optional, uses user settings if not provided).
- */
 const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
   const settings = useUserSettings();
   const { colors, mode } = useTheme();
@@ -37,7 +28,6 @@ const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
   const dispatch = useDispatch();
   const selectedGlobalIds = useSelector(state => state.sharedSelection?.selectedExpenses || []);
 
-  // Clear selections on unmount (optional, but good practice if leaving the report)
   useEffect(() => {
     return () => {
       dispatch(setExpenseSelection([]));
@@ -46,7 +36,7 @@ const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
 
   const handleSelectionChange = useCallback(
     ({ selectedRowsByGroup }) => {
-      // Flatten the selected keys across all groups
+
       const allSelectedIds = [];
       Object.values(selectedRowsByGroup).forEach(groupSelection => {
         Object.keys(groupSelection).forEach(id => {
@@ -55,14 +45,13 @@ const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
           }
         });
       });
-      // Deduplicate
+
       const uniqueIds = Array.from(new Set(allSelectedIds));
       dispatch(setExpenseSelection(uniqueIds));
     },
     [dispatch]
   );
 
-  // Navigate to view expense page
   const handleNameClick = useCallback(
     (e, expenseId) => {
       e.preventDefault();
@@ -74,12 +63,10 @@ const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
     [navigate],
   );
 
-  // Generate full URL for tooltip
   const getViewExpenseUrl = useCallback((expenseId) => {
     return `${window.location.origin}/expenses/view/${expenseId}`;
   }, []);
 
-  // Use provided currency symbol or get from user settings
   const displayCurrency = currencySymbol || settings.getCurrency().symbol;
   const groups = (Array.isArray(categories) ? categories : []).map((c) => ({
     label: c.name,
@@ -170,7 +157,6 @@ const CategoryExpensesAccordion = ({ categories = [], currencySymbol }) => {
     return "all";
   };
 
-  // Theme-aware CSS variables
   const themeVars = {
     "--pm-bg-primary": mode === "dark" ? "#141414" : "#ffffff",
     "--pm-bg-secondary": mode === "dark" ? "#1d1d1f" : "#f5f5f5",

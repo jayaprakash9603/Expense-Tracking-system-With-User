@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { cancelInvitation } from "../../../Redux/Groups/groupsActions";
 
-// Additional imports can be added here if needed
 const InvitesModal = ({
   invites = [],
   onClose,
@@ -12,11 +11,10 @@ const InvitesModal = ({
   const [search, setSearch] = useState("");
   const [removingId, setRemovingId] = useState(null);
 
-  // Helper function to extract name from email
   const getNameFromEmail = (email) => {
     if (!email) return "";
     const localPart = email.split("@")[0];
-    // Replace dots, underscores, numbers with spaces and capitalize
+
     return localPart
       .replace(/[._\d]/g, " ")
       .split(" ")
@@ -25,7 +23,6 @@ const InvitesModal = ({
       .trim();
   };
 
-  // Helper function to get display name
   const getDisplayName = (invite) => {
     if (invite.invitee && invite.invitee !== "null null") {
       return invite.invitee;
@@ -33,7 +30,6 @@ const InvitesModal = ({
     return getNameFromEmail(invite.inviteeEmail);
   };
 
-  // Enhanced filter function for comprehensive search
   const filteredInvites = invites.filter((invite) => {
     const searchTerm = search.toLowerCase();
     const email = invite.inviteeEmail?.toLowerCase() || "";
@@ -53,7 +49,6 @@ const InvitesModal = ({
     );
   });
 
-  // Helper function to format date
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -64,7 +59,6 @@ const InvitesModal = ({
     });
   };
 
-  // Helper function to get days until expiry
   const getDaysUntilExpiry = (expiresAt) => {
     const now = new Date();
     const expiry = new Date(expiresAt);
@@ -73,7 +67,6 @@ const InvitesModal = ({
     return diffDays;
   };
 
-  // Helper function to get avatar initials
   const getAvatarInitials = (invite) => {
     const displayName = getDisplayName(invite);
     if (displayName) {
@@ -87,7 +80,6 @@ const InvitesModal = ({
     return invite.inviteeEmail ? invite.inviteeEmail[0].toUpperCase() : "?";
   };
 
-  // Helper function to get avatar color based on email
   const getAvatarColor = (email) => {
     const colors = [
       "bg-gradient-to-br from-purple-500 to-pink-500",
@@ -110,7 +102,7 @@ const InvitesModal = ({
         className="shadow-2xl rounded-2xl w-full max-w-5xl max-h-[90vh] overflow-hidden"
         style={{ background: "#1b1b1b" }}
       >
-        {/* Header Section with Search */}
+
         <div className="relative p-6" style={{ background: "#0b0b0b" }}>
           <button
             onClick={onClose}
@@ -152,7 +144,7 @@ const InvitesModal = ({
               <div className="flex flex-col justify-center">
                 <h2 className="text-2xl font-bold text-white mb-0 leading-tight">
                   Pending Invitations
-                  {/* Header Section with Search */}
+
                 </h2>
                 <p className="text-gray-400 text-sm mb-0 leading-tight">
                   Manage your group invitations
@@ -161,12 +153,10 @@ const InvitesModal = ({
             </div>
           </div>
 
-          {/* ...existing code... */}
         </div>
 
-        {/* Content Section */}
         <div className="p-6" style={{ background: "#0b0b0b" }}>
-          {/* Search Section and invitations count on same row */}
+
           <div className="mb-4 flex items-center justify-between">
             <div className="relative max-w-lg w-full" style={{ marginLeft: 0 }}>
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -220,7 +210,7 @@ const InvitesModal = ({
                     }}
                   >
                     <div className="flex items-center justify-between">
-                      {/* Left Section - Avatar and Info */}
+
                       <div className="flex items-center space-x-4 flex-1">
                         <div
                           className={`w-14 h-14 ${getAvatarColor(
@@ -242,7 +232,7 @@ const InvitesModal = ({
                             >
                               {displayName}
                             </h4>
-                            {/* ...existing code... */}
+
                             <span
                               className="absolute top-0 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-900 text-yellow-200 border border-yellow-700"
                               style={{
@@ -338,7 +328,6 @@ const InvitesModal = ({
                         </div>
                       </div>
 
-                      {/* Right Section - Actions */}
                       <div className="flex items-center space-x-3 ml-4">
                         <button
                           onClick={() =>

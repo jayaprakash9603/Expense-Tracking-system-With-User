@@ -13,12 +13,10 @@ import { useTheme as useAppTheme } from "../../../hooks/useTheme";
 import useUserSettings from "../../../hooks/useUserSettings";
 import usePreserveNavigationState from "../../../hooks/usePreserveNavigationState";
 
-// Custom hooks
 import { useBillData } from "../hooks/useBillData";
 import { useBillFilters } from "../hooks/useBillFilters";
 import { usePagination } from "../hooks/usePagination";
 
-// Components
 import BillHeader from "../components/BillHeader";
 import BillDateSelector from "../components/BillDateSelector";
 import BillTabs from "../components/BillTabs";
@@ -31,7 +29,7 @@ import useFriendAccess from "../../friends/hooks/useFriendAccess";
 import BillSkeleton from "../components/BillSkeleton";
 
 const Bill = () => {
-  // Router hooks
+
   const { friendId } = useParams();
   const { preservedState, navigateWithState } = usePreserveNavigationState();
   const hideBackButton = preservedState?.fromSidebar === true;
@@ -43,27 +41,23 @@ const Bill = () => {
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // State management
   const [activeTab, setActiveTab] = useState(0);
   const [selectedDate, setSelectedDate] = useState(dayjs());
   const [anchorEl, setAnchorEl] = useState(null);
   const [expandedAccordion, setExpandedAccordion] = useState(null);
 
-  // Bill action states
   const [billActionAnchorEl, setBillActionAnchorEl] = useState(null);
   const [selectedBillForAction, setSelectedBillForAction] = useState(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [billToDelete, setBillToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Notification state
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: "",
     severity: "success",
   });
 
-  // Custom hooks
   const { billsData, loading, error, fetchBillsData, deleteBillData } =
     useBillData(friendId);
   const { filteredBills, billStats } = useBillFilters(billsData, activeTab);
@@ -71,14 +65,12 @@ const Bill = () => {
     usePagination(filteredBills, 4);
   const { hasWriteAccess } = useFriendAccess(friendId);
 
-  // Effects
   useEffect(() => {
     const month = selectedDate.month() + 1;
     const year = selectedDate.year();
     fetchBillsData(month, year, friendId || "");
   }, [selectedDate, fetchBillsData, friendId]);
 
-  // Event handlers
   const handleBack = () => {
     if (originFlow) {
       if (originFlow === "expenses" && hasFriendContext) {
@@ -184,7 +176,6 @@ const Bill = () => {
       setIsDeleting(true);
       await deleteBillData(billToDelete.id, friendId || "");
 
-      // Refresh bills data
       const month = selectedDate.month() + 1;
       const year = selectedDate.year();
       await fetchBillsData(month, year, friendId || "");

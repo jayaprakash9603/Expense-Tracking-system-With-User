@@ -1,23 +1,3 @@
-/**
- * AppModal - Theme-aware base modal component using MUI Modal
- *
- * Usage:
- *   <AppModal
- *     open={isOpen}
- *     onClose={handleClose}
- *     title="Modal Title"
- *   >
- *     Modal content here
- *   </AppModal>
- *
- * Features:
- * - Theme integration via useTheme hook
- * - Customizable header with title and close button
- * - Optional footer actions
- * - Size variants (sm, md, lg, xl, fullWidth)
- * - Backdrop configuration
- * - Keyboard escape handling
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import {
@@ -34,36 +14,30 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppModal = forwardRef(function AppModal(
   {
-    // Core props
+
     open,
     onClose,
     children,
 
-    // Header
     title,
     subtitle,
     headerIcon,
     showCloseButton = true,
     hideHeader = false,
 
-    // Footer
     footer,
-    footerAlign = "right", // 'left' | 'center' | 'right' | 'space-between'
+    footerAlign = "right",
 
-    // Sizing
-    size = "md", // 'sm' | 'md' | 'lg' | 'xl' | 'fullWidth'
+    size = "md",
     maxHeight = "90vh",
 
-    // Behavior
     disableBackdropClick = false,
     disableEscapeKeyDown = false,
     keepMounted = false,
 
-    // Transitions
     TransitionComponent = Fade,
     transitionDuration = 300,
 
-    // MUI pass-through
     sx,
     contentSx,
     ...rest
@@ -72,7 +46,6 @@ const AppModal = forwardRef(function AppModal(
 ) {
   const { colors } = useTheme();
 
-  // Size configurations
   const sizeConfig = {
     sm: { width: 400, minWidth: 300 },
     md: { width: 600, minWidth: 400 },
@@ -83,7 +56,6 @@ const AppModal = forwardRef(function AppModal(
 
   const dimensions = sizeConfig[size] || sizeConfig.md;
 
-  // Handle close with backdrop check
   const handleClose = (event, reason) => {
     if (disableBackdropClick && reason === "backdropClick") {
       return;
@@ -94,7 +66,6 @@ const AppModal = forwardRef(function AppModal(
     onClose?.(event, reason);
   };
 
-  // Footer alignment styles
   const footerAlignStyles = {
     left: { justifyContent: "flex-start" },
     center: { justifyContent: "center" },
@@ -142,7 +113,7 @@ const AppModal = forwardRef(function AppModal(
             overflow: "hidden",
           }}
         >
-          {/* Header */}
+
           {!hideHeader && (title || showCloseButton) && (
             <>
               <Box
@@ -213,7 +184,6 @@ const AppModal = forwardRef(function AppModal(
             </>
           )}
 
-          {/* Content */}
           <Box
             sx={{
               flex: 1,
@@ -225,7 +195,6 @@ const AppModal = forwardRef(function AppModal(
             {children}
           </Box>
 
-          {/* Footer */}
           {footer && (
             <>
               <Divider sx={{ borderColor: "var(--color-border-color)" }} />
@@ -249,43 +218,43 @@ const AppModal = forwardRef(function AppModal(
 });
 
 AppModal.propTypes = {
-  /** Control visibility */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Modal content */
+
   children: PropTypes.node,
-  /** Modal title */
+
   title: PropTypes.node,
-  /** Subtitle below title */
+
   subtitle: PropTypes.string,
-  /** Icon displayed before title */
+
   headerIcon: PropTypes.node,
-  /** Show close button in header */
+
   showCloseButton: PropTypes.bool,
-  /** Hide the entire header */
+
   hideHeader: PropTypes.bool,
-  /** Footer content (usually action buttons) */
+
   footer: PropTypes.node,
-  /** Footer content alignment */
+
   footerAlign: PropTypes.oneOf(["left", "center", "right", "space-between"]),
-  /** Modal size preset */
+
   size: PropTypes.oneOf(["sm", "md", "lg", "xl", "fullWidth"]),
-  /** Maximum height */
+
   maxHeight: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  /** Disable closing on backdrop click */
+
   disableBackdropClick: PropTypes.bool,
-  /** Disable closing on escape key */
+
   disableEscapeKeyDown: PropTypes.bool,
-  /** Keep modal mounted when closed */
+
   keepMounted: PropTypes.bool,
-  /** Custom transition component */
+
   TransitionComponent: PropTypes.elementType,
-  /** Transition duration in ms */
+
   transitionDuration: PropTypes.number,
-  /** Container styles */
+
   sx: PropTypes.object,
-  /** Content area styles */
+
   contentSx: PropTypes.object,
 };
 

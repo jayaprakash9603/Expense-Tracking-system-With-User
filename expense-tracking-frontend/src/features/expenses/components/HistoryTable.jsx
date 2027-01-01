@@ -181,7 +181,7 @@ const HistoryTable = ({ friendId }) => {
           position: "relative",
         }}
       >
-        {/* Search Bar */}
+
         <TextField
           fullWidth
           variant="outlined"
@@ -219,7 +219,6 @@ const HistoryTable = ({ friendId }) => {
           }}
         />
 
-        {/* Accordion List Container */}
         <Box
           sx={{
             flex: 1,
@@ -256,20 +255,20 @@ const HistoryTable = ({ friendId }) => {
                     sx={{
                       backgroundColor: "var(--color-primary-bg)",
                       color: "#ffffff",
-                      mb: 1, // Increased back to 2
+                      mb: 1,
                       borderRadius: "8px !important",
                       "&:before": {
                         display: "none",
                       },
                       "& .MuiAccordionSummary-root": {
                         borderRadius: "8px",
-                        minHeight: "62px", // Increased from 59px to 68px
+                        minHeight: "62px",
                         "&:hover": {
                           backgroundColor: "var(--color-hover-bg)",
                         },
                       },
                       "& .MuiAccordionDetails-root": {
-                        padding: "16px 24px 20px", // Increased padding
+                        padding: "16px 24px 20px",
                       },
                     }}
                   >
@@ -277,7 +276,7 @@ const HistoryTable = ({ friendId }) => {
                       expandIcon={<ExpandMoreIcon sx={{ color: "#00dac6" }} />}
                       sx={{
                         "& .MuiAccordionSummary-content": {
-                          margin: "12px 0", // Increased from 12px to 16px
+                          margin: "12px 0",
                         },
                       }}
                     >
@@ -286,7 +285,7 @@ const HistoryTable = ({ friendId }) => {
                           width: "100%",
                           display: "flex",
                           alignItems: "center",
-                          gap: 2, // Increased back to 2
+                          gap: 2,
                           flexWrap: isSmallScreen ? "wrap" : "nowrap",
                         }}
                       >
@@ -296,15 +295,15 @@ const HistoryTable = ({ friendId }) => {
                             alignItems: "center",
                             gap: 1,
                             flex: 1,
-                            minWidth: "120px", // Increased back to 120px
+                            minWidth: "120px",
                           }}
                         >
                           <PersonIcon
-                            sx={{ color: "#00dac6", fontSize: "1rem" }} // Increased back to 1.2rem
+                            sx={{ color: "#00dac6", fontSize: "1rem" }}
                           />
                           <Typography variant="body1" sx={{ fontWeight: 600 }}>
                             {" "}
-                            {/* Changed back to body1 */}
+
                             User - {item.username}
                           </Typography>
                         </Box>
@@ -318,8 +317,8 @@ const HistoryTable = ({ friendId }) => {
                             ),
                             color: "#ffffff",
                             fontWeight: 600,
-                            minWidth: "80px", // Increased back to 80px
-                            fontSize: "0.8rem", // Slightly larger font
+                            minWidth: "80px",
+                            fontSize: "0.8rem",
                           }}
                         />
 
@@ -330,16 +329,16 @@ const HistoryTable = ({ friendId }) => {
                             backgroundColor: getStatusColor(item.status),
                             color: "#ffffff",
                             fontWeight: 600,
-                            minWidth: "80px", // Increased back to 80px
-                            fontSize: "0.8rem", // Slightly larger font
+                            minWidth: "80px",
+                            fontSize: "0.8rem",
                           }}
                         />
 
                         <Typography
-                          variant="body2" // Changed back to body2
+                          variant="body2"
                           sx={{
                             color: "#cccccc",
-                            minWidth: isSmallScreen ? "100%" : "150px", // Increased back to 150px
+                            minWidth: isSmallScreen ? "100%" : "150px",
                             textAlign: isSmallScreen ? "left" : "right",
                             mt: isSmallScreen ? 1 : 0,
                           }}
@@ -352,24 +351,23 @@ const HistoryTable = ({ friendId }) => {
                     <AccordionDetails>
                       <Grid container spacing={2.5}>
                         {" "}
-                        {/* Increased spacing */}
-                        {/* Basic Information */}
+
                         <Grid item xs={12} md={6}>
                           <Card
                             sx={{ backgroundColor: "var(--color-hover-bg)", height: "100%" }}
                           >
                             <CardContent sx={{ padding: "16px !important" }}>
                               {" "}
-                              {/* Increased padding */}
+
                               <Typography
-                                variant="h6" // Changed back to h6
-                                sx={{ color: "#00dac6", mb: 2 }} // Increased margin
+                                variant="h6"
+                                sx={{ color: "#00dac6", mb: 2 }}
                               >
                                 <PersonIcon
                                   sx={{
                                     mr: 1,
                                     verticalAlign: "middle",
-                                    fontSize: "1.2rem", // Increased back to 1.2rem
+                                    fontSize: "1.2rem",
                                   }}
                                 />
                                 Basic Information
@@ -378,11 +376,11 @@ const HistoryTable = ({ friendId }) => {
                                 sx={{
                                   display: "flex",
                                   flexDirection: "column",
-                                  gap: 1.2, // Increased gap
+                                  gap: 1.2,
                                 }}
                               >
                                 <Typography
-                                  variant="body2" // Changed back to body2
+                                  variant="body2"
                                   sx={{ color: "#ffffff" }}
                                 >
                                   <strong style={{ color: "#00dac6" }}>
@@ -439,7 +437,7 @@ const HistoryTable = ({ friendId }) => {
                             </CardContent>
                           </Card>
                         </Grid>
-                        {/* Technical Details */}
+
                         <Grid item xs={12} md={6}>
                           <Card
                             sx={{ backgroundColor: "var(--color-hover-bg)", height: "100%" }}
@@ -529,7 +527,7 @@ const HistoryTable = ({ friendId }) => {
                             </CardContent>
                           </Card>
                         </Grid>
-                        {/* User Agent */}
+
                         <Grid item xs={12}>
                           <Card sx={{ backgroundColor: "var(--color-hover-bg)" }}>
                             <CardContent sx={{ padding: "16px !important" }}>
@@ -551,7 +549,7 @@ const HistoryTable = ({ friendId }) => {
                                 sx={{
                                   wordBreak: "break-all",
                                   color: "#ffffff",
-                                  lineHeight: 1.5, // Increased line height
+                                  lineHeight: 1.5,
                                 }}
                               >
                                 {item.userAgent}
@@ -559,7 +557,7 @@ const HistoryTable = ({ friendId }) => {
                             </CardContent>
                           </Card>
                         </Grid>
-                        {/* Expense Details */}
+
                         {details && (
                           <Grid item xs={12}>
                             <Card sx={{ backgroundColor: "var(--color-hover-bg)" }}>
@@ -579,7 +577,7 @@ const HistoryTable = ({ friendId }) => {
                                 </Typography>
                                 <Grid container spacing={2}>
                                   {" "}
-                                  {/* Increased spacing */}
+
                                   <Grid item xs={12} sm={6} md={4}>
                                     <Typography
                                       variant="body2"
@@ -723,7 +721,6 @@ const HistoryTable = ({ friendId }) => {
           )}
         </Box>
 
-        {/* Fixed Pagination at Bottom */}
         {totalPages > 1 && (
           <Box
             sx={{
@@ -772,4 +769,3 @@ const HistoryTable = ({ friendId }) => {
 };
 
 export default HistoryTable;
-

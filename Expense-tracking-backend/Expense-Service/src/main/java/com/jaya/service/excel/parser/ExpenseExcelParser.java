@@ -15,17 +15,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-
-
-
-
 @Component
 public class ExpenseExcelParser {
 
     private static final int MAX_DATA_ROWS = 10000;
     private static final int PROGRESS_EVERY_ROWS = 50;
 
-    /** Receives (rowsProcessed, totalRows) while a file is parsed, so callers can report progress. */
     @FunctionalInterface
     public interface ParseProgressListener {
         void onProgress(int processedRows, int totalRows);
@@ -44,7 +39,6 @@ public class ExpenseExcelParser {
             Sheet sheet = workbook.getSheetAt(0);
             FormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
 
-            
             Row headerRow = sheet.getRow(0);
             if (headerRow == null) {
                 return expenses;
@@ -73,30 +67,24 @@ public class ExpenseExcelParser {
         return expenses;
     }
 
-    
-
-
     private Expense parseExpenseRow(Row row, ExcelColumnMapper columnMapper, FormulaEvaluator evaluator) {
-        
+
         LocalDate date = parseDate(row, columnMapper, evaluator);
         if (date == null) {
-            return null; 
+            return null;
         }
 
-        
         Double amount = parseAmount(row, columnMapper, evaluator);
         if (amount == null) {
-            return null; 
+            return null;
         }
 
-        
         Expense expense = new Expense();
         ExpenseDetails details = new ExpenseDetails();
 
         expense.setDate(date);
         details.setAmount(amount);
 
-        
         details.setExpenseName(columnMapper.getCellValue(row, evaluator,
                 "Expense Name", "Description", "Name", "Expense"));
 
@@ -105,7 +93,6 @@ public class ExpenseExcelParser {
         details.setPaymentMethod(columnMapper.getCellValue(row, evaluator,
                 "Payment Method", "Payment", "Method"));
 
-        
         Cell netAmountCell = columnMapper.getCell(row, "Net Amount", "Net");
         Double netAmount = ExcelCellReader.getCellValueAsDouble(netAmountCell, evaluator);
         details.setNetAmount(netAmount != null ? netAmount : amount);
@@ -113,39 +100,29 @@ public class ExpenseExcelParser {
         details.setComments(columnMapper.getCellValue(row, evaluator,
                 "Comments", "Comment", "Notes", "Remark"));
 
-        
         Cell creditDueCell = columnMapper.getCell(row, "Credit Due", "Credit_Due", "CreditDue", "Credit");
         Double creditDue = ExcelCellReader.getCellValueAsDouble(creditDueCell, evaluator);
         details.setCreditDue(creditDue != null ? creditDue : 0.0);
 
-        
         Cell categoryIdCell = columnMapper.getCell(row, "ExpenseCategory ID", "Category_Id", "CategoryId");
         expense.setCategoryId(ExcelCellReader.getCellValueAsInteger(categoryIdCell, evaluator));
 
         expense.setCategoryName(columnMapper.getCellValue(row, evaluator,
                 "ExpenseCategory Name", "ExpenseCategory", "CategoryName"));
 
-        
         expense.setExpense(details);
         details.setExpense(expense);
 
         return expense;
     }
 
-    
-
-
     private LocalDate parseDate(Row row, ExcelColumnMapper columnMapper, FormulaEvaluator evaluator) {
         Cell dateCell = columnMapper.getCell(row, "Date", "Transaction Date", "Day");
         return ExcelCellReader.getCellValueAsLocalDate(dateCell, evaluator);
     }
-
-    
-
 
     private Double parseAmount(Row row, ExcelColumnMapper columnMapper, FormulaEvaluator evaluator) {
         Cell amountCell = columnMapper.getCell(row, "Amount", "Amt", "Value", "Price");
         return ExcelCellReader.getCellValueAsDouble(amountCell, evaluator);
     }
 }
-

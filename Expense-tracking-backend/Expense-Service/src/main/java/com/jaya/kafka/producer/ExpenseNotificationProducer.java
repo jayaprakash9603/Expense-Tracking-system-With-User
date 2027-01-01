@@ -9,18 +9,6 @@ import org.springframework.beans.factory.annotation.Value;
 import com.jaya.common.messaging.MessagingPort;
 import org.springframework.stereotype.Component;
 
-
-
-
-
-
-
-
-
-
-
-
-
 @Slf4j
 @Component
 public class ExpenseNotificationProducer extends NotificationEventProducer<ExpenseNotificationEvent> {
@@ -48,7 +36,6 @@ public class ExpenseNotificationProducer extends NotificationEventProducer<Expen
     protected void validateEvent(ExpenseNotificationEvent event) {
         super.validateEvent(event);
 
-        
         if (event.getUserId() == null) {
             throw new IllegalArgumentException("UserDTO ID cannot be null for expense event");
         }
@@ -64,8 +51,7 @@ public class ExpenseNotificationProducer extends NotificationEventProducer<Expen
 
     @Override
     protected String generatePartitionKey(ExpenseNotificationEvent event) {
-        
-        
+
         return "UserDTO-" + event.getUserId();
     }
 

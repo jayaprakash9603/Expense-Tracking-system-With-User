@@ -1,17 +1,3 @@
-/**
- * =============================================================================
- * ShareWithFriendModal - Step-wise Share with Friends Modal
- * =============================================================================
- *
- * Production-grade share with friends flow following MFA setup patterns:
- * Step 1: Select friends from list
- * Step 2: Add optional message & confirm
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -29,7 +15,6 @@ import {
   ListItemAvatar,
   ListItemText,
   Avatar,
-  Checkbox,
   Chip,
   Alert,
   AlertTitle,
@@ -42,6 +27,7 @@ import {
   StepLabel,
   Grid,
 } from "@mui/material";
+import { AppCheckbox } from "../ui";
 import {
   Close as CloseIcon,
   Search as SearchIcon,
@@ -60,30 +46,19 @@ import { useTheme } from "../../hooks/useTheme";
 import { shareWithFriend } from "../../Redux/Shares/shares.actions";
 import { fetchFriends } from "../../Redux/Friends/friendsActions";
 
-// =============================================================================
-// Constants
-// =============================================================================
-
 const STEPS = ["Select Friends", "Add Message & Send"];
-
-// =============================================================================
-// Main Component
-// =============================================================================
 
 const ShareWithFriendModal = ({ open, onClose, share }) => {
   const dispatch = useDispatch();
   const { colors, mode } = useTheme();
   const isDark = mode === "dark";
 
-  // Redux state
   const { friends = [], loadingFriends } = useSelector(
     (state) => state.friends || {},
   );
 
-  // Step navigation state
   const [activeStep, setActiveStep] = useState(0);
 
-  // Local state
   const [selectedFriends, setSelectedFriends] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [message, setMessage] = useState("");
@@ -92,14 +67,12 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
 
-  // Load friends on open
   useEffect(() => {
     if (open && friends.length === 0) {
       dispatch(fetchFriends());
     }
   }, [open, friends.length, dispatch]);
 
-  // Reset state on close
   useEffect(() => {
     if (!open) {
       setActiveStep(0);
@@ -113,10 +86,8 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     }
   }, [open]);
 
-  // Get current user ID
   const currentUserId = useSelector((state) => state.auth?.user?.id);
 
-  // Extract friend user from friendship (the other person)
   const getFriendUser = useCallback(
     (friendship) => {
       if (!friendship) return null;
@@ -128,7 +99,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     [currentUserId],
   );
 
-  // Map friendships to friend users with friendship id
   const friendUsers = useMemo(() => {
     return friends
       .map((friendship) => {
@@ -142,7 +112,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
       .filter(Boolean);
   }, [friends, getFriendUser]);
 
-  // Filter friends by search
   const filteredFriends = useMemo(() => {
     if (!searchTerm) return friendUsers;
     const search = searchTerm.toLowerCase();
@@ -154,7 +123,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     );
   }, [friendUsers, searchTerm]);
 
-  // Toggle friend selection
   const handleToggleFriend = (friend) => {
     setSelectedFriends((prev) => {
       const exists = prev.find((f) => f.id === friend.id);
@@ -166,7 +134,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     setError("");
   };
 
-  // Navigation handlers
   const handleNext = () => {
     if (activeStep === 0 && selectedFriends.length === 0) {
       setError("Please select at least one friend to share with");
@@ -181,7 +148,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     setActiveStep((prev) => prev - 1);
   };
 
-  // Send share to selected friends
   const handleSendToFriends = async () => {
     if (selectedFriends.length === 0 || !share?.token || isSending) return;
 
@@ -207,17 +173,13 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     setIsSending(false);
   };
 
-  // Check if all selected friends have been sent to
   const allSent =
     selectedFriends.length > 0 &&
     selectedFriends.every((f) => sentTo.includes(f.id));
 
-  // =============================================================================
-  // Step 1: Select Friends
-  // =============================================================================
   const renderSelectFriendsStep = () => (
     <Box>
-      {/* Share Info Card */}
+
       {share && (
         <Paper
           elevation={0}
@@ -258,7 +220,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </Paper>
       )}
 
-      {/* Search Field */}
       <TextField
         fullWidth
         size="small"
@@ -281,7 +242,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         sx={{ mb: 2 }}
       />
 
-      {/* Selected Friends Preview */}
       {selectedFriends.length > 0 && (
         <Box sx={{ mb: 2 }}>
           <Typography
@@ -315,7 +275,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </Box>
       )}
 
-      {/* Friends List */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1.5, fontWeight: 500 }}
@@ -387,13 +346,12 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
                   },
                 }}
               >
-                <Checkbox
+                <AppCheckbox
                   checked={isSelected}
                   size="small"
                   sx={{
                     mr: 1,
                     color: "var(--color-secondary-text)",
-                    "&.Mui-checked": { color: "var(--color-primary-accent)" },
                   }}
                 />
                 <ListItemAvatar>
@@ -443,12 +401,9 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     </Box>
   );
 
-  // =============================================================================
-  // Step 2: Add Message & Send
-  // =============================================================================
   const renderMessageStep = () => (
     <Box>
-      {/* Summary Card */}
+
       <Paper
         elevation={0}
         sx={{
@@ -498,7 +453,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </Grid>
       </Paper>
 
-      {/* Selected Friends */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1.5, fontWeight: 500 }}
@@ -543,7 +497,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         })}
       </Box>
 
-      {/* Message Input */}
       <Typography
         variant="subtitle2"
         sx={{ color: "var(--color-secondary-text)", mb: 1.5, fontWeight: 500 }}
@@ -569,7 +522,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         sx={{ mb: 3 }}
       />
 
-      {/* Info Alert */}
       {!allSent && (
         <Alert
           severity="info"
@@ -588,7 +540,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </Alert>
       )}
 
-      {/* Success State */}
       {allSent && (
         <Alert
           severity="success"
@@ -609,9 +560,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
     </Box>
   );
 
-  // =============================================================================
-  // Main Render
-  // =============================================================================
   return (
     <Dialog
       open={open}
@@ -646,7 +594,7 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         },
       }}
     >
-      {/* Header */}
+
       <DialogTitle
         sx={{
           display: "flex",
@@ -689,7 +637,6 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </IconButton>
       </DialogTitle>
 
-      {/* Stepper */}
       <Box sx={{ px: 3, pt: 2.5, pb: 1, backgroundColor: "var(--color-primary-bg)" }}>
         <Stepper activeStep={activeStep} alternativeLabel>
           {STEPS.map((label, index) => (
@@ -723,21 +670,18 @@ const ShareWithFriendModal = ({ open, onClose, share }) => {
         </Stepper>
       </Box>
 
-      {/* Content */}
       <DialogContent sx={{ pt: 2.5, pb: 1, minHeight: 380 }}>
-        {/* Error Alert */}
+
         {error && (
           <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
             {error}
           </Alert>
         )}
 
-        {/* Step Content */}
         {activeStep === 0 && renderSelectFriendsStep()}
         {activeStep === 1 && renderMessageStep()}
       </DialogContent>
 
-      {/* Footer */}
       <DialogActions
         sx={{
           px: 3,

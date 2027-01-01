@@ -17,13 +17,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 import java.util.UUID;
 
-
-
-
-
-
-
-
 @RestController
 @RequestMapping("/api/admin/stories")
 @RequiredArgsConstructor
@@ -31,10 +24,6 @@ import java.util.UUID;
 public class AdminStoryController {
 
     private final StoryService storyService;
-
-    
-
-
 
     @PostMapping
     public ResponseEntity<StoryDTO> createStory(
@@ -44,10 +33,6 @@ public class AdminStoryController {
         StoryDTO story = storyService.createStory(request, adminId);
         return ResponseEntity.status(HttpStatus.CREATED).body(story);
     }
-
-    
-
-
 
     @PutMapping("/{storyId}")
     public ResponseEntity<StoryDTO> updateStory(
@@ -59,10 +44,6 @@ public class AdminStoryController {
         return ResponseEntity.ok(story);
     }
 
-    
-
-
-
     @DeleteMapping("/{storyId}")
     public ResponseEntity<Map<String, String>> deleteStory(
             @PathVariable UUID storyId,
@@ -71,10 +52,6 @@ public class AdminStoryController {
         storyService.deleteStory(storyId, adminId);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story deleted"));
     }
-
-    
-
-
 
     @PostMapping("/{storyId}/activate")
     public ResponseEntity<Map<String, String>> activateStory(
@@ -85,10 +62,6 @@ public class AdminStoryController {
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story activated"));
     }
 
-    
-
-
-
     @PostMapping("/{storyId}/deactivate")
     public ResponseEntity<Map<String, String>> deactivateStory(
             @PathVariable UUID storyId,
@@ -97,10 +70,6 @@ public class AdminStoryController {
         storyService.deactivateStory(storyId, adminId);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story deactivated"));
     }
-
-    
-
-
 
     @PostMapping("/{storyId}/archive")
     public ResponseEntity<Map<String, String>> archiveStory(
@@ -111,10 +80,6 @@ public class AdminStoryController {
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story archived"));
     }
 
-    
-
-
-
     @PostMapping("/{storyId}/unarchive")
     public ResponseEntity<Map<String, String>> unarchiveStory(
             @PathVariable UUID storyId,
@@ -123,10 +88,6 @@ public class AdminStoryController {
         storyService.unarchiveStory(storyId, adminId);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story unarchived"));
     }
-
-    
-
-
 
     @GetMapping
     public ResponseEntity<Page<StoryDTO>> getAllStories(
@@ -137,20 +98,12 @@ public class AdminStoryController {
         return ResponseEntity.ok(stories);
     }
 
-    
-
-
-
     @GetMapping("/{storyId}")
     public ResponseEntity<StoryDTO> getStoryById(@PathVariable UUID storyId) {
         log.info("Fetching story: {}", storyId);
         StoryDTO story = storyService.getStoryById(storyId);
         return ResponseEntity.ok(story);
     }
-
-    
-
-
 
     @GetMapping("/status/{status}")
     public ResponseEntity<Page<StoryDTO>> getStoriesByStatus(
@@ -162,10 +115,6 @@ public class AdminStoryController {
         return ResponseEntity.ok(stories);
     }
 
-    
-
-
-
     @GetMapping("/type/{type}")
     public ResponseEntity<Page<StoryDTO>> getStoriesByType(
             @PathVariable StoryType type,
@@ -176,10 +125,6 @@ public class AdminStoryController {
         return ResponseEntity.ok(stories);
     }
 
-    
-
-
-
     @PostMapping("/expire")
     public ResponseEntity<Map<String, Object>> expireStories(
             @RequestHeader(value = "X-Admin-Id", defaultValue = "1") Integer adminId) {
@@ -189,10 +134,6 @@ public class AdminStoryController {
                 "status", "success",
                 "expiredCount", count));
     }
-
-    
-
-
 
     @PostMapping("/archive-expired")
     public ResponseEntity<Map<String, Object>> archiveExpiredStories(

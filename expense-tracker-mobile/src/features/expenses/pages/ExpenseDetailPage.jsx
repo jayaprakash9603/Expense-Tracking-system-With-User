@@ -19,11 +19,9 @@ import { ExpenseOccurrenceCard } from "../components/detail/ExpenseOccurrenceCar
 import { LinkedBudgetsCard } from "../components/detail/LinkedBudgetsCard";
 import { ExpenseDeleteDialog } from "../components/dialogs/ExpenseDeleteDialog";
 
-// Icon-only header actions: fixed 44px touch target, never stretched to full width.
-// Explicit px, because the app scales rem with the viewport and would shrink the target.
 const HEADER_ICON_BUTTON_CLASS = "h-[44px] w-[44px] shrink-0 p-0";
 const TAB_TRIGGER_CLASS = "min-h-[44px] min-w-0 px-2 text-sm";
-// Inactive panels must not take space, otherwise they share the free height with the active one.
+
 const TAB_CONTENT_CLASS =
   "mt-0 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto data-[state=inactive]:hidden md:gap-4";
 
@@ -137,7 +135,7 @@ export function ExpenseDetailPageView() {
             </div>
           </div>
         ) : (
-          // Phones and tablets: one section per tab so the page never needs to scroll.
+
           <Tabs
             value={activeTab}
             onValueChange={setActiveTab}

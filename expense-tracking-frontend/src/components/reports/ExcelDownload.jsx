@@ -210,7 +210,7 @@ const ExcelDownload = () => {
         gap: 2.5,
       }}
     >
-      {/* Header */}
+
       <Box>
         <Typography
           variant="h5"
@@ -234,7 +234,6 @@ const ExcelDownload = () => {
         </Typography>
       </Box>
 
-      {/* Alerts */}
       {error && (
         <Alert severity="error" onClose={() => setError(null)}>
           {error}
@@ -246,13 +245,12 @@ const ExcelDownload = () => {
         </Alert>
       )}
 
-      {/* Main Content - Two Column Layout */}
       <Box sx={{ display: "flex", gap: 3, flex: 1 }}>
-        {/* Left Column - Configuration */}
+
         <Box
           sx={{ flex: 1, display: "flex", flexDirection: "column", gap: 2.5 }}
         >
-          {/* Report Type Selection */}
+
           <Paper
             sx={{
               p: 2.5,
@@ -334,7 +332,6 @@ const ExcelDownload = () => {
             </Box>
           </Paper>
 
-          {/* Date Range Selection */}
           <Paper
             sx={{
               p: 2.5,
@@ -414,11 +411,10 @@ const ExcelDownload = () => {
           </Paper>
         </Box>
 
-        {/* Right Column - Options & Preview */}
         <Box
           sx={{ flex: 1, display: "flex", flexDirection: "column", gap: 2.5 }}
         >
-          {/* Excel Options */}
+
           <Paper
             sx={{
               p: 2.5,
@@ -469,7 +465,6 @@ const ExcelDownload = () => {
             </Box>
           </Paper>
 
-          {/* Report Preview */}
           <Paper
             sx={{
               p: 2.5,
@@ -559,7 +554,6 @@ const ExcelDownload = () => {
         </Box>
       </Box>
 
-      {/* Download Button */}
       <Button
         variant="contained"
         size="large"

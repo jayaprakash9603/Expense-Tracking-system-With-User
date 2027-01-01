@@ -2,13 +2,7 @@ package com.jaya.service.excel.util;
 
 import org.apache.poi.ss.usermodel.*;
 
-
-
-
 public class ExcelStyleFactory {
-
-    
-
 
     public static CellStyle createHeaderStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
@@ -21,18 +15,12 @@ public class ExcelStyleFactory {
         return style;
     }
 
-    
-
-
     public static CellStyle createCurrencyStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
         DataFormat format = workbook.createDataFormat();
         style.setDataFormat(format.getFormat("$#,##0.00"));
         return style;
     }
-
-    
-
 
     public static CellStyle createDateStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
@@ -41,18 +29,12 @@ public class ExcelStyleFactory {
         return style;
     }
 
-    
-
-
     public static CellStyle createPercentageStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();
         DataFormat format = workbook.createDataFormat();
         style.setDataFormat(format.getFormat("0.00%"));
         return style;
     }
-
-    
-
 
     public static CellStyle createDefaultDataStyle(Workbook workbook) {
         CellStyle style = workbook.createCellStyle();

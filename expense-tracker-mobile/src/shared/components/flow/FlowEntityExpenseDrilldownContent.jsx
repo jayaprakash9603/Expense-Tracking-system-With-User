@@ -19,22 +19,18 @@ import { cn } from "@/lib/utils";
 
 const SHEET_LIST_SCROLL =
   "flex flex-col min-h-0 gap-2 sm:gap-3 max-h-[min(58vh,520px)] sm:max-h-[min(62vh,560px)] overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-1";
-// pb-16 keeps the last card clear of the floating + button when scrolled to the end.
+
 const INLINE_LIST_SCROLL =
   "flex flex-1 min-h-0 flex-col gap-2 sm:gap-3 overflow-y-auto overflow-x-hidden overscroll-contain theme-scrollbar pr-1 pb-16";
 const TABLE_PAGE_SIZE = 5;
 const DRILLDOWN_TABLE_VIEWPORT_EXTRA_PX = 8;
-// Inline table fills the available height, so its rows-per-page is fitted to the
-// measured height: rows = floor((areaHeight - chrome) / rowHeight), clamped to 5..10.
-// chrome = table header + gap + pagination footer (measured ~27 + 12 + 40px);
-// rowHeight = one body row (measured ~29px). Leftover space is filled by the
-// table's blank placeholder rows, so nothing is left empty below the table.
+
 const INLINE_TABLE_ROW_PX = 30;
 const INLINE_TABLE_CHROME_PX = 84;
 const INLINE_TABLE_MIN_ROWS = 5;
 const INLINE_TABLE_MAX_ROWS = 10;
 const INLINE_TABLE_BASE_OPTIONS = [5, 10, 20, 50];
-// Right clearance so the pagination footer does not sit under the floating + button.
+
 const INLINE_TABLE_FOOTER_CLASS = "pr-16";
 
 function computeInlineTablePageSize(areaHeightPx) {
@@ -194,7 +190,6 @@ export function FlowEntityExpenseDrilldownContent({
   const tableAreaRef = useRef(null);
   const [tableAreaHeight, setTableAreaHeight] = useState(0);
 
-  // Measure the inline table area so the rows-per-page fits the visible height.
   useEffect(() => {
     const el = tableAreaRef.current;
     if (!isInline || !el) return undefined;
@@ -339,8 +334,7 @@ export function FlowEntityExpenseDrilldownContent({
             onDelete={setDeleteTarget}
           />
         ) : (
-          // Inline: no fixed row cap. Columns are percentages of the full width, so
-          // every column stays visible and the body scrolls inside the flexible area.
+
           <EnhancedDataTable
             className="flex min-h-0 flex-1 flex-col gap-3"
             columns={tableColumns}

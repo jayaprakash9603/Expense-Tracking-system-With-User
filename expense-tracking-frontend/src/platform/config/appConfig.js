@@ -44,12 +44,6 @@ const readRuntimeConfig = () => {
     : {};
 };
 
-/**
- * Resolve layered app configuration.
- * Precedence: window.__APP_CONFIG__ > process.env.REACT_APP_* > defaults.
- *
- * @returns {import('./appConfig.types').AppConfig}
- */
 export const resolveAppConfig = () => {
   const runtime = readRuntimeConfig();
   const envTransport = readEnv("REACT_APP_TRANSPORT", TRANSPORT.LIVE);
@@ -132,7 +126,6 @@ export const getAppConfig = () => {
   return cachedConfig;
 };
 
-/** Force re-resolve (e.g. after runtime-config.js mutates window.__APP_CONFIG__). */
 export const refreshAppConfig = () => {
   cachedConfig = resolveAppConfig();
   return cachedConfig;

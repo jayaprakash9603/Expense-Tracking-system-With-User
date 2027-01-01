@@ -42,7 +42,6 @@ public class BulkProgressTracker {
         status.setUpdatedAt(LocalDateTime.now());
     }
 
-    /** Completes the job and records how many rows were saved and how many were skipped. */
     public void complete(String jobId, String message, int saved, int skipped) {
         ProgressStatus status = jobs.get(jobId);
         if (status == null) return;

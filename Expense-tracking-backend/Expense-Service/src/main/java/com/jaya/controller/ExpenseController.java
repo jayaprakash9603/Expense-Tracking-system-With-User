@@ -101,7 +101,6 @@ public class ExpenseController extends BaseExpenseController {
         log.debug("Target user id: {}", targetUser.getId());
         ExpenseDTO createdExpenseDTO = expenseService.addExpense(expenseDTO, targetUser.getId());
 
-        
         unifiedActivityService.sendExpenseCreatedEvent(createdExpenseDTO, reqUser, targetUser);
 
         return new ResponseEntity<>(createdExpenseDTO, HttpStatus.CREATED);
@@ -118,7 +117,6 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
         Expense createdExpense = expenseService.copyExpense(targetUser.getId(), expenseId);
 
-        
         unifiedActivityService.sendExpenseCopiedEvent(createdExpense, reqUser, targetUser);
 
         return ResponseEntity.ok(createdExpense);
@@ -146,14 +144,12 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
         List<Expense> savedExpenses = expenseService.addMultipleExpenses(expenses, targetUser.getId());
 
-        
         unifiedActivityService.sendBulkExpensesCreatedEvent(savedExpenses, reqUser, targetUser);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(savedExpenses);
 
     }
 
-    
     @PostMapping("/add-multiple/tracked")
     public ResponseEntity<Map<String, String>> addMultipleExpensesTracked(@RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,
             @RequestBody List<Expense> expenses,
@@ -186,24 +182,22 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.accepted().body(response);
     }
 
-    
     @GetMapping("/add-multiple/progress/{jobId}")
     public ResponseEntity<ProgressStatus> getAddMultipleProgress(@PathVariable String jobId,
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) throws Exception {
-        IUserServiceClient.getUserProfile(jwt); 
+        IUserServiceClient.getUserProfile(jwt);
         ProgressStatus status = progressTracker.get(jobId);
         if (status == null)
             return ResponseEntity.notFound().build();
         return ResponseEntity.ok(status);
     }
 
-    // Parsing an uploaded sheet runs as a background job so the client can show real progress.
     @PostMapping("/upload/tracked")
     public ResponseEntity<Map<String, String>> uploadExpensesTracked(
             @RequestParam("file") MultipartFile file,
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) throws Exception {
         UserDTO reqUser = getAuthenticatedUser(jwt);
-        // Copy the bytes now: the multipart temp file is removed once this request returns.
+
         byte[] content = file.getBytes();
 
         String jobId = progressTracker.start(reqUser.getId(), 0, "Reading file");
@@ -244,7 +238,6 @@ public class ExpenseController extends BaseExpenseController {
         return expenses == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(expenses);
     }
 
-    // Returns the job only when the caller started it, so job ids cannot be read across accounts.
     private ProgressStatus ownedUploadJob(String jobId, String jwt) throws Exception {
         UserDTO reqUser = getAuthenticatedUser(jwt);
         ProgressStatus status = progressTracker.get(jobId);
@@ -277,7 +270,6 @@ public class ExpenseController extends BaseExpenseController {
         int count = allExpenses != null ? allExpenses.size() : 0;
         expenseService.deleteAllExpenses(targetUser.getId(), allExpenses);
 
-        
         unifiedActivityService.sendAllExpensesDeletedEvent(count, reqUser, targetUser);
 
         return new ResponseEntity<>("all expense are deleted", HttpStatus.NO_CONTENT);
@@ -292,21 +284,6 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
         return new ResponseEntity<>(expenseService.getExpenseById(id, targetUser.getId()), HttpStatus.OK);
     }
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @GetMapping("/expense/{id}/detailed")
     public ResponseEntity<?> getExpenseDetailedView(@PathVariable Integer id,
@@ -325,7 +302,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=custom. */
     @Deprecated
     @GetMapping("/fetch-expenses-by-date")
     public ResponseEntity<Object> getExpensesByDateRange(@RequestParam LocalDate from,
@@ -407,12 +383,10 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO reqUser = getAuthenticatedUser(jwt);
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
 
-        
         Expense oldExpense = expenseService.getExpenseById(id, targetUser.getId());
 
         Expense updatedExpense = expenseService.updateExpense(id, expense, targetUser.getId());
 
-        
         unifiedActivityService.sendExpenseUpdatedEvent(updatedExpense, oldExpense, reqUser, targetUser);
 
         return ResponseEntity.ok(updatedExpense);
@@ -429,7 +403,6 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
         List<Expense> updatedExpenses = expenseService.updateMultipleExpenses(targetUser.getId(), expenses);
 
-        
         unifiedActivityService.sendBulkExpensesUpdatedEvent(updatedExpenses, reqUser, targetUser);
 
         return ResponseEntity.ok(updatedExpenses);
@@ -445,7 +418,6 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO reqUser = getAuthenticatedUser(jwt);
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, true);
 
-        
         Expense expense = expenseService.getExpenseById(id, targetUser.getId());
         String description = "Expense";
         Double amount = null;
@@ -456,7 +428,6 @@ public class ExpenseController extends BaseExpenseController {
 
         expenseService.deleteExpense(id, targetUser.getId());
 
-        
         unifiedActivityService.sendExpenseDeletedEvent(id, description, amount, reqUser, targetUser);
 
         return ResponseEntity.ok("Expense deleted successfully");
@@ -473,7 +444,6 @@ public class ExpenseController extends BaseExpenseController {
         int count = ids != null ? ids.size() : 0;
         expenseService.deleteExpensesByIds(ids, targetUser.getId());
 
-        
         unifiedActivityService.sendBulkExpensesDeletedEvent(count, reqUser, targetUser);
 
         return ResponseEntity.ok("Expenses deleted successfully");
@@ -506,7 +476,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=between-dates. */
     @Deprecated
     @GetMapping("/between-dates")
     public ResponseEntity<List<MonthlySummary>> getSummaryBetweenDates(
@@ -524,7 +493,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=amount. */
     @Deprecated
     @GetMapping("/top-n")
     public ResponseEntity<List<Expense>> getTopNExpenses(
@@ -547,11 +515,6 @@ public class ExpenseController extends BaseExpenseController {
         List<Expense> expenses = expenseService.searchExpensesByName(expenseName, targetUser.getId());
         return ResponseEntity.ok(expenses);
     }
-
-    
-
-
-
 
     @GetMapping("/internal/search/fuzzy")
     public ResponseEntity<List<ExpenseSearchDTO>> searchExpensesFuzzy(
@@ -583,7 +546,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(filteredExpenses);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=name. */
     @Deprecated
     @GetMapping("/top-expense-names")
     public ResponseEntity<Map<String, Object>> getTopExpenseNames(
@@ -715,7 +677,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=paymentMethod. */
     @Deprecated
     @GetMapping("/top-payment-methods")
     public ResponseEntity<List<String>> getTopPaymentMethods(
@@ -728,7 +689,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(topPaymentMethods);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=gain. */
     @Deprecated
     @GetMapping("/top-gains")
     public ResponseEntity<List<Expense>> getTopGains(
@@ -740,7 +700,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(topGains);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=loss. */
     @Deprecated
     @GetMapping("/top-losses")
     public ResponseEntity<List<Expense>> getTopLosses(
@@ -753,7 +712,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(topLosses);
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=month. */
     @Deprecated
     @GetMapping("/by-month")
     public ResponseEntity<List<Expense>> getExpensesByMonthAndYear(
@@ -768,7 +726,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(expenses);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=gain&unique=true. */
     @Deprecated
     @GetMapping("/top-gains/unique")
     public ResponseEntity<List<String>> getTopGains(
@@ -778,10 +735,8 @@ public class ExpenseController extends BaseExpenseController {
 
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, false);
 
-        
         List<String> topGains = expenseService.getUniqueTopExpensesByGain(targetUser.getId(), limit);
 
-        
         if (topGains.size() > limit) {
             topGains = topGains.subList(0, limit);
         }
@@ -790,7 +745,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses/top?metric=loss&unique=true. */
     @Deprecated
     @GetMapping("/top-losses/unique")
     public ResponseEntity<List<String>> getTopLosses(
@@ -802,7 +756,6 @@ public class ExpenseController extends BaseExpenseController {
 
         List<String> topLosses = expenseService.getUniqueTopExpensesByLoss(targetUser.getId(), limit);
 
-        
         if (topLosses.size() > limit) {
             topLosses = topLosses.subList(0, limit);
         }
@@ -811,7 +764,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=today. */
     @Deprecated
     @GetMapping("/today")
     public ResponseEntity<List<Expense>> getExpensesForToday(
@@ -825,7 +777,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=last-month. */
     @Deprecated
     @GetMapping("/last-month")
     public ResponseEntity<List<Expense>> getExpensesForLastMonth(
@@ -838,7 +789,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=current-month. */
     @Deprecated
     @GetMapping("/current-month")
     public ResponseEntity<List<Expense>> getExpensesForCurrentMonth(
@@ -886,9 +836,8 @@ public class ExpenseController extends BaseExpenseController {
 
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, false);
 
-        
         ExpenseReport report = expenseService.generateExpenseReport(id, targetUser.getId());
-        
+
         return new ResponseEntity<>(report, HttpStatus.CREATED);
 
     }
@@ -948,7 +897,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(response.toString());
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=category. */
     @Deprecated
     @GetMapping("/total-by-category")
     public ResponseEntity<List<Map<String, Object>>> getTotalByCategory(
@@ -962,7 +910,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(categoryTotals);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=date. */
     @Deprecated
     @GetMapping("/total-by-date")
     public ResponseEntity<Map<String, Double>> getTotalByDate(
@@ -976,7 +923,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(totalByDate);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?period=today. */
     @Deprecated
     @GetMapping("/expenses/total-today")
     public ResponseEntity<Double> getTotalForToday(
@@ -990,7 +936,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(totalToday);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?period=current-month. */
     @Deprecated
     @GetMapping("/expenses/total-current-month")
     public ResponseEntity<Double> getTotalForCurrentMonth(
@@ -1004,7 +949,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(totalCurrentMonth);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?period=month. */
     @Deprecated
     @GetMapping("/expenses/total-by-month-year")
     public ResponseEntity<?> getTotalByMonthAndYear(
@@ -1025,7 +969,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?period=range. */
     @Deprecated
     @GetMapping("/expenses/total-by-date-range")
     public ResponseEntity<Double> getTotalByDateRange(
@@ -1038,7 +981,6 @@ public class ExpenseController extends BaseExpenseController {
         return new ResponseEntity<>(total, HttpStatus.OK);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=paymentMethod&period=current-month. */
     @Deprecated
     @GetMapping("/expenses/payment-wise-total-current-month")
     public ResponseEntity<Map<String, Double>> getPaymentWiseTotalForCurrentMonth(
@@ -1052,7 +994,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(paymentWiseTotals);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=paymentMethod&period=last-month. */
     @Deprecated
     @GetMapping("/expenses/payment-wise-total-last-month")
     public ResponseEntity<Map<String, Double>> getPaymentWiseTotalForLastMonth(
@@ -1066,7 +1007,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(paymentWiseTotals);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=paymentMethod&period=range. */
     @Deprecated
     @GetMapping("/expenses/payment-wise-total-from-to")
     public ResponseEntity<Map<String, Double>> getPaymentWiseTotalForDateRange(
@@ -1076,18 +1016,15 @@ public class ExpenseController extends BaseExpenseController {
             @RequestParam(required = false) Integer targetId) throws Exception {
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, false);
 
-        
         LocalDate start = LocalDate.parse(startDate);
         LocalDate end = LocalDate.parse(endDate);
 
-        
         Map<String, Double> paymentWiseTotals = expenseService.getPaymentWiseTotalForDateRange(start, end,
                 targetUser.getId());
 
         return ResponseEntity.ok(paymentWiseTotals);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=paymentMethod&period=month. */
     @Deprecated
     @GetMapping("/expenses/payment-wise-total-month")
     public ResponseEntity<Map<String, Double>> getPaymentWiseTotalForMonth(
@@ -1102,7 +1039,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(paymentWiseTotals);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=expensePaymentMethod&period=month. */
     @Deprecated
     @GetMapping("/expenses/total-by-expense-payment-method")
     public ResponseEntity<Map<String, Map<String, Double>>> getTotalByExpenseNameAndPaymentMethodForMonth(
@@ -1116,7 +1052,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(result);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=expensePaymentMethod&period=range. */
     @Deprecated
     @GetMapping("/expenses/total-by-expense-payment-method-range")
     public ResponseEntity<Map<String, Map<String, Double>>> getTotalByExpenseNameAndPaymentMethodForDateRange(
@@ -1135,7 +1070,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(result);
     }
 
-    /** @deprecated Superseded by GET /api/expenses/totals?groupBy=expensePaymentMethod. */
     @Deprecated
     @GetMapping("/expenses/total-expense-payment-method")
     public ResponseEntity<Map<String, Map<String, Double>>> getTotalExpensesGroupedByPaymentMethod(
@@ -1187,7 +1121,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/send-excel-report")
     public ResponseEntity<String> sendExcelReport(
@@ -1203,7 +1136,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email (scope=monthly-report). */
     @Deprecated
     @PostMapping("/send-monthly-report")
     public ResponseEntity<String> sendMonthlyReport(@RequestBody ReportRequest request) {
@@ -1229,7 +1161,6 @@ public class ExpenseController extends BaseExpenseController {
                 .body(new InputStreamResource(in));
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/current-month/email")
     public ResponseEntity<String> sendCurrentMonthExpensesEmail(
@@ -1247,7 +1178,6 @@ public class ExpenseController extends BaseExpenseController {
             ByteArrayInputStream in = excelService.generateExcel(expenses);
             byte[] bytes = in.readAllBytes();
 
-            
             emailService.sendEmailWithAttachment(
                     email,
                     reportName,
@@ -1255,7 +1185,6 @@ public class ExpenseController extends BaseExpenseController {
                     new ByteArrayResource(bytes),
                     fileName);
 
-            
             LocalDate now = LocalDate.now();
             Map<String, Object> filters = reportHistoryService.createFilterMap(
                     "month", String.valueOf(now.getMonthValue()),
@@ -1273,7 +1202,7 @@ public class ExpenseController extends BaseExpenseController {
             return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
 
         } catch (Exception e) {
-            
+
             reportHistoryService.logReportFailure(
                     targetUser,
                     reportName,
@@ -1286,7 +1215,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/last-month/email")
     public ResponseEntity<?> sendLastMonthExpensesEmail(
@@ -1312,7 +1240,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/by-month/email")
     public ResponseEntity<String> sendExpensesByMonthAndYearEmail(
@@ -1340,7 +1267,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/email/all")
     public ResponseEntity<?> sendAllExpensesEmail(
@@ -1355,17 +1281,15 @@ public class ExpenseController extends BaseExpenseController {
         String billsFileName = "all_bills.xlsx";
 
         try {
-            
+
             String expenseReportPath = expenseService.generateExcelReport(targetUser.getId());
             if (expenseReportPath == null || expenseReportPath.isBlank()) {
                 throw new RuntimeException("Expense report service returned empty path for Excel export");
             }
             byte[] expenseBytes = Files.readAllBytes(Path.of(expenseReportPath.trim()));
 
-            
             List<Expense> expenses = expenseService.getAllExpenses(targetUser.getId());
 
-            
             double totalExpenseAmount = expenses.stream()
                     .map(Expense::getExpense)
                     .filter(Objects::nonNull)
@@ -1379,18 +1303,14 @@ public class ExpenseController extends BaseExpenseController {
 
             double avgExpenseAmount = expenses.isEmpty() ? 0.0 : totalExpenseAmount / expenses.size();
 
-            
             long totalExpenseAmountRounded = Math.round(totalExpenseAmount);
             long avgExpenseAmountRounded = Math.round(avgExpenseAmount);
 
-            
             byte[] billsBytes = null;
             List<Object> rawBills = java.util.Collections.emptyList();
 
             try {
-                
-                
-                
+
                 String billsResponse = billExportClient.exportUserBillsToExcel(jwt, null);
                 if (billsResponse != null && !billsResponse.isBlank()) {
 
@@ -1405,17 +1325,13 @@ public class ExpenseController extends BaseExpenseController {
                     }
                 }
 
-                
                 rawBills = billExportClient.getAllBills(jwt, targetId);
             } catch (Exception billEx) {
-                
-                
+
                 billsBytes = null;
                 rawBills = java.util.Collections.emptyList();
             }
 
-            
-            
             class BillView {
                 final double amount;
                 final String name;
@@ -1459,7 +1375,6 @@ public class ExpenseController extends BaseExpenseController {
             long totalBillAmountRounded = Math.round(totalBillAmount);
             long avgBillAmountRounded = Math.round(avgBillAmount);
 
-            
             Map<String, Long> paymentMethodFrequency = new HashMap<>();
 
             expenses.stream()
@@ -1479,21 +1394,18 @@ public class ExpenseController extends BaseExpenseController {
                     .map(Map.Entry::getKey)
                     .orElse("—");
 
-            
             Map<String, org.springframework.core.io.ByteArrayResource> attachments = new HashMap<>();
             attachments.put(expensesFileName, new ByteArrayResource(expenseBytes));
             if (billsBytes != null) {
                 attachments.put(billsFileName, new ByteArrayResource(billsBytes));
             }
 
-            
             LocalDateTime generatedAt = LocalDateTime.now();
             java.time.format.DateTimeFormatter timeFormatter = java.time.format.DateTimeFormatter
                     .ofPattern("hh:mm:ss a");
             String timeLabel = generatedAt.format(timeFormatter);
             String subject = reportName + " - Generated at " + timeLabel;
 
-            
             Map<String, String> templateVars = new HashMap<>();
             templateVars.put("subject", subject);
             templateVars.put("tagline", "All expenses & bills");
@@ -1527,7 +1439,6 @@ public class ExpenseController extends BaseExpenseController {
                     htmlBody,
                     attachments);
 
-            
             reportHistoryService.logReportSuccess(
                     targetUser,
                     reportName,
@@ -1541,7 +1452,7 @@ public class ExpenseController extends BaseExpenseController {
             return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
 
         } catch (Exception e) {
-            
+
             reportHistoryService.logReportFailure(
                     targetUser,
                     reportName,
@@ -1554,7 +1465,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/{type}/{paymentMethod}/email")
     public ResponseEntity<String> sendExpensesByTypeAndPaymentMethodEmail(
@@ -1588,7 +1498,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/fetch-expenses-by-date/email")
     public ResponseEntity<String> sendExpensesByDateRangeEmail(
@@ -1620,7 +1529,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/gain/email")
     public ResponseEntity<String> sendGainExpensesEmail(
@@ -1647,7 +1555,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/loss/email")
     public ResponseEntity<String> sendLossExpensesEmail(
@@ -1677,7 +1584,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/today/email")
     public ResponseEntity<?> sendExpensesForTodayEmail(
@@ -1709,7 +1615,6 @@ public class ExpenseController extends BaseExpenseController {
                     new ByteArrayResource(bytes),
                     fileName);
 
-            
             Map<String, Object> filters = reportHistoryService.createFilterMap("date", LocalDate.now().toString());
             reportHistoryService.logReportSuccess(
                     targetUser,
@@ -1724,7 +1629,7 @@ public class ExpenseController extends BaseExpenseController {
             return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
 
         } catch (Exception e) {
-            
+
             reportHistoryService.logReportFailure(
                     targetUser,
                     reportName,
@@ -1737,7 +1642,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/payment-method/{paymentMethod}/email")
     public ResponseEntity<String> sendExpensesByPaymentMethodEmail(
@@ -1769,7 +1673,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/amount-range/email")
     public ResponseEntity<String> sendExpenseDetailsByAmountRangeEmail(
@@ -1805,7 +1708,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/search/email")
     public ResponseEntity<String> sendSearchExpensesByEmail(
@@ -1837,7 +1739,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/monthly-summary/{year}/{month}/email")
     public ResponseEntity<String> sendMonthlySummaryByEmail(
@@ -1865,7 +1766,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/payment-method-summary/email")
     public ResponseEntity<String> sendPaymentMethodSummaryByEmail(
@@ -1891,7 +1791,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/yearly-summary/email")
     public ResponseEntity<String> sendYearlySummaryByEmail(
@@ -1918,7 +1817,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(ExpenseConstants.MSG_EMAIL_SENT_SUCCESS);
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/between-dates/email")
     public ResponseEntity<String> sendSummaryBetweenDatesByEmail(
@@ -1969,14 +1867,12 @@ public class ExpenseController extends BaseExpenseController {
         return expenseService.getExpensesTypes();
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=month. */
     @Deprecated
     @GetMapping("/expenses/particular-month")
     public List<Expense> getParticularMonthExpenses(@RequestParam int year, @RequestParam int month) {
         return expenseService.getExpensesByMonth(year, month);
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=yesterday. */
     @Deprecated
     @GetMapping("/expenses/yesterday")
     public ResponseEntity<List<Expense>> getYesterdayExpenses(
@@ -1991,7 +1887,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=date. */
     @Deprecated
     @GetMapping("/particular-date")
     public ResponseEntity<List<Expense>> getParticularDateExpenses(
@@ -2006,7 +1901,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=current-week. */
     @Deprecated
     @GetMapping("/expenses/current-week")
     public List<Expense> getCurrentWeekExpenses(@RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) {
@@ -2014,7 +1908,6 @@ public class ExpenseController extends BaseExpenseController {
         return expenseService.getExpensesByCurrentWeek(reqUser.getId());
     }
 
-    /** @deprecated Superseded by GET /api/expenses?range=last-week. */
     @Deprecated
     @GetMapping("/expenses/last-week")
     public List<Expense> getLastWeekExpenses(@RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt) {
@@ -2022,30 +1915,6 @@ public class ExpenseController extends BaseExpenseController {
         return expenseService.getExpensesByLastWeek(reqUser.getId());
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/yesterday/email")
     public ResponseEntity<String> sendYesterdayExpensesEmail(
@@ -2077,7 +1946,6 @@ public class ExpenseController extends BaseExpenseController {
                     new ByteArrayResource(bytes),
                     fileName);
 
-            
             Map<String, Object> filters = reportHistoryService.createFilterMap("date",
                     LocalDate.now().minusDays(1).toString());
             reportHistoryService.logReportSuccess(
@@ -2093,7 +1961,7 @@ public class ExpenseController extends BaseExpenseController {
             return ResponseEntity.ok("Yesterday's expenses report sent successfully");
 
         } catch (Exception e) {
-            
+
             reportHistoryService.logReportFailure(
                     targetUser,
                     reportName,
@@ -2106,7 +1974,6 @@ public class ExpenseController extends BaseExpenseController {
         }
     }
 
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/date/email")
     public ResponseEntity<String> sendDateExpensesEmail(
@@ -2143,44 +2010,6 @@ public class ExpenseController extends BaseExpenseController {
 
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /** @deprecated Superseded by POST /api/expenses/reports/email. */
     @Deprecated
     @GetMapping("/expenses/last-week/email")
     public ResponseEntity<String> sendLastWeekExpensesEmail(
@@ -2250,7 +2079,6 @@ public class ExpenseController extends BaseExpenseController {
 
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
 
-        
         List<Expense> saved = expenseService.addMultipleExpenses(expenses, reqUser.getId());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
@@ -2285,27 +2113,12 @@ public class ExpenseController extends BaseExpenseController {
         List<ExpenseCategory> categories = excelService.parseCategorySummarySheet(file);
         int i = 0;
         for (ExpenseCategory category : categories) {
-            
-            
+
             category.setId(i++);
-            
-            
+
         }
         return ResponseEntity.ok(categories);
     }
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
 
     @PostMapping("/expenses/fetch-by-ids")
     public ResponseEntity<List<Expense>> getExpensesByIds(@RequestBody List<Integer> ids) {
@@ -2337,7 +2150,6 @@ public class ExpenseController extends BaseExpenseController {
                     .body("Expenses list is required");
         }
 
-        
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
         if (reqUser == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -2350,7 +2162,6 @@ public class ExpenseController extends BaseExpenseController {
                     .body("Error deleting expenses: " + e.getMessage());
         }
 
-        
         List<Map<String, Object>> filteredExpenses = expenses.stream()
                 .filter(expense -> {
                     Integer expenseId = (Integer) expense.get("id");
@@ -2395,29 +2206,24 @@ public class ExpenseController extends BaseExpenseController {
             @RequestParam(value = "sortOrder", defaultValue = "desc") String sortOrder,
             @RequestParam(required = false) Integer targetId) throws Exception {
 
-        
         if (!sortOrder.equalsIgnoreCase("asc") && !sortOrder.equalsIgnoreCase("desc")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid sortOrder parameter. Must be 'asc' or 'desc'");
         }
 
-        
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
         if (reqUser == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ExpenseConstants.MSG_INVALID_OR_EXPIRED_TOKEN);
         }
 
-        
         UserDTO targetUser;
 
         targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         Map<String, List<Map<String, Object>>> groupedExpenses = expenseService
                 .getExpensesGroupedByDate(targetUser.getId(), sortOrder);
 
-        
         if (groupedExpenses.isEmpty()) {
             return ResponseEntity.ok(Collections.emptyMap());
         }
@@ -2558,30 +2364,25 @@ public class ExpenseController extends BaseExpenseController {
             @RequestParam(required = false) Integer targetId,
             @RequestParam(required = false) String flowType) throws Exception {
 
-        
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
         if (reqUser == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ExpenseConstants.MSG_INVALID_OR_EXPIRED_TOKEN);
         }
 
-        
         UserDTO targetUser;
 
         targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         if (year == 0) {
             year = Year.now().getValue();
         }
 
-        
         if (year < 2000 || year > 2100) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Year must be between 2000 and 2100");
         }
 
-        
         Map<String, Object> result = expenseService.getExpenseByName(targetUser.getId(), year);
 
         return ResponseEntity.ok(result);
@@ -2667,13 +2468,11 @@ public class ExpenseController extends BaseExpenseController {
 
         targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         if (flowType != null && !flowType.equalsIgnoreCase("inflow") && !flowType.equalsIgnoreCase("outflow")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid flowType. Must be 'inflow' or 'outflow'");
         }
 
-        
         if (type != null && !type.equalsIgnoreCase("loss") && !type.equalsIgnoreCase("gain")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid type. Must be 'loss' or 'gain'");
@@ -2681,9 +2480,8 @@ public class ExpenseController extends BaseExpenseController {
 
         Map<String, Object> result;
 
-        
         if (fromDate != null && toDate != null) {
-            
+
             if (toDate.isBefore(fromDate)) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body("End date cannot be before start date");
@@ -2691,7 +2489,7 @@ public class ExpenseController extends BaseExpenseController {
             result = expenseService.getPaymentMethodDistributionByDateRange(
                     targetUser.getId(), fromDate, toDate, flowType, type);
         } else {
-            
+
             result = expenseService.getPaymentMethodDistribution(
                     targetUser.getId(), year);
         }
@@ -2699,8 +2497,6 @@ public class ExpenseController extends BaseExpenseController {
         return ResponseEntity.ok(result);
     }
 
-    
-    
     @GetMapping("/payment-methods/filtered")
     public ResponseEntity<?> getPaymentMethodDistributionFiltered(
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,
@@ -2720,12 +2516,11 @@ public class ExpenseController extends BaseExpenseController {
 
         UserDTO targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         if (flowType != null && !flowType.equalsIgnoreCase("inflow") && !flowType.equalsIgnoreCase("outflow")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Invalid flowType. Must be 'inflow' or 'outflow'"));
         }
-        
+
         if (type != null && !type.equalsIgnoreCase("loss") && !type.equalsIgnoreCase("gain")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Invalid type. Must be 'loss' or 'gain'"));
@@ -2822,15 +2617,14 @@ public class ExpenseController extends BaseExpenseController {
 
         List<Map<String, Object>> result;
 
-        
         if (fromDate != null && toDate != null) {
             result = expenseService.getDailySpendingByDateRange(targetUser.getId(), fromDate, toDate, type);
         }
-        
+
         else if (month != null && year != null) {
             result = expenseService.getDailySpendingByMonth(targetUser.getId(), month, year, type);
         }
-        
+
         else {
             result = expenseService.getDailySpendingCurrentMonth(targetUser.getId(), type);
         }
@@ -2981,7 +2775,6 @@ public class ExpenseController extends BaseExpenseController {
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
         UserDTO targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         if (type != null && !type.equalsIgnoreCase("loss") && !type.equalsIgnoreCase("gain")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid type parameter. Must be 'loss' or 'gain'.");
@@ -2990,7 +2783,6 @@ public class ExpenseController extends BaseExpenseController {
         LocalDate effectiveStart;
         LocalDate effectiveEnd;
 
-        
         if (startDate != null && endDate != null) {
             if (endDate.isBefore(startDate)) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -2999,11 +2791,11 @@ public class ExpenseController extends BaseExpenseController {
             effectiveStart = startDate;
             effectiveEnd = endDate;
         } else if ((startDate != null && endDate == null) || (startDate == null && endDate != null)) {
-            
+
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Provide both startDate and endDate, or omit both and use range parameter");
         } else {
-            
+
             if (range == null || range.isBlank()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body("Provide either startDate & endDate or a range parameter (week|month|year)");
@@ -3034,7 +2826,6 @@ public class ExpenseController extends BaseExpenseController {
                 effectiveEnd,
                 flowType);
 
-        
         if (category != null && !category.isEmpty()) {
             expenses = expenses.stream()
                     .filter(expense -> {
@@ -3047,7 +2838,6 @@ public class ExpenseController extends BaseExpenseController {
                     .collect(Collectors.toList());
         }
 
-        
         if (type != null) {
             expenses = expenses.stream()
                     .filter(expense -> {
@@ -3059,16 +2849,12 @@ public class ExpenseController extends BaseExpenseController {
                     .collect(Collectors.toList());
         }
 
-        
         com.jaya.dto.UserSettingsDTO userSettings = userSettingsService.getUserSettings(targetUser.getId());
         Boolean maskSensitiveData = userSettings != null ? userSettings.getMaskSensitiveData() : false;
 
-        
-        
         Map<Integer, ExpenseCategory> categoryMap = expenseMapper.fetchCategoryMapForUser(targetUser.getId());
         Map<String, ExpensePaymentMethod> paymentMethodMap = expenseMapper.fetchPaymentMethodMapForUser(targetUser.getId());
 
-        
         List<ExpenseDTO> expenseDTOs = expenses.stream()
                 .map(expense -> expenseMapper.toDTO(expense, maskSensitiveData, categoryMap, paymentMethodMap))
                 .collect(Collectors.toList());
@@ -3077,7 +2863,7 @@ public class ExpenseController extends BaseExpenseController {
                 search);
 
         if (Boolean.TRUE.equals(groupBy)) {
-            
+
             Map<String, List<ExpenseDTO>> grouped = filteredExpenseDTOs.stream()
                     .collect(Collectors.groupingBy(e -> {
                         if (e.getExpense() == null || e.getExpense().getExpenseName() == null
@@ -3087,7 +2873,6 @@ public class ExpenseController extends BaseExpenseController {
                         return e.getExpense().getExpenseName();
                     }));
 
-            
             Map<String, Double> expenseNameTotals = new LinkedHashMap<>();
             grouped.forEach((expenseName, list) -> {
                 double total = list.stream()
@@ -3188,21 +2973,18 @@ public class ExpenseController extends BaseExpenseController {
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,
             @RequestParam(required = false) Integer targetId) throws Exception {
 
-        
         UserDTO reqUser = IUserServiceClient.getUserProfile(jwt);
         if (reqUser == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ExpenseConstants.MSG_INVALID_OR_EXPIRED_TOKEN);
         }
 
-        
         UserDTO targetUser;
 
         targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
-        
+
         List<Expense> expenses = expenseService.getExpensesByCategoryId(categoryId, targetUser.getId());
 
-        
         if (expenses.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -3221,12 +3003,10 @@ public class ExpenseController extends BaseExpenseController {
                     .body(ExpenseConstants.MSG_INVALID_OR_EXPIRED_TOKEN);
         }
 
-        
         UserDTO targetUser;
 
         targetUser = permissionHelper.getTargetUserWithPermissionCheck(targetId, reqUser, false);
 
-        
         Map<ExpenseCategory, List<Expense>> categoryExpensesMap = expenseService
                 .getAllExpensesByCategories(targetUser.getId());
 
@@ -3234,10 +3014,8 @@ public class ExpenseController extends BaseExpenseController {
             return ResponseEntity.noContent().build();
         }
 
-        
         Map<String, Object> response = new HashMap<>();
 
-        
         int totalCategories = categoryExpensesMap.size();
         int totalExpenses = 0;
         double totalAmount = 0.0;
@@ -3248,7 +3026,6 @@ public class ExpenseController extends BaseExpenseController {
             List<Expense> expenses = entry.getValue();
             totalExpenses += expenses.size();
 
-            
             double categoryTotal = 0.0;
             for (Expense expense : expenses) {
                 if (expense.getExpense() != null) {
@@ -3258,14 +3035,12 @@ public class ExpenseController extends BaseExpenseController {
             }
             categoryTotals.put(category.getName(), categoryTotal);
 
-            
             Map<String, Object> categoryDetails = new HashMap<>();
             categoryDetails.put("id", category.getId());
             categoryDetails.put("name", category.getName());
             categoryDetails.put("description", category.getDescription());
             categoryDetails.put("isGlobal", category.isGlobal());
 
-            
             if (category.getColor() != null) {
                 categoryDetails.put("color", category.getColor());
             }
@@ -3273,14 +3048,11 @@ public class ExpenseController extends BaseExpenseController {
                 categoryDetails.put("icon", category.getIcon());
             }
 
-            
             categoryDetails.put("userIds", category.getUserIds());
             categoryDetails.put("editUserIds", category.getEditUserIds());
 
-            
             categoryDetails.put("expenseIds", category.getExpenseIds());
 
-            
             List<Map<String, Object>> formattedExpenses = new ArrayList<>();
             for (Expense expense : expenses) {
                 Map<String, Object> expenseMap = new HashMap<>();
@@ -3309,11 +3081,9 @@ public class ExpenseController extends BaseExpenseController {
             categoryDetails.put("totalAmount", categoryTotal);
             categoryDetails.put("expenseCount", expenses.size());
 
-            
             response.put(category.getName(), categoryDetails);
         }
 
-        
         Map<String, Object> summary = new HashMap<>();
         summary.put("totalCategories", totalCategories);
         summary.put("totalExpenses", totalExpenses);
@@ -3321,7 +3091,6 @@ public class ExpenseController extends BaseExpenseController {
         summary.put("categoryTotals", categoryTotals);
         response.put("summary", summary);
 
-        
         Map<String, Object> metadata = new HashMap<>();
         metadata.put("userId", targetUser.getId());
         metadata.put("username", targetUser.getFirstName() + " " + targetUser.getLastName());
@@ -3447,10 +3216,6 @@ public class ExpenseController extends BaseExpenseController {
         return expenseService.getAllExpenses(userId, sort);
     }
 
-    
-
-
-
     @GetMapping("/reports/history")
     public ResponseEntity<List<ReportHistory>> getReportHistory(
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,
@@ -3503,12 +3268,6 @@ public class ExpenseController extends BaseExpenseController {
         List<ReportHistory> history = reportHistoryService.getReportHistoryByDateRange(targetUser, startDate, endDate);
         return ResponseEntity.ok(history);
     }
-
-    // ==========================================================================
-    // Consolidated endpoints. These delegate to the existing handler methods so
-    // no business logic is duplicated. The superseded handlers are kept and are
-    // marked @Deprecated.
-    // ==========================================================================
 
     @PostMapping("/reports/email")
     public ResponseEntity<?> sendReportEmail(
@@ -3859,6 +3618,3 @@ public class ExpenseController extends BaseExpenseController {
         return filters.get("min".equals(key) ? "minAmount" : "maxAmount");
     }
 }
-
-
-

@@ -1,28 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { api } from "../../../config/api";
 
-/**
- * createReportLayoutHook - Factory function for creating report layout hooks
- *
- * Follows DRY principle by providing a single implementation for all report layouts.
- * Each report can use this factory with its own configuration.
- *
- * @param {Object} config - Configuration object
- * @param {string} config.storageKey - localStorage key for persistence
- * @param {string} config.apiEndpoint - Backend API endpoint for preferences
- * @param {Array} config.defaultSections - Default section configuration
- * @param {string} config.reportName - Name for logging purposes
- *
- * @returns {Function} Custom hook function for the specific report
- *
- * @example
- * const useMyReportLayout = createReportLayoutHook({
- *   storageKey: "my_report_layout_config",
- *   apiEndpoint: "/api/user/my-report-preferences",
- *   defaultSections: [...],
- *   reportName: "My Report"
- * });
- */
 export function createReportLayoutHook({
   storageKey,
   apiEndpoint,
@@ -31,12 +9,12 @@ export function createReportLayoutHook({
 }) {
   return function useReportLayout() {
     const [sections, setSections] = useState(() => {
-      // Initialize from localStorage immediately
+
       try {
         const stored = localStorage.getItem(storageKey);
         if (stored) {
           const parsed = JSON.parse(stored);
-          // Preserve the saved order: iterate over parsed (saved) sections first
+
           const merged = parsed.map((savedSection) => {
             const defaultSection = defaultSections.find(
               (s) => s.id === savedSection.id
@@ -45,7 +23,7 @@ export function createReportLayoutHook({
               ? { ...defaultSection, ...savedSection }
               : savedSection;
           });
-          // Add any new default sections that aren't in the saved config
+
           defaultSections.forEach((defaultSection) => {
             if (!merged.find((s) => s.id === defaultSection.id)) {
               merged.push(defaultSection);
@@ -62,7 +40,6 @@ export function createReportLayoutHook({
     const [isLoaded, setIsLoaded] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
 
-    // Sync with backend on mount (fallback if localStorage is empty)
     useEffect(() => {
       const stored = localStorage.getItem(storageKey);
       if (!stored) {
@@ -101,7 +78,6 @@ export function createReportLayoutHook({
       }
     }, []);
 
-    // Save to backend and localStorage
     const saveLayout = useCallback(
       async (newSections) => {
         setIsSaving(true);
@@ -129,7 +105,6 @@ export function createReportLayoutHook({
       [apiEndpoint]
     );
 
-    // Toggle section visibility
     const toggleSection = useCallback((sectionId) => {
       setSections((prev) =>
         prev.map((section) =>
@@ -140,12 +115,10 @@ export function createReportLayoutHook({
       );
     }, []);
 
-    // Reorder sections
     const reorderSections = useCallback((newOrder) => {
       setSections(newOrder);
     }, []);
 
-    // Reset to default layout
     const resetLayout = useCallback(async () => {
       setIsSaving(true);
       try {
@@ -162,7 +135,6 @@ export function createReportLayoutHook({
       }
     }, []);
 
-    // Computed visible sections (preserving order)
     const visibleSections = sections.filter((s) => s.visible);
 
     return {

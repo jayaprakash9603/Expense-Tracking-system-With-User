@@ -76,12 +76,12 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
     public void sendEmailWithAttachment(String to, String subject, String text, ByteArrayResource attachment, String attachmentFilename) throws MessagingException {
         MimeMessage message = mailSender.createMimeMessage();
-        
+
         MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
         helper.setFrom("jjayaprakash2002@gmail.com");
         helper.setTo(to);
         helper.setSubject(subject);
-        
+
         boolean isHtml = text != null && text.trim().startsWith("<");
         helper.setText(text, isHtml);
         helper.addAttachment(attachmentFilename, attachment);
@@ -92,14 +92,12 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
         logger.debug("Email sent successfully to {}", to);
 
-        
         EmailLog emailLog = new EmailLog();
         emailLog.setToEmail(to);
     emailLog.setSubject(subject);
     emailLog.setText(truncateForLog(text));
         emailLog.setSentAt(LocalDateTime.now());
 
-        
         Map<String, String> attachmentDetails = new HashMap<>();
         attachmentDetails.put("filename", attachmentFilename);
         attachmentDetails.put("size", String.valueOf(attachment.contentLength()));
@@ -109,22 +107,17 @@ public class EmailService implements com.jaya.common.email.EmailService {
         emailLogRepository.save(emailLog);
     }
 
-    
-
-
-
-
     public void sendEmailWithAttachments(String to,
                                          String subject,
                                          String text,
                                          Map<String, ByteArrayResource> attachments) throws MessagingException {
         MimeMessage message = mailSender.createMimeMessage();
-        
+
         MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
         helper.setFrom("jjayaprakash2002@gmail.com");
         helper.setTo(to);
         helper.setSubject(subject);
-        
+
         boolean isHtml = text != null && text.trim().startsWith("<");
         helper.setText(text, isHtml);
 
@@ -138,7 +131,6 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
         mailSender.send(message);
 
-        
         EmailLog emailLog = new EmailLog();
         emailLog.setToEmail(to);
     emailLog.setSubject(subject);
@@ -147,7 +139,7 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
         Map<String, String> attachmentDetails = new HashMap<>();
         if (attachments != null) {
-            
+
             String filenames = String.join(",", attachments.keySet());
             attachmentDetails.put("filenames", filenames);
         }
@@ -155,10 +147,6 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
         emailLogRepository.save(emailLog);
     }
-
-    
-
-
 
     public String buildBaseTemplateBody(Map<String, String> variables) {
         try {
@@ -176,7 +164,7 @@ public class EmailService implements com.jaya.common.email.EmailService {
                 String template = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
                 Map<String, String> merged = new HashMap<>();
-                
+
                 merged.put("subject", variables.getOrDefault("subject", "Expensio Report"));
                 merged.put("tagline", variables.getOrDefault("tagline", "Automated Report"));
                 merged.put("headline", variables.getOrDefault("headline", "Your latest"));
@@ -191,7 +179,6 @@ public class EmailService implements com.jaya.common.email.EmailService {
                 merged.put("settingsUrl", variables.getOrDefault("settingsUrl", "https://localhost:3000/settings/notifications"));
                 merged.put("privacyUrl", variables.getOrDefault("privacyUrl", "https://localhost:3000/privacy"));
 
-                
                 merged.putAll(variables);
 
                 String body = template;
@@ -199,7 +186,6 @@ public class EmailService implements com.jaya.common.email.EmailService {
                     body = body.replace("{{" + entry.getKey() + "}}", entry.getValue() != null ? entry.getValue() : "");
                 }
 
-                
                 body = body.replaceAll("\\{\\{[a-zA-Z0-9_]+}}", "");
                 return body;
             }
@@ -210,7 +196,6 @@ public class EmailService implements com.jaya.common.email.EmailService {
     }
 
     public void sendOtpEmail(String to, String otp) {
-        
 
         try {
             MimeMessage message = mailSender.createMimeMessage();

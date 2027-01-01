@@ -10,7 +10,6 @@ function highlightText(text, query) {
   const textStr = String(text);
   const textLower = textStr.toLowerCase();
 
-  // First try exact substring match
   if (textLower.includes(queryLower)) {
     const parts = [];
     let lastIndex = 0;
@@ -35,7 +34,6 @@ function highlightText(text, query) {
     return <span>{parts}</span>;
   }
 
-  // Fallback to fuzzy matching - highlight each matching character in sequence
   const matchIndices = [];
   let queryIdx = 0;
 
@@ -79,7 +77,6 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
     ? resolveSearchIcon(action.icon)
     : resolveSearchTypeIcon(action.type);
 
-  // Check if it's an expense-like item (has amount and date)
   const isExpenseLike = action.type === "EXPENSE" || action.type === "BILL";
   const amount = action.amount;
   const date = action.date ? formatDate(action.date) : null;
@@ -106,7 +103,7 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
           {action.subtitle ? highlightText(action.subtitle, query) : `${action.section} · ${action.category}`}
         </p>
       </div>
-      
+
       {isExpenseLike && (amount || date) && (
         <div className="flex flex-col items-end shrink-0 min-w-[80px]">
           {amount && (
@@ -127,13 +124,13 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
           {action.type.replace("_", " ")}
         </span>
       )}
-      
+
       {(!action.type || action.type === "ACTION") && (
         <span className="rounded-md border border-border/60 bg-background px-2 py-1 text-[0.625rem] text-muted-foreground shrink-0 ml-2">
           {action.category}
         </span>
       )}
-      
+
       {hasChildren ? <span className="text-xs text-muted-foreground shrink-0 ml-2">&gt;</span> : null}
     </button>
   );

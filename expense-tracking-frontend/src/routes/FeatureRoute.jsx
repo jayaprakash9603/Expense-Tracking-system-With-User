@@ -21,7 +21,6 @@ const FeatureRoute = ({ feature, children }) => {
     hasUtilitiesHubContentInState(featureFlags);
   const enabled = enabledByFeature && enabledByPath && utilitiesHubEnabled;
 
-  // Wait for dormancy flags so dormant modules never mount or fire APIs early
   if (!flagsReady || featureFlags?.loading) {
     return (
       <Box

@@ -1,10 +1,6 @@
 import { api } from "../../config/api";
 import * as actionTypes from "./notificationPreferences.actionType";
 
-/**
- * Fetch notification preferences
- * Auto-creates defaults if none exist
- */
 export const fetchNotificationPreferences = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_NOTIFICATION_PREFERENCES_REQUEST });
 
@@ -26,10 +22,6 @@ export const fetchNotificationPreferences = () => async (dispatch) => {
   }
 };
 
-/**
- * Update notification preferences (partial update)
- * Only sends fields that need to be updated
- */
 export const updateNotificationPreference = (updates) => async (dispatch) => {
   dispatch({ type: actionTypes.UPDATE_NOTIFICATION_PREFERENCE_REQUEST });
 
@@ -52,9 +44,6 @@ export const updateNotificationPreference = (updates) => async (dispatch) => {
   }
 };
 
-/**
- * Reset notification preferences to defaults
- */
 export const resetNotificationPreferences = () => async (dispatch) => {
   dispatch({ type: actionTypes.RESET_NOTIFICATION_PREFERENCES_REQUEST });
 
@@ -77,9 +66,6 @@ export const resetNotificationPreferences = () => async (dispatch) => {
   }
 };
 
-/**
- * Delete notification preferences
- */
 export const deleteNotificationPreferences = () => async (dispatch) => {
   dispatch({ type: actionTypes.DELETE_NOTIFICATION_PREFERENCES_REQUEST });
 
@@ -100,9 +86,6 @@ export const deleteNotificationPreferences = () => async (dispatch) => {
   }
 };
 
-/**
- * Check if notification preferences exist
- */
 export const checkNotificationPreferencesExist = () => async (dispatch) => {
   dispatch({
     type: actionTypes.CHECK_NOTIFICATION_PREFERENCES_EXIST_REQUEST,
@@ -127,9 +110,6 @@ export const checkNotificationPreferencesExist = () => async (dispatch) => {
   }
 };
 
-/**
- * Create default notification preferences
- */
 export const createDefaultNotificationPreferences = () => async (dispatch) => {
   dispatch({
     type: actionTypes.CREATE_DEFAULT_NOTIFICATION_PREFERENCES_REQUEST,

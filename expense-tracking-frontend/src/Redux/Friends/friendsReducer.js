@@ -102,106 +102,86 @@ import {
 } from "./friendsActionTypes";
 
 const initialState = {
-  // Friend suggestions
+
   suggestions: [],
   loading: false,
   error: null,
 
-  // Send friend request
   sendingRequest: false,
-  sentRequests: [], // IDs of users to whom requests have been sent
+  sentRequests: [],
   sendRequestError: null,
 
-  // Friend requests
   friendRequests: [],
   loadingRequests: false,
   requestsError: null,
 
-  // Respond to friend request
   respondingToRequest: false,
   respondToRequestError: null,
 
-  // Friends
   friends: [],
   loadingFriends: false,
   friendsError: null,
 
-  // Access level
   settingAccessLevel: false,
   setAccessLevelError: null,
 
-  // Shared expenses - users I've shared with
   iSharedWith: [],
   loadingISharedWith: false,
   iSharedWithError: null,
 
-  // Shared expenses - users who shared with me
   sharedWithMe: [],
   loadingSharedWithMe: false,
   sharedWithMeError: null,
 
-  // Friends' expenses
   friendsExpenses: [],
   friendsExpensesError: null,
 
   friendship: null,
   friendshipError: null,
 
-  // Blocked users
   blockedUsers: [],
   loadingBlockedUsers: false,
   blockedUsersError: null,
   blockingUser: false,
   unblockingUser: false,
 
-  // Friendship stats
   friendshipStats: null,
   loadingFriendshipStats: false,
   friendshipStatsError: null,
 
-  // Mutual friends
   mutualFriends: {},
   loadingMutualFriends: false,
   mutualFriendsError: null,
 
-  // Search friends
   searchResults: [],
   searchingFriends: false,
   searchFriendsError: null,
 
-  // Outgoing requests
   outgoingRequests: [],
   loadingOutgoingRequests: false,
   outgoingRequestsError: null,
 
-  // Expense sharing summary
   expenseSharingSummary: null,
   loadingExpenseSharingSummary: false,
   expenseSharingSummaryError: null,
 
-  // Quick share
   quickSharingExpenses: false,
   quickShareError: null,
 
-  // Batch share
   batchSharingExpenses: false,
   batchShareError: null,
 
-  // Recommended to share
   recommendedToShare: [],
   loadingRecommendedToShare: false,
   recommendedToShareError: null,
 
-  // Friendship Report
   friendshipReport: null,
   loadingFriendshipReport: false,
   friendshipReportError: null,
 
-  // Cancel/Remove operations
   cancellingRequest: false,
   removingFriendship: false,
 
-  // Additional API states
   areFriendsStatus: null,
   loadingAreFriends: false,
   areFriendsError: null,
@@ -241,7 +221,7 @@ const initialState = {
 
 const friendsReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Friend suggestions cases
+
     case FETCH_FRIEND_SUGGESTIONS_REQUEST:
       return {
         ...state,
@@ -263,7 +243,6 @@ const friendsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Send friend request cases
     case SEND_FRIEND_REQUEST_REQUEST:
       return {
         ...state,
@@ -276,7 +255,7 @@ const friendsReducer = (state = initialState, action) => {
         ...state,
         sendingRequest: false,
         sentRequests: [...state.sentRequests, action.payload.recipientId],
-        // Remove the user from suggestions
+
         suggestions: state.suggestions.filter(
           (user) => user.id !== action.payload.recipientId
         ),
@@ -301,7 +280,7 @@ const friendsReducer = (state = initialState, action) => {
         friendship: null,
         friendshipError: action.payload,
       };
-    // Friend requests cases
+
     case FETCH_FRIEND_REQUESTS_REQUEST:
       return {
         ...state,
@@ -323,7 +302,6 @@ const friendsReducer = (state = initialState, action) => {
         requestsError: action.payload,
       };
 
-    // Respond to friend request cases
     case RESPOND_TO_FRIEND_REQUEST_REQUEST:
       return {
         ...state,
@@ -338,7 +316,7 @@ const friendsReducer = (state = initialState, action) => {
         friendRequests: state.friendRequests.filter(
           (request) => request.id !== action.payload.friendshipId
         ),
-        // Add the new friend to the friends list if accepted
+
         friends: action.payload.accept
           ? [...state.friends, action.payload.response]
           : state.friends,
@@ -351,9 +329,8 @@ const friendsReducer = (state = initialState, action) => {
         respondToRequestError: action.payload,
       };
 
-    // Add new friend request (for real-time updates)
     case ADD_NEW_FRIEND_REQUEST:
-      // Check if the request is already in the list to avoid duplicates
+
       const exists = state.friendRequests.some(
         (request) => request.id === action.payload.id
       );
@@ -375,7 +352,6 @@ const friendsReducer = (state = initialState, action) => {
         ),
       };
 
-    // Friends cases
     case FETCH_FRIENDS_REQUEST:
       return {
         ...state,
@@ -397,7 +373,6 @@ const friendsReducer = (state = initialState, action) => {
         friendsError: action.payload,
       };
 
-    // Access level cases
     case SET_ACCESS_LEVEL_REQUEST:
       return {
         ...state,
@@ -409,7 +384,7 @@ const friendsReducer = (state = initialState, action) => {
       return {
         ...state,
         settingAccessLevel: false,
-        // Update the friendship in the friends list with the new access level
+
         friends: state.friends.map((friendship) =>
           friendship.id === action.payload.friendshipId
             ? { ...friendship, ...action.payload.friendship }
@@ -424,7 +399,6 @@ const friendsReducer = (state = initialState, action) => {
         setAccessLevelError: action.payload,
       };
 
-    // I Shared With cases
     case FETCH_I_SHARED_WITH_REQUEST:
       return {
         ...state,
@@ -446,7 +420,6 @@ const friendsReducer = (state = initialState, action) => {
         iSharedWithError: action.payload,
       };
 
-    // Shared With Me cases
     case FETCH_SHARED_WITH_ME_REQUEST:
       return {
         ...state,
@@ -468,7 +441,6 @@ const friendsReducer = (state = initialState, action) => {
         sharedWithMeError: action.payload,
       };
 
-    // Friends' expenses cases
     case FETCH_FRIENDS_EXPENSES_SUCCESS:
       return {
         ...state,
@@ -482,7 +454,6 @@ const friendsReducer = (state = initialState, action) => {
         friendsExpensesError: action.payload,
       };
 
-    // Cancel friend request cases
     case CANCEL_FRIEND_REQUEST_REQUEST:
       return {
         ...state,
@@ -508,7 +479,6 @@ const friendsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Remove friendship cases
     case REMOVE_FRIENDSHIP_REQUEST:
       return {
         ...state,
@@ -533,7 +503,6 @@ const friendsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Block user cases
     case BLOCK_USER_REQUEST:
       return {
         ...state,
@@ -556,7 +525,6 @@ const friendsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Unblock user cases
     case UNBLOCK_USER_REQUEST:
       return {
         ...state,
@@ -579,7 +547,6 @@ const friendsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Blocked users cases
     case FETCH_BLOCKED_USERS_REQUEST:
       return {
         ...state,
@@ -601,7 +568,6 @@ const friendsReducer = (state = initialState, action) => {
         blockedUsersError: action.payload,
       };
 
-    // Friendship stats cases
     case FETCH_FRIENDSHIP_STATS_REQUEST:
       return {
         ...state,
@@ -623,7 +589,6 @@ const friendsReducer = (state = initialState, action) => {
         friendshipStatsError: action.payload,
       };
 
-    // Mutual friends cases
     case FETCH_MUTUAL_FRIENDS_REQUEST:
       return {
         ...state,
@@ -648,7 +613,6 @@ const friendsReducer = (state = initialState, action) => {
         mutualFriendsError: action.payload,
       };
 
-    // Search friends cases
     case SEARCH_FRIENDS_REQUEST:
       return {
         ...state,
@@ -670,7 +634,6 @@ const friendsReducer = (state = initialState, action) => {
         searchFriendsError: action.payload,
       };
 
-    // Outgoing requests cases
     case FETCH_OUTGOING_REQUESTS_REQUEST:
       return {
         ...state,
@@ -692,7 +655,6 @@ const friendsReducer = (state = initialState, action) => {
         outgoingRequestsError: action.payload,
       };
 
-    // Expense sharing summary cases
     case FETCH_EXPENSE_SHARING_SUMMARY_REQUEST:
       return {
         ...state,
@@ -714,7 +676,6 @@ const friendsReducer = (state = initialState, action) => {
         expenseSharingSummaryError: action.payload,
       };
 
-    // Quick share expenses cases
     case QUICK_SHARE_EXPENSES_REQUEST:
       return {
         ...state,
@@ -735,7 +696,6 @@ const friendsReducer = (state = initialState, action) => {
         quickShareError: action.payload,
       };
 
-    // Batch share expenses cases
     case BATCH_SHARE_EXPENSES_REQUEST:
       return {
         ...state,
@@ -756,7 +716,6 @@ const friendsReducer = (state = initialState, action) => {
         batchShareError: action.payload,
       };
 
-    // Recommended to share cases
     case FETCH_RECOMMENDED_TO_SHARE_REQUEST:
       return {
         ...state,
@@ -778,7 +737,6 @@ const friendsReducer = (state = initialState, action) => {
         recommendedToShareError: action.payload,
       };
 
-    // Friendship Report cases
     case FETCH_FRIENDSHIP_REPORT_REQUEST:
       return {
         ...state,
@@ -807,7 +765,6 @@ const friendsReducer = (state = initialState, action) => {
         friendshipReportError: null,
       };
 
-    // Additional API cases
     case CHECK_ARE_FRIENDS_REQUEST:
       return { ...state, loadingAreFriends: true, areFriendsError: null };
     case CHECK_ARE_FRIENDS_SUCCESS:
@@ -832,9 +789,9 @@ const friendsReducer = (state = initialState, action) => {
     case CHECK_FRIENDSHIP_STATUS_REQUEST:
       return { ...state, loadingFriendshipStatusCheck: true, friendshipStatusCheckError: null };
     case CHECK_FRIENDSHIP_STATUS_SUCCESS:
-      return { 
-        ...state, 
-        loadingFriendshipStatusCheck: false, 
+      return {
+        ...state,
+        loadingFriendshipStatusCheck: false,
         friendshipStatusCheck: {
           ...state.friendshipStatusCheck,
           [action.payload.userId]: action.payload.data
@@ -846,9 +803,9 @@ const friendsReducer = (state = initialState, action) => {
     case CHECK_EXPENSE_ACCESS_REQUEST:
       return { ...state, loadingExpenseAccessCheck: true, expenseAccessCheckError: null };
     case CHECK_EXPENSE_ACCESS_SUCCESS:
-      return { 
-        ...state, 
-        loadingExpenseAccessCheck: false, 
+      return {
+        ...state,
+        loadingExpenseAccessCheck: false,
         expenseAccessCheck: {
           ...state.expenseAccessCheck,
           [action.payload.userId]: action.payload.data

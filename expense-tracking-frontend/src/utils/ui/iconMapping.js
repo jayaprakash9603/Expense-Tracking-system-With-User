@@ -1,12 +1,6 @@
-/**
- * Icon Mapping Utility for Categories and Payment Methods
- * Maps icon keys to MUI icon components with color support
- * Comprehensive mapping for all CategoryEmojis.js emoji categories
- */
-
 import React from "react";
 import {
-  // Money & Finance
+
   AttachMoney,
   Money,
   CreditCard,
@@ -32,7 +26,6 @@ import {
   TrackChanges,
   Balance,
 
-  // Food & Dining
   Restaurant,
   LocalPizza,
   Fastfood,
@@ -55,7 +48,6 @@ import {
   Liquor,
   LocalDrink,
 
-  // Shopping & Retail
   ShoppingCart,
   ShoppingBag,
   Checkroom,
@@ -71,7 +63,6 @@ import {
   Chair,
   Bed,
 
-  // Transport & Travel
   DirectionsCar,
   LocalTaxi,
   DirectionsBus,
@@ -96,7 +87,6 @@ import {
   Explore,
   Map,
 
-  // Home & Utilities
   Home,
   House,
   Apartment,
@@ -125,7 +115,6 @@ import {
   Plumbing,
   Settings,
 
-  // Health & Medical
   LocalHospital,
   Medication,
   Vaccines,
@@ -147,7 +136,6 @@ import {
   Bloodtype,
   Emergency,
 
-  // Entertainment
   Movie,
   TheaterComedy,
   Attractions,
@@ -166,7 +154,6 @@ import {
   MenuBook,
   AutoStories,
 
-  // Sports & Fitness
   SportsSoccer,
   SportsBasketball,
   SportsFootball,
@@ -187,7 +174,6 @@ import {
   Snowboarding,
   IceSkating,
 
-  // Education & Work
   School,
   EditNote,
   Draw,
@@ -204,7 +190,6 @@ import {
   ContentCut,
   Edit,
 
-  // Communication
   Smartphone,
   PhoneAndroid,
   Phone,
@@ -223,7 +208,6 @@ import {
   Forum,
   Announcement,
 
-  // Gifts & Celebrations
   CardGiftcard,
   Celebration,
   Cake as BirthdayIcon,
@@ -235,7 +219,6 @@ import {
   LocalActivity,
   Nightlife,
 
-  // Kids & Family
   ChildCare,
   ChildFriendly,
   FamilyRestroom,
@@ -244,10 +227,8 @@ import {
   SmartToy,
   Brush,
 
-  // Pets & Animals
   Pets,
 
-  // Insurance & Legal
   Description,
   Article,
   InsertDriveFile,
@@ -262,7 +243,6 @@ import {
   Warning,
   Block,
 
-  // Charity & Donations
   VolunteerActivism,
   Handshake,
   Diversity3,
@@ -270,15 +250,12 @@ import {
   Nature,
   Park as TreeIcon,
 
-  // Subscriptions
   Subscriptions,
   CloudQueue,
   VpnKey,
 
-  // Taxes & Government
   HowToVote,
 
-  // Miscellaneous
   Star,
   AutoAwesome,
   Whatshot,
@@ -289,7 +266,6 @@ import {
   Category,
   MoreHoriz,
 
-  // Functional / action icons
   Add,
   Remove,
   Close,
@@ -327,15 +303,8 @@ import {
   Save,
 } from "@mui/icons-material";
 
-/**
- * Category icon mapping
- * Maps icon keys/names/emojis to MUI icon components
- * Organized by CategoryEmojis.js categories
- */
 export const categoryIconMap = {
-  // ==========================================
-  // MONEY & FINANCE
-  // ==========================================
+
   "💰": MonetizationOn,
   "💵": AttachMoney,
   "💴": Money,
@@ -367,7 +336,6 @@ export const categoryIconMap = {
   "🎯": TrackChanges,
   "⚖️": Balance,
 
-  // Money & Finance text keys
   money: MonetizationOn,
   finance: AccountBalance,
   cash: AttachMoney,
@@ -386,9 +354,6 @@ export const categoryIconMap = {
   wallet: AccountBalanceWallet,
   savings: Savings,
 
-  // ==========================================
-  // FOOD & DINING
-  // ==========================================
   "🍽️": Restaurant,
   "🍕": LocalPizza,
   "🍔": Fastfood,
@@ -430,7 +395,6 @@ export const categoryIconMap = {
   "🍪": Cookie,
   "🍫": Cookie,
 
-  // Food text keys
   food: Fastfood,
   restaurant: Restaurant,
   dining: Restaurant,
@@ -457,9 +421,6 @@ export const categoryIconMap = {
   canteen: Restaurant,
   "canteen recovery": Restaurant,
 
-  // ==========================================
-  // SHOPPING & RETAIL
-  // ==========================================
   "🛒": ShoppingCart,
   "🛍️": ShoppingBag,
   "👕": Checkroom,
@@ -490,7 +451,6 @@ export const categoryIconMap = {
   "🛏️": Bed,
   "🪞": Visibility,
 
-  // Shopping text keys
   shopping: ShoppingCart,
   retail: ShoppingBag,
   clothing: Checkroom,
@@ -508,9 +468,6 @@ export const categoryIconMap = {
   delivery: Inventory2,
   furniture: Weekend,
 
-  // ==========================================
-  // TRANSPORT & TRAVEL
-  // ==========================================
   "🚗": DirectionsCar,
   "🚕": LocalTaxi,
   "🚌": DirectionsBus,
@@ -552,7 +509,6 @@ export const categoryIconMap = {
   "🏕️": Terrain,
   "🗺️": Map,
 
-  // Transport text keys
   transport: DirectionsCar,
   transportation: DirectionsCar,
   car: DirectionsCar,
@@ -580,9 +536,6 @@ export const categoryIconMap = {
   beach: BeachAccess,
   camping: Terrain,
 
-  // ==========================================
-  // HOME & UTILITIES
-  // ==========================================
   "🏠": Home,
   "🏡": House,
   "🏢": Apartment,
@@ -619,7 +572,6 @@ export const categoryIconMap = {
   "🪤": Pets,
   "🧲": Science,
 
-  // Home & Utilities text keys
   home: Home,
   house: House,
   apartment: Apartment,
@@ -656,9 +608,6 @@ export const categoryIconMap = {
   maintenance: Handyman,
   utilities: Bolt,
 
-  // ==========================================
-  // HEALTH & MEDICAL
-  // ==========================================
   "🏥": LocalHospital,
   "💊": Medication,
   "💉": Vaccines,
@@ -687,7 +636,6 @@ export const categoryIconMap = {
   "⚕️": HealthAndSafety,
   "🆘": Emergency,
 
-  // Health text keys
   health: LocalHospital,
   healthcare: LocalHospital,
   medical: MedicalServices,
@@ -720,9 +668,6 @@ export const categoryIconMap = {
   salon: FaceRetouchingNatural,
   beauty: FaceRetouchingNatural,
 
-  // ==========================================
-  // ENTERTAINMENT
-  // ==========================================
   "🎬": Movie,
   "🎭": TheaterComedy,
   "🎪": Attractions,
@@ -751,7 +696,6 @@ export const categoryIconMap = {
   "📖": AutoStories,
   "📻": Headphones,
 
-  // Entertainment text keys
   entertainment: TheaterComedy,
   movie: Movie,
   movies: Movie,
@@ -781,9 +725,6 @@ export const categoryIconMap = {
   library: MenuBook,
   radio: Headphones,
 
-  // ==========================================
-  // SPORTS & FITNESS
-  // ==========================================
   "⚽": SportsSoccer,
   "🏀": SportsBasketball,
   "🏈": SportsFootball,
@@ -823,7 +764,6 @@ export const categoryIconMap = {
   "🏇": DirectionsRun,
   "🥏": SportsSoccer,
 
-  // Sports text keys
   sports: SportsSoccer,
   soccer: SportsSoccer,
   football: SportsFootball,
@@ -852,9 +792,6 @@ export const categoryIconMap = {
   surfing: Surfing,
   kayaking: Kayaking,
 
-  // ==========================================
-  // EDUCATION & WORK
-  // ==========================================
   "🎓": School,
   "📝": EditNote,
   "✏️": Draw,
@@ -876,7 +813,6 @@ export const categoryIconMap = {
   "🖋️": Edit,
   "✒️": Edit,
 
-  // Education & Work text keys
   education: School,
   school: School,
   university: School,
@@ -900,9 +836,6 @@ export const categoryIconMap = {
   pen: Edit,
   writing: Edit,
 
-  // ==========================================
-  // COMMUNICATION
-  // ==========================================
   "📱": Smartphone,
   "📲": PhoneAndroid,
   "☎️": Phone,
@@ -932,7 +865,6 @@ export const categoryIconMap = {
   "📣": Announcement,
   "📡": Announcement,
 
-  // Communication text keys
   phone: Phone,
   mobile: Smartphone,
   smartphone: Smartphone,
@@ -954,9 +886,6 @@ export const categoryIconMap = {
   internet: Public,
   wifi: Public,
 
-  // ==========================================
-  // GIFTS & CELEBRATIONS
-  // ==========================================
   "🎁": CardGiftcard,
   "🎀": CardGiftcard,
   "🎈": Celebration,
@@ -985,7 +914,6 @@ export const categoryIconMap = {
   "🤵": Celebration,
   "💝": Favorite,
 
-  // Gifts text keys
   gift: CardGiftcard,
   gifts: CardGiftcard,
   present: CardGiftcard,
@@ -1000,9 +928,6 @@ export const categoryIconMap = {
   champagne: Nightlife,
   flowers: LocalFlorist,
 
-  // ==========================================
-  // KIDS & FAMILY
-  // ==========================================
   "👶": ChildCare,
   "🧒": ChildCare,
   "👦": ChildCare,
@@ -1023,7 +948,6 @@ export const categoryIconMap = {
   "👼": ChildCare,
   "🍭": Cookie,
 
-  // Kids text keys
   kids: ChildCare,
   children: ChildCare,
   child: ChildCare,
@@ -1034,9 +958,6 @@ export const categoryIconMap = {
   playground: Attractions,
   amusement: Attractions,
 
-  // ==========================================
-  // PETS & ANIMALS
-  // ==========================================
   "🐶": Pets,
   "🐱": Pets,
   "🐭": Pets,
@@ -1078,7 +999,6 @@ export const categoryIconMap = {
   "🦕": Pets,
   "🐾": Pets,
 
-  // Pets text keys
   pets: Pets,
   pet: Pets,
   dog: Pets,
@@ -1088,9 +1008,6 @@ export const categoryIconMap = {
   veterinary: Pets,
   vet: Pets,
 
-  // ==========================================
-  // INSURANCE & LEGAL
-  // ==========================================
   "📜": Description,
   "📃": Article,
   "📄": InsertDriveFile,
@@ -1118,7 +1035,6 @@ export const categoryIconMap = {
   "📵": Block,
   "🚷": Block,
 
-  // Insurance & Legal text keys
   insurance: Shield,
   legal: Gavel,
   law: Gavel,
@@ -1134,9 +1050,6 @@ export const categoryIconMap = {
   protection: Shield,
   lock: Lock,
 
-  // ==========================================
-  // CHARITY & DONATIONS
-  // ==========================================
   "❤️": Favorite,
   "🧡": Favorite,
   "💛": Favorite,
@@ -1167,7 +1080,6 @@ export const categoryIconMap = {
   "🌱": Nature,
   "🌳": Park,
 
-  // Charity text keys
   charity: VolunteerActivism,
   donation: VolunteerActivism,
   donations: VolunteerActivism,
@@ -1179,9 +1091,6 @@ export const categoryIconMap = {
   support: Handshake,
   cause: Favorite,
 
-  // ==========================================
-  // SUBSCRIPTIONS
-  // ==========================================
   "📰": Article,
   "☁️": CloudQueue,
   "🎙️": Mic,
@@ -1190,7 +1099,6 @@ export const categoryIconMap = {
   "vpn_key": VpnKey,
   "🎟️": ConfirmationNumber,
 
-  // Subscription text keys
   subscription: Subscriptions,
   subscriptions: Subscriptions,
   streaming: Subscriptions,
@@ -1201,16 +1109,12 @@ export const categoryIconMap = {
   premium: Star,
   cloud: CloudQueue,
 
-  // ==========================================
-  // TAXES & GOVERNMENT
-  // ==========================================
   "🗳️": HowToVote,
   "👨‍💼": Work,
   "👩‍💼": Work,
   "⏰": Event,
   "🚨": Emergency,
 
-  // Tax text keys
   tax: AccountBalance,
   taxes: AccountBalance,
   government: AccountBalance,
@@ -1222,9 +1126,6 @@ export const categoryIconMap = {
   providentfund: AccountBalance,
   pf: AccountBalance,
 
-  // ==========================================
-  // MISCELLANEOUS
-  // ==========================================
   "⭐": Star,
   "🌟": Star,
   "✨": AutoAwesome,
@@ -1244,7 +1145,6 @@ export const categoryIconMap = {
   "🔮": AutoAwesome,
   "🪬": AutoAwesome,
 
-  // Miscellaneous text keys
   star: Star,
   favorite: Favorite,
   other: MoreHoriz,
@@ -1255,17 +1155,12 @@ export const categoryIconMap = {
   test: Science,
   testing: Science,
 
-  // Default fallback
   default: Category,
   "": Category,
 };
 
-/**
- * Payment method icon mapping
- * Comprehensive mapping for payment methods
- */
 export const paymentMethodIconMap = {
-  // Cash
+
   cash: AttachMoney,
   "💵": AttachMoney,
   "💴": Money,
@@ -1274,7 +1169,6 @@ export const paymentMethodIconMap = {
   "💰": MonetizationOn,
   "💲": AttachMoney,
 
-  // Credit Card
   credit: CreditCard,
   creditcard: CreditCard,
   "credit card": CreditCard,
@@ -1284,17 +1178,14 @@ export const paymentMethodIconMap = {
   "credit need to paid": CreditCard,
   "💳": CreditCard,
 
-  // Debit Card
   debit: CreditCard,
   debitcard: CreditCard,
   "debit card": CreditCard,
   card: CreditCard,
 
-  // Wallet
   wallet: AccountBalanceWallet,
   "👛": AccountBalanceWallet,
 
-  // UPI/Digital
   upi: Smartphone,
   digital: Smartphone,
   online: Smartphone,
@@ -1303,11 +1194,9 @@ export const paymentMethodIconMap = {
   paytm: Smartphone,
   phonepe: Smartphone,
 
-  // ATM
   atm: LocalAtm,
   "🏧": LocalAtm,
 
-  // Bank Transfer
   bank: AccountBalance,
   "bank transfer": AccountBalance,
   banktransfer: AccountBalance,
@@ -1316,66 +1205,53 @@ export const paymentMethodIconMap = {
   rtgs: AccountBalance,
   "🏦": AccountBalance,
 
-  // Deductions
   deductions: TrendingDown,
   deduction: TrendingDown,
   "📉": TrendingDown,
 
-  // Canteen Recovery
   canteen: Restaurant,
   "canteen recovery": Restaurant,
   "🍽️": Restaurant,
 
-  // Provident Fund
   "provident fund": AccountBalance,
   providentfund: AccountBalance,
   pf: AccountBalance,
   epf: AccountBalance,
 
-  // Money Transfer
   transfer: Send,
   "💸": Send,
 
-  // Savings
   savings: Savings,
   "🪙": Savings,
 
-  // Check/Cheque
   check: Receipt,
   cheque: Receipt,
   "🧾": Receipt,
 
-  // Test
   test: Science,
   testing: Science,
   "🧪": Science,
 
-  // Receipt/Bill
   receipt: Receipt,
   bill: Receipt,
 
-  // Net Banking
   netbanking: Computer,
   "net banking": Computer,
   internetbanking: Computer,
   "internet banking": Computer,
 
-  // EMI
   emi: CreditCard,
   installment: CreditCard,
 
-  // Gift Card
   giftcard: CardGiftcard,
   "gift card": CardGiftcard,
   voucher: CardGiftcard,
   "🎁": CardGiftcard,
 
-  // Cryptocurrency
   crypto: CurrencyExchange,
   bitcoin: CurrencyExchange,
   cryptocurrency: CurrencyExchange,
 
-  // Default
   default: AccountBalanceWallet,
   "": AccountBalanceWallet,
   payment: Paid,
@@ -1383,17 +1259,8 @@ export const paymentMethodIconMap = {
   others: MoreHoriz,
 };
 
-/**
- * Functional / action icon mapping
- * Maps emoji glyphs and semantic keys used in navigation, quick actions,
- * empty states, tabs and status badges to MUI icon components.
- *
- * These mappings intentionally shadow ambiguous glyphs from the category map
- * with more action-appropriate icons (for example 🔄 -> Sync instead of
- * AutoAwesome, 🚪 -> Logout instead of DoorFront).
- */
 export const actionIconMap = {
-  // Structural / navigation
+
   "🏠": Home,
   "🏡": House,
   "🏢": Apartment,
@@ -1429,7 +1296,6 @@ export const actionIconMap = {
   "🛒": ShoppingCart,
   "🛍️": ShoppingBag,
 
-  // Actions
   "➕": Add,
   "➖": Remove,
   "✏️": Edit,
@@ -1456,13 +1322,11 @@ export const actionIconMap = {
   "📣": Announcement,
   "🚶": DirectionsWalk,
 
-  // People
   "👥": Groups,
   "👤": Person,
   "🧑‍🤝‍🧑": Diversity3,
   "👪": FamilyRestroom,
 
-  // Status & feedback
   "⚡": Bolt,
   "🔔": Notifications,
   "🔕": VolumeOff,
@@ -1482,7 +1346,6 @@ export const actionIconMap = {
   "🔧": Build,
   "🔨": Handyman,
 
-  // Time / dates
   "🕒": Schedule,
   "🕐": Schedule,
   "🕘": Schedule,
@@ -1492,14 +1355,12 @@ export const actionIconMap = {
   "📅": CalendarMonth,
   "📆": Event,
 
-  // Direction / trend
   "⬆️": ArrowUpward,
   "⬇️": ArrowDownward,
   "⬆": ArrowUpward,
   "⬇": ArrowDownward,
   "➡️": ArrowForward,
 
-  // Highlights / rewards
   "⭐": Star,
   "🌟": Star,
   "💡": Lightbulb,
@@ -1510,11 +1371,9 @@ export const actionIconMap = {
   "🚀": Rocket,
   "✨": AutoAwesome,
 
-  // Export formats
   "📕": PictureAsPdf,
   "📊📄": TableChart,
 
-  // Semantic keys used directly in configs
   add: Add,
   remove: Remove,
   edit: Edit,
@@ -1607,13 +1466,6 @@ export const actionIconMap = {
   link: AttachFile,
 };
 
-/**
- * Resolve a functional/UI icon by key or emoji glyph, falling back through
- * the action, category and payment maps before landing on a neutral default.
- *
- * @param {string} iconKey - Emoji glyph or semantic key
- * @returns {React.ComponentType|null} MUI icon component (not element)
- */
 export const resolveFunctionalIconComponent = (iconKey) => {
   if (!iconKey) return null;
   const raw = String(iconKey).trim();
@@ -1629,27 +1481,11 @@ export const resolveFunctionalIconComponent = (iconKey) => {
   );
 };
 
-/**
- * Render a functional icon (navigation/action/status) as a MUI element.
- * When the key/glyph is unknown, falls back to a neutral Category icon.
- *
- * @param {string} iconKey - Emoji glyph or semantic key
- * @param {object} props - Additional props (sx, fontSize, color, ...)
- * @returns {React.Element}
- */
 export const getFunctionalIcon = (iconKey, props = {}) => {
   const Icon = resolveFunctionalIconComponent(iconKey) || Category;
   return <Icon {...props} />;
 };
 
-/**
- * Functional/UI icon tinted with the active theme accent (primary_accent).
- * Prefer this for section titles, empty states, and chrome — not entity icons.
- *
- * @param {string} iconKey
- * @param {string} accentColor - typically colors.primary_accent from useTheme()
- * @param {object} props - Additional MUI icon props; sx.color overrides accent if set
- */
 export const getAccentFunctionalIcon = (iconKey, accentColor, props = {}) => {
   const { sx = {}, ...rest } = props;
   return getFunctionalIcon(iconKey, {
@@ -1658,10 +1494,6 @@ export const getAccentFunctionalIcon = (iconKey, accentColor, props = {}) => {
   });
 };
 
-/**
- * Apply theme accent color to an existing MUI icon element (e.g. titleIcon prop).
- * Existing sx.color wins when already set.
- */
 export const applyAccentToIcon = (iconElement, accentColor) => {
   if (!React.isValidElement(iconElement)) return iconElement;
   const existingSx = iconElement.props?.sx || {};
@@ -1670,10 +1502,6 @@ export const applyAccentToIcon = (iconElement, accentColor) => {
   });
 };
 
-/**
- * Check whether a value is a single emoji glyph (rather than plain text).
- * Used by legacy components that accept either an emoji string or a node.
- */
 export const isEmojiGlyph = (value) => {
   if (typeof value !== "string") return false;
   const trimmed = value.trim();
@@ -1681,24 +1509,12 @@ export const isEmojiGlyph = (value) => {
   return /\p{Extended_Pictographic}/u.test(trimmed);
 };
 
-/**
- * Get MUI icon component for a category
- * @param {string} iconKey - Icon key/name/emoji
- * @param {object} props - Additional props for the icon (color, fontSize, etc.)
- * @returns {React.Element} MUI icon component
- */
 export const getCategoryIcon = (iconKey, props = {}) => {
   const key = (iconKey || "").toLowerCase().trim();
   const IconComponent = categoryIconMap[key] || categoryIconMap.default;
   return <IconComponent {...props} />;
 };
 
-/**
- * Get MUI icon component for a payment method
- * @param {string} iconKey - Icon key/name/emoji
- * @param {object} props - Additional props for the icon (color, fontSize, etc.)
- * @returns {React.Element} MUI icon component
- */
 export const getPaymentMethodIcon = (iconKey, props = {}) => {
   const key = (iconKey || "").toLowerCase().trim();
   const IconComponent =
@@ -1706,13 +1522,6 @@ export const getPaymentMethodIcon = (iconKey, props = {}) => {
   return <IconComponent {...props} />;
 };
 
-/**
- * Get icon component based on entity type
- * @param {string} type - 'category' or 'paymentMethod'
- * @param {string} iconKey - Icon key/name/emoji
- * @param {object} props - Additional props for the icon
- * @returns {React.Element} MUI icon component
- */
 export const getEntityIcon = (type, iconKey, props = {}) => {
   if (type === "paymentMethod" || type === "payment") {
     return getPaymentMethodIcon(iconKey, props);
@@ -1720,13 +1529,6 @@ export const getEntityIcon = (type, iconKey, props = {}) => {
   return getCategoryIcon(iconKey, props);
 };
 
-/**
- * Render icon with color from entity data
- * @param {object} entity - Entity with icon and color properties
- * @param {string} type - 'category' or 'paymentMethod'
- * @param {object} additionalProps - Additional icon props
- * @returns {React.Element} Colored MUI icon
- */
 export const renderEntityIcon = (
   entity,
   type = "category",

@@ -28,7 +28,7 @@ import { useNavigate, useParams, useLocation } from "react-router";
 import useFriendAccess from "../../features/friends/hooks/useFriendAccess";
 import useRedirectIfReadOnly from "../../hooks/useRedirectIfReadOnly";
 import PercentageLoader from "../../components/Loaders/PercentageLoader";
-import PulseLoader from "../../components/Loaders/Loader"; // added
+import PulseLoader from "../../components/Loaders/Loader";
 import { api, API_BASE_URL } from "../../config/api";
 import { useTheme } from "../../hooks/useTheme";
 
@@ -87,7 +87,6 @@ const Upload = () => {
     defaultPath: "/friends/expenses",
   });
 
-  // Determine which upload action to show based on route
   const currentPath = (location?.pathname || "").toLowerCase();
   const showExpensesUploadBtn = currentPath.includes("expenses");
   const showCategoriesUploadBtn = currentPath.includes("categories");
@@ -102,7 +101,7 @@ const Upload = () => {
   } = useSelector((state) => state.fileUpload || {});
 
   const openModal = (mode = "expenses") => {
-    if (!hasWriteAccess) return; // safety
+    if (!hasWriteAccess) return;
     setModalMode(mode);
     setModalOpen(true);
     setIsLoading(false);
@@ -172,7 +171,7 @@ const Upload = () => {
   }, []);
 
   const handleSave = async () => {
-    if (!hasWriteAccess) return; // safety
+    if (!hasWriteAccess) return;
     setIsLoading(true);
     setLoadingMessage("Saving expenses...");
     setSaveProgress(0);
@@ -183,13 +182,12 @@ const Upload = () => {
       const payload = uploadedData.map(({ __clientId, ...rest }) => rest);
       const jobId = await dispatch(startTrackedSaveExpenses(payload, friendId));
 
-      // Polling loop
       const poll = async () => {
         try {
           const res = await api.get(
             `/api/expenses/add-multiple/progress/${jobId}`,
           );
-          // Support either direct payload or wrapped under `data`
+
           const payload = res?.data?.data ?? res?.data ?? {};
           const percent =
             typeof payload.percent === "number"
@@ -208,7 +206,7 @@ const Upload = () => {
           if (status === "COMPLETED") {
             setIsLoading(false);
             setLoadingMessage("");
-            // Refresh list
+
             dispatch(getExpensesAction("desc", friendId));
             friendId
               ? navigate(`/friends/expenses/${friendId}`)
@@ -220,10 +218,10 @@ const Upload = () => {
             setLoadingMessage("Failed to save expenses.");
             return;
           }
-          // keep polling
+
           setTimeout(poll, 750);
         } catch (e) {
-          // backoff and retry a few times if wanted; keep simple
+
           setTimeout(poll, 1500);
         }
       };
@@ -235,17 +233,16 @@ const Upload = () => {
   };
 
   const handleUploadStart = () => {
-    if (!hasWriteAccess) return; // safety
+    if (!hasWriteAccess) return;
     setIsLoading(true);
     setUploadProgress(0);
     setLoadingMessage("Processing file...");
 
-    // Simulate upload progress
     const interval = setInterval(() => {
       setUploadProgress((prev) => {
         if (prev >= 90) {
           clearInterval(interval);
-          return 90; // Stop at 90% until actual upload completes
+          return 90;
         }
         return prev + 5;
       });
@@ -292,7 +289,6 @@ const Upload = () => {
     );
   }, [uploadedCategories, categorySearchText]);
 
-  // Fallback: if expenses already exist in redux slice (e.g., returning to page) auto-show table.
   useEffect(() => {
     if (
       !isTableVisible &&
@@ -304,8 +300,6 @@ const Upload = () => {
       setIsTableVisible(true);
     }
   }, [data, isTableVisible, uploadedData.length]);
-
-  // (Manual redirect effect removed; handled by generic hook)
 
   return (
     <>
@@ -325,7 +319,7 @@ const Upload = () => {
             padding: "16px",
           }}
         >
-          {/* Back button - same behaviour as Bill component */}
+
           <div style={{ position: "absolute", top: 16, left: 16, zIndex: 10 }}>
             <IconButton
               sx={{
@@ -550,7 +544,7 @@ const Upload = () => {
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
                   {hasWriteAccess && (
                     <div className="flex flex-col gap-3 items-center">
-                      {/* If no specific segment (expenses/categories/payments/budgets) present, show all four */}
+
                       {!showExpensesUploadBtn &&
                         !showCategoriesUploadBtn &&
                         !showPaymentMethodsUploadBtn &&
@@ -756,8 +750,6 @@ const Upload = () => {
         </div>
       </div>
 
-      {/* Full Screen Loading Overlay */}
-
       <Backdrop
         sx={{
           color: "#fff",
@@ -774,7 +766,7 @@ const Upload = () => {
         aria-live="assertive"
         aria-label={loadingMessage || "Processing"}
       >
-        {/* Show pulse loader for file upload phase (before table visible); show percentage only during save */}
+
         {uploadedData.length === 0 ? (
           <PulseLoader message={loadingMessage || "Processing file..."} />
         ) : (

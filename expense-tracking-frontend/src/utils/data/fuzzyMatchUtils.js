@@ -1,11 +1,3 @@
-/**
- * Fuzzy subsequence matching utilities (VS Code-like).
- *
- * - Matches characters in order (not necessarily contiguous).
- * - Returns original-string indices to support highlighting.
- * - Provides ranking for better match ordering.
- */
-
 export const normalizeFuzzyQuery = (value) => {
   return String(value || "")
     .trim()
@@ -13,10 +5,6 @@ export const normalizeFuzzyQuery = (value) => {
     .replace(/\s+/g, "");
 };
 
-/**
- * Returns an array of indices in `text` that match `query` as a subsequence.
- * If no match, returns null.
- */
 export const getFuzzyMatchIndices = (text, query) => {
   const haystack = String(text || "");
   const needle = normalizeFuzzyQuery(query);
@@ -56,13 +44,6 @@ export const compareFuzzyScores = (aScore, bScore, aIndex = 0, bIndex = 0) => {
   return aIndex - bIndex;
 };
 
-/**
- * MUI Autocomplete-compatible filterOptions using fuzzy subsequence matching.
- *
- * @param {object} params
- * @param {(option:any)=>string} params.getOptionLabel - Used to display options.
- * @param {(option:any)=>string} [params.getOptionSearchText] - Used to match/rank options (defaults to label).
- */
 export const createFuzzyFilterOptions = ({
   getOptionLabel,
   getOptionSearchText,
@@ -93,7 +74,6 @@ export const createFuzzyFilterOptions = ({
       .filter(Boolean)
       .sort((a, b) => compareFuzzyScores(a.score, b.score, a.idx, b.idx));
 
-    // Keep original option objects
     return ranked.map((r) => r.opt);
   };
 };

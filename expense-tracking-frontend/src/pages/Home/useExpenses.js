@@ -1,5 +1,3 @@
-// src/hooks/useExpenses.js
-
 import { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getExpensesAction } from "../../Redux/Expenses/expense.action";

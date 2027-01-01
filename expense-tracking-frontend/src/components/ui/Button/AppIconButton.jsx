@@ -3,22 +3,6 @@ import { IconButton as MuiIconButton, Tooltip } from "@mui/material";
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppIconButton - Base wrapper for MUI IconButton component
- *
- * Provides consistent theming, standardized sizing, and optional tooltip support.
- *
- * @example
- * // Basic usage
- * <AppIconButton onClick={handleClick}>
- *   <EditIcon />
- * </AppIconButton>
- *
- * // With tooltip
- * <AppIconButton tooltip="Edit item" onClick={handleEdit}>
- *   <EditIcon />
- * </AppIconButton>
- */
 const AppIconButton = React.forwardRef(
   (
     {
@@ -36,7 +20,6 @@ const AppIconButton = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Standardized size configurations
     const sizeConfig = {
       small: {
         width: "32px",
@@ -57,7 +40,6 @@ const AppIconButton = React.forwardRef(
 
     const currentSize = sizeConfig[size] || sizeConfig.medium;
 
-    // Color configurations
     const colorStyles = {
       default: {
         color: "var(--color-secondary-text)" || "#9ca3af",
@@ -114,7 +96,6 @@ const AppIconButton = React.forwardRef(
       </MuiIconButton>
     );
 
-    // Wrap with Tooltip if tooltip prop is provided
     if (tooltip && !disabled) {
       return (
         <Tooltip title={tooltip} placement={tooltipPlacement} arrow>
@@ -130,17 +111,17 @@ const AppIconButton = React.forwardRef(
 AppIconButton.displayName = "AppIconButton";
 
 AppIconButton.propTypes = {
-  /** Icon element to display */
+
   children: PropTypes.node.isRequired,
-  /** Button size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Button color */
+
   color: PropTypes.oneOf(["default", "primary", "error", "inherit"]),
-  /** Disabled state */
+
   disabled: PropTypes.bool,
-  /** Tooltip text (optional) */
+
   tooltip: PropTypes.string,
-  /** Tooltip placement */
+
   tooltipPlacement: PropTypes.oneOf([
     "top",
     "bottom",
@@ -151,9 +132,9 @@ AppIconButton.propTypes = {
     "bottom-start",
     "bottom-end",
   ]),
-  /** Click handler */
+
   onClick: PropTypes.func,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

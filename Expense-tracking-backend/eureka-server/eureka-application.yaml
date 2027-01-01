@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: eureka-server
-          image: eureka_server:1.0 # 🐳 Your image
+          image: eureka_server:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8761

@@ -2,15 +2,6 @@ import React from "react";
 import { Menu, MenuItem } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * MonthPickerDropdown - A dropdown component to select months with expenses
- * @param {Object} anchorEl - The anchor element for the dropdown
- * @param {Boolean} open - Whether the dropdown is open
- * @param {Function} onClose - Callback to close the dropdown
- * @param {Array} availableMonths - Array of {year, month, monthOnly} objects
- * @param {String} currentMonth - Currently selected month
- * @param {Function} onMonthSelect - Callback when a month is selected (year, month)
- */
 const MonthPickerDropdown = ({
   anchorEl,
   open,
@@ -28,7 +19,7 @@ const MonthPickerDropdown = ({
           .month-picker-menu .MuiPaper-root::-webkit-scrollbar {
             width: 8px;
           }
-          
+
           .month-picker-menu .MuiPaper-root::-webkit-scrollbar-track {
             background: ${
               colors.mode === "dark"
@@ -38,20 +29,19 @@ const MonthPickerDropdown = ({
             border-radius: 10px;
             margin: 8px 0;
           }
-          
+
           .month-picker-menu .MuiPaper-root::-webkit-scrollbar-thumb {
             background: ${colors.primary_accent}40;
             border-radius: 10px;
             border: 2px solid transparent;
             background-clip: padding-box;
           }
-          
+
           .month-picker-menu .MuiPaper-root::-webkit-scrollbar-thumb:hover {
             background: ${colors.primary_accent}60;
             background-clip: padding-box;
           }
-          
-          /* Firefox scrollbar */
+
           .month-picker-menu .MuiPaper-root {
             scrollbar-width: thin;
             scrollbar-color: ${colors.primary_accent}40 ${

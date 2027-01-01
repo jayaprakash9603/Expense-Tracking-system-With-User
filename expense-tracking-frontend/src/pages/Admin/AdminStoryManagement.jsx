@@ -1,7 +1,3 @@
-/**
- * Admin Story Management Page
- * Allows admins to create, edit, delete, and manage system stories
- */
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -54,7 +50,6 @@ import { AdminPanelContainer } from "../../features/admin";
 import { AppSelect } from "../../components/ui";
 import ToastNotification from "../../shared/ui/feedback/ToastNotification";
 
-// Story types and severity options
 const STORY_TYPES = [
   { value: "BUDGET_THRESHOLD_80", label: "Budget 80% Alert" },
   { value: "BUDGET_THRESHOLD_90", label: "Budget 90% Alert" },
@@ -115,20 +110,17 @@ const AdminStoryManagement = () => {
   const [tabValue, setTabValue] = useState(0);
   const [selectedStatus, setSelectedStatus] = useState("");
 
-  // Dialog states
   const [openDialog, setOpenDialog] = useState(false);
   const [editingStory, setEditingStory] = useState(null);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [storyToDelete, setStoryToDelete] = useState(null);
 
-  // Snackbar state
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: "",
     severity: "success",
   });
 
-  // Form state
   const [formData, setFormData] = useState({
     title: "",
     content: "",
@@ -146,7 +138,6 @@ const AdminStoryManagement = () => {
     ctaButtons: [],
   });
 
-  // Stats
   const [stats, setStats] = useState({
     total: 0,
     active: 0,
@@ -154,7 +145,6 @@ const AdminStoryManagement = () => {
     archived: 0,
   });
 
-  // Fetch stories
   const fetchStories = useCallback(async () => {
     setLoading(true);
     try {
@@ -174,7 +164,6 @@ const AdminStoryManagement = () => {
     }
   }, [page, rowsPerPage, selectedStatus]);
 
-  // Fetch stats
   const fetchStats = async () => {
     try {
       const [active, expired, archived] = await Promise.all([
@@ -361,7 +350,6 @@ const AdminStoryManagement = () => {
     );
   };
 
-  // Add CTA button
   const addCtaButton = () => {
     setFormData((prev) => ({
       ...prev,
@@ -378,7 +366,6 @@ const AdminStoryManagement = () => {
     }));
   };
 
-  // Remove CTA button
   const removeCtaButton = (index) => {
     setFormData((prev) => ({
       ...prev,
@@ -386,7 +373,6 @@ const AdminStoryManagement = () => {
     }));
   };
 
-  // Update CTA button
   const updateCtaButton = (index, field, value) => {
     setFormData((prev) => ({
       ...prev,
@@ -398,7 +384,7 @@ const AdminStoryManagement = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -451,7 +437,6 @@ const AdminStoryManagement = () => {
         </Box>
       </Box>
 
-      {/* Stats Cards */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
         <Grid item xs={6} sm={3}>
           <Card
@@ -535,7 +520,6 @@ const AdminStoryManagement = () => {
         </Grid>
       </Grid>
 
-      {/* Tabs */}
       <Paper
         sx={{
           mb: 2,
@@ -559,7 +543,6 @@ const AdminStoryManagement = () => {
         </Tabs>
       </Paper>
 
-      {/* Stories Table */}
       <TableContainer
         component={Paper}
         sx={{
@@ -728,7 +711,6 @@ const AdminStoryManagement = () => {
         />
       </TableContainer>
 
-      {/* Create/Edit Dialog */}
       <Dialog
         open={openDialog}
         onClose={handleCloseDialog}
@@ -912,7 +894,6 @@ const AdminStoryManagement = () => {
               />
             )}
 
-            {/* CTA Buttons Section */}
             <Box sx={{ mt: 2 }}>
               <Box
                 sx={{
@@ -1009,7 +990,6 @@ const AdminStoryManagement = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Delete Confirmation Dialog */}
       <Dialog
         open={deleteConfirmOpen}
         onClose={() => setDeleteConfirmOpen(false)}
@@ -1029,7 +1009,6 @@ const AdminStoryManagement = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}

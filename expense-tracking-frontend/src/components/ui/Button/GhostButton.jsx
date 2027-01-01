@@ -2,14 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import AppButton from "./AppButton";
 
-/**
- * GhostButton - Text-only button for tertiary actions
- *
- * Use for less prominent actions like "Learn more", "View details", links
- *
- * @example
- * <GhostButton onClick={handleViewMore}>View Details</GhostButton>
- */
 const GhostButton = React.forwardRef(({ children, ...props }, ref) => {
   return (
     <AppButton ref={ref} variant="text" color="primary" {...props}>

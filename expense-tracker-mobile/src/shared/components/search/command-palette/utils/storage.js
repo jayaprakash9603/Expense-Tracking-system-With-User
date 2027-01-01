@@ -17,7 +17,7 @@ function safeWrite(key, value) {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // localStorage may be unavailable in private mode.
+
   }
 }
 

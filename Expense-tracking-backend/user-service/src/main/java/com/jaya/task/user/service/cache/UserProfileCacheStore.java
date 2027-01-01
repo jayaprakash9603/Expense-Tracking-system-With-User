@@ -11,10 +11,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
-/**
- * L2 Caffeine store for {@link User} entities. Synchronized load per key avoids
- * thundering herd; null results are not cached.
- */
 @Component
 public class UserProfileCacheStore {
 

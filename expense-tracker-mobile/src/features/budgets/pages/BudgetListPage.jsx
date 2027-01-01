@@ -18,10 +18,8 @@ import { BudgetDetailsList } from "../components/overview/BudgetDetailsList";
 import { toBudgetCardModel } from "@/domain/budgets/budget.transformers";
 import { FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/chartConfig";
 
-// Tighter than FLOW_BAR_CHART_MARGIN so the plot fills the card instead of a wide empty frame.
 const BUDGET_CHART_MARGIN = { top: 10, right: 4, left: 0, bottom: 2 };
 
-// Chart and Details share one FlowPageLayout so the range, flow tabs and view toggle never move.
 export function BudgetListPageView() {
   const navigate = useNavigate();
   const { t } = useLanguage();
@@ -115,7 +113,7 @@ export function BudgetListPageView() {
       showChart={isChartView}
       kpiSection={kpiSection}
       chartSection={
-        // md:p-6 from AppCard.Content would add 24px on every side, so the md+ paddings are reset here.
+
         <ChartCard contentClassName="px-1 sm:px-2 md:px-1 pb-1 md:pb-1 pt-0 md:pt-0">
           <AppBarChart
             data={chartData}

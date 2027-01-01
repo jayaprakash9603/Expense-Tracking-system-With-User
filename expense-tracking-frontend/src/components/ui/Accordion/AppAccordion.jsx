@@ -1,23 +1,3 @@
-/**
- * AppAccordion - Theme-aware base MUI Accordion wrapper
- *
- * Usage:
- *   <AppAccordion
- *     expanded={isExpanded}
- *     onChange={handleChange}
- *     summary="Click to expand"
- *     expandIcon={<ExpandMoreIcon />}
- *   >
- *     Accordion content here
- *   </AppAccordion>
- *
- * Features:
- * - Full theme integration via useTheme hook
- * - Customizable summary and expand icon
- * - Square/rounded variants
- * - Disabled state support
- * - Controlled and uncontrolled modes
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import {
@@ -31,26 +11,23 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppAccordion = forwardRef(function AppAccordion(
   {
-    // Content
+
     summary,
     summaryComponent,
     children,
     expandIcon,
 
-    // Control
     expanded,
     defaultExpanded = false,
     onChange,
     disabled = false,
 
-    // Styling
-    variant = "rounded", // 'rounded' | 'square' | 'outlined'
+    variant = "rounded",
     elevation = 0,
     disableGutters = false,
     summaryProps = {},
     detailsProps = {},
 
-    // MUI pass-through
     sx,
     ...rest
   },
@@ -58,13 +35,12 @@ const AppAccordion = forwardRef(function AppAccordion(
 ) {
   const { colors } = useTheme();
 
-  // Variant-based styles
   const getVariantStyles = () => {
     const baseStyles = {
       backgroundColor: "var(--color-secondary-bg)",
       color: "var(--color-primary-text)",
       "&:before": {
-        display: "none", // Remove default MUI divider
+        display: "none",
       },
       "&.Mui-expanded": {
         margin: 0,
@@ -97,7 +73,6 @@ const AppAccordion = forwardRef(function AppAccordion(
     }
   };
 
-  // Summary styles
   const getSummaryStyles = () => ({
     backgroundColor: colors.tertiary_bg,
     color: "var(--color-primary-text)",
@@ -120,7 +95,6 @@ const AppAccordion = forwardRef(function AppAccordion(
     ...summaryProps.sx,
   });
 
-  // Details styles
   const getDetailsStyles = () => ({
     backgroundColor: "var(--color-secondary-bg)",
     color: "var(--color-primary-text)",
@@ -129,7 +103,6 @@ const AppAccordion = forwardRef(function AppAccordion(
     ...detailsProps.sx,
   });
 
-  // Render summary content
   const renderSummary = () => {
     if (summaryComponent) {
       return summaryComponent;
@@ -174,33 +147,33 @@ const AppAccordion = forwardRef(function AppAccordion(
 });
 
 AppAccordion.propTypes = {
-  /** Summary text or component displayed in header */
+
   summary: PropTypes.node,
-  /** Custom summary component (overrides summary prop) */
+
   summaryComponent: PropTypes.node,
-  /** Accordion content */
+
   children: PropTypes.node.isRequired,
-  /** Custom expand icon */
+
   expandIcon: PropTypes.node,
-  /** Controlled expansion state */
+
   expanded: PropTypes.bool,
-  /** Default expansion state (uncontrolled) */
+
   defaultExpanded: PropTypes.bool,
-  /** Expansion change handler */
+
   onChange: PropTypes.func,
-  /** Disable the accordion */
+
   disabled: PropTypes.bool,
-  /** Visual variant */
+
   variant: PropTypes.oneOf(["rounded", "square", "outlined"]),
-  /** Elevation shadow level */
+
   elevation: PropTypes.number,
-  /** Remove gutters */
+
   disableGutters: PropTypes.bool,
-  /** Props for AccordionSummary */
+
   summaryProps: PropTypes.object,
-  /** Props for AccordionDetails */
+
   detailsProps: PropTypes.object,
-  /** Custom styles */
+
   sx: PropTypes.object,
 };
 

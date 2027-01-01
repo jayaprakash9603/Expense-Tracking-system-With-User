@@ -12,7 +12,6 @@ import java.util.UUID;
 
 public interface StoryService {
 
-        
         StoryListResponse getActiveStoriesForUser(Integer userId);
 
         StoryDTO getStoryById(UUID storyId, Integer userId);
@@ -23,7 +22,6 @@ public interface StoryService {
 
         void dismissStory(UUID storyId, Integer userId);
 
-        
         StoryDTO createStory(CreateStoryRequest request, Integer adminId);
 
         StoryDTO updateStory(UUID storyId, UpdateStoryRequest request, Integer adminId);
@@ -38,7 +36,6 @@ public interface StoryService {
 
         void unarchiveStory(UUID storyId, Integer adminId);
 
-        
         StoryDTO getStoryById(UUID storyId);
 
         Page<StoryDTO> getAllStories(Pageable pageable);
@@ -47,7 +44,6 @@ public interface StoryService {
 
         Page<StoryDTO> getStoriesByType(StoryType type, Pageable pageable);
 
-        
         Story createSystemStory(CreateStoryRequest request);
 
         void createBudgetThresholdStory(Integer userId, Integer budgetId, String budgetName,
@@ -59,14 +55,12 @@ public interface StoryService {
         void createExpenseSpikeStory(Integer userId, String categoryName,
                         double currentAmount, double averageAmount);
 
-        
         int expireOldStories();
 
         int archiveExpiredStories();
 
         void cleanupOldArchivedStories(int daysOld);
 
-        
         void generateDailyWelcomeStory();
 
         void checkAndGenerateBudgetStories();

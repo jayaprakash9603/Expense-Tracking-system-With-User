@@ -4,10 +4,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { TYPE_ICONS, SEARCH_TYPES } from "./quickActions.config";
 import { getFunctionalIcon } from "../../../utils/ui/iconMapping";
 
-/**
- * Highlight ALL matching text occurrences in search results
- * Supports fuzzy matching by highlighting each character match
- */
 const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
   if (!query || !text) {
     return <span>{text}</span>;
@@ -17,14 +13,13 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
   const textStr = String(text);
   const textLower = textStr.toLowerCase();
 
-  // First try exact substring match (highlight all occurrences)
   if (textLower.includes(queryLower)) {
     const parts = [];
     let lastIndex = 0;
     let searchIndex = 0;
 
     while ((searchIndex = textLower.indexOf(queryLower, lastIndex)) !== -1) {
-      // Add text before match
+
       if (searchIndex > lastIndex) {
         parts.push(
           <span key={`text-${lastIndex}`}>
@@ -32,7 +27,7 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
           </span>,
         );
       }
-      // Add highlighted match
+
       parts.push(
         <span
           key={`match-${searchIndex}`}
@@ -47,7 +42,6 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
       lastIndex = searchIndex + queryLower.length;
     }
 
-    // Add remaining text
     if (lastIndex < textStr.length) {
       parts.push(<span key={`text-end`}>{textStr.slice(lastIndex)}</span>);
     }
@@ -55,7 +49,6 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
     return <span>{parts}</span>;
   }
 
-  // Fuzzy matching - highlight each matching character in sequence
   const matchIndices = [];
   let queryIdx = 0;
 
@@ -66,24 +59,22 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
     }
   }
 
-  // If we didn't match all query chars, no highlight
   if (queryIdx < queryLower.length) {
     return <span>{textStr}</span>;
   }
 
-  // Build highlighted result
   const matchSet = new Set(matchIndices);
   const parts = [];
   let i = 0;
 
   while (i < textStr.length) {
     if (!matchSet.has(i)) {
-      // Non-matching span
+
       const start = i;
       while (i < textStr.length && !matchSet.has(i)) i++;
       parts.push(<span key={`t-${start}`}>{textStr.slice(start, i)}</span>);
     } else {
-      // Matching span (group consecutive matches)
+
       const start = i;
       while (i < textStr.length && matchSet.has(i)) i++;
       parts.push(
@@ -103,23 +94,13 @@ const HighlightedText = memo(({ text, query, isDark, highlightColor }) => {
   return <span>{parts}</span>;
 });
 
-// Display name for debugging
 HighlightedText.displayName = "HighlightedText";
 
-/**
- * Get icon key for result type. Prefer explicit `result.icon`, then the
- * type-based mapping, falling back to a neutral document glyph.
- */
 const getResultIconKey = (result) => {
   if (result?.icon) return result.icon;
   return TYPE_ICONS[result?.type] || "bill";
 };
 
-/**
- * SearchResultItem - Individual search result item
- * Performance optimized: Receives pre-formatted values as props instead of using useSelector
- * This prevents re-renders when global state changes
- */
 const SearchResultItem = memo(
   ({
     result,
@@ -130,9 +111,9 @@ const SearchResultItem = memo(
     colors,
     query,
     dataIndex,
-    formattedAmount, // Pre-formatted by parent
-    formattedDate, // Pre-formatted by parent
-    isGain, // For expense: true if gain (income), false if loss
+    formattedAmount,
+    formattedDate,
+    isGain,
   }) => {
     const iconKey = useMemo(() => getResultIconKey(result), [result]);
     const iconColor = useMemo(() => {
@@ -158,20 +139,18 @@ const SearchResultItem = memo(
       );
     }, [result?.type, result?.color, isDark, colors?.primary_accent]);
 
-    // Check if this is an expense or bill type that should show amount/date on right
     const showAmountDate =
       result?.type === SEARCH_TYPES.EXPENSE ||
       result?.type === SEARCH_TYPES.BILL;
 
-    // Determine amount color for expenses: green for gain, red for loss
     const amountColor = useMemo(() => {
       if (result?.type !== SEARCH_TYPES.EXPENSE) {
-        return colors?.primary_text || (isDark ? "#fff" : "#1a1a1a"); // Default color for non-expenses
+        return colors?.primary_text || (isDark ? "#fff" : "#1a1a1a");
       }
-      // Green for gain, red for loss
+
       return isGain
-        ? colors?.success || (isDark ? "#4ade80" : "#16a34a") // Green colors
-        : colors?.error || (isDark ? "#f87171" : "#dc2626"); // Red colors
+        ? colors?.success || (isDark ? "#4ade80" : "#16a34a")
+        : colors?.error || (isDark ? "#f87171" : "#dc2626");
     }, [result?.type, isGain, isDark, colors]);
 
     return (
@@ -200,7 +179,7 @@ const SearchResultItem = memo(
           },
         }}
       >
-        {/* Icon */}
+
         <Box
           sx={{
             width: "24px",
@@ -216,7 +195,6 @@ const SearchResultItem = memo(
           })}
         </Box>
 
-        {/* Content */}
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography
             sx={{
@@ -258,7 +236,6 @@ const SearchResultItem = memo(
           )}
         </Box>
 
-        {/* Amount and Date display for Expense/Bill (on right side) */}
         {showAmountDate && (formattedAmount || formattedDate) && (
           <Box
             sx={{
@@ -295,14 +272,13 @@ const SearchResultItem = memo(
           </Box>
         )}
 
-        {/* Type Badge (for non-action items) */}
         {result.type !== SEARCH_TYPES.ACTION && (
           <Box
             sx={{
               padding: "2px 8px",
               borderRadius: "4px",
               backgroundColor: colors?.active_bg || (isDark
-                ? "rgba(0, 218, 198, 0.15)" // Teal tint for dark mode
+                ? "rgba(0, 218, 198, 0.15)"
                 : "rgba(0, 0, 0, 0.05)"),
               flexShrink: 0,
             }}
@@ -313,7 +289,7 @@ const SearchResultItem = memo(
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: "0.3px",
-                color: colors?.primary_accent || (isDark ? "#00dac6" : "#0d9488"), // Theme accent color
+                color: colors?.primary_accent || (isDark ? "#00dac6" : "#0d9488"),
               }}
             >
               {result.type?.toLowerCase().replace("_", " ")}
@@ -321,7 +297,6 @@ const SearchResultItem = memo(
           </Box>
         )}
 
-        {/* Arrow indicator for selected item */}
         {isSelected && (
           <Box
             sx={{
@@ -339,7 +314,6 @@ const SearchResultItem = memo(
   },
 );
 
-// Display name for debugging
 SearchResultItem.displayName = "SearchResultItem";
 
 export default SearchResultItem;

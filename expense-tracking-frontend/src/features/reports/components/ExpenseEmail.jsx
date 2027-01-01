@@ -243,7 +243,7 @@ const ExpenseEmail = () => {
               value={startYear}
               onChange={(e) => {
                 const value = e.target.value;
-                // Allow typing, but limit length
+
                 if (value === "" || value.length <= 4) {
                   setStartYear(value);
                 }
@@ -389,7 +389,7 @@ const ExpenseEmail = () => {
               value={minAmount}
               onChange={(e) => {
                 const value = e.target.value;
-                // Allow empty or positive numbers
+
                 if (value === "" || !value.startsWith("-")) {
                   setMinAmount(value);
                 }
@@ -410,7 +410,7 @@ const ExpenseEmail = () => {
               value={maxAmount}
               onChange={(e) => {
                 const value = e.target.value;
-                // Allow empty or positive numbers
+
                 if (value === "" || !value.startsWith("-")) {
                   setMaxAmount(value);
                 }
@@ -493,7 +493,7 @@ const ExpenseEmail = () => {
       <Stack spacing={3} sx={{ width: "100%" }}>
         <Box sx={formSectionStyles}>
           <Grid container spacing={2} alignItems="flex-start">
-            {/* Report Period Row */}
+
             <Grid item xs={12} md={showDynamicFields ? 6 : 12}>
               <Typography
                 variant="caption"
@@ -545,7 +545,6 @@ const ExpenseEmail = () => {
               />
             </Grid>
 
-            {/* Right Column: Additional Filters */}
             {showDynamicFields && (
               <Fade in timeout={400} mountOnEnter unmountOnExit>
                 <Grid item xs={12} md={6}>
@@ -567,7 +566,6 @@ const ExpenseEmail = () => {
               </Fade>
             )}
 
-            {/* Recipient Email - Full Width Row */}
             <Grid item xs={12}>
               <Typography
                 variant="caption"

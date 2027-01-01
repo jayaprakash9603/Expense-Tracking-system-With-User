@@ -12,7 +12,6 @@ function SummaryRow({ label, value, valueClassName }) {
   );
 }
 
-/** Expanded accordion body: bill summary on the left, itemised expenses on the right (stacked on phones). */
 export function BillImportDetails({ bill }) {
   const { t } = useLanguage();
   const { format } = useMoneyFormatter();

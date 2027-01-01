@@ -9,15 +9,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
-
-
-
 @Component
 public class ExpenseFilterHelper {
-
-    
-
 
     public List<Expense> filterByType(List<Expense> expenses, String type) {
         if (expenses == null || type == null) {
@@ -30,9 +23,6 @@ public class ExpenseFilterHelper {
                 .collect(Collectors.toList());
     }
 
-    
-
-
     public List<Expense> filterByPaymentMethod(List<Expense> expenses, String paymentMethod) {
         if (expenses == null || paymentMethod == null) {
             return expenses;
@@ -44,9 +34,6 @@ public class ExpenseFilterHelper {
                 .collect(Collectors.toList());
     }
 
-    
-
-
     public List<Expense> filterByCategory(List<Expense> expenses, String category) {
         if (expenses == null || category == null) {
             return expenses;
@@ -56,9 +43,6 @@ public class ExpenseFilterHelper {
                 .filter(expense -> category.equalsIgnoreCase(expense.getCategoryName()))
                 .collect(Collectors.toList());
     }
-
-    
-
 
     public List<Expense> filterByExpenseName(List<Expense> expenses, String expenseName) {
         if (expenses == null || expenseName == null || expenseName.trim().isEmpty()) {
@@ -74,9 +58,6 @@ public class ExpenseFilterHelper {
                 })
                 .collect(Collectors.toList());
     }
-
-    
-
 
     public List<Expense> filterByAmountRange(List<Expense> expenses, Double minAmount, Double maxAmount) {
         if (expenses == null) {
@@ -98,22 +79,13 @@ public class ExpenseFilterHelper {
                 .collect(Collectors.toList());
     }
 
-    
-
-
     public List<Expense> filterGains(List<Expense> expenses) {
         return filterByType(expenses, ExpenseConstants.TYPE_GAIN);
     }
 
-    
-
-
     public List<Expense> filterLosses(List<Expense> expenses) {
         return filterByType(expenses, ExpenseConstants.TYPE_LOSS);
     }
-
-    
-
 
     public List<Expense> filterWithCreditDue(List<Expense> expenses) {
         if (expenses == null) {
@@ -129,9 +101,6 @@ public class ExpenseFilterHelper {
                 .collect(Collectors.toList());
     }
 
-    
-
-
     public List<Expense> filterIncludedInBudget(List<Expense> expenses) {
         if (expenses == null) {
             return expenses;
@@ -141,9 +110,6 @@ public class ExpenseFilterHelper {
                 .filter(Expense::isIncludeInBudget)
                 .collect(Collectors.toList());
     }
-
-    
-
 
     public List<Expense> filterByCriteria(
             List<Expense> expenses,
@@ -169,7 +135,6 @@ public class ExpenseFilterHelper {
                 .collect(Collectors.toList());
     }
 
-    
     private boolean matchesExpenseName(Expense expense, String expenseName) {
         if (expenseName == null || expenseName.trim().isEmpty()) {
             return true;
@@ -214,5 +179,4 @@ public class ExpenseFilterHelper {
         return aboveMin && belowMax;
     }
 }
-
 

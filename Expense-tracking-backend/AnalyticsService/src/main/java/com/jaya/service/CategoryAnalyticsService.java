@@ -587,7 +587,6 @@ public class CategoryAnalyticsService {
         try {
             Map<String, Object> response = categoryAnalyticsClient.getCategoryById(jwt, categoryId, targetId);
 
-            // Unwrap ApiResponse - the actual category data is inside "data" field
             Map<String, Object> category = response;
             if (response.containsKey("data") && response.get("data") instanceof Map) {
                 category = (Map<String, Object>) response.get("data");
@@ -619,7 +618,6 @@ public class CategoryAnalyticsService {
             Map<String, Object> response = categoryAnalyticsClient.getCategoryExpenses(jwt, categoryId, start,
                     end, targetId);
 
-            // Unwrap ApiResponse - the actual expenses list is inside "data" field
             if (response != null && response.containsKey("data") && response.get("data") instanceof List) {
                 return (List<Map<String, Object>>) response.get("data");
             }

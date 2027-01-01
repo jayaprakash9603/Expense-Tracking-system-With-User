@@ -1,21 +1,3 @@
-/**
- * AppToast - Theme-aware toast notification component
- *
- * Usage:
- *   <AppToast
- *     open={showToast}
- *     message="Operation successful!"
- *     severity="success"
- *     onClose={() => setShowToast(false)}
- *   />
- *
- * Features:
- * - Four severity levels: success, error, warning, info
- * - Auto-dismiss with configurable duration
- * - Custom positioning
- * - Progress bar animation
- * - Theme-integrated styling
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import { Snackbar, Box, Typography, IconButton } from "@mui/material";
@@ -30,24 +12,21 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppToast = forwardRef(function AppToast(
   {
-    // Core props
+
     open,
     message,
     onClose,
     severity = "success",
 
-    // Behavior
     autoHideDuration = 3000,
     anchorOrigin = { vertical: "bottom", horizontal: "right" },
     showProgress = true,
     showCloseButton = true,
 
-    // Customization
     title,
     icon,
     action,
 
-    // MUI pass-through
     sx,
     ...rest
   },
@@ -55,7 +34,6 @@ const AppToast = forwardRef(function AppToast(
 ) {
   const { colors } = useTheme();
 
-  // Severity configuration
   const severityConfig = {
     success: {
       icon: <CheckCircleIcon sx={{ fontSize: "1.5rem" }} />,
@@ -126,7 +104,7 @@ const AppToast = forwardRef(function AppToast(
           },
         }}
       >
-        {/* Color accent bar */}
+
         <Box
           sx={{
             position: "absolute",
@@ -138,7 +116,6 @@ const AppToast = forwardRef(function AppToast(
           }}
         />
 
-        {/* Icon container */}
         <Box
           sx={{
             display: "flex",
@@ -156,7 +133,6 @@ const AppToast = forwardRef(function AppToast(
           {displayIcon}
         </Box>
 
-        {/* Message content */}
         <Box sx={{ flex: 1, py: 1.5, pr: 1 }}>
           {title && (
             <Typography
@@ -187,10 +163,8 @@ const AppToast = forwardRef(function AppToast(
           </Typography>
         </Box>
 
-        {/* Actions */}
         {action && <Box sx={{ mr: 1 }}>{action}</Box>}
 
-        {/* Close button */}
         {showCloseButton && (
           <IconButton
             onClick={onClose}
@@ -214,7 +188,6 @@ const AppToast = forwardRef(function AppToast(
           </IconButton>
         )}
 
-        {/* Progress bar animation */}
         {showProgress && autoHideDuration && (
           <Box
             sx={{
@@ -247,32 +220,32 @@ const AppToast = forwardRef(function AppToast(
 });
 
 AppToast.propTypes = {
-  /** Control visibility */
+
   open: PropTypes.bool.isRequired,
-  /** Toast message content */
+
   message: PropTypes.string.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Severity level determines color and icon */
+
   severity: PropTypes.oneOf(["success", "error", "warning", "info"]),
-  /** Auto-dismiss duration in ms (null to disable) */
+
   autoHideDuration: PropTypes.number,
-  /** Position on screen */
+
   anchorOrigin: PropTypes.shape({
     vertical: PropTypes.oneOf(["top", "bottom"]),
     horizontal: PropTypes.oneOf(["left", "center", "right"]),
   }),
-  /** Show progress bar */
+
   showProgress: PropTypes.bool,
-  /** Show close button */
+
   showCloseButton: PropTypes.bool,
-  /** Optional title above message */
+
   title: PropTypes.string,
-  /** Custom icon (overrides severity icon) */
+
   icon: PropTypes.node,
-  /** Custom action component */
+
   action: PropTypes.node,
-  /** Custom styles */
+
   sx: PropTypes.object,
 };
 

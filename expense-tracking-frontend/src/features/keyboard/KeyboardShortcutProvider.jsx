@@ -1,20 +1,3 @@
-/**
- * KeyboardShortcutProvider - Central Keyboard Shortcut Engine
- * 
- * This provider manages all keyboard shortcuts across the application.
- * Components NEVER manage keyboard listeners directly - they only declare
- * shortcuts via metadata, and this engine handles activation, conflicts,
- * and recommendations.
- * 
- * Architecture:
- * - Central registry for all shortcuts
- * - Scope hierarchy: MODAL > PAGE > COMPONENT > GLOBAL
- * - Smart input detection to prevent shortcuts while typing
- * - Sequential shortcut support (e.g., g → e)
- * - Long-press support
- * - Behavior tracking for recommendations
- */
-
 import React, {
   createContext,
   useContext,
@@ -33,7 +16,6 @@ import {
 } from "../../config/featureCatalog";
 import "./keyboard.css";
 
-// Scope priority (higher number = higher priority)
 export const SCOPE_PRIORITY = {
   GLOBAL: 0,
   COMPONENT: 1,
@@ -41,13 +23,8 @@ export const SCOPE_PRIORITY = {
   MODAL: 3,
 };
 
-// Context for keyboard shortcuts
 const KeyboardShortcutContext = createContext(null);
 
-/**
- * Hook to access the keyboard shortcut system
- * @throws {Error} If used outside of KeyboardShortcutProvider
- */
 export function useKeyboardShortcuts() {
   const context = useContext(KeyboardShortcutContext);
   if (!context) {
@@ -58,62 +35,47 @@ export function useKeyboardShortcuts() {
   return context;
 }
 
-/**
- * KeyboardShortcutProvider Component
- * Wrap your app root with this provider to enable the shortcut system.
- */
 export function KeyboardShortcutProvider({ children }) {
-  // User settings from Redux
+
   const userSettings = useSelector((state) => state.userSettings?.settings);
   const featureFlags = useSelector((state) => state.featureFlags);
   const keyboardShortcutsEnabled =
     (userSettings?.keyboardShortcuts ?? false) &&
     isFeatureEnabledInState(featureFlags, FEATURE_KEYS.KEYBOARD_SHORTCUTS);
 
-  // Registry instance
   const registryRef = useRef(new ShortcutRegistry());
 
-  // Current active scope
   const [activeScope, setActiveScope] = useState("GLOBAL");
 
-  // Sequence tracking for multi-key shortcuts (e.g., g → e)
   const sequenceRef = useRef([]);
   const sequenceTimeoutRef = useRef(null);
-  const SEQUENCE_TIMEOUT = 500; // ms to wait for next key in sequence
+  const SEQUENCE_TIMEOUT = 500;
 
-  // Long press tracking
   const longPressRef = useRef({});
-  const LONG_PRESS_DURATION = 500; // ms to consider a long press
+  const LONG_PRESS_DURATION = 500;
 
-  // Help modal state
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
 
-  // Behavior tracking for recommendations
   const behaviorRef = useRef({
     actionCounts: {},
     lastActions: [],
     sessionStart: Date.now(),
   });
 
-  /**
-   * Check if we should ignore keyboard events (e.g., user is typing)
-   */
   const shouldIgnoreEvent = useCallback((event) => {
     const target = event.target;
     const tagName = target.tagName?.toLowerCase();
 
-    // Ignore if typing in input fields
     if (
       tagName === "input" ||
       tagName === "textarea" ||
       tagName === "select" ||
       target.isContentEditable
     ) {
-      // Allow certain shortcuts even in input fields
+
       const isEscapeKey = event.key === "Escape";
       const isModifierCombo = event.ctrlKey || event.metaKey || event.altKey;
 
-      // Only process Escape or modifier combos in input fields
       if (!isEscapeKey && !isModifierCombo) {
         return true;
       }
@@ -122,9 +84,6 @@ export function KeyboardShortcutProvider({ children }) {
     return false;
   }, []);
 
-  /**
-   * Normalize key event to a consistent format
-   */
   const normalizeKeyEvent = useCallback((event) => {
     const modifiers = [];
     if (event.ctrlKey || event.metaKey) modifiers.push("mod");
@@ -135,25 +94,17 @@ export function KeyboardShortcutProvider({ children }) {
     return [...modifiers, key].join("+");
   }, []);
 
-  /**
-   * Check if a key combo conflicts with browser/OS reserved shortcuts
-   */
   const isReservedShortcut = useCallback((keyCombo) => {
     return RESERVED_SHORTCUTS.some(
       (reserved) => reserved.toLowerCase() === keyCombo.toLowerCase()
     );
   }, []);
 
-  /**
-   * Track user behavior for recommendations
-   */
   const trackAction = useCallback((actionId, source = "shortcut") => {
     const behavior = behaviorRef.current;
 
-    // Increment action count
     behavior.actionCounts[actionId] = (behavior.actionCounts[actionId] || 0) + 1;
 
-    // Track recent actions (keep last 50)
     behavior.lastActions.unshift({
       actionId,
       timestamp: Date.now(),
@@ -163,7 +114,6 @@ export function KeyboardShortcutProvider({ children }) {
       behavior.lastActions.pop();
     }
 
-    // Persist to localStorage periodically
     if (behavior.lastActions.length % 10 === 0) {
       try {
         localStorage.setItem(
@@ -179,35 +129,26 @@ export function KeyboardShortcutProvider({ children }) {
     }
   }, []);
 
-  /**
-   * Find the best matching shortcut for a key combo
-   */
   const findMatchingShortcut = useCallback(
     (keyCombo, sequence = []) => {
       const registry = registryRef.current;
       const allShortcuts = registry.getAllShortcuts();
 
-      // Build full sequence string
       const fullSequence = [...sequence, keyCombo].join(" ");
 
-      // Filter shortcuts that match and are in active scope
       const matches = allShortcuts.filter((shortcut) => {
-        // Check if shortcut matches
+
         const shortcutKeys = shortcut.keys.toLowerCase();
 
-        // Check for sequence match
         if (shortcutKeys.includes(" ")) {
           return shortcutKeys === fullSequence;
         }
 
-        // Check for direct match
         if (shortcutKeys === keyCombo) {
-          // Check scope
+
           const shortcutScopePriority = SCOPE_PRIORITY[shortcut.scope] || 0;
           const activeScopePriority = SCOPE_PRIORITY[activeScope] || 0;
 
-          // Shortcut is valid if its scope is <= active scope priority
-          // OR if it's marked as global override
           return (
             shortcutScopePriority <= activeScopePriority ||
             shortcut.globalOverride
@@ -219,7 +160,6 @@ export function KeyboardShortcutProvider({ children }) {
 
       if (matches.length === 0) return null;
 
-      // Sort by scope priority (highest first) and return best match
       matches.sort(
         (a, b) =>
           (SCOPE_PRIORITY[b.scope] || 0) - (SCOPE_PRIORITY[a.scope] || 0)
@@ -230,53 +170,42 @@ export function KeyboardShortcutProvider({ children }) {
     [activeScope]
   );
 
-  /**
-   * Main keyboard event handler
-   */
   const handleKeyDown = useCallback(
     (event) => {
-      // Check if shortcuts are enabled
+
       if (!keyboardShortcutsEnabled) return;
 
-      // Check if we should ignore this event
       if (shouldIgnoreEvent(event)) return;
 
       const keyCombo = normalizeKeyEvent(event);
 
-      // Handle help modal toggle (Ctrl/Cmd + /)
       if (keyCombo === "mod+/" || keyCombo === "mod+?") {
         event.preventDefault();
         setIsHelpModalOpen((prev) => !prev);
         return;
       }
 
-      // Check for reserved shortcuts
       if (isReservedShortcut(keyCombo)) return;
 
-      // Clear sequence timeout and set new one
       if (sequenceTimeoutRef.current) {
         clearTimeout(sequenceTimeoutRef.current);
       }
 
-      // Try to find matching shortcut (including sequences)
       const shortcut = findMatchingShortcut(keyCombo, sequenceRef.current);
 
       if (shortcut) {
         event.preventDefault();
 
-        // Execute the shortcut action
         if (shortcut.action && typeof shortcut.action === "function") {
           shortcut.action();
           trackAction(shortcut.id, "shortcut");
         }
 
-        // Clear sequence after successful match
         sequenceRef.current = [];
       } else {
-        // Add to sequence for potential multi-key shortcut
+
         sequenceRef.current.push(keyCombo);
 
-        // Set timeout to clear sequence
         sequenceTimeoutRef.current = setTimeout(() => {
           sequenceRef.current = [];
         }, SEQUENCE_TIMEOUT);
@@ -292,9 +221,6 @@ export function KeyboardShortcutProvider({ children }) {
     ]
   );
 
-  /**
-   * Handle key up for long press detection
-   */
   const handleKeyUp = useCallback((event) => {
     const keyCombo = event.key.toLowerCase();
     if (longPressRef.current[keyCombo]) {
@@ -303,7 +229,6 @@ export function KeyboardShortcutProvider({ children }) {
     }
   }, []);
 
-  // Set up global keyboard listeners
   useEffect(() => {
     if (!keyboardShortcutsEnabled) return;
 
@@ -316,7 +241,6 @@ export function KeyboardShortcutProvider({ children }) {
     };
   }, [keyboardShortcutsEnabled, handleKeyDown, handleKeyUp]);
 
-  // Load behavior from localStorage on mount
   useEffect(() => {
     try {
       const stored = localStorage.getItem("shortcut_behavior");
@@ -330,9 +254,6 @@ export function KeyboardShortcutProvider({ children }) {
     }
   }, []);
 
-  /**
-   * Register a shortcut
-   */
   const registerShortcut = useCallback(
     (shortcutConfig) => {
       const registry = registryRef.current;
@@ -341,31 +262,19 @@ export function KeyboardShortcutProvider({ children }) {
     []
   );
 
-  /**
-   * Unregister a shortcut
-   */
   const unregisterShortcut = useCallback((shortcutId) => {
     const registry = registryRef.current;
     registry.unregister(shortcutId);
   }, []);
 
-  /**
-   * Update active scope
-   */
   const updateScope = useCallback((scope) => {
     setActiveScope(scope);
   }, []);
 
-  /**
-   * Get all registered shortcuts (for help modal)
-   */
   const getAllShortcuts = useCallback(() => {
     return registryRef.current.getAllShortcuts();
   }, []);
 
-  /**
-   * Get shortcuts grouped by category
-   */
   const getShortcutsByCategory = useCallback(() => {
     const shortcuts = registryRef.current.getAllShortcuts();
     const grouped = {};
@@ -381,16 +290,10 @@ export function KeyboardShortcutProvider({ children }) {
     return grouped;
   }, []);
 
-  /**
-   * Get behavior data for recommendations
-   */
   const getBehaviorData = useCallback(() => {
     return { ...behaviorRef.current };
   }, []);
 
-  /**
-   * Execute a shortcut action by ID (for UI triggers)
-   */
   const executeAction = useCallback(
     (actionId) => {
       const shortcuts = registryRef.current.getAllShortcuts();
@@ -407,34 +310,27 @@ export function KeyboardShortcutProvider({ children }) {
     [trackAction]
   );
 
-  // Context value
   const contextValue = useMemo(
     () => ({
-      // Registration
+
       registerShortcut,
       unregisterShortcut,
 
-      // Scope management
       activeScope,
       updateScope,
 
-      // Shortcuts access
       getAllShortcuts,
       getShortcutsByCategory,
 
-      // Behavior & recommendations
       getBehaviorData,
       trackAction,
 
-      // Action execution
       executeAction,
 
-      // Help modal
       isHelpModalOpen,
       openHelpModal: () => setIsHelpModalOpen(true),
       closeHelpModal: () => setIsHelpModalOpen(false),
 
-      // State
       isEnabled: keyboardShortcutsEnabled,
     }),
     [

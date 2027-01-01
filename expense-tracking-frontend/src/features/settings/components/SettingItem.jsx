@@ -11,11 +11,6 @@ import { ChevronRight as ChevronRightIcon } from "@mui/icons-material";
 import { useTranslation } from "../../../hooks/useTranslation";
 import { AppSelect } from "../../../components/ui";
 
-/**
- * SettingItem Component
- * Reusable component for individual setting items
- * Follows Single Responsibility Principle - handles only the rendering of a single setting item
- */
 const SettingItem = ({
   icon: Icon,
   title,
@@ -43,8 +38,8 @@ const SettingItem = ({
   isDanger = false,
   colors,
   hideBorder = false,
-  disabled = false, // NEW: Add disabled prop
-  statusChip = null, // NEW: Add statusChip prop for notification status
+  disabled = false,
+  statusChip = null,
 }) => {
   const { t } = useTranslation();
 
@@ -69,7 +64,7 @@ const SettingItem = ({
         },
       }}
     >
-      {/* Left Side - Icon and Text */}
+
       {!hideBorder && (
         <Box
           sx={{ display: "flex", alignItems: "flex-start", gap: 2, flex: 1 }}
@@ -126,13 +121,12 @@ const SettingItem = ({
         </Box>
       )}
 
-      {/* Right Side - Action Component */}
       <Box sx={{ ml: 2, flexShrink: 0 }}>
         {isSwitch && (
           <Switch
-            checked={disabled ? false : switchChecked} // Show as OFF when disabled
+            checked={disabled ? false : switchChecked}
             onChange={onSwitchChange}
-            disabled={disabled} // Disable interaction when disabled
+            disabled={disabled}
             sx={{
               "& .MuiSwitch-switchBase.Mui-checked": {
                 color: "var(--color-primary-accent)",

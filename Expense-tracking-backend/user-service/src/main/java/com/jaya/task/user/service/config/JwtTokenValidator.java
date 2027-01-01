@@ -39,7 +39,7 @@ public class JwtTokenValidator extends OncePerRequestFilter {
         if (path == null) {
             return false;
         }
-        // Public auth and realtime handshake paths must not fail when a stale Authorization header is present
+
         return path.startsWith("/auth")
                 || path.startsWith("/notifications")
                 || path.startsWith("/chat")

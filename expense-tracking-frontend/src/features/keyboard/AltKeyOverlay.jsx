@@ -1,12 +1,3 @@
-/**
- * AltKeyOverlay - Word/Excel-style keyboard shortcut overlay
- *
- * When user presses Alt key, shows shortcut badges on all interactive
- * elements in the UI (like MS Word/Excel ribbon shortcuts).
- *
- * Usage: Include <AltKeyOverlay /> in your main layout.
- */
-
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Box, Typography, Fade, Portal } from "@mui/material";
 import {
@@ -17,10 +8,8 @@ import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 import { useSelector } from "react-redux";
 
-// Mapping of element selectors to shortcut keys (Alt + key)
-// Labels use translation keys
 const ALT_SHORTCUTS = {
-  // Navigation - Left sidebar (matching data-shortcut attributes from MenuItem.jsx)
+
   "nav-dashboard": {
     key: "D",
     labelKey: "navigation.home",
@@ -77,7 +66,6 @@ const ALT_SHORTCUTS = {
     selector: '[data-shortcut="calendar"]',
   },
 
-  // Flow page controls (visible on CashFlow, CategoryFlow, PaymentMethodFlow pages)
   "flow-week": {
     key: "W",
     labelKey: "keyboard.week",
@@ -109,7 +97,6 @@ const ALT_SHORTCUTS = {
     selector: '[data-shortcut="flow-toggle"]',
   },
 
-  // Flow navigation bar shortcuts (visible on flow pages) - Sequential 1-7 based on position
   "flow-nav-item-1": {
     key: "1",
     labelKey: "keyboard.flowNav1",
@@ -146,7 +133,6 @@ const ALT_SHORTCUTS = {
     selector: '[data-shortcut="nav-flow-item-7"]',
   },
 
-  // Actions - Header bar
   "action-theme": {
     key: "T",
     labelKey: "keyboard.toggleTheme",
@@ -179,9 +165,8 @@ const ALT_SHORTCUTS = {
   },
 };
 
-// Child shortcuts that appear when parent is active (notification panel or profile dropdown)
 const CHILD_SHORTCUTS = {
-  // Notification panel child shortcuts
+
   notifications: {
     "notifications-mark-read": {
       key: "R",
@@ -199,7 +184,7 @@ const CHILD_SHORTCUTS = {
       selector: '[data-shortcut="notifications-close"]',
     },
   },
-  // Profile dropdown child shortcuts
+
   profile: {
     "profile-view": {
       key: "V",
@@ -220,10 +205,10 @@ const CHILD_SHORTCUTS = {
       key: "L",
       labelKey: "keyboard.logout",
       selector: '[data-shortcut="profile-logout"]',
-      opensChild: "modal", // This indicates clicking logout opens a modal
+      opensChild: "modal",
     },
   },
-  // Modal (logout confirmation, delete confirmation, etc.)
+
   modal: {
     "modal-approve": {
       key: "Y",
@@ -238,9 +223,6 @@ const CHILD_SHORTCUTS = {
   },
 };
 
-/**
- * Single shortcut badge positioned directly on the icon of an element
- */
 function ShortcutBadge({ element, shortcutKey, isVisible }) {
   const { colors } = useTheme();
   const [position, setPosition] = useState({
@@ -263,7 +245,6 @@ function ShortcutBadge({ element, shortcutKey, isVisible }) {
         height: rect.height,
       });
 
-      // Try to find the icon element inside (svg, img, or icon container)
       const iconEl = element.querySelector(
         'svg, img, [class*="icon"], .MuiSvgIcon-root',
       );
@@ -292,24 +273,22 @@ function ShortcutBadge({ element, shortcutKey, isVisible }) {
 
   if (!element || !isVisible) return null;
 
-  // Badge size
   const badgeSize = 24;
 
-  // Calculate badge position - center on icon if found, otherwise on left side
   let badgeTop, badgeLeft;
   if (iconPosition) {
-    // Center badge on the icon
+
     badgeTop = iconPosition.top + (iconPosition.height - badgeSize) / 2;
     badgeLeft = iconPosition.left + (iconPosition.width - badgeSize) / 2;
   } else {
-    // Fallback: position on left side
+
     badgeTop = position.top + (position.height - badgeSize) / 2;
     badgeLeft = position.left + 8;
   }
 
   return (
     <>
-      {/* Highlight border around entire element */}
+
       <Box
         sx={{
           position: "fixed",
@@ -325,7 +304,7 @@ function ShortcutBadge({ element, shortcutKey, isVisible }) {
           borderColor: colors.accent || "#00DAC6",
         }}
       />
-      {/* Badge positioned directly on the icon */}
+
       <Fade in={isVisible} timeout={100}>
         <Box
           sx={{
@@ -361,9 +340,6 @@ function ShortcutBadge({ element, shortcutKey, isVisible }) {
   );
 }
 
-/**
- * Main Alt Key Overlay Component
- */
 export function AltKeyOverlay() {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -374,13 +350,11 @@ export function AltKeyOverlay() {
   const isDark = mode === "dark";
   const [isAltPressed, setIsAltPressed] = useState(false);
   const [elements, setElements] = useState({});
-  const [activeParent, setActiveParent] = useState(null); // Track which parent panel is active (e.g., 'notifications', 'profile')
+  const [activeParent, setActiveParent] = useState(null);
   const [childElements, setChildElements] = useState({});
 
-  // Ref to track if we're transitioning to child mode (to prevent click handler from closing overlay)
   const isTransitioningToChildRef = React.useRef(false);
 
-  // Find all shortcut-enabled elements (main or child based on activeParent)
   const findElements = useCallback(() => {
     const found = {};
     const shortcuts =
@@ -397,7 +371,6 @@ export function AltKeyOverlay() {
     setElements(found);
   }, [activeParent]);
 
-  // Find child elements for active parent
   const findChildElements = useCallback(() => {
     if (!activeParent || !CHILD_SHORTCUTS[activeParent]) {
       setChildElements({});
@@ -414,10 +387,9 @@ export function AltKeyOverlay() {
     setChildElements(found);
   }, [activeParent]);
 
-  // Re-find child elements when parent changes
   useEffect(() => {
     if (activeParent) {
-      // Small delay to allow panel/dropdown to open and render
+
       const timer = setTimeout(() => {
         findChildElements();
       }, 100);
@@ -425,9 +397,8 @@ export function AltKeyOverlay() {
     }
   }, [activeParent, findChildElements]);
 
-  // Handle Alt key press/release - TOGGLE mode (click Alt to show, press letter to navigate)
   useEffect(() => {
-    // Don't register event listeners if shortcuts are disabled
+
     if (!keyboardShortcutsEnabled) {
       setIsAltPressed(false);
       setActiveParent(null);
@@ -435,12 +406,12 @@ export function AltKeyOverlay() {
     }
 
     const handleKeyDown = (e) => {
-      // Toggle on Alt key press (not hold)
+
       if (e.key === "Alt" && !e.ctrlKey && !e.shiftKey && !e.metaKey) {
         e.preventDefault();
         if (!isAltPressed) {
           setIsAltPressed(true);
-          setActiveParent(null); // Reset to show main shortcuts
+          setActiveParent(null);
           findElements();
         } else {
           setIsAltPressed(false);
@@ -449,11 +420,9 @@ export function AltKeyOverlay() {
         return;
       }
 
-      // If overlay is shown and a letter key is pressed, trigger the action
       if (isAltPressed && e.key.length === 1) {
         const pressedKey = e.key.toUpperCase();
 
-        // Check if we're in child mode (panel/dropdown is open)
         if (activeParent && CHILD_SHORTCUTS[activeParent]) {
           const childMatch = Object.entries(CHILD_SHORTCUTS[activeParent]).find(
             ([_, config]) => config.key.toUpperCase() === pressedKey,
@@ -465,21 +434,18 @@ export function AltKeyOverlay() {
             const childConfig = childMatch[1];
 
             if (element) {
-              // Check if this child shortcut opens another child level (e.g., logout -> modal)
+
               if (
                 childConfig.opensChild &&
                 CHILD_SHORTCUTS[childConfig.opensChild]
               ) {
-                // Mark that we're transitioning to prevent click handler from closing
+
                 isTransitioningToChildRef.current = true;
 
-                // Click to trigger the action (e.g., open logout modal)
                 element.click();
 
-                // Transition to the next child level
                 setActiveParent(childConfig.opensChild);
 
-                // Reset the transition flag after a short delay
                 setTimeout(() => {
                   isTransitioningToChildRef.current = false;
                 }, 300);
@@ -487,7 +453,6 @@ export function AltKeyOverlay() {
                 return;
               }
 
-              // Regular child action - click and close
               element.click();
             }
             setIsAltPressed(false);
@@ -496,7 +461,6 @@ export function AltKeyOverlay() {
           }
         }
 
-        // Find matching shortcut from main shortcuts
         const match = Object.entries(ALT_SHORTCUTS).find(
           ([_, config]) => config.key.toUpperCase() === pressedKey,
         );
@@ -505,35 +469,30 @@ export function AltKeyOverlay() {
           e.preventDefault();
           const element = document.querySelector(match[1].selector);
           if (element) {
-            // Check if this is a parent that has children (notifications or profile)
+
             const shortcutId = match[0];
             if (
               shortcutId === "action-notifications" ||
               shortcutId === "action-profile"
             ) {
-              // Mark that we're transitioning to prevent click handler from closing
+
               isTransitioningToChildRef.current = true;
 
-              // Click to open the panel/dropdown
               element.click();
 
-              // Set the active parent for child shortcuts
               const parentKey =
                 shortcutId === "action-notifications"
                   ? "notifications"
                   : "profile";
               setActiveParent(parentKey);
 
-              // Reset the transition flag after a short delay
               setTimeout(() => {
                 isTransitioningToChildRef.current = false;
               }, 200);
 
-              // Keep overlay visible - don't close
               return;
             }
 
-            // Regular shortcut - click and close
             element.click();
           }
           setIsAltPressed(false);
@@ -541,7 +500,6 @@ export function AltKeyOverlay() {
         }
       }
 
-      // Close on Escape
       if (e.key === "Escape" && isAltPressed) {
         e.preventDefault();
         setIsAltPressed(false);
@@ -549,17 +507,16 @@ export function AltKeyOverlay() {
       }
     };
 
-    // Close overlay on any click (except when activating a parent or in child mode)
     const handleClick = (e) => {
-      // Don't close if we're transitioning to child mode
+
       if (isTransitioningToChildRef.current) {
         return;
       }
-      // Don't close if we're in child mode (activeParent is set)
+
       if (activeParent) {
         return;
       }
-      // Close only when in main mode and clicking outside
+
       if (isAltPressed) {
         setIsAltPressed(false);
       }
@@ -574,7 +531,6 @@ export function AltKeyOverlay() {
     };
   }, [isAltPressed, activeParent, findElements, keyboardShortcutsEnabled]);
 
-  // Get current shortcuts to display (main or child based on activeParent)
   const currentShortcuts = useMemo(() => {
     if (activeParent && CHILD_SHORTCUTS[activeParent]) {
       return CHILD_SHORTCUTS[activeParent];
@@ -582,7 +538,6 @@ export function AltKeyOverlay() {
     return ALT_SHORTCUTS;
   }, [activeParent]);
 
-  // Hint bar at bottom when Alt is pressed
   const hintBar = useMemo(() => {
     if (!isAltPressed) return null;
 
@@ -619,7 +574,7 @@ export function AltKeyOverlay() {
               : "0 -4px 20px rgba(0,0,0,0.1)",
           }}
         >
-          {/* Show parent context if in child mode */}
+
           {activeParent && (
             <Box
               sx={{
@@ -707,7 +662,6 @@ export function AltKeyOverlay() {
     );
   }, [isAltPressed, activeParent, currentShortcuts, colors, isDark, t]);
 
-  // Get current elements to display badges on
   const displayElements = useMemo(() => {
     if (activeParent && Object.keys(childElements).length > 0) {
       return childElements;
@@ -717,7 +671,7 @@ export function AltKeyOverlay() {
 
   return (
     <Portal>
-      {/* Overlay dim background - only show if indicators are enabled */}
+
       {isAltPressed && showShortcutIndicators && (
         <Fade in={isAltPressed} timeout={150}>
           <Box
@@ -732,7 +686,6 @@ export function AltKeyOverlay() {
         </Fade>
       )}
 
-      {/* Shortcut badges on elements - only show if indicators are enabled */}
       {showShortcutIndicators &&
         Object.entries(displayElements).map(([id, config]) => (
           <ShortcutBadge
@@ -743,7 +696,6 @@ export function AltKeyOverlay() {
           />
         ))}
 
-      {/* Bottom hint bar - only show if indicators are enabled */}
       {showShortcutIndicators && hintBar}
     </Portal>
   );

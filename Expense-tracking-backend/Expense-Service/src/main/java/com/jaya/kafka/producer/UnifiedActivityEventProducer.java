@@ -9,25 +9,6 @@ import org.springframework.beans.factory.annotation.Value;
 import com.jaya.common.messaging.MessagingPort;
 import org.springframework.stereotype.Component;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -48,24 +29,17 @@ public class UnifiedActivityEventProducer {
     @Value("${spring.profiles.active:dev}")
     private String environment;
 
-    
-
-
     public void sendEvent(UnifiedActivityEvent event) {
         try {
-            
+
             enrichEvent(event);
 
-            
             validateEvent(event);
 
-            
             String key = generatePartitionKey(event);
 
-            
             logEventDetails(event);
 
-            
             messagingPort.send(topicName, key, event);
             handleSendSuccess(event);
 
@@ -74,9 +48,6 @@ public class UnifiedActivityEventProducer {
             throw new RuntimeException("Failed to send unified activity event", e);
         }
     }
-
-    
-
 
     public void sendEventSync(UnifiedActivityEvent event) {
         try {
@@ -97,9 +68,6 @@ public class UnifiedActivityEventProducer {
         }
     }
 
-    
-
-
     private void enrichEvent(UnifiedActivityEvent event) {
         if (event.getSourceService() == null) {
             event.setSourceService(serviceName);
@@ -111,14 +79,10 @@ public class UnifiedActivityEventProducer {
             event.setEnvironment(environment);
         }
 
-        
         if (event.getActorUserId() != null && event.getTargetUserId() != null) {
             event.calculateIsOwnAction();
         }
     }
-
-    
-
 
     private void validateEvent(UnifiedActivityEvent event) {
         if (event == null) {
@@ -135,15 +99,9 @@ public class UnifiedActivityEventProducer {
         }
     }
 
-    
-
-
     private String generatePartitionKey(UnifiedActivityEvent event) {
         return event.getTargetUserId().toString();
     }
-
-    
-
 
     private void logEventDetails(UnifiedActivityEvent event) {
         if (log.isDebugEnabled()) {
@@ -166,15 +124,9 @@ public class UnifiedActivityEventProducer {
         }
     }
 
-    
-
-
     private void handleSendSuccess(UnifiedActivityEvent event) {
         log.info("Successfully sent unified activity event: eventId={}", event.getEventId());
     }
-
-    
-
 
     private void handleSendFailure(UnifiedActivityEvent event, Throwable ex) {
         log.error("Failed to send unified activity event: eventId={}, error={}",

@@ -27,9 +27,6 @@ public class ReportHistoryService {
     @Autowired
     private ObjectMapper objectMapper;
 
-    
-
-
     @Transactional
     public ReportHistory logReportSuccess(UserDTO UserDTO, String reportName, String reportType,
             String description, String recipientEmail,
@@ -47,7 +44,6 @@ public class ReportHistoryService {
         history.setFileName(fileName);
         history.setDate(LocalDateTime.now());
 
-        
         if (filters != null && !filters.isEmpty()) {
             try {
                 history.setFilterCriteria(objectMapper.writeValueAsString(filters));
@@ -62,9 +58,6 @@ public class ReportHistoryService {
                 saved.getId(), reportType, UserDTO.getEmail());
         return saved;
     }
-
-    
-
 
     @Transactional
     public ReportHistory logReportFailure(UserDTO UserDTO, String reportName, String reportType,
@@ -81,7 +74,6 @@ public class ReportHistoryService {
         history.setErrorMessage(errorMessage);
         history.setDate(LocalDateTime.now());
 
-        
         if (filters != null && !filters.isEmpty()) {
             try {
                 history.setFilterCriteria(objectMapper.writeValueAsString(filters));
@@ -97,50 +89,35 @@ public class ReportHistoryService {
         return saved;
     }
 
-    
-
-
     public List<ReportHistory> getReportHistoryByUser(UserDTO UserDTO) {
         List<ReportHistory> reports = reportHistoryRepository.findByUserIdOrderByCreatedAtDesc(UserDTO.getId());
-        
+
         reports.forEach(report -> report.setUserEmail(UserDTO.getEmail()));
         return reports;
     }
-
-    
-
 
     public List<ReportHistory> getReportHistoryByStatus(UserDTO UserDTO, String status) {
         List<ReportHistory> reports = reportHistoryRepository.findByUserIdAndStatusOrderByCreatedAtDesc(UserDTO.getId(),
                 status);
-        
+
         reports.forEach(report -> report.setUserEmail(UserDTO.getEmail()));
         return reports;
     }
-
-    
-
 
     public List<ReportHistory> getRecentReportHistory(UserDTO UserDTO) {
         List<ReportHistory> reports = reportHistoryRepository.findTop10ByUserIdOrderByCreatedAtDesc(UserDTO.getId());
-        
+
         reports.forEach(report -> report.setUserEmail(UserDTO.getEmail()));
         return reports;
     }
-
-    
-
 
     public List<ReportHistory> getReportHistoryByDateRange(UserDTO UserDTO, LocalDateTime startDate, LocalDateTime endDate) {
         List<ReportHistory> reports = reportHistoryRepository.findByUserIdAndDateRange(UserDTO.getId(), startDate,
                 endDate);
-        
+
         reports.forEach(report -> report.setUserEmail(UserDTO.getEmail()));
         return reports;
     }
-
-    
-
 
     public Map<String, Object> getReportStatistics(UserDTO UserDTO) {
         Map<String, Object> stats = new HashMap<>();
@@ -162,9 +139,6 @@ public class ReportHistoryService {
 
         return stats;
     }
-
-    
-
 
     public Map<String, Object> createFilterMap(String... keyValuePairs) {
         Map<String, Object> filters = new HashMap<>();

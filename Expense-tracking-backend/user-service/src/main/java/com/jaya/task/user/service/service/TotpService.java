@@ -23,37 +23,19 @@ import java.security.SecureRandom;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @Service
 public class TotpService {
 
     private static final Logger logger = LoggerFactory.getLogger(TotpService.class);
 
-    
     private static final String ISSUER = "Expensio Finance";
-    private static final int SECRET_LENGTH = 32; 
+    private static final int SECRET_LENGTH = 32;
     private static final int BACKUP_CODE_COUNT = 10;
     private static final int BACKUP_CODE_LENGTH = 8;
-    private static final int TIME_PERIOD = 30; 
+    private static final int TIME_PERIOD = 30;
     private static final int CODE_DIGITS = 6;
-    private static final int ALLOWED_TIME_DISCREPANCY = 1; 
+    private static final int ALLOWED_TIME_DISCREPANCY = 1;
 
-    
     private static final String ENCRYPTION_ALGORITHM = "AES/GCM/NoPadding";
     private static final int GCM_IV_LENGTH = 12;
     private static final int GCM_TAG_LENGTH = 128;
@@ -70,39 +52,21 @@ public class TotpService {
         this.secretGenerator = new DefaultSecretGenerator(SECRET_LENGTH);
         this.qrGenerator = new ZxingPngQrGenerator();
 
-        
         TimeProvider timeProvider = new SystemTimeProvider();
         CodeGenerator codeGenerator = new DefaultCodeGenerator(HashingAlgorithm.SHA1, CODE_DIGITS);
         this.codeVerifier = new DefaultCodeVerifier(codeGenerator, timeProvider);
 
-        
         ((DefaultCodeVerifier) this.codeVerifier).setAllowedTimePeriodDiscrepancy(ALLOWED_TIME_DISCREPANCY);
 
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
     public String generateSecret() {
         String secret = secretGenerator.generate();
         logger.debug("Generated new TOTP secret for user setup");
-        
+
         return secret;
     }
-
-    
-
-
-
-
 
     public String encryptSecret(String plainSecret) {
         try {
@@ -117,7 +81,6 @@ public class TotpService {
 
             byte[] encrypted = cipher.doFinal(plainSecret.getBytes(StandardCharsets.UTF_8));
 
-            
             byte[] combined = new byte[iv.length + encrypted.length];
             System.arraycopy(iv, 0, combined, 0, iv.length);
             System.arraycopy(encrypted, 0, combined, iv.length, encrypted.length);
@@ -128,12 +91,6 @@ public class TotpService {
             throw new IllegalStateException("Encryption failed", e);
         }
     }
-
-    
-
-
-
-
 
     public String decryptSecret(String encryptedSecret) {
         try {
@@ -159,23 +116,12 @@ public class TotpService {
     }
 
     private SecretKeySpec getKeySpec() {
-        
+
         byte[] keyBytes = new byte[32];
         byte[] providedKey = encryptionKey.getBytes(StandardCharsets.UTF_8);
         System.arraycopy(providedKey, 0, keyBytes, 0, Math.min(providedKey.length, 32));
         return new SecretKeySpec(keyBytes, "AES");
     }
-
-    
-    
-    
-
-    
-
-
-
-
-
 
     public String generateQrCodeDataUri(String email, String secret) {
         try {
@@ -199,13 +145,6 @@ public class TotpService {
         }
     }
 
-    
-
-
-
-
-
-
     public String generateOtpAuthUri(String email, String secret) {
         return String.format(
                 "otpauth://totp/%s:%s?secret=%s&issuer=%s&algorithm=SHA1&digits=%d&period=%d",
@@ -217,18 +156,6 @@ public class TotpService {
                 TIME_PERIOD);
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
     public boolean verifyCode(String secret, String code) {
         if (secret == null || code == null || code.length() != CODE_DIGITS) {
             logger.debug("Invalid input for TOTP verification");
@@ -237,7 +164,7 @@ public class TotpService {
 
         try {
             boolean isValid = codeVerifier.isValidCode(secret, code);
-            
+
             logger.debug("TOTP verification result: {}", isValid ? "SUCCESS" : "FAILED");
             return isValid;
         } catch (Exception e) {
@@ -246,28 +173,10 @@ public class TotpService {
         }
     }
 
-    
-
-
-
-
-
-
     public boolean verifyCodeWithEncryptedSecret(String encryptedSecret, String code) {
         String plainSecret = decryptSecret(encryptedSecret);
         return verifyCode(plainSecret, code);
     }
-
-    
-    
-    
-
-    
-
-
-
-
-
 
     public Map<String, Object> generateBackupCodes() {
         SecureRandom random = new SecureRandom();
@@ -275,7 +184,7 @@ public class TotpService {
         List<String> hashedCodes = new ArrayList<>();
 
         for (int i = 0; i < BACKUP_CODE_COUNT; i++) {
-            
+
             String code = generateBackupCode(random);
             plainCodes.add(formatBackupCode(code));
             hashedCodes.add(passwordEncoder.encode(code));
@@ -290,7 +199,7 @@ public class TotpService {
     }
 
     private String generateBackupCode(SecureRandom random) {
-        
+
         String chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
         StringBuilder code = new StringBuilder();
         for (int i = 0; i < BACKUP_CODE_LENGTH; i++) {
@@ -300,17 +209,9 @@ public class TotpService {
     }
 
     private String formatBackupCode(String code) {
-        
+
         return code.substring(0, 4) + "-" + code.substring(4);
     }
-
-    
-
-
-
-
-
-
 
     public String verifyAndConsumeBackupCode(String hashedCodesString, String inputCode) {
         if (hashedCodesString == null || hashedCodesString.isEmpty()) {
@@ -318,7 +219,6 @@ public class TotpService {
             return null;
         }
 
-        
         String normalizedInput = inputCode.replace("-", "").toUpperCase();
         logger.debug("Attempting backup code verification. Input length: {}, Normalized: {}",
                 inputCode.length(), normalizedInput.length());
@@ -328,7 +228,7 @@ public class TotpService {
 
         for (int i = 0; i < hashedCodes.size(); i++) {
             if (passwordEncoder.matches(normalizedInput, hashedCodes.get(i))) {
-                
+
                 hashedCodes.remove(i);
                 logger.info("Backup code used successfully. Remaining codes: {}", hashedCodes.size());
                 return hashedCodes.isEmpty() ? "" : String.join(",", hashedCodes);
@@ -338,12 +238,6 @@ public class TotpService {
         logger.warn("Invalid backup code attempt. Code did not match any stored codes.");
         return null;
     }
-
-    
-
-
-
-
 
     public int countRemainingBackupCodes(String hashedCodesString) {
         if (hashedCodesString == null || hashedCodesString.isEmpty()) {

@@ -6,9 +6,9 @@ import ErrorMessage from "./ErrorMessage";
 import ShowExpensesButton from "./ShowExpensesButton";
 import Filters from "./Filters";
 import SearchInput from "./SearchInput";
-import handleShowExpenses from "./handleShowExpenses"; // Import the utility function
-import handleClearAll from "./handleClearAll"; // Import the utility function
-import { handleClick, handleBlur, handleKeyDown } from "./handleSearchEvents"; // Import event handler functions
+import handleShowExpenses from "./handleShowExpenses";
+import handleClearAll from "./handleClearAll";
+import { handleClick, handleBlur, handleKeyDown } from "./handleSearchEvents";
 import FiltersHeader from "./FilterHeader";
 
 const SearchExpenses = ({ Url, setUrl }) => {
@@ -104,7 +104,7 @@ const SearchExpenses = ({ Url, setUrl }) => {
     <div className="bg-white mt-0 d-flex flex-row">
       <div className="search-input">
         <ErrorMessage error={error} />
-        {/* Use the new FiltersHeader component here */}
+
         <FiltersHeader handleClearAllClick={handleClearAllClick} />
         <div className="form-group mb-3">
           <SearchInput

@@ -36,12 +36,10 @@ public class StoryDTO {
     private LocalDateTime expiresAt;
     private LocalDateTime activatedAt;
 
-    
     private Boolean seen;
     private LocalDateTime seenAt;
     private Integer viewCount;
 
-    
     private String severityColor;
     private Boolean isExpired;
     private Long remainingSeconds;

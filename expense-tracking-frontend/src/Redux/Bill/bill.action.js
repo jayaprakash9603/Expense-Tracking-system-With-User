@@ -41,7 +41,6 @@ import { getContainer } from "../../platform/container";
 import { BILL_REPOSITORY_KEY } from "../../features/bills/adapters";
 import { listBills } from "../../features/bills/usecases";
 
-// Fetch all bills
 export const fetchBills =
   (month, year, targetId = null) =>
   async (dispatch) => {
@@ -85,7 +84,7 @@ export const fetchAllBills =
 
       const config = { params };
       const response = await api.get(`api/bills`, config);
-      console.log("Fetched Bills:", response.data); // Debug log
+      console.log("Fetched Bills:", response.data);
       dispatch({
         type: FETCH_BILLS_SUCCESS,
         payload: response.data,
@@ -99,7 +98,6 @@ export const fetchAllBills =
     }
   };
 
-// Create a new bill
 export const createBill = (billData, targetId) => async (dispatch) => {
   dispatch({ type: CREATE_BILL_REQUEST });
   try {
@@ -124,7 +122,6 @@ export const createBill = (billData, targetId) => async (dispatch) => {
   }
 };
 
-// Update an existing bill
 export const updateBill = (billId, billData, targetId) => async (dispatch) => {
   dispatch({ type: UPDATE_BILL_REQUEST });
   try {
@@ -149,7 +146,6 @@ export const updateBill = (billId, billData, targetId) => async (dispatch) => {
   }
 };
 
-// Delete a bill
 export const deleteBill = (billId, targetId) => async (dispatch) => {
   dispatch({ type: DELETE_BILL_REQUEST });
   try {
@@ -173,7 +169,6 @@ export const deleteBill = (billId, targetId) => async (dispatch) => {
   }
 };
 
-// Get bill by ID
 export const getBillById = (billId, targetId) => async (dispatch) => {
   dispatch({ type: GET_BILL_BY_ID_REQUEST });
   try {
@@ -267,7 +262,6 @@ export const getBillsByParticularDate =
 
       const { data } = await api.get("/api/bills", config);
 
-      // Filter bills for the specific date
       const filteredBills = data.filter((bill) => bill.date === expenseDate);
 
       dispatch({
@@ -283,31 +277,26 @@ export const getBillsByParticularDate =
     }
   };
 
-// Filter bills by type (gain/loss/all)
 export const filterBillsByType = (filterType) => ({
   type: FILTER_BILLS_BY_TYPE,
   payload: filterType,
 });
 
-// Set pagination
 export const setBillsPagination = (currentPage, itemsPerPage) => ({
   type: SET_BILLS_PAGINATION,
   payload: { currentPage, itemsPerPage },
 });
 
-// Clear error
 export const clearBillsError = () => ({
   type: CLEAR_BILLS_ERROR,
 });
 
-// Reset bills state
 export const resetBillsState = () => ({
   type: RESET_BILLS_STATE,
 });
 
 import { submitJob, pollJobProgress } from "../../platform/jobs/jobIntegration";
 
-// Bulk: start a tracked save for bills and return jobId
 export const startTrackedSaveBills = (bills, targetId) => async () => {
   try {
     const job = await submitJob("BULK_BILL_UPLOAD", { bills, targetId }, { idempotencyKey: `upload-${Date.now()}` });
@@ -321,7 +310,6 @@ export const startTrackedSaveBills = (bills, targetId) => async () => {
   }
 };
 
-// Bulk: poll progress for a bills jobId
 export const pollBillsSaveProgress = async (jobId) => {
   try {
     const jobStatus = await pollJobProgress(jobId);
@@ -329,20 +317,13 @@ export const pollBillsSaveProgress = async (jobId) => {
       return jobStatus;
     }
   } catch (error) {
-    // Fallback to legacy
+
   }
 
   const { data } = await api.get(`/api/bills/add-multiple/progress/${jobId}`);
-  return data; // { jobId, total, processed, percent, status, message }
+  return data;
 };
 
-// ==================== OCR RECEIPT SCANNING ====================
-
-/**
- * Scans a receipt image using OCR and extracts expense data.
- * @param {File} file - The receipt image file
- * @returns {Promise} - Resolves with extracted receipt data
- */
 export const scanReceipt = (file) => async (dispatch) => {
   dispatch({ type: SCAN_RECEIPT_REQUEST });
 
@@ -378,19 +359,12 @@ export const scanReceipt = (file) => async (dispatch) => {
   }
 };
 
-/**
- * Scans multiple receipt images (pages) using OCR and merges results.
- * Useful for multi-page receipts like Star Bazaar/Trent Hypermarket bills.
- * @param {File[]} files - Array of receipt image files
- * @returns {Promise} - Resolves with merged extracted receipt data
- */
 export const scanMultipleReceipts = (files) => async (dispatch) => {
   dispatch({ type: SCAN_RECEIPT_REQUEST });
 
   try {
     const formData = new FormData();
 
-    // Append all files to FormData
     files.forEach((file) => {
       formData.append("files", file);
     });
@@ -427,27 +401,15 @@ export const scanMultipleReceipts = (files) => async (dispatch) => {
   }
 };
 
-/**
- * Clears the current scan result from state.
- */
 export const clearScanResult = () => ({
   type: CLEAR_SCAN_RESULT,
 });
 
-/**
- * Updates a field in the scanned receipt data (for manual overrides).
- * @param {string} field - The field name to update
- * @param {any} value - The new value
- */
 export const updateScanField = (field, value) => ({
   type: UPDATE_SCAN_FIELD,
   payload: { field, value },
 });
 
-/**
- * Checks if the OCR service is available.
- * @returns {Promise} - Resolves with OCR status
- */
 export const checkOcrStatus = () => async (dispatch) => {
   dispatch({ type: CHECK_OCR_STATUS_REQUEST });
 

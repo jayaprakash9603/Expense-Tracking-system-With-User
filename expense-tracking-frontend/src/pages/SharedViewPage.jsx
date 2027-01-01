@@ -78,7 +78,6 @@ import {
 import NotificationsPanelRedux from "../components/common/NotificationsPanelRedux";
 import ProfileDropdown from "../components/common/ProfileDropdown";
 
-// Page size for pagination
 const PAGE_SIZE = 50;
 
 const getShareErrorMessage = (error) => {
@@ -199,7 +198,6 @@ const ShareUnavailableState = ({ colors, error, onHome, onRetry }) => (
   </Box>
 );
 
-// Resource type configuration for tabs
 const RESOURCE_TYPES = [
   "EXPENSE",
   "CATEGORY",
@@ -208,7 +206,6 @@ const RESOURCE_TYPES = [
   "PAYMENT_METHOD",
 ];
 
-// Resource type icons mapping (component references, not JSX elements)
 const RESOURCE_ICONS = {
   EXPENSE: ReceiptIcon,
   CATEGORY: CategoryIcon,
@@ -217,7 +214,6 @@ const RESOURCE_ICONS = {
   PAYMENT_METHOD: PaymentIcon,
 };
 
-// Resource type colors mapping
 const RESOURCE_COLORS = {
   EXPENSE: "#10b981",
   CATEGORY: "#8b5cf6",
@@ -226,7 +222,6 @@ const RESOURCE_COLORS = {
   PAYMENT_METHOD: "#3b82f6",
 };
 
-// Resource type labels for display
 const RESOURCE_LABELS = {
   EXPENSE: "Expenses",
   CATEGORY: "Categories",
@@ -235,9 +230,6 @@ const RESOURCE_LABELS = {
   PAYMENT_METHOD: "Payment Methods",
 };
 
-/**
- * Skeleton Loading Component for shared items grid
- */
 const SharedItemsSkeleton = ({ colors, count = 8 }) => {
   return (
     <Grid container spacing={3}>
@@ -252,7 +244,7 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
               p: 2,
             }}
           >
-            {/* Amount and Type Skeleton */}
+
             <Box
               sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}
             >
@@ -278,7 +270,6 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
               />
             </Box>
 
-            {/* Category Badge Skeleton */}
             <Skeleton
               variant="rectangular"
               width={100}
@@ -286,7 +277,6 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
               sx={{ bgcolor: colors.hover_bg, borderRadius: 1, mb: 2 }}
             />
 
-            {/* Details Skeleton */}
             <Box
               sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 2 }}
             >
@@ -320,7 +310,6 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
               </Box>
             </Box>
 
-            {/* Description Skeleton */}
             <Skeleton
               variant="text"
               width="100%"
@@ -328,7 +317,6 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
               sx={{ bgcolor: colors.hover_bg, mb: 2 }}
             />
 
-            {/* Button Skeleton */}
             <Skeleton
               variant="rectangular"
               width="100%"
@@ -342,9 +330,6 @@ const SharedItemsSkeleton = ({ colors, count = 8 }) => {
   );
 };
 
-/**
- * Brand Logo Component
- */
 const BrandLogo = ({ size = "medium" }) => {
   const fontSize =
     size === "small" ? "16px" : size === "large" ? "24px" : "20px";
@@ -427,10 +412,6 @@ const BrandLogo = ({ size = "medium" }) => {
   );
 };
 
-/**
- * Page to display shared data when accessing a share link.
- * Validates the token and displays data based on permission level.
- */
 const SharedViewPage = () => {
   const { token } = useParams();
   const navigate = useNavigate();
@@ -441,65 +422,57 @@ const SharedViewPage = () => {
   const settings = useUserSettings();
   const dateFormat = settings.dateFormat || "DD/MM/YYYY";
 
-  // Masking hook for hiding amounts
   const { isMasking, toggleMasking, formatMaskedAmount } = useMasking();
   const maskingEnabled = isMasking();
 
-  // Redux state - paginated data
   const {
-    // New paginated data
+
     paginatedData,
     paginatedDataLoading,
     paginatedDataError,
     loadMoreLoading,
-    // Added items tracking
+
     addedItems,
   } = useSelector((state) => state.shares);
   const currentUser = useSelector((state) => state.auth?.user);
   const isLoggedIn = Boolean(currentUser && localStorage.getItem("jwt"));
 
-  // Local state
   const [hasAttemptedAccess, setHasAttemptedAccess] = useState(false);
   const [addingExpense, setAddingExpense] = useState(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
 
-  // Header dropdown states
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
-  // Filter and search state
   const [searchTerm, setSearchTerm] = useState("");
-  const [searchInput, setSearchInput] = useState(""); // Separate input state for typing
+  const [searchInput, setSearchInput] = useState("");
   const [sortBy, setSortBy] = useState("default");
 
-  // Get the current active tab from Redux
   const activeResourceType = paginatedData?.activeResourceType || "EXPENSE";
 
-  // Get added items set for current token from Redux
   const addedItemsSet = useMemo(() => {
     if (!token || !addedItems?.byToken?.[token]) return new Set();
     return addedItems.byToken[token];
   }, [token, addedItems]);
 
-  // Access the share on mount - first get overview, then load first tab data
   useEffect(() => {
     if (token && !hasAttemptedAccess) {
       setHasAttemptedAccess(true);
-      // First, get the overview with counts per type
+
       dispatch(accessSharePaginated(token, "ALL", 0, PAGE_SIZE)).then(
         (result) => {
           if (result.success && result.data?.countsByType) {
-            // Find the first type that has items
+
             const counts = result.data.countsByType;
             const firstTypeWithItems =
               RESOURCE_TYPES.find((type) => counts[type] > 0) || "EXPENSE";
-            // Load the first page of that type
+
             dispatch(
               accessSharePaginated(token, firstTypeWithItems, 0, PAGE_SIZE),
             );
           }
         },
       );
-      // Also fetch added items if logged in
+
       if (isLoggedIn) {
         dispatch(fetchAddedItems(token));
       }
@@ -510,43 +483,37 @@ const SharedViewPage = () => {
     };
   }, [token, dispatch, hasAttemptedAccess, isLoggedIn]);
 
-  // Fetch added items when user logs in
   useEffect(() => {
     if (token && isLoggedIn && hasAttemptedAccess) {
       dispatch(fetchAddedItems(token));
     }
   }, [token, isLoggedIn, hasAttemptedAccess, dispatch]);
 
-  // Handle tab change - load data for new resource type
   const handleTabChange = useCallback(
     (resourceType) => {
       dispatch(setActiveResourceTab(resourceType));
 
-      // Reset search when changing tabs
       setSearchInput("");
       setSearchTerm("");
 
-      // Check if we already have data for this type (without search)
       const typeData = paginatedData?.itemsByType?.[resourceType];
       if (!typeData || typeData.items.length === 0) {
-        // Load first page for this type
+
         dispatch(accessSharePaginated(token, resourceType, 0, PAGE_SIZE, ""));
       }
     },
     [dispatch, token, paginatedData?.itemsByType],
   );
 
-  // Handle search - only triggers on icon click or Enter key
   const handleSearch = useCallback(() => {
     const query = searchInput.trim();
     setSearchTerm(query);
-    // Reload data with search filter
+
     dispatch(
       accessSharePaginated(token, activeResourceType, 0, PAGE_SIZE, query),
     );
   }, [dispatch, token, activeResourceType, searchInput]);
 
-  // Handle search input key press (search on Enter)
   const handleSearchKeyPress = useCallback(
     (e) => {
       if (e.key === "Enter") {
@@ -556,14 +523,12 @@ const SharedViewPage = () => {
     [handleSearch],
   );
 
-  // Handle clear search
   const handleClearSearch = useCallback(() => {
     setSearchInput("");
     setSearchTerm("");
     dispatch(accessSharePaginated(token, activeResourceType, 0, PAGE_SIZE, ""));
   }, [dispatch, token, activeResourceType]);
 
-  // Handle load more for current tab
   const handleLoadMore = useCallback(() => {
     const typeData = paginatedData?.itemsByType?.[activeResourceType];
     if (typeData && typeData.hasMore) {
@@ -586,9 +551,8 @@ const SharedViewPage = () => {
     searchTerm,
   ]);
 
-  // Handle adding expense to user's account with persistent tracking
   const handleAddToMyAccount = async (expenseData, externalRef) => {
-    // Check if user is logged in
+
     if (!isLoggedIn) {
       setShowLoginDialog(true);
       return;
@@ -597,7 +561,6 @@ const SharedViewPage = () => {
     const expense = expenseData.expense || {};
     const expenseId = expenseData.id;
 
-    // Check against persistent tracking (from Redux/API)
     if (addedItemsSet.has(externalRef)) {
       toast.info("This expense has already been added to your account");
       return;
@@ -606,10 +569,10 @@ const SharedViewPage = () => {
     setAddingExpense(expenseId);
 
     try {
-      // Create a new expense based on the shared data
+
       const newExpense = {
         date: expenseData.date || new Date().toISOString().split("T")[0],
-        categoryId: null, // User will need to assign their own category
+        categoryId: null,
         categoryName: expenseData.categoryName || "Uncategorized",
         includeInBudget: false,
         expense: {
@@ -625,7 +588,6 @@ const SharedViewPage = () => {
 
       const result = await dispatch(createExpenseAction(newExpense));
 
-      // Track the added item via API for persistent storage
       await dispatch(
         trackAddedItem(token, {
           externalRef: externalRef,
@@ -646,31 +608,27 @@ const SharedViewPage = () => {
     }
   };
 
-  // Handle login redirect
   const handleLoginRedirect = () => {
-    // Save current URL to redirect back after login
+
     sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
     setShowLoginDialog(false);
     navigate("/login");
   };
 
-  // Handle signup redirect
   const handleSignupRedirect = () => {
     sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
     navigate("/register");
   };
 
-  // Helper to navigate to login with redirect
   const navigateToLogin = () => {
     sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
     navigate("/login");
   };
 
-  // Handle theme toggle
   const handleThemeToggle = () => {
     if (themeLocked) return;
     dispatch(toggleTheme());
-    // Update user settings in backend if logged in
+
     if (isLoggedIn) {
       const newMode = isDark ? "light" : "dark";
       dispatch(updateUserSettings({ themeMode: newMode })).catch((error) => {
@@ -679,13 +637,11 @@ const SharedViewPage = () => {
     }
   };
 
-  // Format date using user settings
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
     return dayjs(dateString).format(dateFormat + " HH:mm");
   };
 
-  // Format currency with masking support
   const formatCurrency = (amount) => {
     if (maskingEnabled) {
       return formatMaskedAmount ? formatMaskedAmount(amount) : "***";
@@ -697,11 +653,6 @@ const SharedViewPage = () => {
     }).format(amount || 0);
   };
 
-  // ==========================================
-  // DATA PROCESSING - Must be before early returns to avoid conditional hook calls
-  // ==========================================
-
-  // Map paginated response to expected format
   const shareInfo = paginatedData?.isValid
     ? {
         shareName: paginatedData.shareName,
@@ -714,7 +665,6 @@ const SharedViewPage = () => {
       }
     : null;
 
-  // Get current tab's data
   const currentTabData = paginatedData?.itemsByType?.[activeResourceType] || {
     items: [],
     page: 0,
@@ -723,19 +673,16 @@ const SharedViewPage = () => {
     hasMore: false,
   };
 
-  // Extract items with their metadata (externalRef for tracking)
   const currentItems = useMemo(
     () => (currentTabData.items || []).filter((item) => item?.found !== false && item?.data),
     [currentTabData.items],
   );
   const warnings = paginatedData?.warnings || [];
 
-  // Filter and search current tab's data - useMemo must be called unconditionally
   const filteredData = useMemo(() => {
     if (!currentItems || currentItems.length === 0) return [];
     let result = [...currentItems];
 
-    // Apply search filter
     if (searchTerm.trim()) {
       const term = searchTerm.toLowerCase();
       result = result.filter((item) => {
@@ -751,7 +698,6 @@ const SharedViewPage = () => {
       });
     }
 
-    // Apply sorting
     if (sortBy === "amount-high") {
       result.sort((a, b) => {
         const aData = a.data || a;
@@ -801,18 +747,14 @@ const SharedViewPage = () => {
     return result;
   }, [currentItems, searchTerm, sortBy]);
 
-  // Tab counts from API
   const countsByType = paginatedData?.countsByType || {};
 
-  // Current tab index
   const activeTabIndex = RESOURCE_TYPES.indexOf(activeResourceType);
 
-  // Pagination info for current tab
   const hasMore = currentTabData.hasMore;
   const totalItems = currentTabData.totalItems || filteredData.length;
   const displayedItems = filteredData.length;
 
-  // Stats summary for current tab
   const stats = useMemo(() => {
     if (activeResourceType === "EXPENSE" && filteredData.length > 0) {
       const totalAmount = filteredData.reduce((sum, item) => {
@@ -832,11 +774,6 @@ const SharedViewPage = () => {
     return {};
   }, [filteredData, activeResourceType]);
 
-  // ==========================================
-  // EARLY RETURNS - After all hooks
-  // ==========================================
-
-  // Loading state
   if (paginatedDataLoading && !paginatedData?.isValid) {
     return (
       <Box
@@ -858,7 +795,6 @@ const SharedViewPage = () => {
     );
   }
 
-  // Error state
   if (paginatedDataError) {
     return (
       <ShareUnavailableState
@@ -870,7 +806,6 @@ const SharedViewPage = () => {
     );
   }
 
-  // No data state - check if paginatedData is invalid
   if (!paginatedData?.isValid) {
     return (
       <ShareUnavailableState
@@ -893,10 +828,9 @@ const SharedViewPage = () => {
         backgroundColor: "var(--color-secondary-bg)",
       }}
     >
-      {/* Universal Search Modal - Opens with Ctrl/Cmd + K */}
+
       {isLoggedIn && <UniversalSearchModal />}
 
-      {/* Fixed Header - Matching dashboard header height (50px) */}
       <Box
         sx={{
           position: "sticky",
@@ -917,9 +851,9 @@ const SharedViewPage = () => {
             width: "100%",
           }}
         >
-          {/* Left Section: Logo */}
+
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            {/* Logo */}
+
             <Box
               sx={{
                 cursor: "pointer",
@@ -931,7 +865,6 @@ const SharedViewPage = () => {
               <BrandLogo size={isMobile ? "small" : "medium"} />
             </Box>
 
-            {/* Back to Dashboard - Only for logged in users on desktop */}
             {isLoggedIn && !isMobile && (
               <Button
                 variant="text"
@@ -954,7 +887,6 @@ const SharedViewPage = () => {
             )}
           </Box>
 
-          {/* Right Section: Auth buttons or Full Header Controls */}
           <Box
             sx={{
               display: "flex",
@@ -964,10 +896,9 @@ const SharedViewPage = () => {
           >
             {isLoggedIn ? (
               <>
-                {/* Inline Search Bar - Desktop only */}
+
                 {!isMobile && <InlineSearchBar />}
 
-                {/* Masking Toggle Button */}
                 <Tooltip
                   title={maskingEnabled ? "Show Amounts" : "Hide Amounts"}
                 >
@@ -1002,7 +933,6 @@ const SharedViewPage = () => {
                   </IconButton>
                 </Tooltip>
 
-                {/* Theme Toggle Button */}
                 {!themeLocked && (
                 <Tooltip
                   title={
@@ -1071,7 +1001,6 @@ const SharedViewPage = () => {
                 </Tooltip>
                 )}
 
-                {/* Notifications Button */}
                 <Box sx={{ position: "relative" }}>
                   <Tooltip title="Notifications">
                     <IconButton
@@ -1099,7 +1028,7 @@ const SharedViewPage = () => {
                       </Badge>
                     </IconButton>
                   </Tooltip>
-                  {/* Notifications Panel */}
+
                   {isNotificationsOpen && (
                     <NotificationsPanelRedux
                       isOpen={isNotificationsOpen}
@@ -1108,12 +1037,11 @@ const SharedViewPage = () => {
                   )}
                 </Box>
 
-                {/* Profile Dropdown */}
                 <ProfileDropdown showModeSwitch={true} />
               </>
             ) : (
               <>
-                {/* Login / Signup buttons for non-logged in users */}
+
                 <Button
                   variant="outlined"
                   onClick={navigateToLogin}
@@ -1160,7 +1088,6 @@ const SharedViewPage = () => {
         </Box>
       </Box>
 
-      {/* Combined Search and Info Header Bar - Full Width */}
       <Box
         sx={{
           width: "100vw",
@@ -1181,7 +1108,7 @@ const SharedViewPage = () => {
             margin: "0 auto",
           }}
         >
-          {/* Left: Search Bar */}
+
           <Box
             sx={{
               display: "flex",
@@ -1245,7 +1172,6 @@ const SharedViewPage = () => {
             />
           </Box>
 
-          {/* Center: Share Title */}
           <Box
             sx={{
               display: "flex",
@@ -1331,7 +1257,6 @@ const SharedViewPage = () => {
             </Box>
           </Box>
 
-          {/* Right: Stats */}
           <Box
             sx={{
               display: "flex",
@@ -1341,7 +1266,7 @@ const SharedViewPage = () => {
               justifyContent: { xs: "flex-start", md: "flex-end" },
             }}
           >
-            {/* Total Items */}
+
             <Box
               sx={{
                 display: "flex",
@@ -1368,7 +1293,6 @@ const SharedViewPage = () => {
               </Typography>
             </Box>
 
-            {/* Total Amount (for expenses) */}
             {shareInfo?.resourceType === "EXPENSE" && stats.totalAmount > 0 && (
               <Box
                 sx={{
@@ -1397,7 +1321,6 @@ const SharedViewPage = () => {
               </Box>
             )}
 
-            {/* Expiry Info */}
             {shareInfo?.expiresAt && (
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <TimeIcon sx={{ fontSize: 16, color: "var(--color-secondary-text)" }} />
@@ -1413,7 +1336,6 @@ const SharedViewPage = () => {
         </Box>
       </Box>
 
-      {/* Fixed Tabs Bar - Full Width */}
       <Box
         sx={{
           width: "100vw",
@@ -1490,7 +1412,6 @@ const SharedViewPage = () => {
         </Tabs>
       </Box>
 
-      {/* Filter Bar - Full Width */}
       <Box
         sx={{
           width: "100vw",
@@ -1505,7 +1426,7 @@ const SharedViewPage = () => {
           flexWrap: "wrap",
         }}
       >
-        {/* Left: Items Count */}
+
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Chip
             label={`Showing ${displayedItems} of ${currentTabData?.totalItems || 0} ${RESOURCE_LABELS[activeResourceType]}`}
@@ -1517,7 +1438,6 @@ const SharedViewPage = () => {
           />
         </Box>
 
-        {/* Right: Sort Filter */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <AppSelect
             value={sortBy}
@@ -1545,7 +1465,6 @@ const SharedViewPage = () => {
         </Box>
       </Box>
 
-      {/* Scrollable Content Area */}
       <Box
         sx={{
           flex: 1,
@@ -1553,7 +1472,7 @@ const SharedViewPage = () => {
           width: "100vw",
           px: 3,
           py: 3,
-          // Custom scrollbar styling
+
           "&::-webkit-scrollbar": {
             width: "10px",
             height: "10px",
@@ -1573,12 +1492,12 @@ const SharedViewPage = () => {
           "&::-webkit-scrollbar-corner": {
             backgroundColor: "var(--color-secondary-bg)",
           },
-          // Firefox scrollbar
+
           scrollbarWidth: "thin",
           scrollbarColor: `${colors.accent} ${colors.secondary_bg}`,
         }}
       >
-        {/* Warnings Alert */}
+
         {warnings && warnings.length > 0 && (
           <Alert
             severity="warning"
@@ -1601,15 +1520,13 @@ const SharedViewPage = () => {
           </Alert>
         )}
 
-        {/* Loading Skeleton */}
         {paginatedDataLoading && (
           <SharedItemsSkeleton colors={colors} count={8} />
         )}
 
-        {/* Shared Data Display - Only show when not loading */}
         {!paginatedDataLoading && (
           <Box>
-            {/* Add to account info for expenses */}
+
             {activeResourceType === "EXPENSE" && currentItems?.length > 0 && (
               <Box
                 sx={{
@@ -1658,11 +1575,10 @@ const SharedViewPage = () => {
               </Box>
             )}
 
-            {/* Expenses Grid */}
             {activeResourceType === "EXPENSE" && (
               <Grid container spacing={3}>
                 {filteredData?.map((item, index) => {
-                  // SharedItem structure: { type, externalRef, data: { id, date, categoryName, expense: {...} }, found }
+
                   const sharedData = item.data || {};
                   const expense = sharedData.expense || sharedData;
                   const expenseId = sharedData.id || item.externalRef;
@@ -1692,7 +1608,7 @@ const SharedViewPage = () => {
                         }}
                       >
                         <CardContent sx={{ flex: 1, p: 2 }}>
-                          {/* Header with amount and type badge */}
+
                           <Box
                             sx={{
                               display: "flex",
@@ -1757,7 +1673,6 @@ const SharedViewPage = () => {
                             />
                           </Box>
 
-                          {/* Category Badge */}
                           <Chip
                             icon={getCategoryIcon(sharedData.categoryName, {
                               sx: { fontSize: 14, color: "var(--color-primary-accent)" },
@@ -1773,7 +1688,6 @@ const SharedViewPage = () => {
                             }}
                           />
 
-                          {/* Details */}
                           <Box
                             sx={{
                               display: "flex",
@@ -1781,7 +1695,7 @@ const SharedViewPage = () => {
                               gap: 1,
                             }}
                           >
-                            {/* Date */}
+
                             <Box
                               sx={{
                                 display: "flex",
@@ -1803,7 +1717,6 @@ const SharedViewPage = () => {
                               </Typography>
                             </Box>
 
-                            {/* Payment Method */}
                             {expense.paymentMethod && (
                               <Box
                                 sx={{
@@ -1827,7 +1740,6 @@ const SharedViewPage = () => {
                               </Box>
                             )}
 
-                            {/* Comments Preview */}
                             {expense.comments && (
                               <Typography
                                 variant="caption"
@@ -1847,7 +1759,6 @@ const SharedViewPage = () => {
                           </Box>
                         </CardContent>
 
-                        {/* Action Button */}
                         <CardActions sx={{ p: 2, pt: 0 }}>
                           {addedItemsSet.has(item.externalRef) ? (
                             <Button
@@ -1912,7 +1823,6 @@ const SharedViewPage = () => {
               </Grid>
             )}
 
-            {/* Categories Grid */}
             {activeResourceType === "CATEGORY" && (
               <Grid container spacing={3}>
                 {filteredData?.map((item, index) => {
@@ -2005,7 +1915,6 @@ const SharedViewPage = () => {
               </Grid>
             )}
 
-            {/* Budgets Grid */}
             {activeResourceType === "BUDGET" && (
               <Grid container spacing={3}>
                 {filteredData?.map((item, index) => {
@@ -2067,7 +1976,6 @@ const SharedViewPage = () => {
                             </Box>
                           </Box>
 
-                          {/* Budget Progress */}
                           <Box sx={{ mb: 2 }}>
                             <Box
                               sx={{
@@ -2142,7 +2050,6 @@ const SharedViewPage = () => {
               </Grid>
             )}
 
-            {/* Bills Grid */}
             {activeResourceType === "BILL" && (
               <Grid container spacing={3}>
                 {filteredData?.map((item, index) => {
@@ -2242,7 +2149,6 @@ const SharedViewPage = () => {
               </Grid>
             )}
 
-            {/* Payment Methods Grid */}
             {activeResourceType === "PAYMENT_METHOD" && (
               <Grid container spacing={3}>
                 {filteredData?.map((item, index) => {
@@ -2324,7 +2230,6 @@ const SharedViewPage = () => {
               </Grid>
             )}
 
-            {/* Empty state */}
             {(!currentItems || currentItems.length === 0) && (
               <Box sx={{ textAlign: "center", py: 6 }}>
                 <LockIcon
@@ -2347,7 +2252,6 @@ const SharedViewPage = () => {
               </Box>
             )}
 
-            {/* Load More Button */}
             {hasMore && currentItems?.length > 0 && (
               <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
                 <Button
@@ -2381,7 +2285,6 @@ const SharedViewPage = () => {
               </Box>
             )}
 
-            {/* Summary Footer */}
             {currentItems?.length > 0 && (
               <Box
                 sx={{
@@ -2424,7 +2327,6 @@ const SharedViewPage = () => {
         )}
       </Box>
 
-      {/* Login Required Modal */}
       <Modal
         isOpen={showLoginDialog}
         onClose={() => setShowLoginDialog(false)}

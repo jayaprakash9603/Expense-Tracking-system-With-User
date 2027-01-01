@@ -1,5 +1,3 @@
-// utils/handleClearAll.js
-
 const handleClearAll = (
   setSearchTerm,
   setSpecificYear,

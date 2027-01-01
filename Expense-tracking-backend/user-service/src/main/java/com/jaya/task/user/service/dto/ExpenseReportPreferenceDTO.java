@@ -18,7 +18,7 @@ public class ExpenseReportPreferenceDTO {
     private Integer userId;
 
     @NotNull(message = "Layout configuration is required")
-    private String layoutConfig; 
+    private String layoutConfig;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

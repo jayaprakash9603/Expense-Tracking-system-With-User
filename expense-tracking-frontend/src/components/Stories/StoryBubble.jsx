@@ -1,8 +1,3 @@
-/**
- * StoryBubble Component
- * Individual story indicator bubble with colored ring
- * Shows story type icon and status
- */
 import React from "react";
 import { Box, Typography, Tooltip } from "@mui/material";
 import {
@@ -20,7 +15,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../../hooks/useTheme";
 
-// Map story types to icons
 const storyTypeIcons = {
   BUDGET_THRESHOLD_80: AccountBalance,
   BUDGET_THRESHOLD_90: AccountBalance,
@@ -39,7 +33,6 @@ const storyTypeIcons = {
   CUSTOM: Info,
 };
 
-// Map severity to colors
 const severityColors = {
   INFO: "#2196f3",
   SUCCESS: "#4caf50",
@@ -54,7 +47,6 @@ const StoryBubble = ({ story, onClick }) => {
   const ringColor =
     story.severityColor || severityColors[story.severity] || colors.primary;
 
-  // Get display title (shortened for bubble)
   const displayTitle =
     story.storyType
       ?.replace(/_/g, " ")
@@ -82,7 +74,7 @@ const StoryBubble = ({ story, onClick }) => {
           },
         }}
       >
-        {/* Ring Container */}
+
         <Box
           sx={{
             position: "relative",
@@ -96,7 +88,7 @@ const StoryBubble = ({ story, onClick }) => {
             boxShadow: story.seen ? "none" : `0 2px 8px ${ringColor}40`,
           }}
         >
-          {/* Inner Circle */}
+
           <Box
             sx={{
               width: "100%",
@@ -111,7 +103,7 @@ const StoryBubble = ({ story, onClick }) => {
               overflow: "hidden",
             }}
           >
-            {/* Background Gradient */}
+
             {story.backgroundGradient && (
               <Box
                 sx={{
@@ -123,7 +115,6 @@ const StoryBubble = ({ story, onClick }) => {
               />
             )}
 
-            {/* Icon */}
             <IconComponent
               sx={{
                 fontSize: 24,
@@ -133,7 +124,6 @@ const StoryBubble = ({ story, onClick }) => {
             />
           </Box>
 
-          {/* Unseen Indicator Dot */}
           {!story.seen && (
             <Box
               sx={{
@@ -150,7 +140,6 @@ const StoryBubble = ({ story, onClick }) => {
           )}
         </Box>
 
-        {/* Label */}
         <Typography
           variant="caption"
           sx={{
@@ -171,11 +160,9 @@ const StoryBubble = ({ story, onClick }) => {
   );
 };
 
-// Helper function to adjust color brightness
 function adjustColor(color, amount) {
   const clamp = (num) => Math.min(255, Math.max(0, num));
 
-  // Handle hex colors
   if (color.startsWith("#")) {
     const hex = color.slice(1);
     const num = parseInt(hex, 16);

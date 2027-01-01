@@ -5,11 +5,6 @@ import SettingSection from "./SettingSection";
 import { Info as InfoIcon } from "@mui/icons-material";
 import { useTranslation } from "../../../hooks/useTranslation";
 
-/**
- * AppInfoSection Component
- * Displays application version and build information
- * Follows Single Responsibility Principle
- */
 const AppInfoSection = ({ colors }) => {
   const { t } = useTranslation();
   const infoItems = [

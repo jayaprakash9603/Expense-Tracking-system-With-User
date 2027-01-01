@@ -1,7 +1,3 @@
-/**
- * useStoryForm Hook
- * Shared form logic for Create and Edit Story pages
- */
 import { useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../config/api";
@@ -11,7 +7,6 @@ import {
   getMediaType,
 } from "../utils/media/uploadMediaToCloudinary";
 
-// Story types and options - exported for use in components
 export const STORY_TYPES = [
   { value: "BUDGET_THRESHOLD_80", label: "Budget 80% Alert" },
   { value: "BUDGET_THRESHOLD_90", label: "Budget 90% Alert" },
@@ -51,7 +46,6 @@ export const CTA_TYPES = [
   { value: "CUSTOM", label: "Custom" },
 ];
 
-// Default form data
 export const getDefaultFormData = () => ({
   title: "",
   content: "",
@@ -70,12 +64,6 @@ export const getDefaultFormData = () => ({
   ctaButtons: [],
 });
 
-/**
- * Custom hook for story form logic
- * @param {Object} initialData - Initial form data (for edit mode)
- * @param {boolean} isEditMode - Whether in edit mode
- * @param {string} storyId - Story ID (for edit mode)
- */
 export const useStoryForm = (
   initialData = null,
   isEditMode = false,
@@ -84,10 +72,8 @@ export const useStoryForm = (
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  // Form state
   const [formData, setFormData] = useState(initialData || getDefaultFormData());
 
-  // Upload state
   const [mediaType, setMediaType] = useState(
     initialData?.videoUrl ? "video" : initialData?.imageUrl ? "image" : null,
   );
@@ -98,7 +84,6 @@ export const useStoryForm = (
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState(null);
 
-  // Snackbar state
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: "",
@@ -120,20 +105,17 @@ export const useStoryForm = (
     setFormData((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  // Handle file selection
   const handleFileSelect = useCallback(
     async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
 
-      // Determine media type
       const type = getMediaType(file);
       if (!type) {
         showSnackbar("Please select a valid image or video file", "error");
         return;
       }
 
-      // Validate file
       const validation = await validateMediaFile(file, type);
       if (!validation.valid) {
         showSnackbar(validation.error, "error");
@@ -143,11 +125,9 @@ export const useStoryForm = (
       setMediaType(type);
       setUploadError(null);
 
-      // Create preview
       const previewUrl = URL.createObjectURL(file);
       setMediaPreview(previewUrl);
 
-      // Upload to Cloudinary
       setIsUploading(true);
       setUploadProgress(0);
 
@@ -199,7 +179,6 @@ export const useStoryForm = (
     [handleFormChange, showSnackbar],
   );
 
-  // Remove media
   const handleRemoveMedia = useCallback(() => {
     if (mediaPreview && mediaPreview.startsWith("blob:")) {
       URL.revokeObjectURL(mediaPreview);
@@ -212,7 +191,6 @@ export const useStoryForm = (
     handleFormChange("videoUrl", "");
   }, [mediaPreview, handleFormChange]);
 
-  // CTA Button handlers
   const addCtaButton = useCallback(() => {
     setFormData((prev) => ({
       ...prev,
@@ -245,7 +223,6 @@ export const useStoryForm = (
     }));
   }, []);
 
-  // Handle form submission
   const handleSubmit = useCallback(
     async (e) => {
       e.preventDefault();
@@ -292,7 +269,6 @@ export const useStoryForm = (
     navigate("/admin/stories");
   }, [navigate]);
 
-  // Load story data for edit mode
   const loadStoryData = useCallback(
     async (id) => {
       setIsLoading(true);
@@ -317,7 +293,6 @@ export const useStoryForm = (
           ctaButtons: data.ctaButtons || [],
         });
 
-        // Set media preview
         if (data.videoUrl) {
           setMediaType("video");
           setMediaPreview(data.videoUrl);
@@ -336,12 +311,11 @@ export const useStoryForm = (
   );
 
   return {
-    // Form state
+
     formData,
     setFormData,
     handleFormChange,
 
-    // Media state
     mediaType,
     mediaPreview,
     uploadProgress,
@@ -349,7 +323,6 @@ export const useStoryForm = (
     uploadError,
     fileInputRef,
 
-    // Actions
     handleFileSelect,
     handleRemoveMedia,
     addCtaButton,
@@ -359,12 +332,10 @@ export const useStoryForm = (
     handleClose,
     loadStoryData,
 
-    // Snackbar
     snackbar,
     showSnackbar,
     handleCloseSnackbar,
 
-    // Loading states
     isSubmitting,
     isLoading,
   };

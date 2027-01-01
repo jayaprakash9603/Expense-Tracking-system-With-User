@@ -15,14 +15,6 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Creates budgets from a bulk import in the background while the client polls progress.
- * Each row goes through {@link BudgetService#createBudget}, so the usual validation and ownership rules apply.
- * A row that fails is counted as skipped and the job moves on to the next row.
- *
- * <p>The worker pool is private to this service on purpose: registering another TaskExecutor bean would change
- * the default executor used by the existing {@code @Async} notification methods in this service.
- */
 @Service
 @Slf4j
 public class BudgetBulkImportService {
@@ -42,12 +34,6 @@ public class BudgetBulkImportService {
         this.progressTracker = progressTracker;
     }
 
-    /**
-     * Registers a job and processes the budgets in the background.
-     *
-     * @return the job id the client polls for progress
-     * @throws IllegalStateException when too many jobs are already waiting
-     */
     public String startImport(List<Budget> budgets, Integer ownerId, String authToken) {
         String jobId = progressTracker.start(ownerId, budgets.size(), "Bulk budgets import started");
         try {
@@ -87,10 +73,6 @@ public class BudgetBulkImportService {
         }
     }
 
-    /**
-     * Copies only the fields a client may set on create. Id, linked expenses and notification flags are never taken
-     * from the request, so a row cannot overwrite an existing budget or attach expenses it does not own.
-     */
     private static Budget toNewBudget(Budget incoming) {
         if (incoming == null) {
             throw new IllegalArgumentException("Budget row is empty");

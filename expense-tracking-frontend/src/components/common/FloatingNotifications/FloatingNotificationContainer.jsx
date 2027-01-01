@@ -1,23 +1,3 @@
-/**
- * FloatingNotificationContainer Component
- *
- * Global container for floating notifications:
- * - Manages multiple notifications with stacking
- * - Limits max visible notifications
- * - Queue system for overflow
- * - Position control (top-right by default)
- * - Redux integration
- * - User preference checks
- * - Sound notifications
- * - Accessibility support
- *
- * Best Practices:
- * - Performance optimized with React.memo
- * - Respects user notification preferences
- * - Graceful degradation
- * - Mobile responsive
- */
-
 import React, {
   useState,
   useEffect,
@@ -38,11 +18,8 @@ import {
   clearGlobalMessage,
 } from "../../../utils/messaging/globalMessageBus";
 
-/**
- * Configuration Constants
- */
-const MAX_VISIBLE_NOTIFICATIONS = 5; // Max notifications visible at once
-const MAX_NOTIFICATION_HISTORY = 100; // Only keep latest 100 notifications in memory
+const MAX_VISIBLE_NOTIFICATIONS = 5;
+const MAX_NOTIFICATION_HISTORY = 100;
 const CLEAR_SUPPRESSION_DURATION_MS = 5 * 60 * 1000;
 const PROCESSING_BATCH_SIZE = 10;
 const PROCESSING_BATCH_DELAY_MS = 12;
@@ -61,9 +38,6 @@ const MOBILE_NOTIFICATION_POSITION = {
   bottom: "auto",
 };
 
-/**
- * Main Container Component
- */
 const FloatingNotificationContainer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -71,7 +45,6 @@ const FloatingNotificationContainer = () => {
   const isDark = mode === "dark";
   const isMobile = useMediaQuery("(max-width: 768px)");
 
-  // Redux state
   const rawNotifications = useSelector(
     (state) => state.notifications?.notifications || []
   );
@@ -118,7 +91,6 @@ const FloatingNotificationContainer = () => {
     }
   }, [soundEnabled]);
 
-  // Local state for displayed notifications
   const [displayedNotifications, setDisplayedNotifications] = useState([]);
   const [queue, setQueue] = useState([]);
   const [suppressUntil, setSuppressUntil] = useState(null);
@@ -245,7 +217,7 @@ const FloatingNotificationContainer = () => {
     [clearProcessingTimer]
   );
 
-  const isInitialLoad = useRef(true); // Track if it's the first load
+  const isInitialLoad = useRef(true);
   const preferencesFetchAttempted = useRef(false);
 
   useEffect(
@@ -253,7 +225,6 @@ const FloatingNotificationContainer = () => {
     []
   );
 
-  // Fetch preferences once so floating notifications honor saved settings globally
   useEffect(() => {
     if (
       !preferences &&
@@ -262,27 +233,19 @@ const FloatingNotificationContainer = () => {
     ) {
       preferencesFetchAttempted.current = true;
       dispatch(fetchNotificationPreferenceSettings()).catch(() => {
-        // Allow retry if the request failed
+
         preferencesFetchAttempted.current = false;
       });
     }
   }, [dispatch, preferences, preferencesLoading]);
 
-  /**
-   * Check if floating notifications are enabled
-   */
   const floatingNotificationsEnabled = useMemo(() => {
-    if (!preferences) return false; // Wait until preferences load
+    if (!preferences) return false;
 
-    // Check master toggle
     if (preferences.masterEnabled === false) return false;
 
-    // Check floating notifications specific toggle
     if (preferences.floatingNotifications === false) return false;
 
-    // Respect in-app notification preference (disables floating as well)
-
-    // Check do not disturb mode
     if (preferences.doNotDisturb === true) return false;
 
     return true;
@@ -294,14 +257,13 @@ const FloatingNotificationContainer = () => {
     );
   }
 
-  // Clear any displayed/queued notifications when the setting is off
   useEffect(() => {
     if (!floatingNotificationsEnabled) {
       setDisplayedNotifications([]);
       setQueue([]);
       clearSuppression();
       clearGlobalMessage(FLOATING_SUPPRESSION_MESSAGE_ID);
-      isInitialLoad.current = true; // Treat next enable as a fresh session
+      isInitialLoad.current = true;
 
       if (notifications && notifications.length > 0) {
         notifications.forEach((notification) => {
@@ -338,13 +300,10 @@ const FloatingNotificationContainer = () => {
     clearSuppression,
   ]);
 
-  /**
-   * Check if specific notification type is enabled
-   */
   const isNotificationTypeEnabled = useCallback(
     (notification) => {
       if (!preferences || !preferences.notificationPreferencesJson) {
-        return true; // Default enabled
+        return true;
       }
 
       try {
@@ -352,7 +311,6 @@ const FloatingNotificationContainer = () => {
         const deliveryMethods =
           prefs.deliveryMethods?.[notification.type] || [];
 
-        // Check if in_app delivery is enabled for this type
         return deliveryMethods.includes("in_app");
       } catch (e) {
         console.error("Error parsing notification preferences:", e);
@@ -362,21 +320,15 @@ const FloatingNotificationContainer = () => {
     [preferences]
   );
 
-  /**
-   * Process new notifications from Redux
-   * Only process real-time notifications, not initial load from API
-   */
   useEffect(() => {
     if (!floatingNotificationsEnabled) return;
     if (!notifications || notifications.length === 0) return;
 
-    // Skip processing on initial load/page reload
-    // Only show notifications that arrive in real-time via WebSocket
     if (isInitialLoad.current) {
       console.log(
         "🚫 Initial load - marking existing notifications as processed, not displaying"
       );
-      // Mark all existing notifications as processed so they don't show up
+
       notifications.forEach((n) => {
         if (!n.isRead) {
           processedIds.current.add(n.id);
@@ -386,7 +338,6 @@ const FloatingNotificationContainer = () => {
       return;
     }
 
-    // Get unread notifications that haven't been processed yet
     const newNotifications = notifications
       .filter((n) => !n.isRead && !processedIds.current.has(n.id))
       .filter((n) => isNotificationTypeEnabled(n));
@@ -411,9 +362,6 @@ const FloatingNotificationContainer = () => {
     enqueueNotifications,
   ]);
 
-  /**
-   * Process queue when space becomes available
-   */
   useEffect(() => {
     if (!floatingNotificationsEnabled) return;
 
@@ -426,7 +374,6 @@ const FloatingNotificationContainer = () => {
       setQueue(remainingQueue);
       setDisplayedNotifications((current) => [...current, nextNotification]);
 
-      // Play sound for queued notification
       const config = getNotificationConfig(nextNotification.type);
       if (config.sound) {
         playNotificationSound();
@@ -440,27 +387,20 @@ const FloatingNotificationContainer = () => {
     isSuppressed,
   ]);
 
-  /**
-   * Handle notification close
-   */
   const handleClose = useCallback((notificationId) => {
     setDisplayedNotifications((current) =>
       current.filter((n) => n.id !== notificationId)
     );
   }, []);
 
-  /**
-   * Handle notification click - navigate to related content
-   */
   const handleClick = useCallback(
     (notification) => {
       console.log("🖱️ Notification clicked:", notification);
 
       try {
-        // Close the notification
+
         handleClose(notification.id);
 
-        // Navigate based on notification type
         switch (notification.type) {
           case "FRIEND_REQUEST_RECEIVED":
           case "FRIEND_REQUEST_ACCEPTED":
@@ -509,7 +449,7 @@ const FloatingNotificationContainer = () => {
             break;
 
           default:
-            // Default: go to notifications page
+
             navigate("/notifications");
         }
       } catch (error) {
@@ -519,9 +459,6 @@ const FloatingNotificationContainer = () => {
     [navigate, handleClose]
   );
 
-  /**
-   * Handle clear all floating notifications
-   */
   const handleClearAll = useCallback(() => {
     setDisplayedNotifications([]);
     setQueue([]);
@@ -538,31 +475,29 @@ const FloatingNotificationContainer = () => {
   }, [notifications]);
   useEffect(() => {
     const interval = setInterval(() => {
-      // Keep only recent IDs to match MAX_NOTIFICATION_HISTORY
+
       if (processedIds.current.size > MAX_NOTIFICATION_HISTORY) {
         const idsArray = Array.from(processedIds.current);
         processedIds.current = new Set(
           idsArray.slice(-MAX_NOTIFICATION_HISTORY)
         );
       }
-    }, 60000); // Every minute
+    }, 60000);
 
     return () => clearInterval(interval);
   }, []);
 
-  // Don't render if disabled
   if (!floatingNotificationsEnabled) {
     return null;
   }
 
-  // Don't render if no notifications
   if (displayedNotifications.length === 0) {
     return null;
   }
 
   return (
     <>
-      {/* Container */}
+
       <Box
         sx={{
           position: "fixed",
@@ -576,7 +511,7 @@ const FloatingNotificationContainer = () => {
           overflow: "visible",
         }}
       >
-        {/* Clear All Button - show if there are notifications */}
+
         {(displayedNotifications.length > 0 || queue.length > 0) && (
           <Box
             onClick={handleClearAll}
@@ -618,7 +553,6 @@ const FloatingNotificationContainer = () => {
           </Box>
         )}
 
-        {/* Notification Items */}
         <Box
           sx={{
             display: "flex",
@@ -643,7 +577,6 @@ const FloatingNotificationContainer = () => {
           ))}
         </Box>
 
-        {/* Queue Counter - show if there are queued notifications */}
         {queue.length > 0 && (
           <Box
             sx={{
@@ -675,7 +608,6 @@ const FloatingNotificationContainer = () => {
         )}
       </Box>
 
-      {/* Audio element for notification sounds */}
       <audio ref={audioRef} preload="auto" style={{ display: "none" }}>
         <source src="/notification-sound.mp3" type="audio/mpeg" />
       </audio>

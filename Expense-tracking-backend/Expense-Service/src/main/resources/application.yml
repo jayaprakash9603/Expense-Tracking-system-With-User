@@ -31,7 +31,6 @@ spring:
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
 
-  # Jackson configuration to fix date format
   jackson:
     serialization:
       write-dates-as-timestamps: false
@@ -42,7 +41,6 @@ spring:
     time-zone: UTC
     default-property-inclusion: non_null
 
-  # Task execution configuration to prevent bean creation issues
   task:
     execution:
       pool:
@@ -91,19 +89,6 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
 
-  #  cache:
-  #    type: redis
-  #
-  #  redis:
-  #    host: localhost
-  #    port: 6379
-  #    timeout: 2000ms
-  #    lettuce:
-  #      pool:
-  #        max-active: 8
-  #        max-idle: 8
-  #        min-idle: 0
-
   mail:
     host: ${MAIL_HOST:smtp-relay.brevo.com}
     port: ${MAIL_PORT:587}
@@ -122,7 +107,6 @@ spring:
       max-file-size: 5MB
       max-request-size: 5MB
 
-  # Kafka configuration moved under spring
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -144,7 +128,6 @@ spring:
       enable-auto-commit: true
       auto-commit-interval: 1000ms
 
-# Kafka Topics Configuration
 kafka:
   topics:
     expense-events: expense-events
@@ -163,7 +146,6 @@ eureka:
     serviceUrl:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
 
-# Management endpoints for better monitoring
 management:
   endpoints:
     web:

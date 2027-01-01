@@ -8,15 +8,11 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import com.jaya.common.config.SharedAsyncConfig;
 
-/**
- * FriendShip-Service async configuration.
- * friendActivityExecutor bean is now provided by SharedAsyncConfig in common-library.
- */
 @Configuration
 @EnableAsync
 @Import(SharedAsyncConfig.class)
 public class FriendshipAsyncConfig {
-    
+
     @Bean(name = "friendshipTaskExecutor")
     public TaskExecutor taskExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
@@ -27,5 +23,5 @@ public class FriendshipAsyncConfig {
         executor.initialize();
         return executor;
     }
-    // friendActivityExecutor moved to common-library SharedAsyncConfig
+
 }

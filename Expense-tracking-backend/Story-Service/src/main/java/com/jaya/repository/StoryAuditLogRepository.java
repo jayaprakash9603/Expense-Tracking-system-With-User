@@ -13,19 +13,14 @@ import java.util.UUID;
 @Repository
 public interface StoryAuditLogRepository extends JpaRepository<StoryAuditLog, UUID> {
 
-    
     List<StoryAuditLog> findByStoryIdOrderByCreatedAtDesc(UUID storyId);
 
-    
     Page<StoryAuditLog> findByAdminIdOrderByCreatedAtDesc(Integer adminId, Pageable pageable);
 
-    
     Page<StoryAuditLog> findByActionOrderByCreatedAtDesc(String action, Pageable pageable);
 
-    
     List<StoryAuditLog> findByCreatedAtBetweenOrderByCreatedAtDesc(
             LocalDateTime startDate, LocalDateTime endDate);
 
-    
     Page<StoryAuditLog> findAllByOrderByCreatedAtDesc(Pageable pageable);
 }

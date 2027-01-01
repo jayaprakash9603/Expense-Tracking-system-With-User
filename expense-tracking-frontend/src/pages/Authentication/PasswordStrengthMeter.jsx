@@ -42,7 +42,7 @@ const PasswordStrengthMeter = ({ password }) => {
   const passStr = password || "";
 
   return (
-    <div 
+    <div
       className={`flex flex-col gap-1.5 transition-all duration-300 overflow-hidden ${
         password ? 'max-h-[200px] opacity-100 mt-3' : 'max-h-0 opacity-0 mt-0'
       }`}
@@ -60,8 +60,7 @@ const PasswordStrengthMeter = ({ password }) => {
         </span>
       </div>
       <div className="flex gap-1.5 w-full">{renderSegments()}</div>
-      
-      {/* Dynamic Checklist / Guidelines */}
+
       <div className="text-[11px] text-gray-500 mt-1 flex flex-col gap-1">
         <div className={`flex items-center gap-1.5 ${passStr.length >= 8 ? 'text-green-500' : ''}`}>
           <span className="text-lg leading-none">&bull;</span> At least 8 characters

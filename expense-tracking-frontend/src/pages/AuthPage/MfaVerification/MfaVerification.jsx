@@ -1,22 +1,3 @@
-/**
- * =============================================================================
- * MfaVerification - MFA Code Verification Page During Login
- * =============================================================================
- *
- * Displayed when user has MFA enabled and needs to verify TOTP code.
- * Supports both regular TOTP codes and backup codes.
- *
- * Flow:
- * 1. User logs in with email/password
- * 2. If MFA enabled, redirected here with mfaToken
- * 3. User enters 6-digit TOTP from authenticator
- * 4. On success, receives JWT and redirected to dashboard
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -51,10 +32,6 @@ import {
   GET_PROFILE_SUCCESS,
 } from "../../../Redux/Auth/auth.actionType";
 
-// =============================================================================
-// Main Component
-// =============================================================================
-
 const MfaVerification = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -62,10 +39,6 @@ const MfaVerification = () => {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const inputRefs = useRef([]);
-
-  // ---------------------------------------------------------------------------
-  // State Management
-  // ---------------------------------------------------------------------------
 
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
@@ -79,16 +52,11 @@ const MfaVerification = () => {
     severity: "success",
   });
 
-  // Get mfaToken and email from navigation state
   const mfaToken = location.state?.mfaToken;
   const email = location.state?.email;
 
-  // ---------------------------------------------------------------------------
-  // Effects
-  // ---------------------------------------------------------------------------
-
   useEffect(() => {
-    // Redirect to login if no mfaToken
+
     if (!mfaToken) {
       setNotification({
         open: true,
@@ -99,21 +67,13 @@ const MfaVerification = () => {
       return;
     }
 
-    // Focus first input on mount
     if (inputRefs.current[0]) {
       inputRefs.current[0].focus();
     }
   }, [mfaToken, navigate, t]);
 
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Handle individual digit input change
-   */
   const handleDigitChange = (index, value) => {
-    // Only allow digits
+
     if (value && !/^\d$/.test(value)) return;
 
     const newCode = [...code];
@@ -121,12 +81,10 @@ const MfaVerification = () => {
     setCode(newCode);
     setError("");
 
-    // Auto-focus next input
     if (value && index < 5) {
       inputRefs.current[index + 1].focus();
     }
 
-    // Auto-submit when all digits entered
     if (value && index === 5) {
       const fullCode = newCode.join("");
       if (fullCode.length === 6) {
@@ -135,16 +93,12 @@ const MfaVerification = () => {
     }
   };
 
-  /**
-   * Handle key down for navigation and paste
-   */
   const handleKeyDown = (index, e) => {
-    // Handle backspace
+
     if (e.key === "Backspace" && !code[index] && index > 0) {
       inputRefs.current[index - 1].focus();
     }
 
-    // Handle paste
     if (e.key === "v" && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       navigator.clipboard.readText().then((text) => {
@@ -158,9 +112,6 @@ const MfaVerification = () => {
     }
   };
 
-  /**
-   * Handle paste event
-   */
   const handlePaste = (e) => {
     e.preventDefault();
     const pastedData = e.clipboardData
@@ -177,9 +128,6 @@ const MfaVerification = () => {
     }
   };
 
-  /**
-   * Verify TOTP or backup code
-   */
   const verifyCode = async (codeValue, useBackupCode) => {
     try {
       setLoading(true);
@@ -194,16 +142,14 @@ const MfaVerification = () => {
       });
 
       if (response.data.jwt) {
-        // Store JWT
+
         localStorage.setItem("jwt", response.data.jwt);
 
-        // Update Redux state
         dispatch({
           type: LOGIN_SUCCESS,
           payload: response.data.jwt,
         });
 
-        // Fetch user profile
         const profileResponse = await api.get("/api/user/profile", {
           headers: { Authorization: `Bearer ${response.data.jwt}` },
         });
@@ -247,13 +193,11 @@ const MfaVerification = () => {
         severity: "error",
       });
 
-      // Reset code on error
       if (!useBackupCode) {
         setCode(["", "", "", "", "", ""]);
         inputRefs.current[0]?.focus();
       }
 
-      // Check if token expired
       const isExpiredSession = /expired|session|token/i.test(errorMessage);
       if (error.response?.status === 401 && isExpiredSession) {
         setNotification({
@@ -268,9 +212,6 @@ const MfaVerification = () => {
     }
   };
 
-  /**
-   * Handle backup code submission
-   */
   const handleBackupCodeSubmit = (e) => {
     e.preventDefault();
     const normalizedCode = backupCodeValue.replace(/-/g, "").toUpperCase();
@@ -287,9 +228,6 @@ const MfaVerification = () => {
     }
   };
 
-  /**
-   * Switch between TOTP and backup code mode
-   */
   const toggleBackupCodeMode = () => {
     setIsBackupCode(!isBackupCode);
     setError("");
@@ -297,16 +235,9 @@ const MfaVerification = () => {
     setBackupCodeValue("");
   };
 
-  /**
-   * Go back to login
-   */
   const handleBackToLogin = () => {
     navigate("/login");
   };
-
-  // ---------------------------------------------------------------------------
-  // Render
-  // ---------------------------------------------------------------------------
 
   return (
     <Box
@@ -331,7 +262,7 @@ const MfaVerification = () => {
           textAlign: "center",
         }}
       >
-        {/* Header */}
+
         <MfaIcon sx={{ fontSize: 60, color: colors.primary, mb: 2 }} />
         <Typography
           variant="h5"
@@ -347,7 +278,6 @@ const MfaVerification = () => {
             : t("mfa.verification.subtitle")}
         </Typography>
 
-        {/* Email display */}
         {email && (
           <Typography
             variant="body2"
@@ -371,7 +301,6 @@ const MfaVerification = () => {
           </Alert>
         )}
 
-        {/* TOTP Code Input */}
         {!isBackupCode ? (
           <Box sx={{ mb: 3 }}>
             <Box
@@ -425,7 +354,7 @@ const MfaVerification = () => {
             </Typography>
           </Box>
         ) : (
-          /* Backup Code Input */
+
           <Box
             component="form"
             onSubmit={handleBackupCodeSubmit}
@@ -435,7 +364,7 @@ const MfaVerification = () => {
               fullWidth
               value={backupCodeValue}
               onChange={(e) => {
-                // Format as XXXX-XXXX
+
                 let value = e.target.value
                   .toUpperCase()
                   .replace(/[^A-Z0-9]/g, "");
@@ -517,7 +446,6 @@ const MfaVerification = () => {
           </Box>
         )}
 
-        {/* Manual Verify Button (for TOTP mode) */}
         {!isBackupCode && (
           <Button
             variant="contained"
@@ -546,7 +474,6 @@ const MfaVerification = () => {
 
         <Divider sx={{ my: 2, borderColor: "var(--color-border-color)" }} />
 
-        {/* Toggle Backup Code Mode */}
         <Box>
           <Link
             component="button"

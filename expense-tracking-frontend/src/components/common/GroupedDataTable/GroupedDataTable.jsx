@@ -1,12 +1,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import FilterListIcon from "@mui/icons-material/FilterList";
 import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
-import Checkbox from "@mui/material/Checkbox";
 import { handleSelectableSurfaceMouseDown } from "../../../utils/ui/selectableSurface";
-import { AppSelect } from "../../ui";
-import "../../PaymentMethodAccordion.css"; // Reuse existing styles
+import { AppSelect, AppCheckbox } from "../../ui";
+import "../../PaymentMethodAccordion.css";
 
-// Define stable default objects outside component
 const DEFAULT_SORT = { key: "default", direction: "desc" };
 const DEFAULT_FILTERS = {};
 const DEFAULT_SELECTED_ROWS = {};
@@ -15,65 +13,45 @@ const GroupedDataTable = ({
   rows = [],
   columns = [],
   showPagination = true,
-  // Sorting (Controlled)
+
   sort = DEFAULT_SORT,
   onSortChange,
-  // Selection (Controlled)
+
   enableSelection = false,
   selectionMode = "checkbox",
-  selectedRows = DEFAULT_SELECTED_ROWS, // { [rowKey]: true }
-  onRowSelect, // (row, checked) => void
-  onSelectAll, // (displayedRows, checked) => void
-  resolveRowKey, // (row, index) => string
-  // Filtering (UI triggers only)
+  selectedRows = DEFAULT_SELECTED_ROWS,
+  onRowSelect,
+  onSelectAll,
+  resolveRowKey,
+
   columnFilters = DEFAULT_FILTERS,
-  onFilterClick, // (event, column) => void
-  // Appearance
+  onFilterClick,
+
   activeTab = "all",
   rowRender,
-  group, // Context for rowRender
+  group,
   currencySymbol,
   className = "",
-  // Pagination Defaults
+
   defaultPageSize = 5,
   pageSizeOptions = [5, 10, 20, 50],
   compactEmpty = false,
   emptyTitle,
   emptySubtitle,
 }) => {
-  // --- Local State for Pagination ---
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(defaultPageSize);
 
-  // Reset page when key filters change
   useEffect(() => {
     setCurrentPage(1);
   }, [activeTab, columnFilters, sort]);
-
-  // Reset page when rows array identity changes significantly?
-  // Probably not needed if 'rows' changes on search, as safePage handles bounds.
-
-  // --- Sorting Logic ---
-  // The parent passes "rows". BUT, usually sorting happens *before* pagination.
-  // If the parent passes unsorted rows, we sort here.
-  // If the parent passes sorted rows, we just use them.
-  // Looking at GenericAccordionGroup, it calculates 'working' (sorted) then 'pageSlice'.
-  // So this component should receive *SEARCHED* but *UNSORTED* rows?
-  // OR *SORTED* rows?
-  // Use case: The headers have sort buttons. `onSortChange` updates state in parent?
-  // If we want this component to be self-contained for display:
-  // It handles sorting internally if `onSortChange` is NOT provided, or controlled if it IS.
-
-  // Let's implement internal sorting matching GenericAccordionGroup logic if explicit rows aren't pre-sorted.
-  // Actually, GenericAccordionGroup passes `sortByGroupKey`.
-  // Let's assume `rows` passed in are ALREADY filtered (search/tabs) but NOT sorted.
 
   const sortedRows = useMemo(() => {
     if (!sort || !sort.key || sort.key === "none" || sort.key === "default") {
       return rows;
     }
 
-    // Find column def
     const colDef = columns.find((c) => c.key === sort.key);
     if (!colDef) return rows;
 
@@ -97,22 +75,17 @@ const GroupedDataTable = ({
     });
   }, [rows, sort, columns]);
 
-  // --- Pagination Logic ---
   const totalFiltered = sortedRows.length;
   const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
 
-  // Ensure current page is valid
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
   if (safePage !== currentPage && totalFiltered > 0) {
-    // Schedule update if we are out of bounds (passive fix)
-    // or just use safePage for render
+
   }
 
   const start = (safePage - 1) * pageSize;
   const pageSlice = sortedRows.slice(start, start + pageSize);
 
-  // Derived Selection State
-  // Check selection against ALL sorted/filtered rows, not just the current page
   const allRowsSelected =
     enableSelection &&
     sortedRows.length > 0 &&
@@ -129,7 +102,6 @@ const GroupedDataTable = ({
       return selectedRows[key];
     });
 
-  // Handlers
   const handleSortClick = (colKey) => {
     if (!onSortChange) return;
 
@@ -145,7 +117,7 @@ const GroupedDataTable = ({
     } else {
       onSortChange({ key: colKey, direction: nextDir });
     }
-    setCurrentPage(1); // Reset page on sort
+    setCurrentPage(1);
   };
 
   const handlePageChange = (newPage) => {
@@ -158,17 +130,15 @@ const GroupedDataTable = ({
     setCurrentPage(1);
   };
 
-  // Layout Constants
   const BASE_VISIBLE_ROWS = 5;
   const ROW_HEIGHT = 48;
   const headerHeight = 48;
   const useScroll = pageSize > BASE_VISIBLE_ROWS;
-  // Only show scroll when we actually have more rows than visible area
+
   const hasMoreRowsThanVisible = pageSlice.length > BASE_VISIBLE_ROWS;
   const isEmpty = sortedRows.length === 0;
   const needsScrollContainer = !isEmpty && useScroll && hasMoreRowsThanVisible;
-  // If pageSlice is smaller than pageSize (e.g. last page), do we fill?
-  // GenericAccordionGroup logic:
+
   const fillerRowsCount =
     pageSlice.length > 0 && !useScroll && pageSlice.length < pageSize
       ? pageSize - pageSlice.length
@@ -213,18 +183,16 @@ const GroupedDataTable = ({
             <tr>
               {enableSelection && !rowRender && selectionMode === "checkbox" ? (
                 <th className="pm-select-col">
-                  <Checkbox
+                  <AppCheckbox
+                    size="small"
                     checked={!!allRowsSelected}
                     indeterminate={!!anyRowsSelected}
                     onChange={(e) => {
                       if (onSelectAll)
                         onSelectAll(sortedRows, e.target.checked);
                     }}
-                    sx={{
-                      color: "var(--pm-text-secondary, #aaa)",
-                      "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: "var(--pm-accent-color, #00dac6)" },
-                      padding: "4px"
-                    }}
+                    color="var(--pm-accent-color, #00dac6)"
+                    sx={{ color: "var(--pm-text-secondary, #aaa)" }}
                     inputProps={{ "aria-label": "Select all rows" }}
                   />
                 </th>
@@ -381,18 +349,16 @@ const GroupedDataTable = ({
                 >
                   {enableSelection && selectionMode === "checkbox" ? (
                     <td className="pm-select-cell">
-                      <Checkbox
+                      <AppCheckbox
+                        size="small"
                         checked={!!isSelected}
                         onChange={(e) =>
                           onRowSelect &&
                           onRowSelect(row, e.target.checked, actualIndex)
                         }
                         onClick={(e) => e.stopPropagation()}
-                        sx={{
-                          color: "var(--pm-text-secondary, #aaa)",
-                          "&.Mui-checked": { color: "var(--pm-accent-color, #00dac6)" },
-                          padding: "4px"
-                        }}
+                        color="var(--pm-accent-color, #00dac6)"
+                        sx={{ color: "var(--pm-text-secondary, #aaa)" }}
                       />
                     </td>
                   ) : null}
@@ -490,7 +456,7 @@ const GroupedDataTable = ({
               className="pm-page-btn"
               disabled={safePage <= 1}
               onClick={(e) => {
-                e.preventDefault(); // Prevent default action
+                e.preventDefault();
                 e.stopPropagation();
                 handlePageChange(safePage - 1);
               }}
@@ -511,7 +477,7 @@ const GroupedDataTable = ({
               className="pm-page-btn"
               disabled={safePage >= totalPages}
               onClick={(e) => {
-                e.preventDefault(); // Prevent default action
+                e.preventDefault();
                 e.stopPropagation();
                 handlePageChange(safePage + 1);
               }}

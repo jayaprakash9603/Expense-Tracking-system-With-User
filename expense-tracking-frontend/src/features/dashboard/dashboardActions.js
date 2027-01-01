@@ -1,15 +1,5 @@
-// Centralized dashboard action creators.
-// Each action receives necessary dependencies (e.g. navigate, optional api client) injected.
-// This makes the UI component lean and testable.
-
 import { api } from "../../config/api";
 
-/**
- * Build dashboard actions with injected dependencies.
- * @param {Object} deps
- * @param {Function} deps.navigate - navigation function from useNavigate.
- * @returns {{exportReports: Function, viewAllTransactions: Function, openFilter: Function}}
- */
 export function createDashboardActions({ navigate, settings } = {}) {
   const exportReports = async () => {
     try {

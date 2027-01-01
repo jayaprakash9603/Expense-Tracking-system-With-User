@@ -24,7 +24,6 @@ const MyGroupsTab = ({ filteredMyGroups, searchQuery }) => {
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Format amount to 1k, 1m, 1b, etc.
   const formatAmount = (amount) => {
     if (amount == null) return `${currencySymbol}0`;
 
@@ -43,11 +42,10 @@ const MyGroupsTab = ({ filteredMyGroups, searchQuery }) => {
     return `${currencySymbol}${amount}`;
   };
 
-  // Hide menu when clicking outside
   useEffect(() => {
     if (!openMenuId) return;
     const handleClick = (e) => {
-      // If click is outside any menu button or dropdown, close menu
+
       if (
         !e.target.closest(".group-menu-btn") &&
         !e.target.closest(".group-menu-dropdown")
@@ -91,7 +89,7 @@ const MyGroupsTab = ({ filteredMyGroups, searchQuery }) => {
                 e.currentTarget.style.boxShadow = "";
               }}
             >
-              {/* Three dots menu */}
+
               <div className="absolute top-4 right-4 z-10">
                 <button
                   onClick={() => handleMenuToggle(group.id)}
@@ -138,7 +136,6 @@ const MyGroupsTab = ({ filteredMyGroups, searchQuery }) => {
                   </div>
                 </button>
 
-                {/* Dropdown menu */}
                 {openMenuId === group.id && (
                   <div
                     className="absolute right-0 mt-2 w-48 rounded-lg py-2 z-20 group-menu-dropdown"

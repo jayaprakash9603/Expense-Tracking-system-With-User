@@ -24,15 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
-
-
-
-
-
 @Service
 public class ExcelService {
 
@@ -52,16 +43,10 @@ public class ExcelService {
         this.expenseMapper = expenseMapper;
     }
 
-    
-
-
     public ByteArrayInputStream generateExcel(List<Expense> expenses) throws IOException {
         ExcelGenerator<Expense> generator = new ExcelGenerator<>(new ExpenseColumnDefinition());
         return generator.generate(expenses);
     }
-
-    
-
 
     public ByteArrayInputStream generateEmptyExcelWithColumns() {
         try (Workbook workbook = new XSSFWorkbook();
@@ -83,9 +68,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateExpenseDetailsExcel(List<Expense> expenseDetails) {
         try {
             ExcelGenerator<Expense> generator = new ExcelGenerator<>(new ExpenseDetailsColumnDefinition());
@@ -95,9 +77,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateMonthlySummaryExcel(MonthlySummary summary) {
         try {
             return generateMonthlySummaryWithCategoryBreakdown(summary);
@@ -105,9 +84,6 @@ public class ExcelService {
             throw new RuntimeException("Failed to generate Excel file", e);
         }
     }
-
-    
-
 
     private ByteArrayInputStream generateMonthlySummaryWithCategoryBreakdown(MonthlySummary summary)
             throws IOException {
@@ -117,19 +93,14 @@ public class ExcelService {
             Sheet sheet = workbook.createSheet("Monthly Summary");
             CellStyle headerStyle = ExcelStyleFactory.createHeaderStyle(workbook);
 
-            
             createSummarySection(sheet, summary, headerStyle);
 
-            
             createCategoryBreakdownSection(sheet, summary.getCategoryBreakdown(), 3, headerStyle);
 
             workbook.write(out);
             return new ByteArrayInputStream(out.toByteArray());
         }
     }
-
-    
-
 
     private void createSummarySection(Sheet sheet, MonthlySummary summary, CellStyle headerStyle) {
         Row headerRow = sheet.createRow(0);
@@ -154,9 +125,6 @@ public class ExcelService {
         ExcelCellWriter.createAndWriteCell(summaryRow, 5, summary.getCreditDueMessage());
     }
 
-    
-
-
     private void createCategoryBreakdownSection(Sheet sheet, Map<String, BigDecimal> breakdown, int startRow,
             CellStyle headerStyle) {
         Row categoryHeaderRow = sheet.createRow(startRow);
@@ -171,9 +139,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateDailySummariesExcel(List<DailySummary> summaries) {
         try {
             ExcelGenerator<DailySummary> generator = new ExcelGenerator<>(new DailySummaryColumnDefinition());
@@ -182,9 +147,6 @@ public class ExcelService {
             throw new RuntimeException("Failed to generate Excel file", e);
         }
     }
-
-    
-
 
     public ByteArrayInputStream generateYearlySummariesExcel(List<DailySummary> summaries) {
         try {
@@ -195,9 +157,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generatePaymentMethodSummaryExcel(Map<String, Map<String, Double>> summary) {
         try (Workbook workbook = new XSSFWorkbook();
                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -205,13 +164,11 @@ public class ExcelService {
             Sheet sheet = workbook.createSheet("Payment Method Summary");
             CellStyle headerStyle = ExcelStyleFactory.createHeaderStyle(workbook);
 
-            
             Row headerRow = sheet.createRow(0);
             ExcelCellWriter.createHeaderCell(headerRow, 0, "Payment Method", headerStyle);
             ExcelCellWriter.createHeaderCell(headerRow, 1, "ExpenseCategory", headerStyle);
             ExcelCellWriter.createHeaderCell(headerRow, 2, "Amount", headerStyle);
 
-            
             int rowIdx = 1;
             for (Map.Entry<String, Map<String, Double>> entry : summary.entrySet()) {
                 String paymentMethod = entry.getKey();
@@ -230,9 +187,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateYearlySummaryExcel(Map<String, MonthlySummary> summary) {
         try {
             List<Map.Entry<String, MonthlySummary>> entries = new ArrayList<>(summary.entrySet());
@@ -244,9 +198,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateDailySummaryExcel(DailySummary summary) {
         try {
             ExcelGenerator<DailySummary> generator = new ExcelGenerator<>(new DailySummaryColumnDefinition());
@@ -256,9 +207,6 @@ public class ExcelService {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateMonthlySummariesExcel(List<MonthlySummary> summaries) {
         try {
             ExcelGenerator<MonthlySummary> generator = new ExcelGenerator<>(new MonthlySummaryColumnDefinition());
@@ -267,10 +215,6 @@ public class ExcelService {
             throw new RuntimeException("Failed to generate Excel file", e);
         }
     }
-
-    
-
-
 
     public List<Integer> saveAndReturnIds(MultipartFile file, Integer userId) throws Exception {
         List<Expense> expenses = expenseParser.parseExpenses(file);
@@ -284,17 +228,9 @@ public class ExcelService {
         return addedIds;
     }
 
-    
-
-
-
     public List<Expense> parseExcelFile(MultipartFile file) throws IOException {
         return expenseParser.parseExpenses(file);
     }
-
-    
-
-
 
     public List<Expense> parseExcelFile(java.io.InputStream input,
             ExpenseExcelParser.ParseProgressListener listener) throws IOException {
@@ -305,6 +241,4 @@ public class ExcelService {
         return categoryParser.parseCategories(file);
     }
 }
-
-
 

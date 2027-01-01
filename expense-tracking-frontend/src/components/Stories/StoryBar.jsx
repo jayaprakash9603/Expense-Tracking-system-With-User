@@ -1,8 +1,3 @@
-/**
- * StoryBar Component
- * Instagram-style horizontal story bar with colored bubble indicators
- * Displays at the top of the dashboard
- */
 import React, { useEffect, useCallback, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Box, Typography, IconButton, Skeleton, Tooltip } from "@mui/material";
@@ -21,25 +16,21 @@ const StoryBar = ({ userId }) => {
   const [scrollPosition, setScrollPosition] = React.useState(0);
   const scrollContainerRef = React.useRef(null);
 
-  // Connect to WebSocket for real-time story updates
   useStoryWebSocket(userId);
 
   const { stories, loading, error, unseenCount, wsConnected } = useSelector(
     (state) => state.story,
   );
 
-  // Fetch stories on mount
   useEffect(() => {
     if (userId) {
       dispatch(fetchStories(userId));
     }
   }, [userId, dispatch]);
 
-  // Group stories by type for better organization
   const groupedStories = useMemo(() => {
     if (!stories || stories.length === 0) return [];
 
-    // Sort by: unseen first, then by priority, then by createdAt
     return [...stories].sort((a, b) => {
       if (a.seen !== b.seen) return a.seen ? 1 : -1;
       if (a.priority !== b.priority)
@@ -72,7 +63,6 @@ const StoryBar = ({ userId }) => {
     [dispatch],
   );
 
-  // Don't render if no stories
   if (!loading && (!groupedStories || groupedStories.length === 0)) {
     return null;
   }
@@ -92,7 +82,7 @@ const StoryBar = ({ userId }) => {
         overflow: "hidden",
       }}
     >
-      {/* Story Icon & Title */}
+
       <Box
         sx={{
           display: "flex",
@@ -150,7 +140,6 @@ const StoryBar = ({ userId }) => {
         </Typography>
       </Box>
 
-      {/* Left Scroll Button */}
       {scrollPosition > 0 && (
         <IconButton
           onClick={() => handleScroll("left")}
@@ -170,7 +159,6 @@ const StoryBar = ({ userId }) => {
         </IconButton>
       )}
 
-      {/* Story Bubbles Container */}
       <Box
         ref={scrollContainerRef}
         sx={{
@@ -185,7 +173,7 @@ const StoryBar = ({ userId }) => {
         onScroll={(e) => setScrollPosition(e.target.scrollLeft)}
       >
         {loading
-          ? // Loading skeletons
+          ?
             Array.from({ length: 5 }).map((_, index) => (
               <Box
                 key={index}
@@ -210,7 +198,7 @@ const StoryBar = ({ userId }) => {
                 />
               </Box>
             ))
-          : // Story bubbles
+          :
             groupedStories.map((story, index) => (
               <StoryBubble
                 key={story.id}
@@ -220,7 +208,6 @@ const StoryBar = ({ userId }) => {
             ))}
       </Box>
 
-      {/* Right Scroll Button */}
       {groupedStories.length > 4 && (
         <IconButton
           onClick={() => handleScroll("right")}
@@ -240,7 +227,6 @@ const StoryBar = ({ userId }) => {
         </IconButton>
       )}
 
-      {/* Error Message */}
       {error && (
         <Typography
           variant="caption"

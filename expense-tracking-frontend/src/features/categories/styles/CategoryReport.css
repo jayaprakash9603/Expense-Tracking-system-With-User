@@ -1,7 +1,7 @@
 .category-report {
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
-  /* margin-top: 50px; */
+
   margin-right: 20px;
   padding-left: 24px;
   padding-right: 24px;
@@ -10,10 +10,9 @@
   color: #fff;
   overflow-y: auto;
   overflow-x: hidden;
-  position: relative; /* establish stacking context for sticky header */
+  position: relative;
 }
 
-/* Theme Variables (align with other report pages) */
 .light.category-report,
 .light .category-report {
   --chip-bg: #f5f5f5;
@@ -41,7 +40,6 @@
   color: #14b8a6;
 }
 
-/* Header Styles */
 .category-report-header {
   display: flex;
   justify-content: space-between;
@@ -50,7 +48,7 @@
   padding-bottom: 24px;
   border-bottom: 1px solid #2a2a2a;
   padding-top: 24px;
-  /* Sticky header within the scrollable report container */
+
   position: sticky;
   top: 0;
   z-index: 10;
@@ -104,7 +102,6 @@
   border-color: #14b8a6;
 }
 
-/* Overview Cards */
 .category-overview-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -173,7 +170,6 @@
   color: #ef4444;
 }
 
-/* Charts Grid */
 .charts-grid {
   display: flex;
   flex-direction: column;
@@ -197,10 +193,9 @@
   padding: 24px;
   transition: box-shadow 0.2s;
   position: relative;
-  overflow: hidden; /* prevent inner content bleeding over sticky header */
-  z-index: 1; /* stay below sticky header */
+  overflow: hidden;
+  z-index: 1;
 }
-
 
 .chart-header {
   margin-bottom: 5px;
@@ -221,7 +216,6 @@
   color: #888;
 }
 
-/* Distribution layout */
 .distribution-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -311,7 +305,6 @@
   border-radius: 999px;
 }
 
-/* Performance Table */
 .performance-table {
   overflow-x: auto;
 }
@@ -364,7 +357,6 @@
   color: #ef4444;
 }
 
-/* Skeleton Loading Styles */
 .skeleton {
   animation: skeleton-loading 1.5s infinite ease-in-out;
 }
@@ -390,7 +382,6 @@
   }
 }
 
-/* Header Skeleton */
 .skeleton-title {
   height: 32px;
   width: 300px;
@@ -419,7 +410,6 @@
   border-radius: 6px;
 }
 
-/* Overview Card Skeleton */
 .overview-card.skeleton {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
@@ -428,7 +418,7 @@
 .skeleton-icon {
   width: 60px;
   height: 60px;
-  /* background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%); */
+
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s infinite;
   border-radius: 12px;
@@ -463,7 +453,6 @@
   border-radius: 4px;
 }
 
-/* Chart Skeleton */
 .chart-container.skeleton {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
@@ -489,7 +478,7 @@
 }
 
 .skeleton-chart-body {
-  /* background: #1a1a1a; */
+
   border-radius: 8px;
   display: flex;
   align-items: end;
@@ -523,7 +512,6 @@
   min-height: 20px;
 }
 
-/* Table Skeleton */
 .skeleton-table {
   width: 100%;
 }
@@ -562,24 +550,22 @@
   border-radius: 4px;
 }
 
-/* Hide scrollbars but keep scrolling (cross-browser) */
 .category-report {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .category-report::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
 .performance-table {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .performance-table::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
   .chart-row {
     grid-template-columns: 1fr;
@@ -591,12 +577,10 @@
   }
 }
 
-/* Ensure Recharts tooltip stays below sticky header */
 .category-report .recharts-tooltip-wrapper {
-  z-index: 10 !important; /* header uses 20+ */
+  z-index: 10 !important;
 }
 
-/* Optional: subtle shadow under sticky header to mask content edges */
 .category-report-header {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
 }
@@ -631,7 +615,6 @@
     max-height: 200px;
   }
 
-  /* Skeleton responsive adjustments */
   .skeleton-title {
     width: 250px;
   }
@@ -657,7 +640,6 @@
     height: calc(100vh - 80px);
   }
 
-  /* Mobile skeleton adjustments */
   .skeleton-title {
     width: 200px;
     height: 28px;
@@ -688,7 +670,6 @@
   }
 }
 
-/* Additional skeleton animations for better UX */
 .skeleton-bar:nth-child(1) {
   animation-delay: 0.1s;
 }
@@ -742,7 +723,6 @@
   animation-delay: 0.9s;
 }
 
-/* Skeleton loading state improvements */
 .overview-card.skeleton:hover {
   transform: none;
   box-shadow: none;

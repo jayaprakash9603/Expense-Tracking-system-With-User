@@ -2,18 +2,9 @@ import { useMemo } from "react";
 import dayjs from "dayjs";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * Shared hook to generate standard expense table columns.
- * Used by GroupedExpensesAccordion, NewBudget, etc.
- *
- * @param {Function} t - Translation function
- * @param {Function} navigate - Navigation function (for view link)
- * @param {Object} options - { includeCredit, includeNet, includeActions, ... }
- */
 export const useStandardExpenseColumns = (t, navigate, options = {}) => {
   const { colors } = useTheme();
 
-  // Helper to safely access data whether it's flat or nested (row.details/row.expense)
   const getValue = (row, field) => {
     const d = row?.details || row?.expense || row || {};
     return d[field];
@@ -34,12 +25,10 @@ export const useStandardExpenseColumns = (t, navigate, options = {}) => {
     return d.id;
   };
 
-  // Generate view URL for tooltips
   const getViewExpenseUrl = (expenseId) => {
     return `${window.location.origin}/expenses/view/${expenseId}`;
   };
 
-  // Click handler for expense name
   const handleNameClick = (e, expenseId) => {
     e.preventDefault();
     e.stopPropagation();
@@ -57,7 +46,7 @@ export const useStandardExpenseColumns = (t, navigate, options = {}) => {
         filterType: "date",
         sortable: true,
         width: "100px",
-        value: (row) => row.date, // Date is usually on the root row object in grouped data
+        value: (row) => row.date,
         render: (val) => (val ? dayjs(val).format("DD MMM YYYY") : "-"),
         sortValue: (row) => (row.date ? new Date(row.date).getTime() : 0),
       },
@@ -77,7 +66,7 @@ export const useStandardExpenseColumns = (t, navigate, options = {}) => {
         filterable: true,
         filterType: "text",
         sortable: true,
-        width: "230px", // Matched GroupedExpensesAccordion
+        width: "230px",
         value: (row) => getValue(row, "expenseName"),
         sortValue: (row) => (getValue(row, "expenseName") || "").toLowerCase(),
         render: (val, row) => {

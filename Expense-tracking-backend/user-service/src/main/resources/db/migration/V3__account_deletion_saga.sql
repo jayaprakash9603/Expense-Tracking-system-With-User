@@ -1,6 +1,3 @@
--- Five-day account-deletion saga: adds lifecycle columns to users and creates
--- saga / step / outbox tables. Safe to run against MySQL 8+.
-
 ALTER TABLE users
     ADD COLUMN account_status VARCHAR(32) NOT NULL DEFAULT 'ACTIVE',
     ADD COLUMN deletion_initiator VARCHAR(16) NULL,

@@ -1,12 +1,6 @@
 import React from "react";
 import NoDataPlaceholder from "./NoDataPlaceholder";
 
-/*
-  FriendsEmptyState
-  Props:
-    type: 'suggestions' | 'requests' | 'friends' | 'shared'
-    searchActive: boolean (was user searching?)
-*/
 const messages = {
   suggestions: {
     base: "No friend suggestions available",

@@ -33,7 +33,7 @@ const initialState = {
   currentCategory: null,
   categoryExpenses: null,
   error: "",
-  // Category Analytics state
+
   categoryAnalytics: null,
   categoryAnalyticsLoading: false,
   categoryAnalyticsError: null,
@@ -41,7 +41,7 @@ const initialState = {
 
 const categoryReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch all categories
+
     case FETCH_CATEGORIES_REQUEST:
       return {
         ...state,
@@ -62,7 +62,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Fetch uncategorized expenses
     case FETCH_UNCATEGORIZED_EXPENSES_REQUEST:
       return {
         ...state,
@@ -83,7 +82,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Create a new category
     case CREATE_CATEGORY_REQUEST:
       return {
         ...state,
@@ -114,7 +112,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Fetch a single category by ID
     case FETCH_CATEGORY_REQUEST:
       return {
         ...state,
@@ -134,7 +131,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Update an existing category
     case UPDATE_CATEGORY_REQUEST:
       return {
         ...state,
@@ -161,7 +157,6 @@ const categoryReducer = (state = initialState, action) => {
         ),
       };
 
-    // Fetch expenses for a specific category
     case FETCH_CATEGORY_EXPENSES_REQUEST:
       return {
         ...state,
@@ -181,7 +176,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Delete a category
     case DELETE_CATEGORY_SUCCESS:
       return {
         ...state,
@@ -195,7 +189,6 @@ const categoryReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Category Analytics
     case FETCH_CATEGORY_ANALYTICS_REQUEST:
       return {
         ...state,

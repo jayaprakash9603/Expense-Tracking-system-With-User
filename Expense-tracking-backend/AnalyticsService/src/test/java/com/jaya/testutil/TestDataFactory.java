@@ -16,8 +16,6 @@ public class TestDataFactory {
     public static final Integer TEST_PAYMENT_METHOD_ID = 5;
     public static final Integer TEST_BILL_ID = 7;
 
-    // ─── Expense Summary ────────────────────────────────────────────
-
     public static Map<String, Object> buildExpenseSummary() {
         Map<String, Object> summary = new HashMap<>();
         summary.put("currentMonthLosses", 5000.0);
@@ -57,8 +55,6 @@ public class TestDataFactory {
         return topExpenses;
     }
 
-    // ─── Budget Reports ─────────────────────────────────────────────
-
     public static List<Map<String, Object>> buildBudgetReports() {
         List<Map<String, Object>> reports = new ArrayList<>();
         Map<String, Object> report = new HashMap<>();
@@ -84,16 +80,12 @@ public class TestDataFactory {
         return reports;
     }
 
-    // ─── Friendship Stats ───────────────────────────────────────────
-
     public static Map<String, Object> buildFriendshipStats() {
         Map<String, Object> stats = new HashMap<>();
         stats.put("totalFriends", 12);
         stats.put("incomingRequests", 3);
         return stats;
     }
-
-    // ─── Group Data ─────────────────────────────────────────────────
 
     public static List<Map<String, Object>> buildGroupsList(int count) {
         List<Map<String, Object>> groups = new ArrayList<>();
@@ -105,8 +97,6 @@ public class TestDataFactory {
         }
         return groups;
     }
-
-    // ─── Category Data ──────────────────────────────────────────────
 
     public static Map<String, Object> buildCategoryById() {
         Map<String, Object> category = new HashMap<>();
@@ -137,12 +127,9 @@ public class TestDataFactory {
         return response;
     }
 
-    // ─── Expense Wrapper (detailed format from Feign) ───────────────
-
     public static List<Map<String, Object>> buildExpenseWrapperList() {
         List<Map<String, Object>> expenses = new ArrayList<>();
 
-        // Expense 1
         Map<String, Object> wrapper1 = new HashMap<>();
         Map<String, Object> expense1 = new HashMap<>();
         expense1.put("id", 1);
@@ -159,7 +146,6 @@ public class TestDataFactory {
         wrapper1.put("budgetIds", List.of(1, 2));
         expenses.add(wrapper1);
 
-        // Expense 2
         Map<String, Object> wrapper2 = new HashMap<>();
         Map<String, Object> expense2 = new HashMap<>();
         expense2.put("id", 2);
@@ -176,7 +162,6 @@ public class TestDataFactory {
         wrapper2.put("budgetIds", List.of(1));
         expenses.add(wrapper2);
 
-        // Expense 3 - current month
         Map<String, Object> wrapper3 = new HashMap<>();
         Map<String, Object> expense3 = new HashMap<>();
         expense3.put("id", 3);
@@ -196,8 +181,6 @@ public class TestDataFactory {
         return expenses;
     }
 
-    // ─── Payment Method Data ────────────────────────────────────────
-
     public static Map<String, Object> buildPaymentMethodById() {
         Map<String, Object> pm = new HashMap<>();
         pm.put("id", TEST_PAYMENT_METHOD_ID);
@@ -205,8 +188,6 @@ public class TestDataFactory {
         pm.put("type", "digital");
         return pm;
     }
-
-    // ─── Bill Data ──────────────────────────────────────────────────
 
     public static Map<String, Object> buildBillById() {
         Map<String, Object> bill = new HashMap<>();
@@ -216,8 +197,6 @@ public class TestDataFactory {
         bill.put("type", "utility");
         return bill;
     }
-
-    // ─── AnalyticsRequestDTO Builders ───────────────────────────────
 
     public static AnalyticsRequestDTO buildCategoryAnalyticsRequest() {
         return AnalyticsRequestDTO.builder()
@@ -251,8 +230,6 @@ public class TestDataFactory {
                 .targetId(TEST_TARGET_ID)
                 .build();
     }
-
-    // ─── Categorized Expense Data (for VisualReportService) ─────────
 
     public static Map<String, Object> buildCategorizedExpenseData() {
         Map<String, Object> data = new HashMap<>();
@@ -288,8 +265,6 @@ public class TestDataFactory {
 
         return data;
     }
-
-    // ─── VisualReportRequest Builder ────────────────────────────────
 
     public static VisualReportRequest buildDefaultVisualReportRequest() {
         return VisualReportRequest.builder()

@@ -1,8 +1,3 @@
-/**
- * ActivityEmptyState Component
- * Displays when no activities are available.
- */
-
 import React from "react";
 import { Box, Typography, Button } from "@mui/material";
 import {
@@ -45,7 +40,7 @@ const ActivityEmptyState = ({
         minHeight: 300,
       }}
     >
-      {/* Icon */}
+
       <Box
         sx={{
           width: 80,
@@ -65,7 +60,6 @@ const ActivityEmptyState = ({
         )}
       </Box>
 
-      {/* Message */}
       <Typography
         variant="h6"
         sx={{
@@ -89,7 +83,6 @@ const ActivityEmptyState = ({
         {subMessage || defaultSubMessage}
       </Typography>
 
-      {/* Actions */}
       <Box sx={{ display: "flex", gap: 2 }}>
         {hasFilters && onResetFilters && (
           <Button

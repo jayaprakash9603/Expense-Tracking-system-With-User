@@ -32,7 +32,6 @@ export function useExpenseUploadFlow({ targetId = "" }) {
     pollIntervalMs: EXPENSE_POLL_INTERVAL_MS,
   });
 
-  // Parsing runs as a server-side job so the dialog can show the real percentage.
   const parseFile = useCallback(
     (file, onProgress) =>
       runTrackedParse({
@@ -79,7 +78,6 @@ export function useExpenseUploadFlow({ targetId = "" }) {
     setEntries((current) => current.filter((entry) => getExpenseRowKey(entry) !== rowKey));
   }, []);
 
-  // Inserts the copy directly after its source so it appears next to the original.
   const duplicateEntry = useCallback((rowKey) => {
     setEntries((current) => {
       const index = current.findIndex((entry) => getExpenseRowKey(entry) === rowKey);

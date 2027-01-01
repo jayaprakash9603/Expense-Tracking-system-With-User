@@ -10,9 +10,6 @@ import { formatAmount as fmt } from "../utils/formatting/formatAmount";
 import { GenericAccordionGroup } from "./GenericAccordionGroup";
 import { setExpenseSelection } from "../Redux/SharedSelection/sharedSelection.action";
 
-/**
- * Budget Accordion Group - uses GenericAccordionGroup for consistent UI
- */
 const BudgetAccordionGroup = ({ budgets }) => {
   const { colors, mode } = useTheme();
   const settings = useUserSettings();
@@ -39,7 +36,6 @@ const BudgetAccordionGroup = ({ budgets }) => {
     [dispatch]
   );
 
-  // Handle expense name click - navigate to view expense page
   const handleNameClick = useCallback(
     (e, expenseId) => {
       e.preventDefault();
@@ -51,7 +47,6 @@ const BudgetAccordionGroup = ({ budgets }) => {
     [navigate],
   );
 
-  // Get full URL for expense view page (for tooltip)
   const getViewExpenseUrl = useCallback((expenseId) => {
     return `${window.location.origin}/expenses/view/${expenseId}`;
   }, []);
@@ -73,7 +68,6 @@ const BudgetAccordionGroup = ({ budgets }) => {
     );
   }
 
-  // Transform budgets to GenericAccordionGroup format with defensive deduplication
   const uniqueBudgets = [];
   const seenBudgetKeys = new Set();
   for (const b of budgets) {
@@ -88,18 +82,16 @@ const BudgetAccordionGroup = ({ budgets }) => {
     count: budget.transactions || budget.expenses?.length || 0,
     totalAmount: budget.totalLoss,
     items: budget.expenses || [],
-    // Store budget metadata for custom header
+
     _metadata: budget,
   }));
 
-  // Define tabs
   const tabs = [
     { key: "all", label: "All" },
     { key: "loss", label: "Loss" },
     { key: "profit", label: "Gain" },
   ];
 
-  // Define columns for expense table
   const columns = [
     {
       key: "name",
@@ -166,17 +158,15 @@ const BudgetAccordionGroup = ({ budgets }) => {
     },
   ];
 
-  // Classify function for tab filtering
   const classify = (row) => {
     const type = row.type?.toLowerCase() || "";
     if (type === "loss") return "loss";
     if (type === "gain") return "profit";
-    // Fallback to amount-based classification
+
     const amount = row.amount || 0;
     return amount < 0 ? "loss" : "profit";
   };
 
-  // Custom header renderer for budget-specific display
   const headerRender = (group, isOpen, toggleFn) => {
     const budget = group._metadata;
     let percentageColor = "#51cf66";
@@ -204,7 +194,7 @@ const BudgetAccordionGroup = ({ budgets }) => {
           minHeight: "72px",
         }}
       >
-        {/* Left section */}
+
         <Box style={{ flex: 1, display: "flex", alignItems: "center" }}>
           <Box style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <Box
@@ -250,7 +240,6 @@ const BudgetAccordionGroup = ({ budgets }) => {
           </Typography>
         </Box>
 
-        {/* Right section with stats */}
         <Box
           style={{
             display: "flex",
@@ -325,7 +314,6 @@ const BudgetAccordionGroup = ({ budgets }) => {
     );
   };
 
-  // Custom row renderer to add budget summary above the table
   const rowRender = (row, group, activeTab) => {
     const type = row.type?.toLowerCase() || "";
     let amountClass = "";

@@ -1,9 +1,8 @@
-/* Enhanced Budget Report Styles */
 .budget-report-container {
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
   margin-right: 20px;
-  /* margin-top: 50px; */
+
   padding: 20px;
   background: #0b0b0b;
   border-radius: 12px;
@@ -12,7 +11,6 @@
   color: #ffffff;
 }
 
-/* Header Styles */
 .budget-report-header {
   display: flex;
   justify-content: space-between;
@@ -77,7 +75,6 @@
   color: #00dac6 !important;
 }
 
-/* Health Status Card */
 .budget-report-health-status-card {
   background: linear-gradient(135deg, #1b1b1b 0%, #2a2a2a 100%) !important;
   border: 1px solid rgba(0, 218, 198, 0.2) !important;
@@ -148,16 +145,14 @@
   margin-top: 8px;
 }
 
-/* Overview Cards */
 .budget-report-overview-cards {
-  /* Force overview cards into a single horizontal row.
-     Use horizontal scroll when viewport is too narrow. */
+
   display: flex;
   gap: 12px;
   margin-bottom: 32px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 8px; /* space for scrollbar */
+  padding-bottom: 8px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -168,8 +163,8 @@
   transition: all 0.3s ease !important;
   position: relative;
   overflow: hidden;
-  /* Fixed card width so cards align on a single line */
-  flex: 0 0 240px; /* compact card width */
+
+  flex: 0 0 240px;
   min-width: 220px;
   margin-top: 10px;
 }
@@ -228,7 +223,6 @@
   color: #06d6a0;
 }
 
-/* Tabs */
 .budget-report-tabs-container {
   background: linear-gradient(135deg, #1b1b1b 0%, #2a2a2a 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -270,14 +264,13 @@
   display: flex;
   width: 100%;
   justify-content: space-between;
-  gap: 8px; /* spacing between tabs so active backgrounds don't touch */
+  gap: 8px;
 }
 
 .budget-report-tabs .MuiTabs-indicator {
   display: none;
 }
 
-/* Charts Grid */
 .budget-report-charts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
@@ -285,7 +278,6 @@
   margin-bottom: 32px;
 }
 
-/* Wrapper used to make two cards split a single full-width row 50/50 */
 .two-column-split {
   grid-column: 1 / -1;
   display: grid;
@@ -300,7 +292,7 @@
   border-radius: 16px !important;
   transition: all 0.3s ease !important;
   overflow: hidden;
-  margin: 10px; /* added */
+  margin: 10px;
 }
 
 .budget-report-chart-title {
@@ -321,7 +313,6 @@
   margin-top: 16px;
 }
 
-/* Custom Tooltips */
 .budget-report-custom-tooltip,
 .budget-report-enhanced-tooltip {
   background: rgba(27, 27, 27, 0.95) !important;
@@ -375,7 +366,6 @@
   font-size: 12px;
 }
 
-/* Comparison Styles */
 .comparison-list {
   display: flex;
   flex-direction: column;
@@ -407,7 +397,6 @@
   text-align: right;
 }
 
-/* Forecast Styles */
 .forecast-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -451,7 +440,6 @@
   align-items: center;
 }
 
-/* Patterns Styles */
 .patterns-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -464,7 +452,7 @@
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
-  margin: 10px; /* added */
+  margin: 10px;
 }
 
 .pattern-header {
@@ -474,7 +462,6 @@
   margin-bottom: 12px;
 }
 
-/* Goals Styles */
 .goals-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -487,9 +474,8 @@
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
-  margin: 10px; /* added */
+  margin: 10px;
 }
-
 
 .goal-header {
   display: flex;
@@ -509,7 +495,6 @@
   margin-bottom: 8px;
 }
 
-/* Insights Section */
 .budget-report-insights-section {
   background: linear-gradient(135deg, #1b1b1b 0%, #2a2a2a 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -538,7 +523,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
   position: relative;
-  margin: 10px; /* added */
+  margin: 10px;
 }
 
 .budget-report-insight-card::before {
@@ -601,7 +586,6 @@
   border-left: 3px solid #00dac6;
 }
 
-/* Breakdown Table */
 .budget-report-breakdown-table {
   background: linear-gradient(135deg, #1b1b1b 0%, #2a2a2a 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -642,7 +626,6 @@
   font-size: 14px;
 }
 
-/* Expenses tab - Transactions table (MUI Table) */
 .budget-report-breakdown-table table {
   width: 100%;
   border-collapse: collapse;
@@ -672,13 +655,11 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* Right align numeric columns */
 .budget-report-breakdown-table tbody td[align="right"] {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-/* Truncate long comments */
 .budget-report-breakdown-table tbody td:last-child {
   max-width: 260px;
   white-space: nowrap;
@@ -686,7 +667,6 @@
   text-overflow: ellipsis;
 }
 
-/* Category breakdown list used below the table */
 .category-breakdown-list {
   display: flex;
   flex-direction: column;
@@ -732,7 +712,6 @@
   font-size: 12px;
 }
 
-/* Responsive tweaks for the MUI table inside breakdown card */
 @media (max-width: 768px) {
   .budget-report-breakdown-table thead th {
     display: none;
@@ -787,7 +766,6 @@
   color: #06d6a0;
 }
 
-/* Skeleton Loading */
 .budget-report-skeleton {
   background: linear-gradient(
     90deg,
@@ -828,13 +806,11 @@
   margin-top: 16px;
 }
 
-/* Responsive Design */
 @media (max-width: 1024px) {
   .budget-report-charts-grid {
     grid-template-columns: 1fr;
   }
 
-  /* collapse the two-column split to single column on smaller screens */
   .two-column-split {
     grid-template-columns: 1fr !important;
   }
@@ -934,7 +910,6 @@
   }
 }
 
-/* Print Styles */
 @media print {
   .budget-report-container {
     background: white !important;
@@ -952,14 +927,12 @@
   }
 }
 
-/* Dark mode enhancements */
 @media (prefers-color-scheme: dark) {
   .budget-report-container {
     background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
   }
 }
 
-/* High contrast mode */
 @media (prefers-contrast: high) {
   .budget-report-chart-container {
     border: 2px solid #00dac6 !important;
@@ -970,7 +943,6 @@
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .budget-report-overview-card,
   .budget-report-chart-container,

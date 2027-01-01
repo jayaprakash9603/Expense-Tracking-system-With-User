@@ -15,8 +15,7 @@ spring:
           default:
             connectTimeout: 5000
             readTimeout: 5000
-            # basic = method + URL + status + timing only.
-            # full/headers would leak Authorization (JWT) and X-Service-Token headers.
+
             loggerLevel: basic
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:5000/notification_service?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false}
@@ -31,22 +30,21 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
-        # Batch processing configuration for optimal bulk operations
+
         jdbc:
-          batch_size: 50 # Process 50 inserts/updates in a single batch
-        order_inserts: true # Order SQL inserts for better batching
-        order_updates: true # Order SQL updates for better batching
-        # Enable query plan cache for frequently executed queries
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
         query:
           plan_cache_max_size: 2048
           plan_parameter_metadata_max_size: 128
 
-  # Kafka Configuration
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
       group-id: notification-service-group
-      auto-offset-reset: earliest # Changed from 'latest' to 'earliest' to not miss messages
+      auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       enable-auto-commit: true
@@ -65,11 +63,10 @@ spring:
       properties:
         spring.json.add.type.headers: false
     listener:
-      concurrency: 3 # Run 3 concurrent consumers per topic for better throughput
+      concurrency: 3
       ack-mode: batch
       poll-timeout: 1000
 
-# Kafka Topics Configuration
 kafka:
   topics:
     expense-events: expense-events
@@ -94,7 +91,6 @@ eureka:
     serviceUrl:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
 
-# Logging Configuration
 logging:
   level:
     com.jaya: INFO

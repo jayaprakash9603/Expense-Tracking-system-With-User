@@ -12,10 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -24,7 +20,6 @@ public class PaymentReportPreferenceService {
     private final PaymentReportPreferenceRepository paymentReportPreferenceRepository;
     private final UserService userService;
 
-    
     private static final String DEFAULT_LAYOUT_CONFIG = """
             [
               {"id":"overview-cards","name":"Overview Cards","visible":true,"type":"full"},
@@ -37,10 +32,6 @@ public class PaymentReportPreferenceService {
             ]
             """.trim();
 
-    
-
-
-
     @Transactional(readOnly = true)
     public PaymentReportPreferenceDTO getUserPaymentReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -50,7 +41,7 @@ public class PaymentReportPreferenceService {
         if (existing.isPresent()) {
             return toDTO(existing.get());
         } else {
-            
+
             PaymentReportPreferenceDTO defaultDto = new PaymentReportPreferenceDTO();
             defaultDto.setUserId(user.getId());
             defaultDto.setLayoutConfig(DEFAULT_LAYOUT_CONFIG);
@@ -62,9 +53,6 @@ public class PaymentReportPreferenceService {
             return defaultDto;
         }
     }
-
-    
-
 
     @Transactional
     public PaymentReportPreferenceDTO savePaymentReportPreference(String jwt, String layoutConfig) {
@@ -84,9 +72,6 @@ public class PaymentReportPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
     @Transactional
     public void resetPaymentReportPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -95,9 +80,6 @@ public class PaymentReportPreferenceService {
 
         log.info("Payment report preference reset for user: userId={}", user.getId());
     }
-
-    
-
 
     private PaymentReportPreferenceDTO toDTO(PaymentReportPreference entity) {
         PaymentReportPreferenceDTO dto = new PaymentReportPreferenceDTO();

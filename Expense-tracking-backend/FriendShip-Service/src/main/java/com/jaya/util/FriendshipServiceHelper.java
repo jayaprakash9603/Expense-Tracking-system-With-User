@@ -11,10 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Friendship-service-specific helper. Named to avoid conflict with com.jaya.util.ServiceHelper
- * from other services in monolithic mode.
- */
 @Component("friendshipServiceHelper")
 @Slf4j
 public class FriendshipServiceHelper {

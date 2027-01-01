@@ -20,26 +20,6 @@ import FilterPopover from "../../ui/FilterPopover";
 import { useTheme } from "../../../hooks/useTheme";
 import { applyColumnFilter } from "../../../utils/data/filterLogic";
 
-/**
- * CustomDataTable - A reusable, customizable data table component
- *
- * @param {Object} props
- * @param {Array} props.data - Array of data objects to display
- * @param {Array} props.columns - Column definitions with field, label, width, sortable, render options
- * @param {string} props.searchPlaceholder - Placeholder text for search input
- * @param {Array} props.searchFields - Fields to search in (e.g., ['name', 'description'])
- * @param {Object} props.filterConfig - Filter configuration { field, options: [{value, label}] }
- * @param {number} props.rowsPerPage - Number of rows per page (default: 5)
- * @param {string} props.emptyMessage - Message when no data
- * @param {string} props.noMatchMessage - Message when no filter matches
- * @param {boolean} props.loading - Show skeleton loading state
- * @param {number} props.skeletonRows - Number of skeleton rows to show
- * @param {Object} props.fontSize - Font size configuration { header, cell, search, filter, chip }
- * @param {Object} props.padding - Padding configuration { header, cell }
- * @param {number} props.rowHeight - Height of each row
- * @param {Function} props.onRowClick - Callback when row is clicked
- * @param {string} props.accentColor - Accent color for interactive elements
- */
 const CustomDataTable = ({
   data = [],
   columns = [],
@@ -59,7 +39,6 @@ const CustomDataTable = ({
 }) => {
   const { colors } = useTheme();
 
-  // State - must be called before any conditional returns
   const [search, setSearch] = useState("");
   const [filterValue, setFilterValue] = useState("all");
   const [sort, setSort] = useState({
@@ -73,7 +52,6 @@ const CustomDataTable = ({
     if (col.type) return col.type;
     if (col.sortType) return col.sortType;
 
-    // Auto-detect based on field name or label
     const f = (col.field || "").toLowerCase();
     const l = (col.label || "").toLowerCase();
 
@@ -101,7 +79,6 @@ const CustomDataTable = ({
     return "text";
   };
 
-  // Column Filters State
   const [columnFilters, setColumnFilters] = useState({});
   const [activeFilterColumn, setActiveFilterColumn] = useState(null);
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
@@ -135,7 +112,6 @@ const CustomDataTable = ({
     });
   }, [activeFilterColumn]);
 
-  // Handle sort
   const handleSort = useCallback((field) => {
     setSort((prev) => ({
       field,
@@ -144,7 +120,6 @@ const CustomDataTable = ({
     }));
   }, []);
 
-  // Get sort icon
   const getSortIcon = useCallback(
     (field) => {
       if (sort.field !== field) {
@@ -159,13 +134,11 @@ const CustomDataTable = ({
     [sort, accentColor],
   );
 
-  // Filtered and sorted data
   const processedData = useMemo(() => {
     if (!data || data.length === 0) return [];
 
     let filtered = [...data];
 
-    // Apply search filter
     if (search.trim() && searchFields.length > 0) {
       const searchLower = search.toLowerCase();
       filtered = filtered.filter((item) =>
@@ -177,14 +150,12 @@ const CustomDataTable = ({
       );
     }
 
-    // Apply dropdown filter
     if (filterConfig && filterValue !== "all") {
       filtered = filtered.filter(
         (item) => item[filterConfig.field] === filterValue,
       );
     }
 
-    // Apply column filters
     if (Object.keys(columnFilters).length > 0) {
       filtered = filtered.filter((item) => {
         return Object.entries(columnFilters).every(
@@ -194,23 +165,20 @@ const CustomDataTable = ({
 
             const itemValue = item[field];
             const colDef = columns.find((c) => c.field === field);
-            // Use type from detection
+
             const type = detectColumnType(colDef);
 
-            // Use centralized filter logic
             return applyColumnFilter(itemValue, { operator, value }, type);
           },
         );
       });
     }
 
-    // Apply sorting
     filtered.sort((a, b) => {
       const col = columns.find((c) => c.field === sort.field);
       let aVal = a[sort.field];
       let bVal = b[sort.field];
 
-      // Handle different types based on column sortType
       if (col?.sortType === "number") {
         aVal = Number(aVal) || 0;
         bVal = Number(bVal) || 0;
@@ -239,26 +207,21 @@ const CustomDataTable = ({
     columnFilters,
   ]);
 
-  // Paginated data
   const paginatedData = useMemo(() => {
     const start = page * rowsPerPage;
     return processedData.slice(start, start + rowsPerPage);
   }, [processedData, page, rowsPerPage]);
 
-  // Total pages
   const totalPages = Math.ceil(processedData.length / rowsPerPage);
 
-  // Reset page when filters change
   useEffect(() => {
     setPage(0);
   }, [search, filterValue]);
 
-  // Guard against undefined colors - AFTER all hooks
   if (!colors) {
     return null;
   }
 
-  // Handle fontSize presets or custom object
   const fontSizePresets = {
     small: {
       header: "0.65rem",
@@ -298,7 +261,6 @@ const CustomDataTable = ({
     count: resolvedFontSize?.count || "0.75rem",
   };
 
-  // Handle padding presets or custom object
   const paddingPresets = {
     compact: { header: "8px 10px", cell: "8px 10px" },
     normal: { header: "10px 12px", cell: "10px 12px" },
@@ -313,7 +275,6 @@ const CustomDataTable = ({
     cell: resolvedPadding?.cell || "10px 12px",
   };
 
-  // Loading skeleton
   if (loading) {
     return (
       <div
@@ -324,7 +285,7 @@ const CustomDataTable = ({
           overflow: "hidden",
         }}
       >
-        {/* Search/Filter skeleton */}
+
         <div className="flex items-center gap-3 mb-3">
           <Skeleton
             variant="rounded"
@@ -345,7 +306,7 @@ const CustomDataTable = ({
             sx={{ bgcolor: colors.secondary_bg, marginLeft: "auto" }}
           />
         </div>
-        {/* Table skeleton */}
+
         <div
           style={{
             flex: 1,
@@ -354,14 +315,14 @@ const CustomDataTable = ({
             overflow: "hidden",
           }}
         >
-          {/* Header skeleton */}
+
           <Skeleton
             variant="rectangular"
             width="100%"
             height={40}
             sx={{ bgcolor: colors.secondary_bg }}
           />
-          {/* Row skeletons */}
+
           {Array.from({ length: skeletonRows }).map((_, idx) => (
             <Skeleton
               key={idx}
@@ -382,7 +343,6 @@ const CustomDataTable = ({
     );
   }
 
-  // No data state
   if (!data || data.length === 0) {
     return (
       <div
@@ -412,9 +372,9 @@ const CustomDataTable = ({
         overflow: "hidden",
       }}
     >
-      {/* Search and Filter Row */}
+
       <div className="flex items-center gap-3 mb-3">
-        {/* Search Input */}
+
         {searchFields.length > 0 && (
           <TextField
             size="small"
@@ -453,7 +413,6 @@ const CustomDataTable = ({
           />
         )}
 
-        {/* Dropdown Filter */}
         {filterConfig && (
           <div className="flex items-center gap-1">
             <FilterListIcon
@@ -477,7 +436,6 @@ const CustomDataTable = ({
           </div>
         )}
 
-        {/* Results count */}
         <span
           style={{
             fontSize: fontSizes.count,
@@ -490,7 +448,6 @@ const CustomDataTable = ({
         </span>
       </div>
 
-      {/* Custom Table */}
       <div
         style={{
           flex: 1,
@@ -506,7 +463,7 @@ const CustomDataTable = ({
             tableLayout: "fixed",
           }}
         >
-          {/* Table Header */}
+
           <thead>
             <tr style={{ backgroundColor: "var(--color-secondary-bg)" }}>
               {columns.map((col) => (
@@ -561,7 +518,7 @@ const CustomDataTable = ({
               ))}
             </tr>
           </thead>
-          {/* Table Body */}
+
           <tbody>
             {paginatedData.length > 0 ? (
               paginatedData.map((row, idx) => (
@@ -646,7 +603,6 @@ const CustomDataTable = ({
         </table>
       </div>
 
-      {/* Pagination */}
       {totalPages > 1 && (
         <div
           className="flex items-center justify-between"
@@ -691,12 +647,11 @@ const CustomDataTable = ({
         </div>
       )}
 
-      {/* Column Filter Popover */}
       <FilterPopover
         open={Boolean(filterAnchorEl)}
         anchorEl={filterAnchorEl}
         column={activeFilterColumn}
-        // Use smart detection
+
         type={detectColumnType(activeFilterColumn)}
         initialOperator={columnFilters[activeFilterColumn?.field]?.operator}
         initialValue={columnFilters[activeFilterColumn?.field]?.value}

@@ -9,12 +9,6 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
-
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -22,51 +16,22 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiResponse<T> {
 
-    
-
-
     private boolean success;
-
-    
-
 
     private T data;
 
-    
-
-
     private String message;
 
-    
-
-
     private String errorCode;
-
-    
-
 
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
 
-    
-
-
     private int status;
-
-    
-
 
     private String path;
 
-    
-
-
     private PaginationInfo pagination;
-
-    
-
-    
-
 
     public static <T> ApiResponse<T> success(T data) {
         return ApiResponse.<T>builder()
@@ -78,9 +43,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> success(T data, String message) {
         return ApiResponse.<T>builder()
                 .success(true)
@@ -91,9 +53,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> success(String message) {
         return ApiResponse.<T>builder()
                 .success(true)
@@ -102,9 +61,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static <T> ApiResponse<List<T>> successList(List<T> data) {
         return ApiResponse.<List<T>>builder()
@@ -116,9 +72,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<List<T>> successList(List<T> data, String message) {
         return ApiResponse.<List<T>>builder()
                 .success(true)
@@ -128,9 +81,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static <T> ApiResponse<List<T>> successList(List<T> data, String message,
             int page, int size, long totalElements, int totalPages) {
@@ -151,9 +101,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> success(T data, String message, int status) {
         return ApiResponse.<T>builder()
                 .success(true)
@@ -163,9 +110,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static <T> ApiResponse<T> created(T data, String message) {
         return ApiResponse.<T>builder()
@@ -177,9 +121,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> noContent(String message) {
         return ApiResponse.<T>builder()
                 .success(true)
@@ -188,9 +129,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static <T> ApiResponse<T> error(String message, String errorCode, int status) {
         return ApiResponse.<T>builder()
@@ -202,9 +140,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> notFound(String message) {
         return ApiResponse.<T>builder()
                 .success(false)
@@ -214,9 +149,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static <T> ApiResponse<T> badRequest(String message) {
         return ApiResponse.<T>builder()
@@ -228,9 +160,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> unauthorized(String message) {
         return ApiResponse.<T>builder()
                 .success(false)
@@ -241,9 +170,6 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    
-
-
     public static <T> ApiResponse<T> forbidden(String message) {
         return ApiResponse.<T>builder()
                 .success(false)
@@ -253,9 +179,6 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     @Data
     @Builder

@@ -160,7 +160,6 @@ export function SpendingChartTooltip({ active, payload, label, coordinate, viewB
       dateLabel = format(new Date(label), "MMM dd, yyyy");
     }
   } catch {
-    /* keep original */
   }
 
   const chartWidth = viewBox?.width || 400;

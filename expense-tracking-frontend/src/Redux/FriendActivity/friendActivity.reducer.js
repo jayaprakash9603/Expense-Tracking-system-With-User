@@ -1,8 +1,3 @@
-/**
- * Friend Activity Reducer
- * Manages friend activity state in Redux store.
- */
-
 import {
   FETCH_FRIEND_ACTIVITIES_REQUEST,
   FETCH_FRIEND_ACTIVITIES_SUCCESS,
@@ -41,22 +36,21 @@ import {
 
 const initialFilters = {
   searchTerm: "",
-  serviceFilter: "all", // all, EXPENSE, BILL, BUDGET, CATEGORY, PAYMENT
-  actionFilter: "all", // all, CREATE, UPDATE, DELETE
-  friendFilter: null, // null or friendId
-  dateRange: null, // null or { start, end }
-  readStatus: "all", // all, read, unread
-  sortBy: "timestamp", // timestamp, action, service
-  sortOrder: "desc", // asc, desc
+  serviceFilter: "all",
+  actionFilter: "all",
+  friendFilter: null,
+  dateRange: null,
+  readStatus: "all",
+  sortBy: "timestamp",
+  sortOrder: "desc",
 };
 
 const initialState = {
-  // Activities data
+
   activities: [],
   loadingActivities: false,
   activitiesError: null,
 
-  // Paginated activities
   pagedActivities: {
     content: [],
     totalElements: 0,
@@ -67,61 +61,47 @@ const initialState = {
   loadingPagedActivities: false,
   pagedActivitiesError: null,
 
-  // Unread activities
   unreadActivities: [],
   loadingUnreadActivities: false,
   unreadActivitiesError: null,
 
-  // Unread count
   unreadCount: 0,
   loadingUnreadCount: false,
   unreadCountError: null,
 
-  // Activities by service
   activitiesByService: {},
   loadingServiceActivities: false,
   serviceActivitiesError: null,
 
-  // Activities by friend
   activitiesByFriend: {},
   loadingFriendActivities: false,
   friendActivitiesError: null,
 
-  // Recent activities
   recentActivities: [],
   loadingRecentActivities: false,
   recentActivitiesError: null,
 
-  // Mark as read
   markingAsRead: false,
   markAsReadError: null,
 
-  // Activity summary
   summary: null,
   loadingSummary: false,
   summaryError: null,
 
-  // Filters
   filters: initialFilters,
 };
 
-/**
- * Helper to update an activity as read in an array
- */
 const markActivityReadInArray = (activities, activityId) =>
   activities.map((activity) =>
     activity.id === activityId ? { ...activity, isRead: true } : activity,
   );
 
-/**
- * Helper to mark all activities as read in an array
- */
 const markAllActivitiesReadInArray = (activities) =>
   activities.map((activity) => ({ ...activity, isRead: true }));
 
 const friendActivityReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch all activities
+
     case FETCH_FRIEND_ACTIVITIES_REQUEST:
       return {
         ...state,
@@ -142,7 +122,6 @@ const friendActivityReducer = (state = initialState, action) => {
         activitiesError: action.payload,
       };
 
-    // Fetch paginated activities
     case FETCH_FRIEND_ACTIVITIES_PAGED_REQUEST:
       return {
         ...state,
@@ -163,7 +142,6 @@ const friendActivityReducer = (state = initialState, action) => {
         pagedActivitiesError: action.payload,
       };
 
-    // Fetch unread activities
     case FETCH_UNREAD_ACTIVITIES_REQUEST:
       return {
         ...state,
@@ -184,7 +162,6 @@ const friendActivityReducer = (state = initialState, action) => {
         unreadActivitiesError: action.payload,
       };
 
-    // Fetch unread count
     case FETCH_UNREAD_COUNT_REQUEST:
       return {
         ...state,
@@ -205,7 +182,6 @@ const friendActivityReducer = (state = initialState, action) => {
         unreadCountError: action.payload,
       };
 
-    // Fetch activities by service
     case FETCH_ACTIVITIES_BY_SERVICE_REQUEST:
       return {
         ...state,
@@ -229,7 +205,6 @@ const friendActivityReducer = (state = initialState, action) => {
         serviceActivitiesError: action.payload,
       };
 
-    // Fetch activities by friend
     case FETCH_ACTIVITIES_BY_FRIEND_REQUEST:
       return {
         ...state,
@@ -253,7 +228,6 @@ const friendActivityReducer = (state = initialState, action) => {
         friendActivitiesError: action.payload,
       };
 
-    // Fetch recent activities
     case FETCH_RECENT_ACTIVITIES_REQUEST:
       return {
         ...state,
@@ -274,7 +248,6 @@ const friendActivityReducer = (state = initialState, action) => {
         recentActivitiesError: action.payload,
       };
 
-    // Mark activity as read
     case MARK_ACTIVITY_READ_REQUEST:
       return {
         ...state,
@@ -303,7 +276,6 @@ const friendActivityReducer = (state = initialState, action) => {
         markAsReadError: action.payload,
       };
 
-    // Mark all activities as read
     case MARK_ALL_ACTIVITIES_READ_REQUEST:
       return {
         ...state,
@@ -327,7 +299,6 @@ const friendActivityReducer = (state = initialState, action) => {
         markAsReadError: action.payload,
       };
 
-    // Fetch activity summary
     case FETCH_ACTIVITY_SUMMARY_REQUEST:
       return {
         ...state,
@@ -348,11 +319,9 @@ const friendActivityReducer = (state = initialState, action) => {
         summaryError: action.payload,
       };
 
-    // Clear activities
     case CLEAR_FRIEND_ACTIVITIES:
       return initialState;
 
-    // Set filters
     case SET_ACTIVITY_FILTERS:
       return {
         ...state,
@@ -362,7 +331,6 @@ const friendActivityReducer = (state = initialState, action) => {
         },
       };
 
-    // Reset filters
     case RESET_ACTIVITY_FILTERS:
       return {
         ...state,

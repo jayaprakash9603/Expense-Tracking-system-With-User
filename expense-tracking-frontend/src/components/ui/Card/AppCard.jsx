@@ -8,20 +8,6 @@ import {
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppCard - Base wrapper for MUI Card component
- *
- * Provides consistent theming across the application.
- *
- * @example
- * <AppCard>
- *   <p>Card content here</p>
- * </AppCard>
- *
- * <AppCard title="Budget Summary" action={<IconButton>...</IconButton>}>
- *   <p>Card with header</p>
- * </AppCard>
- */
 const AppCard = React.forwardRef(
   (
     {
@@ -45,7 +31,6 @@ const AppCard = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Padding configurations
     const paddingConfig = {
       none: 0,
       small: "12px",
@@ -132,33 +117,33 @@ const AppCard = React.forwardRef(
 AppCard.displayName = "AppCard";
 
 AppCard.propTypes = {
-  /** Card content */
+
   children: PropTypes.node,
-  /** Card title */
+
   title: PropTypes.node,
-  /** Card subheader */
+
   subheader: PropTypes.node,
-  /** Avatar element for header */
+
   avatar: PropTypes.node,
-  /** Action element for header (e.g., IconButton) */
+
   action: PropTypes.node,
-  /** Footer content */
+
   footer: PropTypes.node,
-  /** Card variant */
+
   variant: PropTypes.oneOf(["elevation", "outlined"]),
-  /** Elevation level */
+
   elevation: PropTypes.number,
-  /** Padding size */
+
   padding: PropTypes.oneOf(["none", "small", "default", "large"]),
-  /** Click handler (makes card clickable) */
+
   onClick: PropTypes.func,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
-  /** Additional styles for header */
+
   headerSx: PropTypes.object,
-  /** Additional styles for content */
+
   contentSx: PropTypes.object,
-  /** Additional styles for footer */
+
   footerSx: PropTypes.object,
 };
 

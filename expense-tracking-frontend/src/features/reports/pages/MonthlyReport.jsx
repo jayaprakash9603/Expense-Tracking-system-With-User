@@ -29,10 +29,8 @@ const MonthlyReport = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // Color palette for charts
   const colorPalette = ["#8884d8", "#82ca9d", "#ff7300", "#FF6B6B", "#4ECDC4"];
 
-  // Default datasets for empty responses
   const defaultDailySpending = Array.from({ length: 31 }, (_, i) => ({
     day: `2025-05-${String(i + 1).padStart(2, "0")}`,
     spending: 0,
@@ -40,7 +38,6 @@ const MonthlyReport = () => {
   const defaultMonthlySpendingIncome = [{ name: "No Expenses", value: 0 }];
   const defaultPieData = [{ name: "No Expenses", value: 1 }];
 
-  // Truncate long names
   const truncate = (str, maxLength = 20) =>
     str.length > maxLength ? `${str.slice(0, maxLength - 3)}...` : str;
 
@@ -90,7 +87,6 @@ const MonthlyReport = () => {
     fetchData();
   }, [token]);
 
-  // Custom label renderer for Pie Chart with truncated names
   const renderCustomLabel = ({
     cx,
     cy,
@@ -117,7 +113,6 @@ const MonthlyReport = () => {
     );
   };
 
-  // Custom XAxis tick for BarChart
   const CustomTick = ({ x, y, payload }) => (
     <text
       x={x}
@@ -130,7 +125,6 @@ const MonthlyReport = () => {
     </text>
   );
 
-  // Custom tooltip with truncated names
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
@@ -155,7 +149,6 @@ const MonthlyReport = () => {
     return null;
   };
 
-  // Add a utility function to get the current month and year dynamically
   const getCurrentMonthYear = () => {
     const date = new Date();
     const month = date.toLocaleString("default", { month: "long" });
@@ -199,7 +192,7 @@ const MonthlyReport = () => {
           height: isMobile ? "100vh" : "80%",
         }}
       >
-        {/* Line Chart - Daily Spending */}
+
         <div
           style={{
             flex: "1 1 30%",
@@ -247,7 +240,6 @@ const MonthlyReport = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Bar Chart - Monthly Spending vs Income */}
         <div
           style={{
             flex: "1 1 30%",
@@ -298,7 +290,6 @@ const MonthlyReport = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Pie Chart - Expense Distribution */}
         <div
           style={{
             flex: "1 1 30%",

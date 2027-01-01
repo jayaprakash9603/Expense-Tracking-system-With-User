@@ -13,10 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-
-
-
-
 @Component
 public class CategoryExcelParser {
 
@@ -28,12 +24,11 @@ public class CategoryExcelParser {
         try (Workbook workbook = WorkbookFactory.create(file.getInputStream())) {
             Sheet sheet = workbook.getSheet("ExpenseCategory Summary");
             if (sheet == null) {
-                return categories; 
+                return categories;
             }
 
             FormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
 
-            
             Row headerRow = sheet.getRow(0);
             if (headerRow == null) {
                 return categories;
@@ -41,7 +36,6 @@ public class CategoryExcelParser {
 
             ExcelColumnMapper columnMapper = new ExcelColumnMapper(headerRow, evaluator);
 
-            
             int lastRow = Math.min(sheet.getLastRowNum(), MAX_CATEGORY_ROWS + 1);
             for (int r = 1; r <= lastRow && categories.size() < MAX_CATEGORY_ROWS; r++) {
                 Row row = sheet.getRow(r);
@@ -58,38 +52,28 @@ public class CategoryExcelParser {
         return categories;
     }
 
-    
-
-
     private ExpenseCategory parseCategoryRow(Row row, ExcelColumnMapper columnMapper, FormulaEvaluator evaluator) {
         ExpenseCategory category = new ExpenseCategory();
 
-        
         Cell idCell = columnMapper.getCell(row, "ExpenseCategory ID", "CategoryId", "Category_Id");
         category.setId(ExcelCellReader.getCellValueAsInteger(idCell, evaluator));
 
-        
         category.setName(columnMapper.getCellValue(row, evaluator,
                 "ExpenseCategory Name", "CategoryName", "Name"));
 
-        
         category.setColor(columnMapper.getCellValue(row, evaluator,
                 "ExpenseCategory Color", "Color"));
 
-        
         category.setIcon(columnMapper.getCellValue(row, evaluator,
                 "ExpenseCategory Icon", "Icon"));
 
-        
         category.setDescription(columnMapper.getCellValue(row, evaluator,
                 "ExpenseCategory Description", "Description"));
 
-        
         Cell globalCell = columnMapper.getCell(row, "Is Global", "Global");
         Boolean isGlobal = ExcelCellReader.getCellValueAsBoolean(globalCell, evaluator);
         category.setGlobal(isGlobal != null ? isGlobal : false);
 
-        
         String userIdsStr = columnMapper.getCellValue(row, evaluator,
                 "UserDTO Ids", "UserIds", "Users");
         Set<Integer> userIds = DataParser.parseIntegerSet(userIdsStr);
@@ -97,7 +81,6 @@ public class CategoryExcelParser {
             category.setUserIds(userIds);
         }
 
-        
         String editUserIdsStr = columnMapper.getCellValue(row, evaluator,
                 "Edited UserIds", "Edit UserIds", "EditedUsers");
         Set<Integer> editUserIds = DataParser.parseIntegerSet(editUserIdsStr);

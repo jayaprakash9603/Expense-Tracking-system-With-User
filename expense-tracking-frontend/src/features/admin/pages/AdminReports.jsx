@@ -129,7 +129,7 @@ const Reports = () => {
   };
 
   const handleDownloadReport = (report) => {
-    // This would typically call an API to download the report file
+
     console.log("Downloading report:", report.id);
     setSnackbar({
       open: true,
@@ -138,7 +138,6 @@ const Reports = () => {
     });
   };
 
-  // Calculate stats
   const reportsThisMonth = reports.filter((r) => {
     const reportDate = new Date(r.createdAt || r.date);
     const now = new Date();
@@ -156,7 +155,6 @@ const Reports = () => {
         ).toFixed(1)
       : "0";
 
-  // Prepare data for SharedOverviewCards
   const overviewData = [
     {
       reportTypes: reportTypes.length,
@@ -174,7 +172,7 @@ const Reports = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Report Header */}
+
       <ReportHeader
         title="Reports"
         subtitle="Generate and manage system reports"
@@ -190,17 +188,14 @@ const Reports = () => {
         stickyBackground="inherit"
       />
 
-      {/* Error Alert */}
       {error && (
         <Alert severity="error" className="mb-4">
           {error}
         </Alert>
       )}
 
-      {/* Stats Cards using SharedOverviewCards */}
       <SharedOverviewCards data={overviewData} mode="admin-reports" />
 
-      {/* Report Configuration */}
       <SectionCard title="Generate New Report">
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -250,7 +245,6 @@ const Reports = () => {
             />
           </div>
 
-          {/* Report Description */}
           <div className="p-4 rounded bg-gray-800 border border-gray-700">
             <p className="text-sm font-semibold mb-2">
               {reportTypes.find((r) => r.value === reportType)?.label}
@@ -260,7 +254,6 @@ const Reports = () => {
             </p>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex gap-3">
             <Button
               variant="contained"
@@ -288,7 +281,6 @@ const Reports = () => {
         </div>
       </SectionCard>
 
-      {/* Recent Reports */}
       <SectionCard title="Recent Reports" className="mt-6">
         {loading ? (
           <div className="flex justify-center items-center py-12">
@@ -381,7 +373,6 @@ const Reports = () => {
         )}
       </SectionCard>
 
-      {/* Snackbar for notifications */}
       <Snackbar
         open={snackbar.open}
         autoHideDuration={4000}

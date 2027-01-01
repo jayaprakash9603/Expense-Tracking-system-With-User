@@ -27,14 +27,12 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public PaymentMethod getById(Integer userId, Integer id) throws Exception {
-        
+
         Optional<PaymentMethod> paymentMethod = paymentMethodRepository.findByUserIdAndIdWithDetails(userId, id);
 
-        
         if (paymentMethod.isEmpty()) {
             paymentMethod = paymentMethodRepository.findByIdWithDetails(id);
 
-            
             if (paymentMethod.isPresent()) {
                 PaymentMethod pm = paymentMethod.get();
                 Integer pmUserId = pm.getUserId();
@@ -58,7 +56,7 @@ public class PaymentMethodImpl implements PaymentMethodService {
     @Override
     public PaymentMethod save(PaymentMethod paymentMethod) {
         try {
-            
+
             if (paymentMethod.getUserIds() == null) {
                 paymentMethod.setUserIds(new HashSet<>());
             }
@@ -69,7 +67,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
                 paymentMethod.setExpenseIds(new HashMap<>());
             }
 
-            
             if (paymentMethod.getExpenseIds() != null) {
                 paymentMethod.getExpenseIds().entrySet()
                         .removeIf(entry -> entry.getValue() == null || entry.getValue().isEmpty());
@@ -85,11 +82,10 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public List<PaymentMethod> getAllPaymentMethods(Integer userId) {
-        
+
         List<PaymentMethod> userPaymentMethods = paymentMethodRepository.findByUserIdWithDetails(userId);
         List<PaymentMethod> globalPaymentMethods = paymentMethodRepository.findByIsGlobalTrueWithDetails();
 
-        
         List<PaymentMethod> filteredGlobalMethods = globalPaymentMethods.stream()
                 .filter(method -> (method.getUserIds() == null || !method.getUserIds().contains(userId)) &&
                         (method.getEditUserIds() == null || !method.getEditUserIds().contains(userId)))
@@ -132,22 +128,17 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public PaymentMethod findOrCreatePaymentMethod(Integer userId, String paymentMethodName) throws Exception {
-        
-        
+
         String trimmedName = paymentMethodName.trim();
 
-        
         List<PaymentMethod> existingMethods = paymentMethodRepository.findByUserIdWithDetails(userId);
 
-        
-        
         for (PaymentMethod existing : existingMethods) {
             if (existing.getName().equalsIgnoreCase(trimmedName)) {
                 return existing;
             }
         }
 
-        
         List<PaymentMethod> globalMethods = paymentMethodRepository.findByIsGlobalTrueWithDetails();
         for (PaymentMethod method : globalMethods) {
             if (method.getName().equalsIgnoreCase(trimmedName)) {
@@ -155,12 +146,11 @@ public class PaymentMethodImpl implements PaymentMethodService {
             }
         }
 
-        
         PaymentMethod newPaymentMethod = new PaymentMethod();
         newPaymentMethod.setUserId(userId);
         newPaymentMethod.setName(trimmedName);
-        newPaymentMethod.setType("Other"); 
-        newPaymentMethod.setAmount(0); 
+        newPaymentMethod.setType("Other");
+        newPaymentMethod.setAmount(0);
 
         return paymentMethodRepository.save(newPaymentMethod);
     }
@@ -184,7 +174,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
             existingPaymentMethod.getEditUserIds().add(userId);
             paymentMethodRepository.save(existingPaymentMethod);
 
-            
             PaymentMethod createdPaymentMethod = new PaymentMethod();
             copyUpdatableFields(paymentMethod, createdPaymentMethod);
             createdPaymentMethod.setGlobal(false);
@@ -235,18 +224,18 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public PaymentMethod getByName(Integer userId, String name) {
-        
+
         List<PaymentMethod> paymentMethods = paymentMethodRepository.findByUserIdAndName(userId, name);
 
         if (paymentMethods == null || paymentMethods.isEmpty()) {
-            
+
             List<PaymentMethod> allUserMethods = paymentMethodRepository.findByUserId(userId);
             for (PaymentMethod method : allUserMethods) {
                 if (method.getName().equalsIgnoreCase(name.trim())) {
                     return method;
                 }
             }
-            
+
             List<PaymentMethod> globalMethods = paymentMethodRepository.findByIsGlobalTrue();
             for (PaymentMethod method : globalMethods) {
                 if (method.getName().equalsIgnoreCase(name.trim())) {
@@ -255,8 +244,7 @@ public class PaymentMethodImpl implements PaymentMethodService {
             }
             throw new EntityNotFoundException("Payment method not found with name: " + name);
         } else {
-            
-            
+
             return paymentMethods.get(0);
         }
     }
@@ -266,7 +254,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
         String trimmedName = name.trim();
         String trimmedType = type.trim();
 
-        
         List<PaymentMethod> userMethods = paymentMethodRepository.findByUserIdAndNameAndType(userId, name, type);
         for (PaymentMethod method : userMethods) {
             if (method.getName() != null && method.getType() != null &&
@@ -276,7 +263,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
             }
         }
 
-        
         List<PaymentMethod> globalMethods = paymentMethodRepository.findByIsGlobalTrue();
         for (PaymentMethod method : globalMethods) {
             if (method.getName() != null && method.getType() != null &&
@@ -287,7 +273,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
             }
         }
 
-        
         PaymentMethod newMethod = new PaymentMethod();
 
         return newMethod;
@@ -298,7 +283,6 @@ public class PaymentMethodImpl implements PaymentMethodService {
         String trimmedName = name.trim();
         String trimmedType = type.trim();
 
-        
         List<PaymentMethod> allMethods = paymentMethodRepository.findAll();
         for (PaymentMethod method : allMethods) {
             if (method.getName() != null && method.getType() != null &&
@@ -314,14 +298,13 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public PaymentMethod getByName(String name) {
-        
+
         List<PaymentMethod> paymentMethods = paymentMethodRepository.findByName(name);
 
         if (paymentMethods != null && !paymentMethods.isEmpty()) {
             return paymentMethods.get(0);
         }
 
-        
         List<PaymentMethod> allMethods = paymentMethodRepository.findAll();
         for (PaymentMethod method : allMethods) {
             if (method.getName() != null && method.getName().equalsIgnoreCase(name.trim())) {
@@ -334,14 +317,13 @@ public class PaymentMethodImpl implements PaymentMethodService {
 
     @Override
     public void deleteAllUserPaymentMethods(Integer userId) {
-        
+
         List<PaymentMethod> userPaymentMethods = paymentMethodRepository.findByUserId(userId);
         List<PaymentMethod> nonGlobalUserMethods = userPaymentMethods.stream()
                 .filter(method -> !method.isGlobal())
                 .collect(Collectors.toList());
         paymentMethodRepository.deleteAll(nonGlobalUserMethods);
 
-        
         List<PaymentMethod> globalPaymentMethods = paymentMethodRepository.findByIsGlobalTrue();
         for (PaymentMethod globalMethod : globalPaymentMethods) {
             if (globalMethod.getUserIds() == null) {
@@ -354,23 +336,19 @@ public class PaymentMethodImpl implements PaymentMethodService {
         }
     }
 
-    
     @Override
     public List<PaymentMethod> getOthersAndUnusedPaymentMethods(Integer userId) {
-        
+
         List<PaymentMethod> userMethods = paymentMethodRepository.findByUserId(userId);
         List<PaymentMethod> globalMethods = paymentMethodRepository.findByIsGlobalTrue();
         List<PaymentMethod> allMethods = new ArrayList<>();
         allMethods.addAll(userMethods);
 
-        
         PaymentMethod othersMethod = allMethods.stream()
                 .filter(pm -> "Others".equalsIgnoreCase(pm.getName()))
                 .findFirst()
                 .orElse(null);
 
-        
-        
         return allMethods.stream().filter(pm -> {
             if (othersMethod != null && pm.getId().equals(othersMethod.getId())) {
                 return true;
@@ -384,18 +362,13 @@ public class PaymentMethodImpl implements PaymentMethodService {
         if (query == null || query.trim().isEmpty()) {
             return java.util.Collections.emptyList();
         }
-        
+
         String subsequencePattern = convertToSubsequencePattern(query.trim());
         List<PaymentMethodSearchDTO> results = paymentMethodRepository.searchPaymentMethodsFuzzyWithLimit(userId,
                 subsequencePattern);
-        
-        
+
         return results.stream().limit(limit).collect(Collectors.toList());
     }
-
-    
-
-
 
     private String convertToSubsequencePattern(String query) {
         if (query == null || query.isEmpty()) {

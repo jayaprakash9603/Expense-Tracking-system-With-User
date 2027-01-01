@@ -1,17 +1,10 @@
 package com.jaya.common.util;
 
-
-
-
 public final class CommonConstants {
 
     private CommonConstants() {
-        
-    }
 
-    
-    
-    
+    }
 
     public static final class KafkaTopics {
         public static final String UNIFIED_ACTIVITY_EVENTS = "unified-activity-events";
@@ -28,10 +21,6 @@ public final class CommonConstants {
         private KafkaTopics() {
         }
     }
-
-    
-    
-    
 
     public static final class Headers {
         public static final String AUTHORIZATION = "Authorization";
@@ -52,10 +41,6 @@ public final class CommonConstants {
         }
     }
 
-    
-    
-    
-
     public static final class DateFormats {
         public static final String ISO_DATE_TIME = "yyyy-MM-dd'T'HH:mm:ss";
         public static final String ISO_DATE = "yyyy-MM-dd";
@@ -67,12 +52,8 @@ public final class CommonConstants {
         }
     }
 
-    
-    
-    
-
     public static final class Pagination {
-        /** Legacy callers use zero-based pages; v1 adapters normalize their public page value. */
+
         public static final int DEFAULT_PAGE = 0;
         public static final int DEFAULT_SIZE = 20;
         public static final int MAX_SIZE = 100;
@@ -82,10 +63,6 @@ public final class CommonConstants {
         private Pagination() {
         }
     }
-
-    
-    
-    
 
     public static final class Validation {
         public static final int NAME_MIN_LENGTH = 1;
@@ -101,10 +78,6 @@ public final class CommonConstants {
         }
     }
 
-    
-    
-    
-
     public static final class CacheKeys {
         public static final String USER_PREFIX = "user:";
         public static final String EXPENSE_PREFIX = "expense:";
@@ -115,10 +88,6 @@ public final class CommonConstants {
         private CacheKeys() {
         }
     }
-
-    
-    
-    
 
     public static final class Services {
         public static final String USER_SERVICE = "USER-SERVICE";
@@ -137,10 +106,6 @@ public final class CommonConstants {
         private Services() {
         }
     }
-
-    
-    
-    
 
     public static final class Roles {
         public static final String ROLE_PREFIX = "ROLE_";

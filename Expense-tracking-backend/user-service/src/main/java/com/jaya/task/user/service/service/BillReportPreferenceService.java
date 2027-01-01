@@ -8,18 +8,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
-
-
-
-
 @Service
 public class BillReportPreferenceService {
 
     private final BillReportPreferenceRepository repository;
-
-    
-
-
 
     public static final String DEFAULT_LAYOUT_CONFIG = """
             [
@@ -38,24 +30,10 @@ public class BillReportPreferenceService {
         this.repository = repository;
     }
 
-    
-
-
-
-
-
-
     public BillReportPreferenceDTO getPreferences(Integer userId) {
         Optional<BillReportPreference> preference = repository.findByUserId(userId);
         return preference.map(this::toDTO).orElse(null);
     }
-
-    
-
-
-
-
-
 
     @Transactional
     public BillReportPreferenceDTO savePreferences(Integer userId, String layoutConfig) {
@@ -73,22 +51,10 @@ public class BillReportPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
-
-
-
     @Transactional
     public void resetPreferences(Integer userId) {
         repository.deleteByUserId(userId);
     }
-
-    
-
-
-
-
 
     private BillReportPreferenceDTO toDTO(BillReportPreference entity) {
         return new BillReportPreferenceDTO(

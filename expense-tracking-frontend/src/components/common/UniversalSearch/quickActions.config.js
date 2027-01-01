@@ -1,19 +1,7 @@
-/**
- * Quick Actions Configuration for Universal Search
- * Defines all navigable actions, routes, and searchable entities
- *
- * To add new searchable items:
- * 1. Add to QUICK_ACTIONS array with appropriate category
- * 2. Ensure route exists in AppRoutes.js
- * 3. Add translation keys if needed
- * 4. Set mode: "USER", "ADMIN", or "BOTH" for proper filtering
- */
-
 import {
   isPathEnabledInState,
 } from "../../../config/featureCatalog";
 
-// Search result types
 export const SEARCH_TYPES = {
   EXPENSE: "EXPENSE",
   BUDGET: "BUDGET",
@@ -29,14 +17,12 @@ export const SEARCH_TYPES = {
   HELP: "HELP",
 };
 
-// Mode constants for filtering actions by user context
 export const SEARCH_MODES = {
   USER: "USER",
   ADMIN: "ADMIN",
   BOTH: "BOTH",
 };
 
-// Icons mapping for each type
 export const TYPE_ICONS = {
   [SEARCH_TYPES.EXPENSE]: "expense",
   [SEARCH_TYPES.BUDGET]: "budget",
@@ -52,7 +38,6 @@ export const TYPE_ICONS = {
   [SEARCH_TYPES.HELP]: "help",
 };
 
-// Section display order (admin section appears first in admin mode)
 export const SECTION_ORDER = [
   "admin",
   "users",
@@ -69,7 +54,6 @@ export const SECTION_ORDER = [
   "help",
 ];
 
-// Section labels (translation keys)
 export const SECTION_LABELS = {
   admin: "search.sections.admin",
   users: "search.sections.users",
@@ -86,12 +70,8 @@ export const SECTION_LABELS = {
   help: "Help & FAQ",
 };
 
-/**
- * Quick Actions - Static navigation actions always available
- * These are hardcoded and don't require backend search
- */
 export const QUICK_ACTIONS = [
-  // Tour Guide
+
   {
     id: "restart-tour",
     type: SEARCH_TYPES.ACTION,
@@ -113,7 +93,7 @@ export const QUICK_ACTIONS = [
     ],
     priority: 10,
   },
-  // Expense Actions
+
   {
     id: "create-expense",
     type: SEARCH_TYPES.ACTION,
@@ -154,7 +134,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Budget Actions
   {
     id: "create-budget",
     type: SEARCH_TYPES.ACTION,
@@ -195,7 +174,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Bill Actions
   {
     id: "create-bill",
     type: SEARCH_TYPES.ACTION,
@@ -249,7 +227,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Category Actions
   {
     id: "create-category",
     type: SEARCH_TYPES.ACTION,
@@ -290,7 +267,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Payment Method Actions
   {
     id: "create-payment-method",
     type: SEARCH_TYPES.ACTION,
@@ -340,7 +316,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Dashboard & General
   {
     id: "dashboard",
     type: SEARCH_TYPES.ACTION,
@@ -407,9 +382,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // REPORTS & ANALYTICS - Tab Navigation
-  // ========================================
   {
     id: "reports-generate",
     type: SEARCH_TYPES.ACTION,
@@ -472,7 +444,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // Friends
   {
     id: "view-friends",
     type: SEARCH_TYPES.ACTION,
@@ -500,9 +471,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // FRIENDS - Tab Navigation
-  // ========================================
   {
     id: "friends-suggestions",
     type: SEARCH_TYPES.ACTION,
@@ -577,9 +545,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // ========================================
-  // EXPENSES - Additional Sections
-  // ========================================
   {
     id: "expenses-list",
     type: SEARCH_TYPES.ACTION,
@@ -607,9 +572,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // BUDGETS - Additional Sections
-  // ========================================
   {
     id: "budget-list",
     type: SEARCH_TYPES.ACTION,
@@ -637,9 +599,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // CATEGORIES - Additional Sections
-  // ========================================
   {
     id: "category-list",
     type: SEARCH_TYPES.ACTION,
@@ -680,9 +639,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // PAYMENT METHODS - Additional Sections
-  // ========================================
   {
     id: "payment-method-list",
     type: SEARCH_TYPES.ACTION,
@@ -731,9 +687,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // BILLS - Additional Sections
-  // ========================================
   {
     id: "bill-list",
     type: SEARCH_TYPES.ACTION,
@@ -768,9 +721,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // CALENDAR VIEWS
-  // ========================================
   {
     id: "main-calendar",
     type: SEARCH_TYPES.ACTION,
@@ -785,9 +735,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // TRANSACTIONS & HISTORY
-  // ========================================
   {
     id: "transaction-history",
     type: SEARCH_TYPES.ACTION,
@@ -802,7 +749,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // Groups
   {
     id: "view-groups",
     type: SEARCH_TYPES.ACTION,
@@ -830,9 +776,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // ========================================
-  // SETTINGS - General
-  // ========================================
   {
     id: "settings",
     type: SEARCH_TYPES.SETTING,
@@ -860,9 +803,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // ========================================
-  // SETTINGS - Appearance
-  // ========================================
   {
     id: "theme-settings",
     type: SEARCH_TYPES.SETTING,
@@ -937,9 +877,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // SETTINGS - Preferences
-  // ========================================
   {
     id: "language-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1000,9 +937,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // SETTINGS - Privacy & Security
-  // ========================================
   {
     id: "privacy-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1115,9 +1049,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // ========================================
-  // SETTINGS - Data & Storage
-  // ========================================
   {
     id: "data-storage-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1210,9 +1141,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // SETTINGS - Smart Features
-  // ========================================
   {
     id: "smart-features-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1292,9 +1220,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // SETTINGS - Accessibility
-  // ========================================
   {
     id: "accessibility-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1382,9 +1307,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // SETTINGS - Account Management
-  // ========================================
   {
     id: "account-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1425,9 +1347,6 @@ export const QUICK_ACTIONS = [
     priority: 4,
   },
 
-  // ========================================
-  // SETTINGS - Help & Support
-  // ========================================
   {
     id: "help-support-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1501,9 +1420,6 @@ export const QUICK_ACTIONS = [
     priority: 4,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Main
-  // ========================================
   {
     id: "notification-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1531,9 +1447,6 @@ export const QUICK_ACTIONS = [
     priority: 1,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Expense Service
-  // ========================================
   {
     id: "expense-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1576,9 +1489,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Budget Service
-  // ========================================
   {
     id: "budget-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1635,9 +1545,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Bill Service
-  // ========================================
   {
     id: "bill-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1693,9 +1600,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Category Service
-  // ========================================
   {
     id: "category-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1724,9 +1628,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Payment Method Service
-  // ========================================
   {
     id: "payment-method-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1769,9 +1670,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Friend Service
-  // ========================================
   {
     id: "friend-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1814,9 +1712,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Friend Activity Service
-  // ========================================
   {
     id: "friend-activity-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1859,9 +1754,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Analytics Service
-  // ========================================
   {
     id: "analytics-notifications",
     type: SEARCH_TYPES.SETTING,
@@ -1925,9 +1817,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // NOTIFICATIONS - Global Settings
-  // ========================================
   {
     id: "notification-email-settings",
     type: SEARCH_TYPES.SETTING,
@@ -1981,7 +1870,6 @@ export const QUICK_ACTIONS = [
     priority: 2,
   },
 
-  // Upload
   {
     id: "upload-expenses",
     type: SEARCH_TYPES.ACTION,
@@ -2009,7 +1897,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // Chat
   {
     id: "chat",
     type: SEARCH_TYPES.ACTION,
@@ -2024,12 +1911,6 @@ export const QUICK_ACTIONS = [
     priority: 3,
   },
 
-  // ========================================
-  // ADMIN MODE - Quick Actions
-  // These actions are ONLY shown when user is in Admin mode
-  // ========================================
-
-  // Admin Dashboard
   {
     id: "admin-dashboard",
     type: SEARCH_TYPES.ACTION,
@@ -2053,7 +1934,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // User Management
   {
     id: "admin-users",
     type: SEARCH_TYPES.ACTION,
@@ -2077,7 +1957,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // Role Management
   {
     id: "admin-roles",
     type: SEARCH_TYPES.ACTION,
@@ -2101,7 +1980,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // System Analytics
   {
     id: "admin-analytics",
     type: SEARCH_TYPES.ACTION,
@@ -2125,7 +2003,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // Audit Logs
   {
     id: "admin-audit",
     type: SEARCH_TYPES.ACTION,
@@ -2149,7 +2026,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // Admin Reports
   {
     id: "admin-reports",
     type: SEARCH_TYPES.ACTION,
@@ -2173,7 +2049,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // Admin Settings
   {
     id: "admin-settings",
     type: SEARCH_TYPES.ACTION,
@@ -2197,11 +2072,6 @@ export const QUICK_ACTIONS = [
     mode: SEARCH_MODES.ADMIN,
   },
 
-  // ========================================
-  // BOTH MODES - Actions available in both User and Admin modes
-  // ========================================
-
-  // Profile (available in both modes)
   {
     id: "profile-both",
     type: SEARCH_TYPES.SETTING,
@@ -2218,12 +2088,6 @@ export const QUICK_ACTIONS = [
   },
 ];
 
-/**
- * Get route for a dynamic search result
- * @param {string} type - Search result type
- * @param {string|number} id - Entity ID
- * @returns {string} - Route path
- */
 export const getRouteForResult = (type, id) => {
   const routes = {
     [SEARCH_TYPES.EXPENSE]: `/expenses/view/${id}`,
@@ -2237,12 +2101,6 @@ export const getRouteForResult = (type, id) => {
   return routes[type] || "/dashboard";
 };
 
-/**
- * Fuzzy match algorithm for local search
- * @param {string} text - Text to search in
- * @param {string} pattern - Search pattern
- * @returns {{ matches: boolean, score: number, indices: number[] }}
- */
 export const fuzzyMatch = (text, pattern) => {
   if (!pattern) return { matches: true, score: 0, indices: [] };
   if (!text) return { matches: false, score: Infinity, indices: [] };
@@ -2263,15 +2121,15 @@ export const fuzzyMatch = (text, pattern) => {
   ) {
     if (textLower[i] === patternLower[patternIdx]) {
       indices.push(i);
-      // Bonus for consecutive matches
+
       if (lastMatchIdx === i - 1) {
         consecutiveBonus += 1;
       }
-      // Bonus for matching at word start
+
       if (i === 0 || /[\s\-_]/.test(text[i - 1])) {
         score -= 10;
       }
-      // Penalty for gaps between matches
+
       if (lastMatchIdx >= 0) {
         score += i - lastMatchIdx - 1;
       }
@@ -2280,24 +2138,15 @@ export const fuzzyMatch = (text, pattern) => {
     }
   }
 
-  // All pattern characters must be found
   if (patternIdx !== patternLower.length) {
     return { matches: false, score: Infinity, indices: [] };
   }
 
-  // Apply consecutive bonus
   score -= consecutiveBonus * 5;
 
   return { matches: true, score, indices };
 };
 
-/**
- * Filter actions by mode
- * Actions without a mode property default to USER mode
- * @param {Array} actions - Array of actions to filter
- * @param {string} currentMode - Current user mode (USER or ADMIN)
- * @returns {Array} - Filtered actions
- */
 const filterByMode = (actions, currentMode = SEARCH_MODES.USER) => {
   return actions.filter((action) => {
     const actionMode = action.mode || SEARCH_MODES.USER;
@@ -2311,13 +2160,6 @@ const filterByFeature = (actions, featureFlagsState) => {
   );
 };
 
-/**
- * Search quick actions locally
- * @param {string} query - Search query
- * @param {string} currentMode - Current user mode (USER or ADMIN)
- * @param {object} featureFlagsState - Feature flags from Redux
- * @returns {Array} - Filtered and sorted quick actions
- */
 export const searchQuickActions = (
   query,
   currentMode = SEARCH_MODES.USER,
@@ -2340,10 +2182,9 @@ export const searchQuickActions = (
 
   return featureFilteredActions
     .map((action) => {
-      // Match against title
+
       const titleMatch = fuzzyMatch(action.title, queryLower);
 
-      // Match against keywords
       const keywordMatches = action.keywords.map((kw) =>
         fuzzyMatch(kw, queryLower),
       );
@@ -2352,10 +2193,8 @@ export const searchQuickActions = (
         { matches: false, score: Infinity },
       );
 
-      // Match against subtitle
       const subtitleMatch = fuzzyMatch(action.subtitle, queryLower);
 
-      // Determine best match
       let bestMatch = { matches: false, score: Infinity };
       if (titleMatch.matches && titleMatch.score < bestMatch.score) {
         bestMatch = { ...titleMatch, source: "title" };
@@ -2380,7 +2219,7 @@ export const searchQuickActions = (
     })
     .filter((action) => action.matches)
     .sort((a, b) => {
-      // Sort by score first, then by priority
+
       if (a.matchScore !== b.matchScore) {
         return a.matchScore - b.matchScore;
       }

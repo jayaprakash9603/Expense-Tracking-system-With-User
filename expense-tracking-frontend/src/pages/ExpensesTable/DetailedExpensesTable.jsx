@@ -1,4 +1,3 @@
-// DetailedExpensesTable.jsx (JSX file)
 import React from "react";
 import useTableLogic from "./hooks/useTableLogic";
 import TableHeader from "./TableHeader";

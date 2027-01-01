@@ -22,10 +22,6 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Optional;
 
-
-
-
-
 @Service
 @Slf4j
 public class OAuth2Service {
@@ -42,31 +38,22 @@ public class OAuth2Service {
     @Autowired
     private CustomUserServiceImplementation customUserService;
 
-    
-
-
-
-
-
-
-
     @Transactional
     public AuthResponse authenticateWithGoogle(GoogleAuthRequest request) {
         AuthResponse response = new AuthResponse();
 
         try {
-            
+
             if (request.getEmail() == null || request.getEmail().isEmpty()) {
                 response.setStatus(false);
                 response.setMessage("Email is required");
                 return response;
             }
 
-            
             GoogleUserInfo googleUser = GoogleUserInfo.builder()
                     .sub(request.getSub())
                     .email(request.getEmail())
-                    .emailVerified(true) 
+                    .emailVerified(true)
                     .name(request.getName())
                     .givenName(request.getGivenName())
                     .familyName(request.getFamilyName())
@@ -79,10 +66,8 @@ public class OAuth2Service {
 
             log.info("Google authentication for email: {}", googleUser.getEmail());
 
-            
             User user = findOrCreateGoogleUser(googleUser);
 
-            
             UserDetails userDetails = customUserService.loadUserByUsername(user.getEmail());
             Authentication authentication = new UsernamePasswordAuthenticationToken(
                     userDetails.getUsername(),
@@ -108,13 +93,6 @@ public class OAuth2Service {
         return response;
     }
 
-    
-
-
-
-
-
-
     private User findOrCreateGoogleUser(GoogleUserInfo googleUser) {
         Optional<User> existingUserOpt = Optional.ofNullable(
                 userRepository.findByEmail(googleUser.getEmail()));
@@ -122,7 +100,6 @@ public class OAuth2Service {
         if (existingUserOpt.isPresent()) {
             User existingUser = existingUserOpt.get();
 
-            
             if (AUTH_PROVIDER_LOCAL.equals(existingUser.getAuthProvider())) {
                 log.info("Linking Google account to existing LOCAL user: {}", existingUser.getEmail());
                 existingUser.setAuthProvider(AUTH_PROVIDER_GOOGLE);
@@ -135,7 +112,6 @@ public class OAuth2Service {
             return userRepository.save(existingUser);
         }
 
-        
         log.info("Creating new Google user: {}", googleUser.getEmail());
 
         User newUser = new User();
@@ -148,9 +124,8 @@ public class OAuth2Service {
         newUser.setProviderId(googleUser.getSub());
         ProfileImageResolver.syncGoogleProfileImage(newUser, googleUser.getPicture());
 
-        
         if (googleUser.getGender() != null) {
-            
+
             String gender = googleUser.getGender().toUpperCase();
             if (gender.equals("MALE") || gender.equals("FEMALE") || gender.equals("OTHER")) {
                 newUser.setGender(gender);
@@ -166,10 +141,8 @@ public class OAuth2Service {
             newUser.setPhoneNumber(googleUser.getPhoneNumber());
         }
 
-        
         newUser.setPassword(null);
 
-        
         newUser.setRoles(new HashSet<>());
         newUser.addRole("USER");
         newUser.setCurrentMode("USER");
@@ -180,22 +153,14 @@ public class OAuth2Service {
         return userRepository.save(newUser);
     }
 
-    
-
-
-
-
-
-
     public boolean canAuthenticateWithGoogle(String email) {
         User user = userRepository.findByEmail(email);
 
         if (user == null) {
-            
+
             return true;
         }
 
-        
         return true;
     }
 }

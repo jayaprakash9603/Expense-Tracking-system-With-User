@@ -24,7 +24,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
                 "com.jaya.service.client",
                 "com.jaya.common.service.client.feign",
                 "com.jaya.task.user.service.service"
-})
+},
+
+                defaultConfiguration = com.jaya.common.config.InternalServiceFeignConfiguration.class)
 @ComponentScan(basePackages = {
                 "com.jaya",
                 "com.jaya.task.user.service"
@@ -48,5 +50,5 @@ public class MonolithicApplication {
         public static void main(String[] args) {
                 System.setProperty("spring.profiles.active", "monolithic");
                 SpringApplication.run(MonolithicApplication.class, args);
-        }       
+        }
 }

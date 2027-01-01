@@ -53,7 +53,6 @@ const FinancialHealthRadar = ({ healthMetrics }) => {
     metrics.reduce((sum, metric) => sum + metric.score, 0) / metrics.length
   );
 
-  // Radar chart simulation with CSS
   const RadarPoint = ({ metric, index, total }) => {
     const angle = (index * 360) / total - 90;
     const radius = (metric.score / 100) * 120;
@@ -62,7 +61,7 @@ const FinancialHealthRadar = ({ healthMetrics }) => {
 
     return (
       <>
-        {/* Point */}
+
         <div
           className="absolute w-3 h-3 bg-teal-500 rounded-full transform -translate-x-1/2 -translate-y-1/2 transition-all duration-1000 ease-out"
           style={{
@@ -71,7 +70,7 @@ const FinancialHealthRadar = ({ healthMetrics }) => {
             animationDelay: `${index * 200}ms`,
           }}
         />
-        {/* Label */}
+
         <div
           className="absolute text-xs text-white transform -translate-x-1/2 -translate-y-1/2 font-medium"
           style={{
@@ -137,18 +136,16 @@ const FinancialHealthRadar = ({ healthMetrics }) => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Radar Chart */}
+
           <div className="relative">
             <div className="w-64 h-64 mx-auto relative">
-              {/* Radar background circles */}
+
               <div className="absolute inset-0 rounded-full border-2 border-gray-600 opacity-30" />
               <div className="absolute inset-4 rounded-full border border-gray-600 opacity-20" />
               <div className="absolute inset-8 rounded-full border border-gray-600 opacity-10" />
 
-              {/* Center point */}
               <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-teal-500 rounded-full transform -translate-x-1/2 -translate-y-1/2" />
 
-              {/* Radar points */}
               {metrics.map((metric, index) => (
                 <RadarPoint
                   key={index}
@@ -160,7 +157,6 @@ const FinancialHealthRadar = ({ healthMetrics }) => {
             </div>
           </div>
 
-          {/* Health Metrics */}
           <div className="space-y-4">
             {metrics.map((metric, index) => (
               <div

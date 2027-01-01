@@ -6,10 +6,6 @@ import {
 } from "@mui/icons-material";
 import { getChipStyles } from "./customizationStyles";
 
-/**
- * StatisticsChips - Displays active/available section counts
- * Follows Single Responsibility: Only renders statistics
- */
 const StatisticsChips = ({
   activeCount,
   availableCount,

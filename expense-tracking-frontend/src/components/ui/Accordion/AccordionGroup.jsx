@@ -1,22 +1,3 @@
-/**
- * AccordionGroup - Manages a group of accordions with controlled expansion
- *
- * Usage:
- *   <AccordionGroup
- *     items={[
- *       { id: '1', summary: 'Panel 1', content: <div>Content 1</div> },
- *       { id: '2', summary: 'Panel 2', content: <div>Content 2</div> },
- *     ]}
- *     exclusive={true}
- *     defaultExpanded="1"
- *   />
- *
- * Features:
- * - Exclusive mode (only one open at a time)
- * - Multi-select mode (multiple can be open)
- * - Controlled and uncontrolled modes
- * - Full AppAccordion feature support
- */
 import React, { useState, useCallback } from "react";
 import PropTypes from "prop-types";
 import { Box } from "@mui/material";
@@ -24,27 +5,23 @@ import AppAccordion from "./AppAccordion";
 import { useTheme } from "../../../hooks/useTheme";
 
 const AccordionGroup = ({
-  // Items configuration
+
   items = [],
 
-  // Control
-  expanded, // Controlled: string (exclusive) or array (multi)
-  defaultExpanded, // Uncontrolled default
+  expanded,
+  defaultExpanded,
   onChange,
-  exclusive = true, // Only one panel open at a time
+  exclusive = true,
 
-  // Styling
   variant = "rounded",
   spacing = 1,
   dividers = false,
 
-  // Container props
   sx,
   ...rest
 }) => {
   const { colors } = useTheme();
 
-  // Internal state for uncontrolled mode
   const [internalExpanded, setInternalExpanded] = useState(() => {
     if (defaultExpanded === undefined) {
       return exclusive ? null : [];
@@ -56,11 +33,9 @@ const AccordionGroup = ({
         : [defaultExpanded];
   });
 
-  // Determine if controlled
   const isControlled = expanded !== undefined;
   const currentExpanded = isControlled ? expanded : internalExpanded;
 
-  // Check if panel is expanded
   const isPanelExpanded = useCallback(
     (panelId) => {
       if (exclusive) {
@@ -73,7 +48,6 @@ const AccordionGroup = ({
     [currentExpanded, exclusive],
   );
 
-  // Handle panel change
   const handlePanelChange = useCallback(
     (panelId) => (event, isExpanded) => {
       let newExpanded;
@@ -100,7 +74,6 @@ const AccordionGroup = ({
     [currentExpanded, exclusive, isControlled, onChange],
   );
 
-  // Container styles
   const containerStyles = {
     display: "flex",
     flexDirection: "column",
@@ -155,44 +128,44 @@ const AccordionGroup = ({
 };
 
 AccordionGroup.propTypes = {
-  /** Array of accordion items */
+
   items: PropTypes.arrayOf(
     PropTypes.shape({
-      /** Unique identifier for the panel */
+
       id: PropTypes.string,
-      /** Summary text or node */
+
       summary: PropTypes.node,
-      /** Custom summary component */
+
       summaryComponent: PropTypes.node,
-      /** Panel content */
+
       content: PropTypes.node.isRequired,
-      /** Disable this panel */
+
       disabled: PropTypes.bool,
-      /** Custom expand icon */
+
       expandIcon: PropTypes.node,
     }),
   ).isRequired,
-  /** Controlled expansion state */
+
   expanded: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string),
   ]),
-  /** Default expansion (uncontrolled) */
+
   defaultExpanded: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string),
   ]),
-  /** Change handler: (panelId, isExpanded, allExpanded) => void */
+
   onChange: PropTypes.func,
-  /** Only allow one panel open at a time */
+
   exclusive: PropTypes.bool,
-  /** Visual variant passed to AppAccordion */
+
   variant: PropTypes.oneOf(["rounded", "square", "outlined"]),
-  /** Spacing between accordions (theme units) */
+
   spacing: PropTypes.number,
-  /** Show dividers between items instead of spacing */
+
   dividers: PropTypes.bool,
-  /** Container styles */
+
   sx: PropTypes.object,
 };
 

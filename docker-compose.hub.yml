@@ -1,27 +1,3 @@
-# Expense Tracker — Docker Hub only (no source code / no build required)
-#
-# Share this single file. Anyone with Docker can run:
-#
-#   docker compose -f docker-compose.hub.yml pull
-#   docker compose -f docker-compose.hub.yml up -d
-#
-# Optional: copy docker-compose.hub.env.example to .env next to this file.
-#
-# Stop / cleanup:
-#   docker compose -f docker-compose.hub.yml down
-#   docker compose -f docker-compose.hub.yml down -v   # also delete MySQL data
-#
-# Access:
-#   Frontend → http://localhost:9999
-#   Backend  → http://localhost:8080
-#   Swagger  → http://localhost:8080/swagger-ui.html
-#   MySQL    → localhost:4000 (user: root, password: 123456 by default)
-#
-# Images (Docker Hub):
-#   jayaprakash9603/expense-tracker-monolith:1.1.0
-#   jayaprakash9603/expense-tracker-frontend:1.1.0
-#   mysql:8.0
-
 name: expense-tracker-hub
 
 services:

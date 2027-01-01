@@ -3,15 +3,6 @@ import ToastNotification from "../../shared/ui/feedback/ToastNotification";
 import Modal from "../../shared/ui/overlays/Modal";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * Unified component for showing a toast and a deletion confirmation modal.
- * Props:
- *  toastOpen, toastMessage, onToastClose
- *  isDeleteModalOpen, isDeleting
- *  expenseData (object shown inside modal), headerNames mapping
- *  onApprove (delete action), onDecline (cancel action)
- *  approveText, declineText, confirmationText
- */
 const DeletionConfirmationWithToast = ({
   toastOpen,
   toastMessage,

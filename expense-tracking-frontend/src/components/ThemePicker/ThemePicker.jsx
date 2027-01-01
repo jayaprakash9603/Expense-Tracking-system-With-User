@@ -15,12 +15,6 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import ComputerIcon from '@mui/icons-material/Computer';
 import { useTheme } from '../../hooks/useTheme';
 
-/**
- * ThemePicker Component
- * 
- * Allows users to select a color palette and toggle between light/dark modes.
- * Shows a visual preview of each available palette.
- */
 const ThemePicker = ({ showModeToggle = true, compact = false }) => {
   const {
     mode,
@@ -52,15 +46,15 @@ const ThemePicker = ({ showModeToggle = true, compact = false }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      {/* Mode Toggle Section */}
+
       {showModeToggle && (
         <Box sx={{ mb: 3 }}>
           <Typography variant="subtitle1" sx={{ mb: 1.5, fontWeight: 600 }}>
             Appearance
           </Typography>
-          
+
           <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
-            {/* Light Mode Button */}
+
             <ButtonBase
               onClick={() => setMode('light')}
               disabled={useSystemPreference}
@@ -86,7 +80,6 @@ const ThemePicker = ({ showModeToggle = true, compact = false }) => {
               <Typography variant="body2">Light</Typography>
             </ButtonBase>
 
-            {/* Dark Mode Button */}
             <ButtonBase
               onClick={() => setMode('dark')}
               disabled={useSystemPreference}
@@ -112,7 +105,6 @@ const ThemePicker = ({ showModeToggle = true, compact = false }) => {
               <Typography variant="body2">Dark</Typography>
             </ButtonBase>
 
-            {/* System Preference Button */}
             <ButtonBase
               onClick={() => setUseSystem(!useSystemPreference)}
               sx={{
@@ -139,12 +131,11 @@ const ThemePicker = ({ showModeToggle = true, compact = false }) => {
         </Box>
       )}
 
-      {/* Color Palette Section */}
       <Box>
         <Typography variant="subtitle1" sx={{ mb: 1.5, fontWeight: 600 }}>
           Accent Color
         </Typography>
-        
+
         <Grid container spacing={compact ? 1.5 : 2}>
           {availablePalettes.map((palette) => (
             <Grid item xs={compact ? 4 : 6} sm={compact ? 3 : 4} md={compact ? 2 : 3} key={palette.id}>
@@ -163,12 +154,9 @@ const ThemePicker = ({ showModeToggle = true, compact = false }) => {
   );
 };
 
-/**
- * Individual Palette Option Component
- */
 const PaletteOption = ({ palette, isSelected, onClick, compact, mode }) => {
   const isDark = mode === 'dark';
-  
+
   return (
     <Tooltip title={palette.description || palette.name} arrow placement="top">
       <Paper
@@ -188,7 +176,7 @@ const PaletteOption = ({ palette, isSelected, onClick, compact, mode }) => {
           },
         }}
       >
-        {/* Color Preview Bar */}
+
         <Box
           sx={{
             height: compact ? 32 : 40,
@@ -196,7 +184,7 @@ const PaletteOption = ({ palette, isSelected, onClick, compact, mode }) => {
             position: 'relative',
           }}
         >
-          {/* Primary Color */}
+
           <Box
             sx={{
               flex: 2,
@@ -216,16 +204,14 @@ const PaletteOption = ({ palette, isSelected, onClick, compact, mode }) => {
               />
             )}
           </Box>
-          
-          {/* Secondary Color */}
+
           <Box
             sx={{
               flex: 1,
               backgroundColor: palette.secondary,
             }}
           />
-          
-          {/* Accent Color */}
+
           <Box
             sx={{
               flex: 1,
@@ -234,7 +220,6 @@ const PaletteOption = ({ palette, isSelected, onClick, compact, mode }) => {
           />
         </Box>
 
-        {/* Palette Name */}
         <Box
           sx={{
             p: compact ? 0.75 : 1,

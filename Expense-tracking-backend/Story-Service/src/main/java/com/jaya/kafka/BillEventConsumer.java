@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.time.format.DateTimeFormatter;
 
-
 @Component
 @ConditionalOnProperty(name = "kafka.enabled", havingValue = "true", matchIfMissing = true)
 @RequiredArgsConstructor
@@ -80,7 +79,6 @@ public class BillEventConsumer {
 
             log.info("Processing bill overdue event: user={}, bill={}", userId, billId);
 
-            
             storyService.createBillReminderStory(userId, billId,
                     "⚠️ OVERDUE: " + billName, amount, dueDate);
 
@@ -91,6 +89,6 @@ public class BillEventConsumer {
 
     private void handleBillPaid(JsonNode event) {
         log.debug("Bill paid event received - could create confirmation story if desired");
-        
+
     }
 }

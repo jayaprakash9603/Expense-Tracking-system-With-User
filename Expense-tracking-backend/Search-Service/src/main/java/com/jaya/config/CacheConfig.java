@@ -15,22 +15,15 @@ import org.springframework.data.redis.serializer.RedisSerializationContext;
 
 import java.time.Duration;
 
-
-
-
-
 @Configuration
 @EnableCaching
 public class CacheConfig {
-
-    
-
 
     @Bean
     @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis", matchIfMissing = false)
     public CacheManager redisCacheManager(RedisConnectionFactory connectionFactory) {
         RedisCacheConfiguration cacheConfiguration = RedisCacheConfiguration.defaultCacheConfig()
-                .entryTtl(Duration.ofMinutes(5)) 
+                .entryTtl(Duration.ofMinutes(5))
                 .serializeValuesWith(
                         RedisSerializationContext.SerializationPair.fromSerializer(
                                 new GenericJackson2JsonRedisSerializer()))
@@ -50,16 +43,11 @@ public class CacheConfig {
                 .build();
     }
 
-    
-
-
     @Bean
     @Primary
     @ConditionalOnProperty(name = "spring.cache.type", havingValue = "simple", matchIfMissing = true)
     public CacheManager simpleCacheManager() {
-        // No-arg constructor: dynamically creates caches on demand.
-        // Required for monolithic mode where multiple services reference
-        // different cache names (userSettings, expenses, budgets, friendships, etc.)
+
         return new ConcurrentMapCacheManager();
     }
 }

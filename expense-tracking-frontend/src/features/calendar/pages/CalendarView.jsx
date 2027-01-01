@@ -24,7 +24,6 @@ const CalendarView = () => {
 
   const [momentumInsight, setMomentumInsight] = React.useState(null);
 
-  // Fetch cashflow expenses for the selected month
   React.useEffect(() => {
     dispatch(
       fetchCashflowExpenses({
@@ -37,7 +36,6 @@ const CalendarView = () => {
     );
   }, [dispatch, monthOffset, friendId]);
 
-  // Fetch pre-computed momentum insight from backend (feature-gated)
   React.useEffect(() => {
     if (!spendingMomentumEnabled) {
       setMomentumInsight(null);
@@ -68,7 +66,6 @@ const CalendarView = () => {
     };
   }, [friendId, spendingMomentumEnabled]);
 
-  // Group expenses by day and calculate spending/income
   const daysData = useMemo(() => {
     const map = {};
     if (!Array.isArray(cashflowExpenses)) return map;
@@ -88,7 +85,6 @@ const CalendarView = () => {
     return map;
   }, [cashflowExpenses]);
 
-  // Handle day click
   const handleDayClick = (dateStr) => {
     if (friendId && friendId !== "undefined") {
       navigate(`/day-view/${dateStr}/friend/${friendId}`);
@@ -97,12 +93,10 @@ const CalendarView = () => {
     }
   };
 
-  // Handle month change
   const handleMonthChange = (newDate, newOffset) => {
     setMonthOffset(newOffset);
   };
 
-  // Handle back button
   const handleBack = () => {
     if (friendId && friendId !== "undefined") {
       navigate(`/friends/expenses/${friendId}`);

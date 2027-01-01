@@ -1,9 +1,3 @@
-/**
- * Notification Settings Configuration
- * Centralized configuration for all notification preferences
- * Follows DRY principle - define once, use everywhere
- */
-
 import {
   Notifications as NotificationsIcon,
   NotificationsActive as NotificationsActiveIcon,
@@ -34,9 +28,6 @@ import {
   NightsStay as NightsStayIcon,
 } from "@mui/icons-material";
 
-/**
- * Notification delivery methods
- */
 export const NOTIFICATION_METHODS = {
   IN_APP: "in_app",
   EMAIL: "email",
@@ -44,9 +35,6 @@ export const NOTIFICATION_METHODS = {
   SMS: "sms",
 };
 
-/**
- * Notification priority levels
- */
 export const NOTIFICATION_PRIORITY = {
   LOW: "low",
   MEDIUM: "medium",
@@ -54,9 +42,6 @@ export const NOTIFICATION_PRIORITY = {
   CRITICAL: "critical",
 };
 
-/**
- * Notification frequency options
- */
 export const NOTIFICATION_FREQUENCY_OPTIONS = [
   {
     value: "instant",
@@ -85,9 +70,6 @@ export const NOTIFICATION_FREQUENCY_OPTIONS = [
   },
 ];
 
-/**
- * Quiet hours presets
- */
 export const QUIET_HOURS_PRESETS = [
   { value: "none", label: "No Quiet Hours", icon: NotificationsIcon },
   { value: "night", label: "Night (10 PM - 7 AM)", icon: NightsStayIcon },
@@ -95,10 +77,6 @@ export const QUIET_HOURS_PRESETS = [
   { value: "custom", label: "Custom", icon: SettingsIcon },
 ];
 
-/**
- * Notification Service Categories
- * Each service has its own notification preferences
- */
 export const NOTIFICATION_SERVICES = {
   EXPENSE_SERVICE: {
     id: "expense_service",
@@ -850,9 +828,6 @@ export const NOTIFICATION_SERVICES = {
   },
 };
 
-/**
- * Global notification settings
- */
 export const GLOBAL_NOTIFICATION_SETTINGS = {
   MASTER_TOGGLE: {
     id: "master_notifications",
@@ -892,9 +867,6 @@ export const GLOBAL_NOTIFICATION_SETTINGS = {
   },
 };
 
-/**
- * Helper function to get all notification types as a flat array
- */
 export const getAllNotificationTypes = () => {
   const types = [];
   Object.values(NOTIFICATION_SERVICES).forEach((service) => {
@@ -910,17 +882,11 @@ export const getAllNotificationTypes = () => {
   return types;
 };
 
-/**
- * Helper function to get notification config by type
- */
 export const getNotificationConfigByType = (type) => {
   const allTypes = getAllNotificationTypes();
   return allTypes.find((notif) => notif.type === type);
 };
 
-/**
- * Default notification preferences structure
- */
 export const getDefaultNotificationPreferences = () => {
   const preferences = {
     masterEnabled: true,
@@ -936,7 +902,6 @@ export const getDefaultNotificationPreferences = () => {
     services: {},
   };
 
-  // Initialize all services and notifications
   Object.values(NOTIFICATION_SERVICES).forEach((service) => {
     preferences.services[service.id] = {
       enabled: true,

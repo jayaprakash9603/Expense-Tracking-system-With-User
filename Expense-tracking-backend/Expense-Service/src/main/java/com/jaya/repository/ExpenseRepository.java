@@ -348,10 +348,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Integer> {
         List<Expense> findByUserIdAndCategoryId(@Param("userId") Integer userId,
                         @Param("categoryId") Integer categoryId);
 
-        /**
-         * Batch fetch expenses by IDs with JOIN FETCH to avoid N+1 queries.
-         * Used for bulk operations like updateMultipleExpenses and deleteAllExpenses.
-         */
         @QueryHints({
                         @QueryHint(name = org.hibernate.jpa.HibernateHints.HINT_FETCH_SIZE, value = "100")
         })

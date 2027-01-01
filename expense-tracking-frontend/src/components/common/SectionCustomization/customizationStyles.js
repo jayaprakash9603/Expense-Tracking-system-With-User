@@ -1,11 +1,3 @@
-/**
- * Centralized styling functions for Section Customization components.
- * Follows DRY: All theme-aware styles defined once and reused.
- * Supports dark, light, and multiple palette themes via colors from useTheme().
- * Responsive breakpoints: xs (<600px), sm (600-900px), md (900px+)
- */
-
-// Helper to parse hex to rgb for rgba usage
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result
@@ -13,11 +5,10 @@ const hexToRgb = (hex) => {
     : "20, 184, 166";
 };
 
-// Breakpoint values for responsive design
 export const breakpoints = {
-  xs: 600, // Mobile
-  sm: 900, // Tablet
-  md: 1200, // Desktop
+  xs: 600,
+  sm: 900,
+  md: 1200,
 };
 
 export const getDialogStyles = (colors, isDark) => {
@@ -260,7 +251,6 @@ export const getChipStyles = (colors, isDark, variant = "type") => {
     };
   }
 
-  // Type chip (Full, Half, Bottom) - uses primary accent for consistency
   const accentHex = colors.primary_accent || "#6366f1";
   const accentRgb = hexToRgb(accentHex);
   return {

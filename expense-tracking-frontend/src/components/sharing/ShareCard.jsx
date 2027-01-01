@@ -1,16 +1,3 @@
-/**
- * =============================================================================
- * ShareCard - Reusable Share Card Component
- * =============================================================================
- *
- * A reusable card component for displaying share information.
- * Used by MySharesPage, PublicSharesPage, and SharedWithMePage.
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import {
   Card,
@@ -45,10 +32,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Constants
-// =============================================================================
-
 export const STATUS_COLORS = {
   active: "#10b981",
   expired: "#f59e0b",
@@ -60,10 +43,6 @@ export const RESOURCE_ICONS = {
   CATEGORY: <CategoryIcon />,
   BUDGET: <BudgetIcon />,
 };
-
-// =============================================================================
-// Utility Functions
-// =============================================================================
 
 export const getShareStatus = (share) => {
   if (!share.isActive) return "revoked";
@@ -99,25 +78,21 @@ export const getTimeRemaining = (expiresAt) => {
   return "Expires soon";
 };
 
-// =============================================================================
-// Component
-// =============================================================================
-
 const ShareCard = ({
   share,
-  // Action handlers
+
   onMenuOpen,
   onViewQr,
   onCopyLink,
   onDownloadQr,
   onRevokeClick,
   onAccessShare,
-  // State
+
   copied,
   qrLoading,
-  // Mode: "owner" | "public" | "shared-with-me"
+
   mode = "owner",
-  // Show/hide specific actions
+
   showViewQr = true,
   showCopyLink = true,
   showDownloadQr = true,
@@ -160,7 +135,7 @@ const ShareCard = ({
       }}
     >
       <CardContent sx={{ pb: 1, pt: 1.5, px: 2 }}>
-        {/* Header */}
+
         <Box
           sx={{
             display: "flex",
@@ -251,7 +226,6 @@ const ShareCard = ({
           )}
         </Box>
 
-        {/* Owner Info (for public/shared-with-me modes) */}
         {showOwnerInfo && share.owner && (
           <Box
             sx={{
@@ -275,7 +249,6 @@ const ShareCard = ({
           </Box>
         )}
 
-        {/* Info Row */}
         <Box
           sx={{
             display: "flex",
@@ -313,7 +286,6 @@ const ShareCard = ({
           />
         </Box>
 
-        {/* Stats Row */}
         <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
             <TimeIcon sx={{ fontSize: 14, color: "var(--color-secondary-text)" }} />
@@ -335,7 +307,6 @@ const ShareCard = ({
           </Box>
         </Box>
 
-        {/* Share URL - Compact */}
         <Box
           sx={{
             display: "flex",

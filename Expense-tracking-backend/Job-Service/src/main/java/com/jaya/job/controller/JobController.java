@@ -81,7 +81,7 @@ public class JobController {
         try {
             if (artifact.getContentType() != null) type = MediaType.parseMediaType(artifact.getContentType());
         } catch (IllegalArgumentException ignored) {
-            // Fall back to a safe binary content type.
+
         }
         return ResponseEntity.ok().contentType(type)
                 .header(HttpHeaders.CONTENT_DISPOSITION,

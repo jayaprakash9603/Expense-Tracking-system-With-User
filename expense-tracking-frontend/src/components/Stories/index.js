@@ -1,7 +1,3 @@
-/**
- * Stories Components Index
- * Export all story-related components
- */
 export { default as StoryBar } from "./StoryBar";
 export { default as StoryBubble } from "./StoryBubble";
 export { default as StoryViewer } from "./StoryViewer";

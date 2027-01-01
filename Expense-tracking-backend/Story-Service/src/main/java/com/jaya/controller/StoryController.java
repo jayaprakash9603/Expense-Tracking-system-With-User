@@ -10,10 +10,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 import java.util.UUID;
 
-
-
-
-
 @RestController
 @RequestMapping("/api/stories")
 @RequiredArgsConstructor
@@ -21,10 +17,6 @@ import java.util.UUID;
 public class StoryController {
 
     private final StoryService storyService;
-
-    
-
-
 
     @GetMapping
     public ResponseEntity<StoryListResponse> getActiveStories(
@@ -34,10 +26,6 @@ public class StoryController {
         return ResponseEntity.ok(response);
     }
 
-    
-
-
-
     @GetMapping("/{storyId}")
     public ResponseEntity<StoryDTO> getStoryById(
             @PathVariable UUID storyId,
@@ -45,10 +33,6 @@ public class StoryController {
         StoryDTO story = storyService.getStoryById(storyId, userId);
         return ResponseEntity.ok(story);
     }
-
-    
-
-
 
     @PostMapping("/{storyId}/seen")
     public ResponseEntity<Map<String, String>> markStorySeen(
@@ -58,10 +42,6 @@ public class StoryController {
         storyService.markStorySeen(storyId, userId);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story marked as seen"));
     }
-
-    
-
-
 
     @PostMapping("/{storyId}/cta/{ctaId}/clicked")
     public ResponseEntity<Map<String, String>> markCtaClicked(
@@ -73,10 +53,6 @@ public class StoryController {
         return ResponseEntity.ok(Map.of("status", "success", "message", "CTA click recorded"));
     }
 
-    
-
-
-
     @PostMapping("/{storyId}/dismiss")
     public ResponseEntity<Map<String, String>> dismissStory(
             @PathVariable UUID storyId,
@@ -85,10 +61,6 @@ public class StoryController {
         storyService.dismissStory(storyId, userId);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Story dismissed"));
     }
-
-    
-
-
 
     @PostMapping("/seen-bulk")
     public ResponseEntity<Map<String, String>> markStoriesSeenBulk(

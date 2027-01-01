@@ -1,18 +1,3 @@
-/**
- * =============================================================================
- * Sharing Components Index
- * =============================================================================
- *
- * Central export point for all sharing-related components.
- * This allows clean imports like:
- * import { ShareCard, AccessLevelBadge, SharesPageSkeleton } from "../../components/sharing";
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
-// Main Components
 export { default as ShareModal } from "./ShareModal";
 export { default as QrDisplayScreen } from "./QrDisplayScreen";
 export { default as ShareButton } from "./ShareButton";
@@ -40,6 +25,5 @@ export {
   getPermissions,
 } from "./AccessLevelBadge";
 
-// Utility Components
 export { default as StatsCard } from "./StatsCard";
 export { default as EmptyState } from "./EmptyState";

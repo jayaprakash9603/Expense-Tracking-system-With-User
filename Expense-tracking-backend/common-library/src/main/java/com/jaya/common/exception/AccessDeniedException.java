@@ -2,10 +2,6 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class AccessDeniedException extends BaseException {
 
     private static final long serialVersionUID = 1L;
@@ -26,7 +22,6 @@ public class AccessDeniedException extends BaseException {
         super(errorCode, details);
     }
 
-    
     public static AccessDeniedException forExpense(Long expenseId) {
         return new AccessDeniedException(ErrorCode.EXPENSE_ACCESS_DENIED,
                 "Access denied to expense with ID: " + expenseId);

@@ -95,7 +95,7 @@ export default function useBillAutoFill(
         }, AUTO_FILL_CLEAR_DELAY);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [previousExpense, billName]);
 
   const markUserModified = useCallback((field) => {

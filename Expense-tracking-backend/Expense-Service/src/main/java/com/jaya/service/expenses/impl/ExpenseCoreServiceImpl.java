@@ -407,13 +407,11 @@ public class ExpenseCoreServiceImpl implements ExpenseCoreService {
         List<Expense> expensesToDelete = new ArrayList<>();
         List<Integer> expenseIdsToDelete = new ArrayList<>();
 
-        // Collect all expense IDs for batch fetch (fixes N+1 query problem)
         List<Integer> allExpenseIds = expenses.stream()
                 .map(Expense::getId)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
 
-        // Batch fetch all expenses in one query with JOIN FETCH for ExpenseDetails
         Map<Integer, Expense> existingExpensesMap = expenseRepository.findByIdInWithDetails(allExpenseIds)
                 .stream()
                 .collect(Collectors.toMap(Expense::getId, e -> e));
@@ -835,13 +833,11 @@ public class ExpenseCoreServiceImpl implements ExpenseCoreService {
         List<String> errorMessages = new ArrayList<>();
         List<Expense> updatedExpenses = new ArrayList<>();
 
-        // Collect all expense IDs for batch fetch (fixes N+1 query problem)
         List<Integer> batchExpenseIds = expenses.stream()
                 .map(Expense::getId)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
 
-        // Batch fetch all expenses in one query with JOIN FETCH for ExpenseDetails
         Map<Integer, Expense> existingExpensesMap = expenseRepository.findByIdInWithDetails(batchExpenseIds)
                 .stream()
                 .collect(Collectors.toMap(Expense::getId, e -> e));
@@ -1963,6 +1959,3 @@ public class ExpenseCoreServiceImpl implements ExpenseCoreService {
     }
 
 }
-
-
-

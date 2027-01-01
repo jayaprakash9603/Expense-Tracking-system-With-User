@@ -21,9 +21,6 @@ const resolveBarCount = (activeRange, isMobile, isTablet) => {
 const resolveXLabelCount = (barCount, isMobile) =>
   Math.min(isMobile ? 4 : 8, Math.max(4, Math.floor(barCount / 4)));
 
-/**
- * Skeleton for flow page stacked bar charts (categories, payment methods).
- */
 const FlowChartSkeleton = ({ variant = "bar", activeRange = "month" }) => {
   const { colors } = useTheme();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));

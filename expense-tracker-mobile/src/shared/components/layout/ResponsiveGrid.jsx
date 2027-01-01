@@ -36,9 +36,6 @@ function buildColsClass(cols) {
     .join(" ");
 }
 
-/**
- * @param {{children: React.ReactNode, preset?: string, cols?: Record<string, number>, gap?: string, className?: string}} props
- */
 export function ResponsiveGrid({ children, preset = "cards", cols, gap = "md", className }) {
   const gridClass = GRID_PRESETS[preset] || preset;
   const colsClass = buildColsClass(cols);

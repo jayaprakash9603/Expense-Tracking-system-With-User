@@ -2,11 +2,6 @@ import React from "react";
 import { Assessment as ReportIcon } from "@mui/icons-material";
 import { SectionCustomizationModal } from "./common/SectionCustomization";
 
-/**
- * ExpenseReportCustomizationModal
- * Expense Report-specific wrapper around the generic SectionCustomizationModal.
- * Follows Open/Closed Principle: Extends base component without modification.
- */
 export default function ExpenseReportCustomizationModal({
   open,
   onClose,
@@ -23,7 +18,7 @@ export default function ExpenseReportCustomizationModal({
       sections={sections}
       onSaveLayout={onSaveLayout}
       onResetLayout={onResetLayout}
-      // Expense Report-specific customization
+
       title="Customize Expense Report"
       subtitle="Drag sections between columns • Reorder active sections"
       icon={ReportIcon}

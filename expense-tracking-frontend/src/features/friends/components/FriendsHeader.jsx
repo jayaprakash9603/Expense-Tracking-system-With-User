@@ -31,11 +31,11 @@ const FriendsHeader = ({
   const isMobile = useMediaQuery("(max-width:768px)");
   const inputRef = useRef(null);
   const containerRef = useRef(null);
-  
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [localSelectedIndex, setLocalSelectedIndex] = useState(0);
-  
+
   const isDark = mode === "dark";
 
   const friends = useSelector((state) => state.friends?.friends || []);
@@ -84,12 +84,12 @@ const FriendsHeader = ({
       handleClose();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setLocalSelectedIndex(prev => 
+      setLocalSelectedIndex(prev =>
         prev < suggestions.length - 1 ? prev + 1 : 0
       );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setLocalSelectedIndex(prev => 
+      setLocalSelectedIndex(prev =>
         prev > 0 ? prev - 1 : suggestions.length - 1
       );
     } else if (e.key === "Enter") {
@@ -124,7 +124,7 @@ const FriendsHeader = ({
       >
         {t("friends.title")}
       </Typography>
-      
+
       <Box sx={{
         display: "flex",
         alignItems: "center",
@@ -177,7 +177,7 @@ const FriendsHeader = ({
             >
               <SearchIcon sx={{ fontSize: "20px", color: colors.icon_default }} />
             </Box>
-            
+
             {isExpanded && (
               <>
                 <InputBase
@@ -295,7 +295,7 @@ const FriendsHeader = ({
             </Paper>
           )}
         </Box>
-        
+
         <Button
           variant="outlined"
           onClick={() => navigate("/friends/activity")}

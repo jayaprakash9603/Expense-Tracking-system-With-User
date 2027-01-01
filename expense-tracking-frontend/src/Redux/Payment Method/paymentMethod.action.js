@@ -130,11 +130,6 @@ export const deletePaymentMethod =
     }
   };
 
-/**
- * Fetch payment method analytics
- * @param {number} paymentMethodId
- * @param {Object} options
- */
 export const fetchPaymentMethodAnalytics =
   (
     paymentMethodId,
@@ -238,7 +233,6 @@ export const fetchPaymentMethodByTargetId =
         payload: response.data,
       });
 
-      // Return the response data so it can be used in the component
       return response.data;
     } catch (error) {
       console.error("Error in fetchPaymentMethodByTargetId:", error);
@@ -247,7 +241,6 @@ export const fetchPaymentMethodByTargetId =
         payload: error.response?.data?.message || error.message,
       });
 
-      // Re-return the error so it can be caught in the component
       return error;
     }
   };
@@ -292,7 +285,6 @@ export const fetchAllPaymentMethods = (targetId) => async (dispatch) => {
       payload: response.data,
     });
 
-    // Return the response data so it can be used in the component
     return response.data;
   } catch (error) {
     console.error("Error in fetchPaymentMethodByTargetId:", error);
@@ -301,7 +293,6 @@ export const fetchAllPaymentMethods = (targetId) => async (dispatch) => {
       payload: error.response?.data?.message || error.message,
     });
 
-    // Re-return the error so it can be caught in the component
     return error;
   }
 };

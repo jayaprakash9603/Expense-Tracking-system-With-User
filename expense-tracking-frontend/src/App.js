@@ -8,7 +8,7 @@ import { LanguageProvider } from "./i18n/LanguageContext";
 
 const GuestAuthApp = lazy(() => import("./routes/GuestAuthApp"));
 const AuthenticatedApp = lazy(() =>
-  import(/* webpackPrefetch: true */ "./routes/AuthenticatedApp"),
+  import(  "./routes/AuthenticatedApp"),
 );
 const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
 

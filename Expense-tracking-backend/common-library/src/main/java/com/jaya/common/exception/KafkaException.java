@@ -2,16 +2,9 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class KafkaException extends BaseException {
 
     private static final long serialVersionUID = 1L;
-
-    
-
 
     private final String topic;
 
@@ -34,7 +27,6 @@ public class KafkaException extends BaseException {
         return topic;
     }
 
-    
     public static KafkaException sendFailed(String topic, Throwable cause) {
         return new KafkaException(ErrorCode.KAFKA_SEND_FAILED, topic, cause);
     }

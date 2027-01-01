@@ -2,11 +2,10 @@ import React, { useState } from "react";
 import ExpensesEmail from "./ExpensesEmail";
 import { AppSelect } from "../components/ui";
 
-// import ExpenseSummaryEmailSender from "./ExpenseSummaryEmailSender";
 import "../Styles/ReportsGeneration.css";
 import ExpenseTableParent from "./ExpenseTableParent";
 import SearchExpenses from "./SearchExpenses/SearchExpenses";
-// import SearchSummary from "./SearchSummary/SearchSummary";
+
 import SearchAudits from "./SearchAudits/SearchAudits";
 
 const ReportsGeneration = () => {

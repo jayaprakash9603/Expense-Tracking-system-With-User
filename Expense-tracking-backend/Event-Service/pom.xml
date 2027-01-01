@@ -6,7 +6,7 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.4.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
 	<groupId>com.jaya</groupId>
 	<artifactId>Event-Service</artifactId>
@@ -42,8 +42,6 @@
 			</exclusions>
 		</dependency>
 
-
-		<!-- Google OAuth2 and other necessary dependencies -->
 		<dependency>
 			<groupId>com.google.auth</groupId>
 			<artifactId>google-auth-library-oauth2-http</artifactId>
@@ -56,20 +54,6 @@
 			</exclusions>
 		</dependency>
 
-		<!-- Google HTTP Client Library -->
-		<!--  <dependency>-->
-		<!--    <groupId>com.google.http-client</groupId>-->
-		<!--    <artifactId>google-http-client-gson</artifactId>-->
-		<!--    <version>1.40.0</version>-->
-		<!--  </dependency>-->
-
-
-		<!-- Google Gson library -->
-		<!--  <dependency>-->
-		<!--    <groupId>com.google.code.gson</groupId>-->
-		<!--    <artifactId>gson</artifactId>-->
-		<!--    <version>2.10.1</version>-->
-		<!--  </dependency>-->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
@@ -133,19 +117,18 @@
 			</exclusions>
 		</dependency>
 
-		<!-- Add these dependencies to your existing pom.xml -->
 		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
 			<version>2.3.0</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
+
 		<dependency>
 			<groupId>mysql</groupId>
 			<artifactId>mysql-connector-java</artifactId>
 			<version>8.0.33</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-data-jpa -->
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -171,7 +154,6 @@
 			<artifactId>netty-socketio</artifactId>
 			<version>1.7.19</version>
 		</dependency>
-
 
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
@@ -199,11 +181,7 @@
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
 		</dependency>
-		<!--        <dependency>-->
-		<!--            <groupId>org.springframework.boot</groupId>-->
-		<!--            <artifactId>spring-boot-starter-security</artifactId>-->
-		<!--        </dependency>-->
-		<!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-jackson -->
+
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-api</artifactId>
@@ -216,16 +194,14 @@
 		</dependency>
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
-			<artifactId>jjwt-jackson</artifactId> <!-- or jjwt-gson -->
+			<artifactId>jjwt-jackson</artifactId>
 			<version>0.11.2</version>
 		</dependency>
-
 
 		<dependency>
 			<groupId>org.springframework.kafka</groupId>
 			<artifactId>spring-kafka</artifactId>
 		</dependency>
-
 
 		<dependency>
 			<groupId>org.projectlombok</groupId>
@@ -233,13 +209,11 @@
 			<optional>true</optional>
 		</dependency>
 
-		<!-- Common Library - Shared exceptions, DTOs, Kafka events, utilities -->
 		<dependency>
 			<groupId>com.jaya.common</groupId>
 			<artifactId>expense-common-library</artifactId>
 			<version>1.0.2</version>
 		</dependency>
-
 
 	</dependencies>
 
@@ -256,4 +230,3 @@
 	</build>
 
 </project>
-

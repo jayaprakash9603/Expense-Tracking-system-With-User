@@ -6,7 +6,6 @@ const CashFlowChartSkeleton = () => {
   const { colors } = useTheme();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
-  // Number of bars to simulate based on screen size
   const barCount = isMobile ? 12 : 30;
 
   return (
@@ -15,19 +14,19 @@ const CashFlowChartSkeleton = () => {
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "row", // Horizontal layout for Y-axis + Chart
+        flexDirection: "row",
         position: "relative",
         padding: "10px",
       }}
     >
-      {/* Y-Axis Labels Skeleton */}
+
       <Box
         sx={{
           width: "40px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          paddingBottom: "30px", // Space for X-axis
+          paddingBottom: "30px",
           paddingRight: "8px",
           alignItems: "flex-end",
         }}
@@ -43,7 +42,6 @@ const CashFlowChartSkeleton = () => {
         ))}
       </Box>
 
-      {/* Chart Area */}
       <Box
         sx={{
           flex: 1,
@@ -52,7 +50,7 @@ const CashFlowChartSkeleton = () => {
           position: "relative",
         }}
       >
-        {/* Grid Lines */}
+
         <Box
           sx={{
             position: "absolute",
@@ -79,7 +77,6 @@ const CashFlowChartSkeleton = () => {
           ))}
         </Box>
 
-        {/* Bars */}
         <Box
           sx={{
             flex: 1,
@@ -114,7 +111,7 @@ const CashFlowChartSkeleton = () => {
                     bgcolor: colors.hover_bg,
                     borderRadius: "4px 4px 0 0",
                     opacity: 0.6,
-                    // Staggered animation effect
+
                     animation: "growUp 1.5s ease-out infinite",
                     animationDelay: `${index * 0.05}s`,
                     transformOrigin: "bottom",
@@ -125,7 +122,6 @@ const CashFlowChartSkeleton = () => {
           })}
         </Box>
 
-        {/* X-Axis Labels */}
         <Box
           sx={{
             height: "20px",

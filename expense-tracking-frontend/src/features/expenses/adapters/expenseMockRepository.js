@@ -1,6 +1,3 @@
-/**
- * In-memory ExpenseRepository for tests and mock transport.
- */
 export const createExpenseMockRepository = (seed = []) => {
   let expenses = [...seed];
   let nextId = expenses.reduce((max, e) => Math.max(max, Number(e.id) || 0), 0) + 1;

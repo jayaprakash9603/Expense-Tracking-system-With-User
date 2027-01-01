@@ -2,10 +2,6 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class AuthenticationException extends BaseException {
 
     private static final long serialVersionUID = 1L;
@@ -22,7 +18,6 @@ public class AuthenticationException extends BaseException {
         super(errorCode, cause);
     }
 
-    
     public static AuthenticationException tokenExpired() {
         return new AuthenticationException(ErrorCode.AUTH_TOKEN_EXPIRED);
     }

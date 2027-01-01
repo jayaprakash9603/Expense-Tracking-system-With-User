@@ -58,16 +58,6 @@ import {
   Zap,
 } from "lucide-react";
 
-/**
- * Theme-aware Lucide icons for the command palette.
- *
- * The palette previously rendered raw emoji, which ignore the app's theme
- * colors. Each value here is a Lucide component that is rendered with the
- * `icon-*` classes, so it follows light/dark mode like the rest of the UI.
- *
- * Keys are the legacy emoji identifiers, so existing action data keeps working
- * without rewriting every entry. Unknown keys fall back to ArrowRight.
- */
 export const SEARCH_ICON_MAP = {
   "➕": Sparkles,
   "🚶": ArrowRight,
@@ -140,7 +130,6 @@ export const SEARCH_ICON_MAP = {
   "➡️": ArrowRight,
 };
 
-/** Type-level fallback icons (mirrors the legacy TYPE_ICONS map). */
 export const SEARCH_TYPE_ICON_MAP = {
   EXPENSE: Send,
   BUDGET: ChartColumn,
@@ -156,10 +145,6 @@ export const SEARCH_TYPE_ICON_MAP = {
   HELP: CircleHelp,
 };
 
-/**
- * Resolve a palette icon value to a Lucide component.
- * Accepts a component (returned as-is), a legacy emoji key, or nothing.
- */
 export function resolveSearchIcon(value) {
   if (typeof value === "function" || (value && typeof value === "object")) {
     return value;
@@ -170,7 +155,6 @@ export function resolveSearchIcon(value) {
   return ArrowRight;
 }
 
-/** Type-level fallback icon component. */
 export function resolveSearchTypeIcon(type) {
   return SEARCH_TYPE_ICON_MAP[type] || Zap;
 }

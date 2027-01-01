@@ -1,4 +1,3 @@
-// Button components - centralized export
 export { default as AppButton } from "./AppButton";
 export { default as PrimaryButton } from "./PrimaryButton";
 export { default as SecondaryButton } from "./SecondaryButton";

@@ -6,15 +6,6 @@ import { useTheme } from "../../hooks/useTheme";
 import { getEntityIcon } from "../../utils/ui/iconMapping";
 import NoDataPlaceholder from "../NoDataPlaceholder";
 
-// Generic Distribution Chart (Pie + right side chips)
-// Props:
-// - data: payment shape [{method,totalAmount,percentage,color,icon}] when mode='payment'
-//         category shape [{name,amount,percentage,color,icon}] when mode='category'
-// - mode: 'payment' | 'category'
-// - amountKey override (optional)
-// - nameKey override (optional)
-// - colorsFallback: array of colors used when item.color missing
-// - currencySymbol: '₹' by default
 const SharedDistributionChart = ({
   data = [],
   mode = "payment",

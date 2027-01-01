@@ -46,7 +46,6 @@ public class BudgetModel {
     @Column(nullable = false)
     private boolean includeInBudget = false;
 
-    
     @Column(nullable = false)
     private boolean notification50PercentSent = false;
 
@@ -65,10 +64,6 @@ public class BudgetModel {
     public void deductAmount(double expenseAmount) {
         this.amount -= expenseAmount;
     }
-
-    
-
-
 
     public void resetNotificationFlags(double currentPercentage) {
         if (currentPercentage < 50.0) {

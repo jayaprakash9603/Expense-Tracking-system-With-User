@@ -4,14 +4,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS, SEMANTIC } from "@shared/theme/tokens";
 
-/**
- * AppBadge — theme-aware notification/count badge.
- *
- * @example
- * <AppBadge badgeContent={4} color="error">
- *   <NotificationsIcon />
- * </AppBadge>
- */
 const AppBadge = React.forwardRef(
   (
     {

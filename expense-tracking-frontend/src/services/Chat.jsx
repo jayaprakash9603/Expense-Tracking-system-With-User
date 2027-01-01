@@ -1,4 +1,3 @@
-// ...existing code...
 import React, { useEffect, useRef, useState } from "react";
 import { createStompClient } from "../services/stomp";
 
@@ -12,10 +11,10 @@ export default function Chat() {
     clientRef.current = stomp;
 
     stomp.activate(() => {
-      // subscribe to user queue (one-to-one) or group topic as needed
-      const groupId = 15; // or get from props/state
+
+      const groupId = 15;
       const sub = stomp.subscribe(
-        `/topic/group/${groupId}`, // subscribe to group topic instead of /user/queue/chats
+        `/topic/group/${groupId}`,
         (frame) => {
           let payload;
           try {
@@ -33,7 +32,6 @@ export default function Chat() {
       console.log("Subscribed object:", sub);
       console.log("Subscription id:", sub && sub.id);
 
-      // send a test ping — body must be a string
       stomp.publish({
         destination: "/app/chat.send",
         body: JSON.stringify({ sender: "me", content: "ping" }),
@@ -41,7 +39,7 @@ export default function Chat() {
     });
 
     return () => {
-      // cleanup: unsubscribe and deactivate
+
       try {
         if (subRef.current && subRef.current.unsubscribe)
           subRef.current.unsubscribe();
@@ -80,4 +78,3 @@ export default function Chat() {
     </div>
   );
 }
-// ...existing code...

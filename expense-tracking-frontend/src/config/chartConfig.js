@@ -1,8 +1,3 @@
-/**
- * Chart Configuration
- * Centralized configuration for all chart components
- */
-
 import { SEMANTIC_COLORS, COLOR_PALETTES } from "./colorPalettes";
 
 const CHART_LOSS_COLOR = SEMANTIC_COLORS.error.main;
@@ -33,8 +28,7 @@ export const DEFAULT_TIMEFRAME_OPTIONS = [
     value: "all_time",
     labelKey: "dashboard.charts.timeframeOptions.allTime",
   },
-  // Add more options here as needed:
-  // { value: "this_week", label: "This Week" },
+
 ];
 
 export const DEFAULT_TYPE_OPTIONS = [
@@ -50,32 +44,30 @@ export const DEFAULT_TYPE_OPTIONS = [
   },
 ];
 
-// Tooltip configuration
 export const TOOLTIP_CONFIG = {
-  maxExpensesToShow: 5, // Max expenses to display before showing "X+ more"
+  maxExpensesToShow: 5,
   minWidth: 200,
   maxWidth: 300,
-  // Visual styling options
+
   borderRadius: 12,
   borderWidth: 2,
   headerPadding: "10px 12px 8px 12px",
   bodyPadding: "10px 12px 12px 12px",
-  // Typography
+
   dateFontSize: 9,
   labelFontSize: 8,
   amountFontSize: 16,
   transactionNameFontSize: 11,
   transactionAmountFontSize: 12,
   categoryFontSize: 10,
-  // Spacing
+
   itemGap: 6,
   iconSize: { small: 11, medium: 12, large: 16 },
-  // Animation
+
   enableAnimation: true,
   animationDuration: 200,
 };
 
-// Tooltip style presets - easily switch between different designs
 export const TOOLTIP_STYLE_PRESETS = {
   compact: {
     borderRadius: 12,
@@ -113,13 +105,11 @@ export const CHART_THEME = {
   },
 };
 
-// Chart responsive breakpoints
 export const CHART_BREAKPOINTS = {
   mobile: 600,
   tablet: 1024,
 };
 
-// Chart heights for different screen sizes
 export const CHART_HEIGHTS = {
   mobile: 220,
   tablet: 260,

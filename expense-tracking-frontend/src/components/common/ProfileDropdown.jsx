@@ -9,14 +9,9 @@ import {
 import Modal from "../../shared/ui/overlays/Modal";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * ProfileDropdown Component
- * Reusable profile dropdown with avatar, user info, and menu items
- * Used in HeaderBar and SharedViewPage
- */
 const ProfileDropdown = ({
   onLogoutSuccess,
-  showModeSwitch = true, // Whether to show mode switch for admin users
+  showModeSwitch = true,
 }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -29,7 +24,6 @@ const ProfileDropdown = ({
 
   const isDark = mode === "dark";
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -46,7 +40,6 @@ const ProfileDropdown = ({
     };
   }, [isProfileOpen]);
 
-  // Get user initials for avatar fallback
   const getInitials = () => {
     const firstInitial = user?.firstName?.charAt(0)?.toUpperCase() || "";
     const lastInitial = user?.lastName?.charAt(0)?.toUpperCase() || "";
@@ -84,7 +77,6 @@ const ProfileDropdown = ({
       setIsProfileOpen(false);
       console.log(`Successfully switched to ${newMode} mode`);
 
-      // Navigate to appropriate dashboard based on mode
       if (newMode === "ADMIN") {
         navigate("/admin/dashboard");
       } else {
@@ -95,13 +87,12 @@ const ProfileDropdown = ({
     }
   };
 
-  // Check if user has ADMIN role
   const hasAdminRole =
     user?.roles?.includes("ADMIN") || user?.roles?.includes("ROLE_ADMIN");
 
   return (
     <>
-      {/* Profile Dropdown */}
+
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={handleProfileClick}
@@ -124,7 +115,6 @@ const ProfileDropdown = ({
             {!avatarSrc && getInitials()}
           </Avatar>
 
-          {/* Dropdown Arrow */}
           <svg
             className={`w-4 h-4 transition-transform duration-200 ${
               isProfileOpen ? "rotate-180" : ""
@@ -143,7 +133,6 @@ const ProfileDropdown = ({
           </svg>
         </button>
 
-        {/* Dropdown Menu */}
         {isProfileOpen && (
           <div
             className={`absolute right-0 mt-3 w-64 rounded-xl shadow-2xl overflow-hidden z-50 ${
@@ -155,7 +144,7 @@ const ProfileDropdown = ({
                 : "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
             }}
           >
-            {/* User Info Section with Avatar */}
+
             <div
               className={`px-4 py-3 ${
                 isDark
@@ -206,7 +195,6 @@ const ProfileDropdown = ({
               </div>
             </div>
 
-            {/* Menu Items */}
             <div className="py-2">
               <button
                 onClick={handleProfileNavigate}
@@ -276,7 +264,6 @@ const ProfileDropdown = ({
                 <span className="font-medium">{t("navigation.settings")}</span>
               </button>
 
-              {/* Mode Switch Button - Only show if user has ADMIN role */}
               {showModeSwitch && hasAdminRole && (
                 <>
                   <div
@@ -365,7 +352,6 @@ const ProfileDropdown = ({
         )}
       </div>
 
-      {/* Logout Confirmation Modal */}
       <Modal
         isOpen={isLogoutModalOpen}
         onClose={() => setIsLogoutModalOpen(false)}

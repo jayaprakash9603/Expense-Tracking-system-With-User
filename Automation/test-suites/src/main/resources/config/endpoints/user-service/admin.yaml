@@ -1,6 +1,5 @@
 endpoints:
 
-  # Roles
   - key: roles.create
     method: POST
     path: /api/roles
@@ -31,7 +30,6 @@ endpoints:
     path: /api/roles/{id}
     auth: true
 
-  # Admin Users
   - key: admin.users.list
     method: GET
     path: /api/admin/users
@@ -72,7 +70,6 @@ endpoints:
     path: /api/admin/all
     auth: true
 
-  # Admin Analytics
   - key: admin.analytics.overview
     method: GET
     path: /api/admin/analytics/overview

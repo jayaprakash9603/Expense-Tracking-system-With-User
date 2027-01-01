@@ -12,7 +12,7 @@ import {
   LabelList,
   Customized,
 } from "recharts";
-import dayjs from "dayjs"; // kept for potential future date ops not covered by hooks
+import dayjs from "dayjs";
 import useAverageLine from "./cashflow/useAverageLine";
 import useTooltipFormatter from "./cashflow/useTooltipFormatter";
 import useSelectionHelpers from "./cashflow/useSelectionHelpers";
@@ -21,8 +21,6 @@ import { useTheme } from "../hooks/useTheme";
 import useUserSettings from "../hooks/useUserSettings";
 import { useTranslation } from "../hooks/useTranslation";
 
-// Separate chart component extracted from CashFlow.jsx
-// Props are intentionally verbose to keep this presentational and stateless.
 const CashFlowChart = ({
   chartData = [],
   xKey = "day",
@@ -46,7 +44,6 @@ const CashFlowChart = ({
   const { t } = useTranslation();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Generate localized month and weekday arrays
   const localizedYearMonths = useMemo(() => {
     if (yearMonths) return yearMonths;
     return [
@@ -88,7 +85,7 @@ const CashFlowChart = ({
   const { getFlowBaseRGBA, getSelectedFill } = useSelectionHelpers(flowTab);
   const flowBaseRGB = getFlowBaseRGBA();
   const selectedColor = getSelectedFill();
-  // Precompute hover map for quick lookup
+
   const selectedIndexSet = useMemo(
     () => new Set(selectedBars.map((b) => b.idx)),
     [selectedBars],
@@ -136,11 +133,10 @@ const CashFlowChart = ({
     hoverBarIndex >= 0 &&
     hoverBarIndex < chartData.length;
 
-  // Theme-aware colors
   const gridColor = colors.border_color;
   const axisTextColor = colors.primary_text;
   const axisLineColor = colors.border_color;
-  const labelTextColor = "#ffffff"; // Keep white for visibility on colored bars in both themes
+  const labelTextColor = "#ffffff";
 
   const handleChartMouseLeave = useCallback(() => {
     setHoverBarIndex(null);

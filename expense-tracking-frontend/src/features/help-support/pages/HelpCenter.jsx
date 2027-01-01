@@ -38,11 +38,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 import { FAQ_CATEGORIES as FAQ_CATEGORY_CONTENT } from "../content/faqCategories";
 
-/**
- * Help Center Page Component
- * Browse FAQs and help articles organized by category
- */
-
 const FAQ_ICONS = {
   "getting-started": HelpIcon,
   expenses: ExpenseIcon,
@@ -71,7 +66,6 @@ const HelpCenter = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedCategory, setExpandedCategory] = useState(null);
 
-  // Filter FAQs based on search query
   const filteredCategories = useMemo(() => {
     if (!searchQuery.trim()) return FAQ_CATEGORIES;
 
@@ -86,7 +80,6 @@ const HelpCenter = () => {
     })).filter((category) => category.faqs.length > 0);
   }, [searchQuery]);
 
-  // Count total FAQs found
   const totalResults = useMemo(
     () => filteredCategories.reduce((acc, cat) => acc + cat.faqs.length, 0),
     [filteredCategories],
@@ -111,7 +104,7 @@ const HelpCenter = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -139,7 +132,6 @@ const HelpCenter = () => {
         </Box>
       </Box>
 
-      {/* Search Bar */}
       <Box sx={{ p: 2, bgcolor: colors.secondary_bg }}>
         <TextField
           fullWidth
@@ -184,7 +176,6 @@ const HelpCenter = () => {
         )}
       </Box>
 
-      {/* FAQ Content */}
       <Box
         sx={{
           flex: 1,
@@ -325,7 +316,6 @@ const HelpCenter = () => {
           })
         )}
 
-        {/* Quick Links */}
         <Paper
           sx={{
             mt: 3,

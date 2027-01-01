@@ -9,7 +9,6 @@ import {
 } from "../../../Redux/Budget/budget.action";
 import { getExpensesByBudgetId } from "../../../Redux/Expenses/expense.action";
 
-// Material UI imports
 import {
   Box,
   Typography,
@@ -37,9 +36,8 @@ import {
   Paper,
   Fade,
 } from "@mui/material";
-import Checkbox from "@mui/material/Checkbox";
+import { AppCheckbox } from "../../../components/ui";
 
-// Icons
 import {
   Add as AddIcon,
   FilterList as FilterIcon,
@@ -59,7 +57,6 @@ import {
   Sort as SortIcon,
 } from "@mui/icons-material";
 
-// Charts
 import {
   PieChart,
   Pie,
@@ -73,11 +70,10 @@ import {
   Tooltip as RechartsTooltip,
 } from "recharts";
 
-// Toast notification component
 import ToastNotification from "../../../shared/ui/feedback/ToastNotification";
 
 const BudgetDashboard = () => {
-  // State management
+
   const [searchQuery, setSearchQuery] = useState("");
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
   const [sortAnchorEl, setSortAnchorEl] = useState(null);
@@ -102,22 +98,18 @@ const BudgetDashboard = () => {
   const [selectedBudget, setSelectedBudget] = useState(null);
   const [budgetDetailsOpen, setBudgetDetailsOpen] = useState(false);
 
-  // Responsive design
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const isMediumScreen = useMediaQuery("(max-width: 1024px)");
 
-  // Router and Redux
   const { friendId } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Redux state
   const { budgets, budget, loading, error } = useSelector(
     (state) => state.budgets
   );
   const { budgetExpenses } = useSelector((state) => state.expenses);
 
-  // Color palette for charts and status indicators
   const COLORS = ["#00DAC6", "#BB86FC", "#03DAC5", "#CF6679", "#FFAB40"];
   const STATUS_COLORS = {
     ACTIVE: "#00DAC6",
@@ -126,12 +118,10 @@ const BudgetDashboard = () => {
     COMPLETED: "#BB86FC",
   };
 
-  // Fetch budgets on component mount
   useEffect(() => {
     dispatch(getBudgetData(friendId || ""));
   }, [dispatch, friendId]);
 
-  // Handle budget selection for details view
   const handleBudgetSelect = (budget) => {
     setSelectedBudget(budget);
     dispatch(getExpensesByBudgetId(budget.id, friendId || ""));
@@ -139,13 +129,12 @@ const BudgetDashboard = () => {
     setBudgetDetailsOpen(true);
   };
 
-  // Filter and sort budgets
   const filteredBudgets = useMemo(() => {
     if (!budgets) return [];
 
     return budgets
       .filter((budget) => {
-        // Search filter
+
         const matchesSearch =
           searchQuery === "" ||
           budget.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -154,7 +143,6 @@ const BudgetDashboard = () => {
               .toLowerCase()
               .includes(searchQuery.toLowerCase()));
 
-        // Status filters
         const today = new Date();
         const endDate = new Date(budget.endDate);
         const isCompleted = endDate < today;
@@ -169,7 +157,7 @@ const BudgetDashboard = () => {
         return matchesSearch && matchesStatusFilter;
       })
       .sort((a, b) => {
-        // Sort logic
+
         let comparison = 0;
 
         switch (sortOption) {
@@ -207,7 +195,6 @@ const BudgetDashboard = () => {
       });
   }, [budgets, searchQuery, filterOptions, sortOption, sortDirection]);
 
-  // Calculate budget statistics
   const budgetStats = useMemo(() => {
     if (!budgets || budgets.length === 0) {
       return {
@@ -258,7 +245,6 @@ const BudgetDashboard = () => {
     };
   }, [budgets]);
 
-  // Get budget status
   const getBudgetStatus = (budget) => {
     const today = new Date();
     const endDate = new Date(budget.endDate);
@@ -268,7 +254,7 @@ const BudgetDashboard = () => {
     } else if (budget.remainingAmount < 0) {
       return "EXCEEDED";
     } else {
-      // Calculate percentage used
+
       const percentUsed =
         budget.amount > 0
           ? ((budget.amount - budget.remainingAmount) / budget.amount) * 100
@@ -278,7 +264,6 @@ const BudgetDashboard = () => {
     }
   };
 
-  // Calculate days remaining for a budget
   const getDaysRemaining = (endDateStr) => {
     const today = new Date();
     const endDate = new Date(endDateStr);
@@ -287,13 +272,11 @@ const BudgetDashboard = () => {
     return diffDays > 0 ? diffDays : 0;
   };
 
-  // Calculate percentage used for a budget
   const getPercentageUsed = (budget) => {
     if (!budget || budget.amount <= 0) return 0;
     return ((budget.amount - budget.remainingAmount) / budget.amount) * 100;
   };
 
-  // Menu handlers
   const handleMenuOpen = (event, budgetId) => {
     setMenuAnchorEl(event.currentTarget);
     setSelectedBudgetId(budgetId);
@@ -320,7 +303,6 @@ const BudgetDashboard = () => {
     setSortAnchorEl(null);
   };
 
-  // Action handlers
   const handleNewBudget = () => {
     if (friendId && friendId !== "undefined") {
       navigate(`/budget/create/${friendId}`);
@@ -431,7 +413,6 @@ const BudgetDashboard = () => {
     setSelectedBudget(null);
   };
 
-  // Prepare data for charts
   const pieChartData = useMemo(() => {
     if (!budgetStats) return [];
 
@@ -459,7 +440,6 @@ const BudgetDashboard = () => {
     ].filter((item) => item.value > 0);
   }, [budgetStats]);
 
-  // Custom tooltip for charts
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
@@ -488,7 +468,6 @@ const BudgetDashboard = () => {
     return null;
   };
 
-  // Render budget cards based on tab selection
   const renderBudgetCards = () => {
     if (loading) {
       return Array(4)
@@ -748,7 +727,7 @@ const BudgetDashboard = () => {
       sx={{
         bgcolor: "#0b0b0b",
         height: "90vh",
-        // mt: "50px",
+
         overflow: "auto",
         borderRadius: 2,
       }}
@@ -760,7 +739,7 @@ const BudgetDashboard = () => {
           mr: isSmallScreen ? 0 : "20px",
         }}
       >
-        {/* Header */}
+
         <Box
           sx={{
             display: "flex",
@@ -812,7 +791,6 @@ const BudgetDashboard = () => {
           </Box>
         </Box>
 
-        {/* Stats Cards */}
         <Grid container spacing={2} sx={{ mb: 3 }}>
           <Grid item xs={12} sm={6} md={3}>
             <Card sx={{ bgcolor: "#1b1b1b", color: "#fff", borderRadius: 2 }}>
@@ -955,7 +933,6 @@ const BudgetDashboard = () => {
           </Grid>
         </Grid>
 
-        {/* Filters and Search */}
         <Box
           sx={{
             display: "flex",
@@ -1027,7 +1004,6 @@ const BudgetDashboard = () => {
           </Box>
         </Box>
 
-        {/* Tabs */}
         <Tabs
           value={tabValue}
           onChange={handleTabChange}
@@ -1044,13 +1020,11 @@ const BudgetDashboard = () => {
           <Tab label="Completed" />
         </Tabs>
 
-        {/* Budget Cards */}
         <Grid container spacing={2}>
           {renderBudgetCards()}
         </Grid>
       </Box>
 
-      {/* Budget Details Dialog */}
       <Dialog
         open={budgetDetailsOpen}
         onClose={handleBudgetDetailsClose}
@@ -1085,7 +1059,7 @@ const BudgetDashboard = () => {
 
             <DialogContent dividers sx={{ bgcolor: "#1b1b1b" }}>
               <Grid container spacing={2}>
-                {/* Budget Details */}
+
                 <Grid item xs={12} md={6}>
                   <Typography
                     variant="subtitle1"
@@ -1222,7 +1196,6 @@ const BudgetDashboard = () => {
                   </Box>
                 </Grid>
 
-                {/* Expenses Summary */}
                 <Grid item xs={12} md={6}>
                   <Typography
                     variant="subtitle1"
@@ -1393,7 +1366,6 @@ const BudgetDashboard = () => {
         )}
       </Dialog>
 
-      {/* Delete Confirmation Dialog */}
       <Dialog
         open={deleteDialogOpen}
         onClose={handleDeleteCancel}
@@ -1431,7 +1403,6 @@ const BudgetDashboard = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Filter Menu */}
       <Menu
         anchorEl={filterAnchorEl}
         open={Boolean(filterAnchorEl)}
@@ -1448,13 +1419,11 @@ const BudgetDashboard = () => {
           }}
         >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Checkbox
+          <AppCheckbox
             checked={filterOptions.showActive}
             onChange={() => handleFilterOptionToggle("showActive")}
-            sx={{
-              color: "#aaa",
-              "&.Mui-checked": { color: "#00DAC6" },
-            }}
+            color="#00DAC6"
+            sx={{ color: "#aaa" }}
           />
           <Typography>Active Budgets</Typography>
         </Box>
@@ -1468,13 +1437,11 @@ const BudgetDashboard = () => {
           }}
         >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Checkbox
+          <AppCheckbox
             checked={filterOptions.showExceeded}
             onChange={() => handleFilterOptionToggle("showExceeded")}
-            sx={{
-              color: "#aaa",
-              "&.Mui-checked": { color: "#CF6679" },
-            }}
+            color="#CF6679"
+            sx={{ color: "#aaa" }}
           />
           <Typography>Exceeded Budgets</Typography>
         </Box>
@@ -1488,20 +1455,17 @@ const BudgetDashboard = () => {
           }}
         >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Checkbox
+          <AppCheckbox
             checked={filterOptions.showCompleted}
             onChange={() => handleFilterOptionToggle("showCompleted")}
-            sx={{
-              color: "#aaa",
-              "&.Mui-checked": { color: "#BB86FC" },
-            }}
+            color="#BB86FC"
+            sx={{ color: "#aaa" }}
           />
           <Typography>Completed Budgets</Typography>
         </Box>
         </MenuItem>
       </Menu>
 
-      {/* Sort Menu */}
       <Menu
         anchorEl={sortAnchorEl}
         open={Boolean(sortAnchorEl)}
@@ -1661,7 +1625,6 @@ const BudgetDashboard = () => {
         </MenuItem>
       </Menu>
 
-      {/* Budget Actions Menu */}
       <Menu
         anchorEl={menuAnchorEl}
         open={Boolean(menuAnchorEl)}
@@ -1703,7 +1666,6 @@ const BudgetDashboard = () => {
         </MenuItem>
       </Menu>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={toast.open}
         message={toast.message}
@@ -1711,9 +1673,8 @@ const BudgetDashboard = () => {
         onClose={handleToastClose}
       />
 
-      {/* Custom Scrollbar Styles */}
       <style jsx>{`
-        /* Custom scrollbar styles */
+
         ::-webkit-scrollbar {
           width: 8px;
           height: 8px;

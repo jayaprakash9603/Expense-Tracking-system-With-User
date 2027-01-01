@@ -32,11 +32,9 @@ const initialValues = {
   gender: "",
 };
 
-// Stricter email regex: disallows consecutive dots, leading/trailing dot, invalid chars, numeric IP, short/very long TLDs, underscores or $ in domain, etc.
-// Updated: restrict final TLD to 2-9 letters to invalidate extremely long TLDs like 'toolongtld'
 const STRICT_EMAIL_REGEX =
   /^(?!.*\.{2})[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@(?!(?:[0-9]{1,3}\.){3}[0-9]{1,3}$)(?!-)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,9}$/;
-// Safe name regex allows letters, spaces, apostrophes, and hyphens; disallows angle brackets and script tags
+
 const SAFE_NAME_REGEX = /^[A-Za-z][A-Za-z'\- ]*$/;
 
 const validationSchema = Yup.object({
@@ -84,7 +82,7 @@ const validationSchema = Yup.object({
       "Password must contain a symbol",
       (v) => !v || /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(v),
     ),
-  // gender optional now
+
 });
 
 const Register = () => {
@@ -120,7 +118,7 @@ const Register = () => {
   };
 
   const handleSubmit = async (values, { setSubmitting }) => {
-    // Normalize & sanitize to prevent XSS or angle bracket injection
+
     const sanitize = (s) => s?.replace(/[<>]/g, "").trim();
     values.firstName = sanitize(values.firstName);
     values.lastName = sanitize(values.lastName);
@@ -133,7 +131,7 @@ const Register = () => {
     if (isEmailAvailable) {
       const result = await dispatch(registerUserAction({ data: values }));
       if (result?.success) {
-        // Check if there's a pending redirect (e.g., from shared page)
+
         const redirectUrl = sessionStorage.getItem("redirectAfterLogin");
         const message = redirectUrl
           ? "Registration successful! Please login to continue to the shared page."
@@ -150,7 +148,6 @@ const Register = () => {
     setSubmitting(false);
   };
 
-  // Function to get the first error message in priority order
   const getFirstError = (errors, values, submitCount) => {
     if (submitCount === 0 && !emailError) return null;
 
@@ -166,13 +163,13 @@ const Register = () => {
     if (submitCount > 0 && emptyErrors.length >= 2) {
       return "Enter all the mandatory fields";
     }
-    // Single field error precedence (same original priority)
+
     if (submitCount > 0 && errors.firstName) return errors.firstName;
     if (submitCount > 0 && errors.lastName) return errors.lastName;
     if (submitCount > 0 && errors.email) return errors.email;
     if (emailError) return emailError;
     if (submitCount > 0 && errors.password) return errors.password;
-    // gender no longer required
+
     return null;
   };
 
@@ -189,7 +186,7 @@ const Register = () => {
 
           return (
             <Form className="space-y-4 p-4" noValidate>
-              {/* Single Error Message Display */}
+
               {currentError && (
                 <div className="mb-4">
                   <Alert
@@ -268,7 +265,7 @@ const Register = () => {
                   as={TextField}
                   name="email"
                   placeholder="Email"
-                  type="text" /* suppress native tooltip */
+                  type="text"
                   variant="outlined"
                   fullWidth
                   error={
@@ -360,8 +357,8 @@ const Register = () => {
                   <FormControlLabel
                     value="female"
                     control={
-                      <Radio 
-                        style={{ color: "#14b8a6" }} 
+                      <Radio
+                        style={{ color: "#14b8a6" }}
                         onClick={(e) => {
                           if (gender === "female") {
                             e.preventDefault();
@@ -377,8 +374,8 @@ const Register = () => {
                   <FormControlLabel
                     value="male"
                     control={
-                      <Radio 
-                        style={{ color: "#14b8a6" }} 
+                      <Radio
+                        style={{ color: "#14b8a6" }}
                         onClick={(e) => {
                           if (gender === "male") {
                             e.preventDefault();
@@ -412,7 +409,7 @@ const Register = () => {
 
               {googleOauthEnabled && (
               <>
-              {/* Divider */}
+
               <div className="flex items-center gap-2 py-2">
                 <Divider
                   sx={{ flex: 1, borderColor: "rgba(255,255,255,0.2)" }}
@@ -423,7 +420,6 @@ const Register = () => {
                 />
               </div>
 
-              {/* Google Sign-Up Button */}
               <GoogleLoginButton
                 mode="signup"
                 onSuccess={() => {

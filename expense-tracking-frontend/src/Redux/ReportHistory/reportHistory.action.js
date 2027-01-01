@@ -1,7 +1,6 @@
 import { api } from "../../config/api";
 import * as actionTypes from "./reportHistory.actionTypes";
 
-// Fetch all report history
 export const fetchReportHistory = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_REPORT_HISTORY_REQUEST });
 
@@ -25,7 +24,6 @@ export const fetchReportHistory = () => async (dispatch) => {
   }
 };
 
-// Fetch report history by status (SUCCESS or FAILED)
 export const fetchReportHistoryByStatus = (status) => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_REPORT_HISTORY_BY_STATUS_REQUEST });
 
@@ -52,7 +50,6 @@ export const fetchReportHistoryByStatus = (status) => async (dispatch) => {
   }
 };
 
-// Fetch recent report history (last 10)
 export const fetchRecentReportHistory = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_RECENT_REPORT_HISTORY_REQUEST });
 
@@ -76,7 +73,6 @@ export const fetchRecentReportHistory = () => async (dispatch) => {
   }
 };
 
-// Fetch report statistics
 export const fetchReportStatistics = () => async (dispatch) => {
   dispatch({ type: actionTypes.FETCH_REPORT_STATISTICS_REQUEST });
 
@@ -100,7 +96,6 @@ export const fetchReportStatistics = () => async (dispatch) => {
   }
 };
 
-// Fetch report history by date range
 export const fetchReportHistoryByDateRange =
   (startDate, endDate) => async (dispatch) => {
     dispatch({ type: actionTypes.FETCH_REPORT_HISTORY_BY_DATE_RANGE_REQUEST });
@@ -128,7 +123,6 @@ export const fetchReportHistoryByDateRange =
     }
   };
 
-// Clear report history
 export const clearReportHistory = () => ({
   type: actionTypes.CLEAR_REPORT_HISTORY,
 });

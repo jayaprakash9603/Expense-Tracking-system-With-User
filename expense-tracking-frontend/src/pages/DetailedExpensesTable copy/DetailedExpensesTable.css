@@ -16,7 +16,7 @@
   height: 77vh;
   border-collapse: collapse;
   margin: 20px 0;
-  table-layout: fixed; /* Ensures equal column width */
+  table-layout: fixed;
   overflow-y: auto;
   display: block;
 }

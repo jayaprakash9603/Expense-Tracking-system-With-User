@@ -14,33 +14,6 @@ import {
 import { getCategoryIcon } from "../../../../utils/ui/iconMapping";
 import HighlightedText from "../../../common/HighlightedText";
 
-/**
- * CategoryAutocomplete - A reusable category selection component
- *
- * Features:
- * - Automatic category fetching from API
- * - Deduplication of categories by name (case-insensitive)
- * - Smart filtering and matching
- * - Auto-selection on exact name match
- * - Customizable styling and behavior
- * - Loading and error states
- *
- * @param {number|string} value - The selected category ID
- * @param {function} onChange - Callback when category selection changes (categoryId)
- * @param {string} friendId - Optional friend ID for fetching friend-specific categories
- * @param {string} placeholder - Placeholder text for the input
- * @param {boolean} error - Whether to show error state
- * @param {string} helperText - Helper text to display below the input
- * @param {boolean} disabled - Whether the input is disabled
- * @param {boolean} required - Whether the field is required
- * @param {object} sx - Additional MUI sx styles
- * @param {string} size - Input size: "small", "medium"
- * @param {function} onCategoryChange - Callback with full category object (optional)
- * @param {boolean} autoFocus - Whether to auto-focus the input
- * @param {string} label - Label for the autocomplete (if used standalone)
- * @param {boolean} showLabel - Whether to show the label
- * @param {boolean} autofetch - Whether to automatically fetch categories (default: true)
- */
 const CategoryAutocomplete = ({
   value,
   onChange,
@@ -59,30 +32,26 @@ const CategoryAutocomplete = ({
   autofetch = true,
 }) => {
   const { colors } = useTheme();
-  // Use custom hook for category management
+
   const {
     uniqueCategories,
     loading: categoriesLoading,
     error: categoriesError,
   } = useCategories(friendId, autofetch);
 
-  // Find the selected category object
   const selectedCategory = useMemo(() => {
     return findCategoryById(uniqueCategories, value);
   }, [value, uniqueCategories]);
 
-  // Handle category selection change
   const handleChange = (event, newValue) => {
     const categoryId = newValue ? newValue.id : "";
     onChange(categoryId);
 
-    // Call optional callback with full category object
     if (onCategoryChange) {
       onCategoryChange(newValue);
     }
   };
 
-  // Handle input change for auto-matching
   const handleInputChange = (event, inputValue, reason) => {
     if (reason === "input" && inputValue) {
       const exactMatch = findExactCategoryMatch(uniqueCategories, inputValue);
@@ -95,12 +64,10 @@ const CategoryAutocomplete = ({
     }
   };
 
-  // Filter options with real-time deduplication
   const filterOptions = (options, { inputValue }) => {
     return filterCategoriesWithDeduplication(options, inputValue);
   };
 
-  // Custom render option with highlighting and icon
   const renderOption = (props, option, { inputValue }) => {
     const iconKey = option?.icon || option?.name || "";
     const iconColor = option?.color || colors.secondary_accent;

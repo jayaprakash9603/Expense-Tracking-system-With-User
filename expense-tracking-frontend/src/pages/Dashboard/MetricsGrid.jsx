@@ -8,7 +8,6 @@ import CurrencyExchangeIcon from "@mui/icons-material/CurrencyExchange";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 
-// Zero-decimal formatter
 const formatNumber0 = (v) =>
   Number(v ?? 0).toLocaleString(undefined, {
     maximumFractionDigits: 0,
@@ -50,7 +49,6 @@ const MetricCardSkeleton = () => {
   );
 };
 
-// Main MetricsGrid component
 const MetricsGrid = ({
   analyticsSummary,
   loading,
@@ -81,19 +79,15 @@ const MetricsGrid = ({
     );
   }
 
-  // Parse total balance trend
   const tbChangeText = analyticsSummary?.remainingBudgetComparison?.percentageChange || null;
   const tbTrendDirection = (analyticsSummary?.remainingBudgetComparison?.trend || "").toLowerCase();
-  
-  // Parse monthly spending trend
+
   const msChangeText = analyticsSummary?.currentMonthLossesComparison?.percentageChange || null;
   const msTrendDirection = (analyticsSummary?.currentMonthLossesComparison?.trend || "").toLowerCase();
-  
-  // Parse credit due trend
+
   const cdChangeText = analyticsSummary?.totalCreditDueComparison?.percentageChange || null;
   const cdTrendDirection = (analyticsSummary?.totalCreditDueComparison?.trend || "").toLowerCase();
-  
-  // Parse credit card bill trend
+
   const ccChangeText = analyticsSummary?.creditBillPaymentComparison?.percentageChange || null;
   const ccTrendDirection = (analyticsSummary?.creditBillPaymentComparison?.trend || "").toLowerCase();
 

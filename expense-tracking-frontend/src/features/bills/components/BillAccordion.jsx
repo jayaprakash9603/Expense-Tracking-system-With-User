@@ -55,7 +55,6 @@ const BillAccordion = ({
   const editEnabled = isActionEnabledInState(featureFlags, FEATURE_KEYS.BILLS, "edit");
   const deleteEnabled = isActionEnabledInState(featureFlags, FEATURE_KEYS.BILLS, "delete");
 
-  // Constants
   const COLORS = {
     primary: colors.primary_accent,
     error: "#f44336",
@@ -79,7 +78,6 @@ const BillAccordion = ({
     loss: { color: COLORS.error, icon: TrendingDownIcon },
   };
 
-  // Utility functions
   const formatCurrency = (amount) => {
     return `${currencySymbol}${parseFloat(amount).toFixed(2)}`;
   };
@@ -100,7 +98,6 @@ const BillAccordion = ({
     return BILL_TYPES[type] || BILL_TYPES.loss;
   };
 
-  // Component factories
   const createSummaryRow = (label, value, valueColor = COLORS.text) => (
     <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
       <Typography variant="body2" sx={{ color: COLORS.textSecondary }}>
@@ -127,13 +124,11 @@ const BillAccordion = ({
     </MenuItem>
   );
 
-  // Computed values
   const billTypeConfig = getBillTypeConfig(bill.type);
   const TypeIcon = billTypeConfig.icon;
   const typeColor = billTypeConfig.color;
   const paymentColor = getPaymentMethodColor(bill.paymentMethod);
 
-  // Reusable components
   const BillSummarySection = () => (
     <Paper
       sx={{

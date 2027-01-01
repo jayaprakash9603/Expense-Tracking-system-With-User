@@ -1,6 +1,5 @@
 package com.jaya.models;
 
-
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
@@ -25,7 +24,6 @@ public class SipPeriod {
     @Min(value = 1, message = "Step-up interval must be at least 1 month")
     private int stepUpIntervalMonths;
 
-    
     public double getAmount() {
         return amount;
     }

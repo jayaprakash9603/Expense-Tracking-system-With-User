@@ -1,4 +1,3 @@
-// components/ResetButton.jsx
 import React from "react";
 import "./FilterComponent.css";
 const ResetButton = ({ resetFilters }) => (

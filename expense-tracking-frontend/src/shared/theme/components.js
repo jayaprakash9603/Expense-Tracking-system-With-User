@@ -34,7 +34,6 @@ export const getComponentOverrides = ({
         },
       },
 
-      // Data Display Components
       MuiDataGrid: {
         styleOverrides: {
           root: {
@@ -173,28 +172,6 @@ export const getComponentOverrides = ({
           },
         },
       },
-
-      // Input Components
-      // MuiButton: {
-      //   styleOverrides: {
-      //     root: {
-      //       backgroundColor: "#00dac6",
-      //       color: "white",
-      //       textTransform: "none",
-      //       borderRadius: "8px",
-      //       // &:hover removed
-      //     },
-      //     outlined: {
-      //       borderColor: "#00dac6",
-      //       color: "white",
-      //       // &:hover removed
-      //     },
-      //     text: {
-      //       color: "white",
-      //       // &:hover removed
-      //     },
-      //   },
-      // },
 
       MuiIconButton: {
         styleOverrides: {
@@ -458,7 +435,6 @@ export const getComponentOverrides = ({
         },
       },
 
-      // Navigation Components
       MuiMenu: {
         styleOverrides: {
           paper: {
@@ -520,7 +496,6 @@ export const getComponentOverrides = ({
         },
       },
 
-      // Surface Components
       MuiCard: {
         styleOverrides: {
           root: {
@@ -584,7 +559,6 @@ export const getComponentOverrides = ({
         },
       },
 
-      // Feedback Components
       MuiDialog: {
         styleOverrides: {
           paper: {
@@ -673,7 +647,6 @@ export const getComponentOverrides = ({
         },
       },
 
-      // Other Components
       MuiSkeleton: {
         styleOverrides: {
           root: {

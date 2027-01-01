@@ -1,19 +1,8 @@
-/**
- * Admin Utility Functions
- * Reusable helper functions for admin components
- */
-
-/**
- * Format number with commas (e.g., 12847 -> "12,847")
- */
 export const formatNumber = (num) => {
   if (!num && num !== 0) return "0";
   return num.toLocaleString();
 };
 
-/**
- * Format currency (e.g., 1234.56 -> "$1,234.56")
- */
 export const formatCurrency = (amount, currencySymbol = "$") => {
   if (!amount && amount !== 0) return `${currencySymbol}0`;
   return `${currencySymbol}${amount.toLocaleString(undefined, {
@@ -22,27 +11,18 @@ export const formatCurrency = (amount, currencySymbol = "$") => {
   })}`;
 };
 
-/**
- * Format percentage (e.g., 12.5 -> "+12.5%")
- */
 export const formatPercentage = (value, showSign = true) => {
   if (!value && value !== 0) return "0%";
   const sign = showSign && value > 0 ? "+" : "";
   return `${sign}${value.toFixed(1)}%`;
 };
 
-/**
- * Get growth indicator color
- */
 export const getGrowthColor = (value) => {
-  if (value > 0) return "#4caf50"; // Green
-  if (value < 0) return "#f44336"; // Red
-  return "#9e9e9e"; // Gray
+  if (value > 0) return "#4caf50";
+  if (value < 0) return "#f44336";
+  return "#9e9e9e";
 };
 
-/**
- * Format date relative to now (e.g., "2 hours ago", "3 days ago")
- */
 export const formatRelativeTime = (dateString) => {
   const date = new Date(dateString);
   const now = new Date();
@@ -56,9 +36,6 @@ export const formatRelativeTime = (dateString) => {
   return `${Math.floor(diffInSeconds / 31536000)} years ago`;
 };
 
-/**
- * Format date to readable string (e.g., "Dec 1, 2025")
- */
 export const formatDate = (dateString) => {
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
@@ -68,18 +45,12 @@ export const formatDate = (dateString) => {
   });
 };
 
-/**
- * Get user initials from name
- */
 export const getInitials = (firstName = "", lastName = "") => {
   const firstInitial = firstName?.charAt(0)?.toUpperCase() || "";
   const lastInitial = lastName?.charAt(0)?.toUpperCase() || "";
   return `${firstInitial}${lastInitial}`;
 };
 
-/**
- * Get status chip color based on status
- */
 export const getStatusColor = (status) => {
   const statusColors = {
     active: "#4caf50",
@@ -90,9 +61,6 @@ export const getStatusColor = (status) => {
   return statusColors[status?.toLowerCase()] || "#9e9e9e";
 };
 
-/**
- * Get role badge color
- */
 export const getRoleColor = (role) => {
   const roleColors = {
     admin: "#f44336",
@@ -103,13 +71,10 @@ export const getRoleColor = (role) => {
   return roleColors[role?.toLowerCase()] || "#2196f3";
 };
 
-/**
- * Filter array by search query (case-insensitive)
- */
 export const filterBySearch = (items, query, fields = []) => {
   if (!query) return items;
   const lowerQuery = query.toLowerCase();
-  
+
   return items.filter((item) =>
     fields.some((field) => {
       const value = field.split(".").reduce((obj, key) => obj?.[key], item);
@@ -118,14 +83,11 @@ export const filterBySearch = (items, query, fields = []) => {
   );
 };
 
-/**
- * Sort array by field
- */
 export const sortByField = (items, field, direction = "asc") => {
   return [...items].sort((a, b) => {
     const aVal = field.split(".").reduce((obj, key) => obj?.[key], a);
     const bVal = field.split(".").reduce((obj, key) => obj?.[key], b);
-    
+
     if (direction === "asc") {
       return aVal > bVal ? 1 : -1;
     }
@@ -133,21 +95,14 @@ export const sortByField = (items, field, direction = "asc") => {
   });
 };
 
-/**
- * Truncate text to specified length
- */
 export const truncateText = (text, maxLength = 50) => {
   if (!text || text.length <= maxLength) return text;
   return `${text.substring(0, maxLength)}...`;
 };
 
-/**
- * Export data to CSV format
- */
 export const exportToCSV = (data, filename = "export.csv") => {
   if (!data || data.length === 0) return;
 
-  // Get headers from first object
   const headers = Object.keys(data[0]);
   const csvContent = [
     headers.join(","),
@@ -156,7 +111,6 @@ export const exportToCSV = (data, filename = "export.csv") => {
     ),
   ].join("\n");
 
-  // Create blob and download
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);

@@ -11,10 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
-/**
- * Scheduled jobs for story-related tasks.
- * Conditional on scheduling.enabled property to avoid duplicate execution in monolithic mode.
- */
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -23,10 +19,6 @@ import java.time.LocalDateTime;
 public class StoryScheduledJobs {
 
     private final StoryService storyService;
-
-    
-
-
 
     @Scheduled(fixedDelay = 60000)
     public void expireStories() {
@@ -41,10 +33,6 @@ public class StoryScheduledJobs {
         }
     }
 
-    
-
-
-
     @Scheduled(fixedDelay = 3600000)
     public void archiveExpiredStories() {
         log.debug("Running story archival job at {}", LocalDateTime.now());
@@ -58,10 +46,6 @@ public class StoryScheduledJobs {
         }
     }
 
-    
-
-
-
     @Scheduled(cron = "0 0 6 * * *")
     public void generateDailyWelcomeStory() {
         log.info("Generating daily welcome story at {}", LocalDateTime.now());
@@ -72,25 +56,16 @@ public class StoryScheduledJobs {
         }
     }
 
-    
-
-
-
     @Scheduled(fixedDelay = 1800000)
     public void checkBudgetThresholds() {
         log.debug("Checking budget thresholds at {}", LocalDateTime.now());
         try {
-            
-            
+
             storyService.checkAndGenerateBudgetStories();
         } catch (Exception e) {
             log.error("Error checking budget thresholds", e);
         }
     }
-
-    
-
-
 
     @Scheduled(fixedDelay = 3600000)
     public void checkBillReminders() {
@@ -102,10 +77,6 @@ public class StoryScheduledJobs {
         }
     }
 
-    
-
-
-
     @Scheduled(cron = "0 0 9 * * MON")
     public void generateWeeklySummary() {
         log.info("Generating weekly summary stories at {}", LocalDateTime.now());
@@ -116,10 +87,6 @@ public class StoryScheduledJobs {
         }
     }
 
-    
-
-
-
     @Scheduled(cron = "0 0 10 1 * *")
     public void generateMonthlyAchievements() {
         log.info("Generating monthly achievement stories at {}", LocalDateTime.now());
@@ -129,11 +96,6 @@ public class StoryScheduledJobs {
             log.error("Error generating monthly achievements", e);
         }
     }
-
-    
-
-
-
 
     @Scheduled(cron = "0 0 3 * * *")
     public void cleanupOldStories() {

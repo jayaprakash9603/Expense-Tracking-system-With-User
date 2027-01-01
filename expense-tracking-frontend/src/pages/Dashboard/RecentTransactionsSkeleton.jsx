@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import { useTheme } from "../../hooks/useTheme";
 
-// Inject skeleton keyframes once into document head
 const SKELETON_STYLE_ID = "skeleton-keyframes-style";
 const injectSkeletonStyles = () => {
   if (typeof document !== "undefined" && !document.getElementById(SKELETON_STYLE_ID)) {
@@ -26,10 +25,6 @@ const injectSkeletonStyles = () => {
   }
 };
 
-// Skeleton for Recent Transactions
-// Renders a grid with 'rows' rows and 'perRow' cards each (default 5 x 2 = 10 cards)
-// If a 'count' prop is provided it is ignored in favor of rows*perRow to keep layout consistent.
-// isCompact: boolean - if true, renders fewer items for compact layouts
 const RecentTransactionsSkeleton = ({
   rows = 5,
   perRow = 2,
@@ -37,14 +32,13 @@ const RecentTransactionsSkeleton = ({
   isCompact = false,
 }) => {
   const { colors, theme } = useTheme();
-  // Use count if provided, otherwise calculate from rows*perRow
+
   const effectiveRows = isCompact ? Math.min(rows, 3) : rows;
   const total = count
     ? Math.min(count, isCompact ? 6 : 10)
     : effectiveRows * perRow;
   const items = Array.from({ length: total });
 
-  // Theme-aware shimmer colors
   const shimmerBase =
     theme === "dark" ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)";
   const shimmerHighlight =
@@ -52,7 +46,6 @@ const RecentTransactionsSkeleton = ({
   const shimmerPeak =
     theme === "dark" ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.12)";
 
-  // Inject skeleton styles on mount
   useEffect(() => {
     injectSkeletonStyles();
   }, []);
@@ -80,7 +73,7 @@ const RecentTransactionsSkeleton = ({
           height: "100%",
         }}
       >
-        {/* Header */}
+
         <div
           className="section-header"
           style={{
@@ -111,7 +104,6 @@ const RecentTransactionsSkeleton = ({
           />
         </div>
 
-        {/* Transaction List Grid */}
         <div
           className="transactions-list skeleton-grid"
           style={{
@@ -138,7 +130,7 @@ const RecentTransactionsSkeleton = ({
                 animationDelay: `${i * 0.08}s`,
               }}
             >
-              {/* Icon Circle */}
+
               <div
                 style={{
                   width: 36,
@@ -150,7 +142,6 @@ const RecentTransactionsSkeleton = ({
                 }}
               />
 
-              {/* Details */}
               <div
                 style={{
                   flex: 1,
@@ -188,7 +179,6 @@ const RecentTransactionsSkeleton = ({
                 />
               </div>
 
-              {/* Amount Pill */}
               <div
                 style={{
                   width: 56,

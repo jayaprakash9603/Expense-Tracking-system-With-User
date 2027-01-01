@@ -4,13 +4,6 @@ import { File as FileIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/*
- * Drag-and-drop file picker with a file list, modelled on the shadcn
- * "File Upload Dropzone" block. Compose the parts inside <FileUpload />.
- * The component owns no copy and no validation rules: callers pass labels
- * and decide what to do with the files it reports.
- */
-
 const FileUploadContext = React.createContext(null);
 
 function useFileUploadContext() {
@@ -54,7 +47,6 @@ export function FileUpload({
     if (!disabled) inputRef.current?.click();
   }, [disabled]);
 
-  // Single-file mode replaces the current file; multi-file mode appends up to maxFiles.
   const addFiles = React.useCallback(
     (incoming) => {
       const withinSize = incoming.filter((file) => {
@@ -179,7 +171,7 @@ export const FileUploadTrigger = React.forwardRef(({ className, onClick, ...prop
       disabled={disabled}
       className={cn("mt-2 h-8 w-fit gap-1 rounded-md px-2.5 shadow-sm", className)}
       onClick={(event) => {
-        // The dropzone also opens the picker on click; stop the bubble so it opens once.
+
         event.stopPropagation();
         onClick?.(event);
         openPicker();

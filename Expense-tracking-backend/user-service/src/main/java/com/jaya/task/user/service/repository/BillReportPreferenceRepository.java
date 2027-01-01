@@ -6,26 +6,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-
-
-
-
 @Repository
 public interface BillReportPreferenceRepository extends JpaRepository<BillReportPreference, Long> {
 
-    
-
-
-
-
-
     Optional<BillReportPreference> findByUserId(Integer userId);
-
-    
-
-
-
-
 
     void deleteByUserId(Integer userId);
 }

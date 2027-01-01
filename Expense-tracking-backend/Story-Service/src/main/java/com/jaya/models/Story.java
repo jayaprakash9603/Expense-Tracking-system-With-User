@@ -13,10 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-
-
-
-
 @Entity
 @Table(name = "stories", indexes = {
         @Index(name = "idx_story_status", columnList = "status"),
@@ -63,46 +59,37 @@ public class Story {
     @Builder.Default
     private StoryStatus status = StoryStatus.CREATED;
 
-    
     @Column(name = "target_user_id")
     private Integer targetUserId;
 
-    
     @Column(name = "is_global", nullable = false)
     @Builder.Default
     private Boolean isGlobal = true;
 
-    
     @Column(name = "duration_seconds", nullable = false)
     @Builder.Default
     private Integer durationSeconds = 5;
 
-    
     @Column(name = "priority", nullable = false)
     @Builder.Default
     private Integer priority = 0;
 
-    
     @Column(name = "reference_id")
     private String referenceId;
 
     @Column(name = "reference_type", length = 50)
     private String referenceType;
 
-    
     @Column(columnDefinition = "JSON")
     private String metadata;
 
-    
     @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<StoryCTA> ctaButtons = new ArrayList<>();
 
-    
     @Column(name = "created_by_admin_id")
     private Integer createdByAdminId;
 
-    
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -117,7 +104,6 @@ public class Story {
     @Column(name = "activated_at")
     private LocalDateTime activatedAt;
 
-    
     @Column(name = "is_deleted", nullable = false)
     @Builder.Default
     private Boolean isDeleted = false;
@@ -125,7 +111,6 @@ public class Story {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
-    
     public void addCTA(StoryCTA cta) {
         ctaButtons.add(cta);
         cta.setStory(this);
@@ -137,7 +122,7 @@ public class Story {
     }
 
     public boolean isExpired() {
-        
+
         if (expiresAt == null) {
             return false;
         }

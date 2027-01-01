@@ -1,24 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { buildReportParams, computeDateRange } from "../../../utils/data/reportParams";
 
-/**
- * useReportData - Shared base hook for report data fetching
- *
- * Implements common pattern for report hooks:
- * - Manages timeframe and flowType state
- * - Handles loading and error states
- * - Builds API params using buildReportParams
- * - Provides refresh mechanism
- *
- * @param {Object} config
- * @param {Function} config.fetchFn - API fetch function
- * @param {Function} config.transformFn - Function to transform raw API response
- * @param {string} [config.friendId] - Optional friend/target ID
- * @param {string} [config.initialTimeframe="month"] - Initial timeframe
- * @param {string} [config.initialFlowType="all"] - Initial flow type
- * @param {boolean} [config.skip=false] - Skip data fetching (useful when all sections hidden)
- * @returns {Object} Report data and controls
- */
 export default function useReportData({
   fetchFn,
   transformFn,
@@ -39,7 +21,7 @@ export default function useReportData({
 
   const fetchData = useCallback(
     async (tf = timeframe, fl = flowType, range = dateRange) => {
-      // Skip fetching if skip is true
+
       if (skip) {
         setLoading(false);
         return;
@@ -49,7 +31,6 @@ export default function useReportData({
         setLoading(true);
         setError("");
 
-        // Build API params using shared utility
         const params = buildReportParams({
           timeframe: tf,
           flowType: fl,
@@ -57,10 +38,8 @@ export default function useReportData({
           rangeOverride: range,
         });
 
-        // Fetch raw data
         const rawData = await fetchFn(params);
 
-        // Transform/normalize data
         const transformedData = transformFn(rawData, fl);
 
         setData(transformedData);

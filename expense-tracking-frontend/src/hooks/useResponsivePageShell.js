@@ -1,12 +1,6 @@
 import { useMediaQuery } from "@mui/material";
 import { useTheme } from "./useTheme";
 
-/**
- * Shared responsive shell styles for detail/view pages
- * (ViewExpense, Category/Payment analytics, etc.).
- *
- * Avoids fixed `calc(100vw - 370px)` on small screens which collapses content.
- */
 const useResponsivePageShell = (overrides = {}) => {
   const { colors } = useTheme();
   const isMobile = useMediaQuery("(max-width:600px)");

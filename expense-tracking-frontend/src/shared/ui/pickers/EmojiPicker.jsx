@@ -21,7 +21,6 @@ import {
   Favorite,
 } from "@mui/icons-material";
 
-// Emoji data
 import { emojiCategories } from "../../constants/emoji/emojiCategories";
 
 const EmojiPicker = ({
@@ -38,9 +37,8 @@ const EmojiPicker = ({
   const tabsContainerRef = useRef(null);
 
   const categoryKeys = Object.keys(emojiCategories);
-  const maxTabScroll = Math.max(0, categoryKeys.length - 4); // Show 4 tabs at a time
+  const maxTabScroll = Math.max(0, categoryKeys.length - 4);
 
-  // Close emoji picker on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -59,17 +57,14 @@ const EmojiPicker = ({
     }
   }, [isVisible, onClose]);
 
-  // Handle emoji selection
   const handleEmojiClick = (emoji) => {
     onEmojiSelect(emoji);
   };
 
-  // Handle category change
   const handleCategoryChange = (event, newValue) => {
     setSelectedCategory(newValue);
   };
 
-  // Handle tab navigation
   const handleTabNavigation = (direction) => {
     if (direction === "left" && tabScrollPosition > 0) {
       setTabScrollPosition(tabScrollPosition - 1);
@@ -78,7 +73,6 @@ const EmojiPicker = ({
     }
   };
 
-  // Get category icons
   const getCategoryIcon = (index) => {
     const icons = [
       <SentimentSatisfiedAlt />,
@@ -114,7 +108,7 @@ const EmojiPicker = ({
       }}
       className={className}
     >
-      {/* Header with navigation and close button */}
+
       <Box
         sx={{
           display: "flex",
@@ -126,7 +120,7 @@ const EmojiPicker = ({
           borderBottom: "1px solid #404040",
         }}
       >
-        {/* Tab Navigation */}
+
         <Box sx={{ display: "flex", alignItems: "center", flex: 1 }}>
           <IconButton
             size="small"
@@ -141,7 +135,6 @@ const EmojiPicker = ({
             <ChevronLeft fontSize="small" />
           </IconButton>
 
-          {/* Tabs Container */}
           <Box
             ref={tabsContainerRef}
             sx={{
@@ -205,7 +198,6 @@ const EmojiPicker = ({
           </IconButton>
         </Box>
 
-        {/* Close Button */}
         <IconButton
           size="small"
           onClick={onClose}
@@ -218,7 +210,6 @@ const EmojiPicker = ({
         </IconButton>
       </Box>
 
-      {/* Category Title */}
       <Box
         sx={{
           px: 2,
@@ -239,7 +230,6 @@ const EmojiPicker = ({
         </Typography>
       </Box>
 
-      {/* Emoji Grid */}
       <Box
         sx={{
           p: 2,
@@ -302,7 +292,6 @@ const EmojiPicker = ({
         </Box>
       </Box>
 
-      {/* Footer */}
       <Box
         sx={{
           display: "flex",

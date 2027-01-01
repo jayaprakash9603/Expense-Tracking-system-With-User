@@ -4,9 +4,6 @@ import { AppSection } from "@/shared/components/layout/AppSection";
 import { AppStack } from "@/shared/components/layout/AppStack";
 import { AsyncStateView } from "@/shared/components/feedback/AsyncStateView";
 
-/**
- * @param {{title: string, description?: string, controls?: React.ReactNode, actions?: React.ReactNode, status?: string, hasData?: boolean, emptyProps?: object, errorProps?: object, loadingProps?: object, children: React.ReactNode}} props
- */
 export function ReportScreen({
   title,
   description,

@@ -18,7 +18,7 @@ export const uploadToCloudinary = async (pics, fileType) => {
       );
 
       if (!res.ok) {
-        // Handle unsuccessful responses (e.g., 400 or 500 errors)
+
         const errorData = await res.json();
         console.error("Error uploading image:", errorData);
         return;

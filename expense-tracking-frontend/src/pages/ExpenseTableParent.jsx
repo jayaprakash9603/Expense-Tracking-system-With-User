@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import DetailedExpensesTable from "../pages/DetailedExpensesTable/DetailsExpensesTable";
-// import DailySummary from "./DailySummary";
+
 import ExpensesAudits from "./ExpensesAudits";
 import { api } from "../config/api";
 

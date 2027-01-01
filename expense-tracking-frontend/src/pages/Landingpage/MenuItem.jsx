@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { ShortcutBadge } from "../../features/keyboard";
 
-// Mapping of paths to shortcut action IDs
 const PATH_TO_SHORTCUT = {
   "/dashboard": "GO_DASHBOARD",
   "/expenses": "GO_EXPENSES",
@@ -16,7 +15,6 @@ const PATH_TO_SHORTCUT = {
   "/bill": "GO_BILLS",
 };
 
-// Mapping of paths to shortcut data attributes for Alt-key overlay
 const PATH_TO_SHORTCUT_ATTR = {
   "/dashboard": "dashboard",
   "/expenses": "expenses",
@@ -70,7 +68,7 @@ const MenuItem = ({ name, path, icon, onClick, setIsSidebarOpen }) => {
 
   const handleClick = () => {
     if (onClick) {
-      onClick(); // Custom action (e.g., logout)
+      onClick();
     } else {
       const leavingCashflow =
         isCashflowRoute(location.pathname) && !isCashflowRoute(path);
@@ -88,19 +86,16 @@ const MenuItem = ({ name, path, icon, onClick, setIsSidebarOpen }) => {
       if (leavingPaymentMethodFlow) {
         clearCachedPaymentMethodFlowViewState();
       }
-      // Always pass fromSidebar state so target pages know origin
+
       navigate(path, { state: { fromSidebar: true } });
     }
-    setIsSidebarOpen(false); // Close sidebar on mobile
+    setIsSidebarOpen(false);
   };
 
-  // Check if icon is a React component or a string (image URL)
   const isReactComponent = typeof icon === "function" || (icon && icon.type);
 
-  // Get shortcut attribute for Alt-key overlay
   const shortcutAttr = path ? PATH_TO_SHORTCUT_ATTR[path] : null;
 
-  // Generate ID for Tour Guide targeting
   const tourId = path ? `nav-item-${path.replace(/^\//, "").replace(/\//g, "-")}` : undefined;
 
   return (
@@ -117,7 +112,7 @@ const MenuItem = ({ name, path, icon, onClick, setIsSidebarOpen }) => {
       <span className="flex items-center flex-row-reverse px-3 w-full">
         <div className="flex-grow text-left font-bold text-[16px] leading-[20px] whitespace-nowrap flex items-center justify-between">
           <span>{name}</span>
-          {/* Show keyboard shortcut hint if available */}
+
           {path && PATH_TO_SHORTCUT[path] && (
             <ShortcutBadge
               actionId={PATH_TO_SHORTCUT[path]}
@@ -130,7 +125,7 @@ const MenuItem = ({ name, path, icon, onClick, setIsSidebarOpen }) => {
         {icon && (
           <>
             {isReactComponent ? (
-              // Render React icon component
+
               <span
                 className="mr-3"
                 style={{
@@ -142,7 +137,7 @@ const MenuItem = ({ name, path, icon, onClick, setIsSidebarOpen }) => {
                 {icon}
               </span>
             ) : (
-              // Render image icon
+
               <img
                 src={icon}
                 alt={`${name} icon`}

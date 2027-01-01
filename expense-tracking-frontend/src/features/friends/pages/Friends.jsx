@@ -145,7 +145,7 @@ const Friends = () => {
             onBlock={handleBlock}
             onManageAccess={(friend) => {
               handleFriendSelect(friend);
-              // The detail panel has the access level picker
+
             }}
           />
         </Box>

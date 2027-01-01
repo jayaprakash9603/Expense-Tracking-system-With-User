@@ -9,9 +9,6 @@ const GAP_MAP = {
   xl: "gap-6",
 };
 
-/**
- * @param {{children: React.ReactNode, direction?: 'vertical'|'horizontal', gap?: 'xs'|'sm'|'md'|'lg'|'xl', wrap?: boolean, className?: string}} props
- */
 export function AppStack({
   children,
   direction = "vertical",

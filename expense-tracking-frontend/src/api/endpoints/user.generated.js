@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "user".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const USER_ENDPOINTS = {
   "admin.all": { key: "admin.all", service: "user", method: "GET", path: "/api/admin/all", auth: true },
   "admin.analytics.dashboard": { key: "admin.analytics.dashboard", service: "user", method: "GET", path: "/api/admin/analytics/dashboard", auth: true },

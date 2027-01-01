@@ -3,20 +3,6 @@ import { Button, Tooltip } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import SettingsIcon from "@mui/icons-material/Settings";
 
-// Reusable sharing card component
-// Props:
-//  - user: { userId, name, email, accessLevel }
-//  - direction: 'incoming' | 'outgoing'
-//  - selected: boolean
-//  - onSelect: () => void
-//  - onView: () => void (only for incoming if access allows)
-//  - onSettings: () => void (only for outgoing)
-//  - getAccessLevelIcon(level)
-//  - getAccessLevelDescription(level, directionKey)
-//  - getInitials(first, last)
-//  - getAvatarColor(id)
-//  - themeColor
-//  - colors: theme colors object
 const SharingCard = ({
   user,
   direction,
@@ -39,17 +25,14 @@ const SharingCard = ({
   const canView =
     direction === "incoming" && user.accessLevel && user.accessLevel !== "NONE";
 
-  // Direction-based accent colors (no gradients)
-  const incomingColor = colors?.primary_accent || "#14b8a6"; // teal brand
-  const outgoingColor = "#e6a935"; // warm amber for contrast
+  const incomingColor = colors?.primary_accent || "#14b8a6";
+  const outgoingColor = "#e6a935";
   const accent = direction === "incoming" ? incomingColor : outgoingColor;
-  const baseBg = colors?.primary_bg || "#2a2a2a"; // keep consistent card base
+  const baseBg = colors?.primary_bg || "#2a2a2a";
   const hoverBg = colors?.hover_bg || "#333333";
   const primaryText = colors?.primary_text || "white";
   const secondaryText = colors?.secondary_text || "#9ca3af";
   const borderColor = colors?.border_color || "#202020";
-
-  // Combine subtle tint behind avatar area while keeping base background
 
   return (
     <div

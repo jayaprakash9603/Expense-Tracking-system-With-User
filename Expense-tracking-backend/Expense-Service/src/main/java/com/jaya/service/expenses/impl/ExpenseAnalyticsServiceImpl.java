@@ -378,8 +378,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
         return generateDailySpendingResponse(dateRangePeriod, dailySpending);
     }
 
-    
-
     private static class DatePeriod {
         private final LocalDate startDate;
         private final LocalDate endDate;
@@ -481,24 +479,19 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
         private double lastMonthRemainingBudget = 0.0;
         private double lastMonthCreditPaidAmount = 0.0;
 
-        
         private double lastCreditBillPaidAmount = 0.0;
         private LocalDate lastCreditBillPaidDate = null;
         private double previousCreditBillPaidAmount = 0.0;
         private LocalDate previousCreditBillPaidDate = null;
-        private double currentMonthBillPaid = 0.0; 
+        private double currentMonthBillPaid = 0.0;
 
-        
         private double last30DaysTotalLosses = 0.0;
         private double last30DaysSavings = 0.0;
 
-        
         private double creditDueCurrentPeriod = 0.0;
 
-        
         private double creditBillPaidAfterCurrentPeriod = 0.0;
 
-        
         private final Map<String, AggregatedExpense> last30DaysExpenseAggregates = new HashMap<>();
 
         public void processExpense(Expense expense, DatePeriod currentPeriod) {
@@ -520,7 +513,7 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             processCreditExpense(paymentMethod, amount, date, currentPeriod);
             processCreditPaidLastMonth(paymentMethod, amount, date);
             processLastMonthComparison(type, paymentMethod, amount, date);
-            processCreditBillPayments(paymentMethod, amount, date); 
+            processCreditBillPayments(paymentMethod, amount, date);
             processLast30DaysMetrics(expense, details);
         }
 
@@ -546,7 +539,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
                     last30DaysSavings += amount;
                 }
 
-                
                 String paymentMethod = details.getPaymentMethod();
                 if (!CREDIT_PAID.equalsIgnoreCase(paymentMethod)) {
                     String expenseName = details.getExpenseName() != null
@@ -605,7 +597,7 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
                 if (isDateInPeriod(date, currentPeriod)) {
                     creditDueCurrentPeriod -= amount;
                 } else if (date.isAfter(currentPeriod.getEndDate())) {
-                    
+
                     creditBillPaidAfterCurrentPeriod += amount;
                 }
             }
@@ -620,31 +612,26 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             }
         }
 
-        
         private void processCreditBillPayments(String paymentMethod, double amount, LocalDate date) {
             if (CREDIT_PAID.equalsIgnoreCase(paymentMethod)) {
                 DatePeriod lastMonthCreditPeriod = getLastMonthCreditPeriod();
                 DatePeriod currentMonthBillPeriod = getCurrentMonthBillPeriod();
 
-                
-                
                 if (isDateInPeriod(date, currentMonthBillPeriod)) {
                     currentMonthBillPaid += amount;
-                    
+
                     if (lastCreditBillPaidDate == null || date.isAfter(lastCreditBillPaidDate)) {
                         lastCreditBillPaidAmount = amount;
                         lastCreditBillPaidDate = date;
                     }
                 } else if (isDateInPeriod(date, lastMonthCreditPeriod)) {
-                    
-                    
+
                     if (lastCreditBillPaidDate == null || date.isAfter(lastCreditBillPaidDate)) {
                         lastCreditBillPaidAmount = amount;
                         lastCreditBillPaidDate = date;
                     }
                 } else if (date.isBefore(lastMonthCreditPeriod.getStartDate())) {
-                    
-                    
+
                     if (previousCreditBillPaidDate == null || date.isAfter(previousCreditBillPaidDate)) {
                         previousCreditBillPaidAmount = amount;
                         previousCreditBillPaidDate = date;
@@ -655,13 +642,12 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
 
         private DatePeriod getLastMonthCreditPeriod() {
             LocalDate today = LocalDate.now();
-            
+
             LocalDate endDate = today.minusMonths(1).withDayOfMonth(17);
             LocalDate startDate = today.minusMonths(2).withDayOfMonth(16);
             return new DatePeriod(startDate, endDate);
         }
 
-        
         private DatePeriod getCurrentMonthBillPeriod() {
             LocalDate today = LocalDate.now();
             LocalDate endDate = today.withDayOfMonth(16);
@@ -673,12 +659,11 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             DatePeriod lastMonthPeriod = getLastMonthPeriod();
 
             if (isDateInPeriod(date, lastMonthPeriod)) {
-                
+
                 if (LOSS.equalsIgnoreCase(type) && CASH.equalsIgnoreCase(paymentMethod)) {
                     lastMonthLosses += amount;
                 }
 
-                
                 if (CREDIT_NEED_TO_PAID.equalsIgnoreCase(paymentMethod)) {
                     lastMonthCreditDue += amount;
                 } else if (CREDIT_PAID.equalsIgnoreCase(paymentMethod)) {
@@ -686,7 +671,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
                     lastMonthCreditPaidAmount += amount;
                 }
 
-                
                 if (GAIN.equalsIgnoreCase(type) && CASH.equals(paymentMethod)) {
                     lastMonthRemainingBudget += amount;
                 } else if (LOSS.equalsIgnoreCase(type) && CASH.equalsIgnoreCase(paymentMethod)) {
@@ -715,7 +699,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
         private Map<String, Object> calculateComparison(String label, double currentValue, double lastMonthValue) {
             Map<String, Object> comparison = new HashMap<>();
 
-            
             double currentForComparison = currentValue;
             double lastMonthForComparison = lastMonthValue;
 
@@ -724,7 +707,7 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
                 lastMonthForComparison = Math.abs(lastMonthValue);
             }
 
-            comparison.put("current", currentValue); 
+            comparison.put("current", currentValue);
             comparison.put("lastMonth", lastMonthValue);
 
             if (lastMonthForComparison == 0.0) {
@@ -760,7 +743,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             return comparison;
         }
 
-        
         private Map<String, Object> calculateCreditBillComparison() {
             Map<String, Object> comparison = new HashMap<>();
 
@@ -770,7 +752,7 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             comparison.put("previousCreditBillPaid", previousCreditBillPaidAmount);
             comparison.put("previousCreditBillPaidDate",
                     previousCreditBillPaidDate != null ? previousCreditBillPaidDate.toString() : null);
-            comparison.put("currentMonthBillPaid", currentMonthBillPaid); 
+            comparison.put("currentMonthBillPaid", currentMonthBillPaid);
 
             if (previousCreditBillPaidAmount == 0.0) {
                 if (lastCreditBillPaidAmount > 0) {
@@ -831,33 +813,24 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             response.put("currentMonthLosses", currentMonthLosses);
             response.put("creditPaidLastMonth", creditPaidLastMonth);
 
-            
             response.put("last30DaysTotalLosses", last30DaysTotalLosses);
             response.put("last30DaysSavings", last30DaysSavings);
             response.put("avgDailySpendLast30Days", avgDailySpendLast30Days);
             response.put("savingsRateLast30Days", savingsRateLast30Days);
 
-            
             response.put("lastMonthLosses", lastMonthLosses);
             response.put("lastMonthCreditDue", lastMonthCreditDue);
             response.put("lastMonthRemainingBudget", lastMonthRemainingBudget);
             response.put("lastMonthCreditPaidAmount", lastMonthCreditPaidAmount);
 
-            
             response.put("lastCreditBillPaidAmount", lastCreditBillPaidAmount);
             response.put("lastCreditBillPaidDate",
                     lastCreditBillPaidDate != null ? lastCreditBillPaidDate.toString() : null);
             response.put("previousCreditBillPaidAmount", previousCreditBillPaidAmount);
             response.put("previousCreditBillPaidDate",
                     previousCreditBillPaidDate != null ? previousCreditBillPaidDate.toString() : null);
-            response.put("currentMonthBillPaid", currentMonthBillPaid); 
+            response.put("currentMonthBillPaid", currentMonthBillPaid);
 
-            
-            
-            
-            
-            
-            
             DatePeriod currentCreditPeriod = getCurrentCreditPeriod();
             LocalDate statementDate = currentCreditPeriod.getEndDate().plusDays(1);
             double upcomingBillsAmount;
@@ -869,8 +842,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             }
             response.put("upcomingBillsAmount", upcomingBillsAmount);
 
-            
-            
             List<Map<String, Object>> topExpenses = last30DaysExpenseAggregates.values().stream()
                     .sorted((a, b) -> Double.compare(b.totalAmount, a.totalAmount))
                     .limit(4)
@@ -885,7 +856,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
                     .toList();
             response.put("topExpenses", topExpenses);
 
-            
             response.put("currentMonthLossesComparison",
                     calculateComparison("currentMonthLosses", currentMonthLosses, lastMonthLosses));
             response.put("creditPaidLastMonthComparison",
@@ -895,7 +865,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
             response.put("remainingBudgetComparison",
                     calculateComparison("remainingBudget", remainingBudget, lastMonthRemainingBudget));
 
-            
             response.put("creditBillPaymentComparison", calculateCreditBillComparison());
 
             return response;
@@ -1043,8 +1012,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
         }
     }
 
-    
-
     private List<Expense> getExpensesForPeriod(Integer userId, DatePeriod period) {
         return expenseRepository.findByUserIdAndDateBetween(userId, period.getStartDate(), period.getEndDate());
     }
@@ -1123,8 +1090,6 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
 
         return summary;
     }
-
-    
 
     private boolean isGainCategory(String category) {
         return GAIN.equalsIgnoreCase(category) || INCOME.equalsIgnoreCase(category);
@@ -1447,7 +1412,7 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
         if (filterType != null && !filterType.trim().isEmpty()) {
             return filterType.equalsIgnoreCase(expenseType);
         }
-        
+
         return LOSS.equalsIgnoreCase(expenseType);
     }
 
@@ -1460,6 +1425,4 @@ public class ExpenseAnalyticsServiceImpl implements ExpenseAnalyticsService {
     }
 
 }
-
-
 

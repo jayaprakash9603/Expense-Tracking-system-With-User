@@ -1,15 +1,6 @@
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 
-/**
- * STOMP-over-SockJS realtime adapter.
- *
- * @param {{
- *   url: string,
- *   tokenPort?: { getToken: () => string|null },
- *   debug?: boolean,
- * }} options
- */
 export const createStompRealtimeAdapter = ({
   url,
   tokenPort,
@@ -64,7 +55,6 @@ export const createStompRealtimeAdapter = ({
       try {
         body = JSON.parse(message.body);
       } catch {
-        /* keep raw */
       }
       callback(body, message);
     });

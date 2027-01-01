@@ -35,7 +35,7 @@ const InvitesTabContent = ({
     );
     setLoadingIds((ids) => ids.filter((id) => id !== friend.id));
     if (result.success) {
-      // availableFriends will update via parent prop, no need to update local state
+
       if (typeof refreshSentInvitations === "function") {
         refreshSentInvitations();
       }
@@ -45,7 +45,6 @@ const InvitesTabContent = ({
     }
   };
 
-  // Filter friends based on search input
   const filteredFriends = Array.isArray(availableFriends)
     ? availableFriends.filter((friend) => {
         const searchLower = search.toLowerCase();
@@ -99,7 +98,6 @@ const InvitesTabContent = ({
           </button>
         </div>
 
-        {/* Add scrollable container for invites */}
         <div
           className="max-h-[450px] overflow-y-auto space-y-3 pr-2"
           style={{
@@ -109,7 +107,7 @@ const InvitesTabContent = ({
         >
           {filteredFriends.length > 0 ? (
             filteredFriends.map((friend) => {
-              // Get initials: username first, else firstName+lastName, else from email
+
               let initials = "??";
               if (friend.username && friend.username.trim()) {
                 initials = friend.username
@@ -127,7 +125,7 @@ const InvitesTabContent = ({
                   .join("")
                   .toUpperCase();
               }
-              // Display name: username first, else firstName+lastName, else from email
+
               let displayName =
                 friend.username && friend.username.trim()
                   ? friend.username

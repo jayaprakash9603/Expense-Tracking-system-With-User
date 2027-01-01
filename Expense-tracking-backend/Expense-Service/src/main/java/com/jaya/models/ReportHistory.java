@@ -7,9 +7,6 @@ import lombok.NoArgsConstructor;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-
-
-
 @Entity
 @Table(name = "report_history")
 @Data
@@ -34,7 +31,7 @@ public class ReportHistory {
     private String recipientEmail;
 
     @Column(nullable = false)
-    private String status; 
+    private String status;
 
     @Column(length = 2000)
     private String errorMessage;
@@ -50,13 +47,13 @@ public class ReportHistory {
     private String fileName;
 
     @Column(length = 500)
-    private String filterCriteria; 
+    private String filterCriteria;
 
     @Column(name = "user_id", nullable = false)
     private Integer userId;
 
     @Transient
-    private String userEmail; 
+    private String userEmail;
 
     @PrePersist
     protected void onCreate() {

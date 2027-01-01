@@ -51,7 +51,7 @@ const REPORT_FILTER_DEFAULTS = {
     timeframe: "all_time",
     flowType: "all",
     statuses: ["active", "expired"],
-    // Budgets can exceed 100% utilization (over-budget). Default should include them.
+
     utilizationRange: { min: 0, max: 1000 },
     dateRange: { fromDate: "", toDate: "" },
   },

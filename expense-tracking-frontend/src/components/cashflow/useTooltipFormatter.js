@@ -1,9 +1,6 @@
 import { useCallback } from "react";
 import dayjs from "dayjs";
 
-/**
- * Returns a stable function to format tooltip labels based on activeRange and offset.
- */
 export default function useTooltipFormatter(
   activeRange,
   offset,

@@ -11,17 +11,6 @@ import com.jaya.automation.core.ui.UiEngine;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 
-/**
- * Explicit browser lifecycle step definitions following the company
- * test-automation pattern for browser setup and teardown per scenario ID.
- * <p>
- * Provides additional capabilities beyond {@link ScenarioIdUiSteps}:
- * <ul>
- *   <li>Headless/headed mode control at step level</li>
- *   <li>ID-based browser engine instance management via {@link AbstractStepDefinition}</li>
- *   <li>Explicit close/cleanup steps for multi-browser scenarios</li>
- * </ul>
- */
 public class BrowserSetupSteps extends StepDataSupport {
     private static final AutomationLogger LOG = LoggerFactory.getLogger(BrowserSetupSteps.class);
 

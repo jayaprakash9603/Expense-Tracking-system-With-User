@@ -12,10 +12,6 @@ import java.time.Instant;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Converts abandoned processing jobs into retryable failures after a durable
- * heartbeat timeout. It never silently deletes state.
- */
 @Component
 public class JobRecoveryScheduler {
     private final JobRepository jobs;

@@ -20,7 +20,7 @@ function ChatArea({
   onCancelReply,
   onForward,
   onDelete,
-  isOneToOneChat = true, // Default to true for backward compatibility
+  isOneToOneChat = true,
 }) {
   const { mode, colors } = useTheme();
   const messagesEndRef = useRef(null);
@@ -49,7 +49,6 @@ function ChatArea({
     return prevSenderId !== currentSenderId;
   };
 
-  // Dynamic background pattern based on theme
   const patternColor = mode === "dark" ? "%23091620" : "%23e0e0e0";
   const patternOpacity = mode === "dark" ? "0.4" : "0.3";
 

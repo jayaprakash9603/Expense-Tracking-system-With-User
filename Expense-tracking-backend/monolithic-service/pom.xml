@@ -8,18 +8,18 @@
         <version>3.4.0</version>
         <relativePath/>
     </parent>
-    
+
     <groupId>com.jaya</groupId>
     <artifactId>monolithic-service</artifactId>
     <version>1.1.0</version>
     <name>monolithic-service</name>
     <description>Monolithic deployment mode for Expense Tracking System - combines all services into single application</description>
-    
+
     <properties>
         <java.version>17</java.version>
         <spring-cloud.version>2024.0.0</spring-cloud.version>
     </properties>
-    
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -31,9 +31,9 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-    
+
     <dependencies>
-        <!-- Spring Boot Starters -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -58,21 +58,18 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
-        
-        <!-- Database -->
+
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
             <version>8.0.33</version>
         </dependency>
-        
-        <!-- Kafka -->
+
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
         </dependency>
-        
-        <!-- JWT -->
+
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -88,14 +85,12 @@
             <artifactId>jjwt-jackson</artifactId>
             <version>0.11.2</version>
         </dependency>
-        
-        <!-- OpenFeign for service calls (will be disabled in monolithic mode) -->
+
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
-        
-        <!-- Apache POI for Excel -->
+
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
@@ -107,29 +102,25 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- CSV processing -->
+
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-csv</artifactId>
             <version>1.9.0</version>
         </dependency>
-        
-        <!-- OpenAPI Documentation -->
+
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>2.3.0</version>
         </dependency>
-        
-        <!-- Socket.IO for real-time communication -->
+
         <dependency>
             <groupId>com.corundumstudio.socketio</groupId>
             <artifactId>netty-socketio</artifactId>
             <version>1.7.19</version>
         </dependency>
-        
-        <!-- QR Code Generation -->
+
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
@@ -140,8 +131,7 @@
             <artifactId>javase</artifactId>
             <version>3.5.2</version>
         </dependency>
-        
-        <!-- Google OAuth2 -->
+
         <dependency>
             <groupId>com.google.auth</groupId>
             <artifactId>google-auth-library-oauth2-http</artifactId>
@@ -153,22 +143,19 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Lombok -->
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
-        
-        <!-- Common Library -->
+
         <dependency>
             <groupId>com.jaya.common</groupId>
             <artifactId>expense-common-library</artifactId>
             <version>1.0.2</version>
         </dependency>
 
-        <!-- Durable job domain is included in monolith mode as a library. -->
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Job-Service</artifactId>
@@ -180,9 +167,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Domain Service Modules (built as libraries for monolithic mode) -->
-        <!-- User Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>User-service</artifactId>
@@ -194,8 +179,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Expense Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>expenses-service</artifactId>
@@ -207,8 +191,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Budget Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Budget-Service</artifactId>
@@ -220,8 +203,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Category Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Category-Service</artifactId>
@@ -233,8 +215,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Bill Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Bill-Service</artifactId>
@@ -250,8 +231,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Payment Method Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Payment-Method</artifactId>
@@ -263,8 +243,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- FriendShip Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>FriendShip-Service</artifactId>
@@ -276,8 +255,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Notification Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Notification-Service</artifactId>
@@ -289,8 +267,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Chat Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Chat-Service</artifactId>
@@ -302,8 +279,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Audit Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Audit-Service</artifactId>
@@ -315,8 +291,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Analytics Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Analytics-Service</artifactId>
@@ -328,8 +303,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Search Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Search-Service</artifactId>
@@ -341,8 +315,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Story Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Story-Service</artifactId>
@@ -354,8 +327,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Event Service -->
+
         <dependency>
             <groupId>com.jaya</groupId>
             <artifactId>Event-Service</artifactId>
@@ -367,15 +339,13 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
-        <!-- Testing -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        
-        <!-- DevTools -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -383,7 +353,7 @@
             <optional>true</optional>
         </dependency>
     </dependencies>
-    
+
     <build>
         <plugins>
             <plugin>
@@ -400,5 +370,5 @@
             </plugin>
         </plugins>
     </build>
-    
+
 </project>

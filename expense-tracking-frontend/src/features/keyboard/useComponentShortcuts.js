@@ -1,37 +1,7 @@
-/**
- * useComponentShortcuts - Easy shortcut integration for any component
- *
- * This hook provides a simple way for any component to declare its shortcuts.
- * It handles registration/unregistration automatically based on component lifecycle.
- *
- * Usage:
- * ```
- * function MyComponent() {
- *   const { registerAction, ShortcutHint } = useComponentShortcuts('MY_PAGE');
- *
- *   // Register shortcuts for this component
- *   registerAction('SAVE', 'mod+s', handleSave, 'Save changes');
- *   registerAction('CANCEL', 'escape', handleCancel, 'Cancel');
- *
- *   return (
- *     <button onClick={handleSave}>
- *       Save <ShortcutHint actionId="SAVE" />
- *     </button>
- *   );
- * }
- * ```
- */
-
 import { useEffect, useCallback, useRef, useMemo } from "react";
 import { useKeyboardShortcuts } from "./KeyboardShortcutProvider";
 import { ShortcutHint as ShortcutHintComponent } from "./ShortcutHint";
 
-/**
- * Hook for adding shortcuts to a component
- * @param {string} componentId - Unique identifier for this component
- * @param {string} scope - Scope of shortcuts ('GLOBAL', 'PAGE', 'MODAL', 'COMPONENT')
- * @param {string} category - Category for grouping in help modal
- */
 export function useComponentShortcuts(
   componentId,
   scope = "COMPONENT",
@@ -42,17 +12,12 @@ export function useComponentShortcuts(
   const registeredIdsRef = useRef([]);
   const actionsRef = useRef({});
 
-  /**
-   * Register an action with a shortcut
-   */
   const registerAction = useCallback(
     (actionName, keys, action, description, options = {}) => {
       const fullId = `${componentId}_${actionName}`;
 
-      // Store the action for later execution
       actionsRef.current[fullId] = action;
 
-      // Skip if already registered with same config
       if (registeredIdsRef.current.includes(fullId)) {
         return fullId;
       }
@@ -82,9 +47,6 @@ export function useComponentShortcuts(
     [componentId, scope, category, registerShortcut, trackAction],
   );
 
-  /**
-   * Unregister a specific action
-   */
   const unregisterAction = useCallback(
     (actionName) => {
       const fullId = `${componentId}_${actionName}`;
@@ -100,7 +62,6 @@ export function useComponentShortcuts(
     [componentId, unregisterShortcut],
   );
 
-  // Cleanup all registered shortcuts on unmount
   useEffect(() => {
     return () => {
       registeredIdsRef.current.forEach((id) => {
@@ -111,9 +72,6 @@ export function useComponentShortcuts(
     };
   }, [unregisterShortcut]);
 
-  /**
-   * Helper component for showing shortcut hints
-   */
   const ComponentShortcutHint = useMemo(() => {
     return function ShortcutHint({ actionName, ...props }) {
       const fullId = `${componentId}_${actionName}`;
@@ -129,10 +87,6 @@ export function useComponentShortcuts(
   };
 }
 
-/**
- * Hook for table/list navigation shortcuts
- * Provides common navigation patterns: j/k for up/down, enter to select, etc.
- */
 export function useTableShortcuts(componentId, options = {}) {
   const {
     items = [],
@@ -151,9 +105,8 @@ export function useTableShortcuts(componentId, options = {}) {
     "Table Navigation",
   );
 
-  // Register table navigation shortcuts
   useEffect(() => {
-    // Navigate down
+
     registerAction(
       "NAV_DOWN",
       "j",
@@ -165,7 +118,6 @@ export function useTableShortcuts(componentId, options = {}) {
       "Move to next item",
     );
 
-    // Navigate up
     registerAction(
       "NAV_UP",
       "k",
@@ -177,7 +129,6 @@ export function useTableShortcuts(componentId, options = {}) {
       "Move to previous item",
     );
 
-    // Select current item
     registerAction(
       "SELECT",
       "enter",
@@ -189,7 +140,6 @@ export function useTableShortcuts(componentId, options = {}) {
       "Select item",
     );
 
-    // Toggle selection (for multi-select)
     if (multiSelect) {
       registerAction(
         "TOGGLE_SELECT",
@@ -214,7 +164,6 @@ export function useTableShortcuts(componentId, options = {}) {
       }
     }
 
-    // Edit
     if (onEdit) {
       registerAction(
         "EDIT",
@@ -228,7 +177,6 @@ export function useTableShortcuts(componentId, options = {}) {
       );
     }
 
-    // Delete
     if (onDelete) {
       registerAction(
         "DELETE",
@@ -243,7 +191,6 @@ export function useTableShortcuts(componentId, options = {}) {
       );
     }
 
-    // First item
     registerAction(
       "GO_FIRST",
       "g g",
@@ -255,7 +202,6 @@ export function useTableShortcuts(componentId, options = {}) {
       "Go to first item",
     );
 
-    // Last item
     registerAction(
       "GO_LAST",
       "shift+g",
@@ -281,10 +227,6 @@ export function useTableShortcuts(componentId, options = {}) {
   return { ShortcutHint };
 }
 
-/**
- * Hook for form shortcuts
- * Provides common form patterns: submit, cancel, reset
- */
 export function useFormShortcuts(componentId, options = {}) {
   const { onSubmit, onCancel, onReset } = options;
 
@@ -295,7 +237,7 @@ export function useFormShortcuts(componentId, options = {}) {
   );
 
   useEffect(() => {
-    // Submit form
+
     if (onSubmit) {
       registerAction(
         "SUBMIT",
@@ -308,7 +250,6 @@ export function useFormShortcuts(componentId, options = {}) {
       );
     }
 
-    // Cancel/close
     if (onCancel) {
       registerAction(
         "CANCEL",
@@ -320,7 +261,6 @@ export function useFormShortcuts(componentId, options = {}) {
       );
     }
 
-    // Reset form
     if (onReset) {
       registerAction(
         "RESET",
@@ -336,10 +276,6 @@ export function useFormShortcuts(componentId, options = {}) {
   return { ShortcutHint };
 }
 
-/**
- * Hook for modal shortcuts
- * Provides common modal patterns: close on escape, confirm on enter
- */
 export function useModalShortcuts(componentId, options = {}) {
   const { onClose, onConfirm, isOpen = true } = options;
 
@@ -348,13 +284,12 @@ export function useModalShortcuts(componentId, options = {}) {
 
   useEffect(() => {
     if (!isOpen) {
-      // Unregister when modal is closed
+
       unregisterAction("CLOSE");
       unregisterAction("CONFIRM");
       return;
     }
 
-    // Close modal
     if (onClose) {
       registerAction(
         "CLOSE",
@@ -367,7 +302,6 @@ export function useModalShortcuts(componentId, options = {}) {
       );
     }
 
-    // Confirm action
     if (onConfirm) {
       registerAction(
         "CONFIRM",

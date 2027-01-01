@@ -83,7 +83,7 @@ export default function EntityFormPage({
       }
     };
     fetchData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [dispatch, isEditMode, entityId, friendId]);
 
   const editData = config.selectEditData?.(reduxState);
@@ -95,14 +95,14 @@ export default function EntityFormPage({
       setFormData(mapped);
       setErrors({});
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [editData, userId, isEditMode, setFormData, setErrors]);
 
   useEffect(() => {
     if (!isEditMode || !config.showExpenseSection) return;
     const expenses = config.selectExpenses?.(reduxState);
     if (expenses) setLocalExpenses(expenses);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [isEditMode, reduxState]);
 
   const handleSubmit = async (e) => {

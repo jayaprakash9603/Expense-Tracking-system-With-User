@@ -1,11 +1,3 @@
-/**
- * GlobalShortcuts - Registers application-wide keyboard shortcuts
- *
- * This component mounts once in the app and registers all global shortcuts
- * like navigation, theme toggle, search, etc. It uses the navigation
- * functions and Redux dispatch to perform actions.
- */
-
 import { useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,10 +11,6 @@ import {
   isFeatureEnabledInState,
 } from "../../config/featureCatalog";
 
-/**
- * Component that registers all global shortcuts
- * Place this in your main layout component
- */
 export function GlobalShortcuts() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,7 +18,6 @@ export function GlobalShortcuts() {
   const { registerShortcut, unregisterShortcut } = useKeyboardShortcuts();
   const { toggleMasking } = useMasking();
 
-  // User role for admin shortcuts
   const user = useSelector((state) => state.auth?.user);
   const featureFlags = useSelector((state) => state.featureFlags);
   const isAdmin = user?.role === "ADMIN";
@@ -39,7 +26,6 @@ export function GlobalShortcuts() {
     FEATURE_KEYS.KEYBOARD_SHORTCUTS,
   );
 
-  // Navigation shortcuts - routes match AppRoutes.js
   const navigationActions = useCallback(
     () => ({
       GO_DASHBOARD: () => navigate("/dashboard"),
@@ -58,7 +44,6 @@ export function GlobalShortcuts() {
     [navigate, isAdmin],
   );
 
-  // Creation shortcuts - routes match AppRoutes.js
   const creationActions = useCallback(
     () => ({
       NEW_EXPENSE: () => navigate("/expenses/create"),
@@ -70,20 +55,18 @@ export function GlobalShortcuts() {
     [navigate],
   );
 
-  // General action shortcuts
   const generalActions = useCallback(
     () => ({
       TOGGLE_THEME: () => dispatch(toggleTheme()),
       TOGGLE_MASKING: () => toggleMasking(),
       REFRESH_DATA: () => {
-        // Dispatch a refresh event that components can listen to
+
         window.dispatchEvent(new CustomEvent("app:refresh"));
       },
     }),
     [dispatch, toggleMasking],
   );
 
-  // Register all shortcuts on mount
   useEffect(() => {
     if (!shortcutsModuleEnabled) {
       return undefined;
@@ -101,12 +84,10 @@ export function GlobalShortcuts() {
 
     const registeredIds = [];
 
-    // Register each shortcut
     Object.entries(allActions).forEach(([actionId, action]) => {
       const shortcutDef = DEFAULT_SHORTCUTS[actionId];
       if (!shortcutDef) return;
 
-      // Skip admin shortcuts for non-admin users
       if (shortcutDef.requiresRole === "ADMIN" && !isAdmin) return;
 
       const featureKey = SHORTCUT_FEATURE_MAP[actionId];
@@ -127,7 +108,6 @@ export function GlobalShortcuts() {
       }
     });
 
-    // Cleanup on unmount
     return () => {
       registeredIds.forEach((id) => unregisterShortcut(id));
     };
@@ -142,7 +122,6 @@ export function GlobalShortcuts() {
     featureFlags,
   ]);
 
-  // This component doesn't render anything
   return null;
 }
 

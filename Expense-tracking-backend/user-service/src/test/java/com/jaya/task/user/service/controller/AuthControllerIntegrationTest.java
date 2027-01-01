@@ -72,8 +72,6 @@ class AuthControllerIntegrationTest {
             request.setLastName("Doe");
             request.setPassword("password123");
 
-            // Role.users (Set<Integer>) is persisted as LONGBLOB which H2 cannot serialize.
-            // In production (MySQL), this returns 201 with JWT.
             mockMvc.perform(post("/auth/signup")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))

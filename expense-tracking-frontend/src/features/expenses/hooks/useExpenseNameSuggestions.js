@@ -3,11 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getExpensesSuggestions } from "../../../Redux/Expenses/expense.action";
 import { useParams } from "react-router-dom";
 
-/**
- * useExpenseNameSuggestions
- * Fetches top expense/bill names and provides filtered suggestions.
- * Returns { suggestions, allNames, loading, fetchIfNeeded, filterNames }
- */
 export default function useExpenseNameSuggestions({ autoFetch = true } = {}) {
   const dispatch = useDispatch();
   const { friendId } = useParams();
@@ -24,7 +19,6 @@ export default function useExpenseNameSuggestions({ autoFetch = true } = {}) {
     }
   }, [autoFetch, hasFetched, dispatch, friendId]);
 
-  // Normalize the names array to strings only
   const allNames = useMemo(() => {
     if (!Array.isArray(topExpenses)) return [];
     return topExpenses
@@ -33,7 +27,7 @@ export default function useExpenseNameSuggestions({ autoFetch = true } = {}) {
   }, [topExpenses]);
 
   const suggestions = useMemo(() => {
-    if (!inputValue) return allNames.slice(0, 50); // show top slice on focus
+    if (!inputValue) return allNames.slice(0, 50);
     const lower = inputValue.toLowerCase();
     return allNames.filter((n) => n.toLowerCase().includes(lower));
   }, [inputValue, allNames]);

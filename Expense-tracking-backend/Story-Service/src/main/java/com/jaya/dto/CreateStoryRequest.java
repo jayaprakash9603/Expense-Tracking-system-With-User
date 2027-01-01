@@ -33,31 +33,22 @@ public class CreateStoryRequest {
     @NotNull(message = "Severity is required")
     private StorySeverity severity;
 
-    
     private Integer targetUserId;
 
-    
     private Boolean isGlobal = true;
 
-    
     private Integer durationSeconds = 5;
 
-    
     private Integer priority = 0;
 
-    
     private String referenceId;
     private String referenceType;
 
-    
     private String metadata;
 
-    
     private Integer expirationHours = 24;
 
-    
     private List<StoryCTADTO> ctaButtons;
 
-    
     private Boolean autoActivate = true;
 }

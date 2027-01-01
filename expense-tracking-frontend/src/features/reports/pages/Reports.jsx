@@ -167,7 +167,6 @@ const Reports = ({ defaultTab = 0 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const hideBackButton = location?.state?.fromSidebar === true;
 
-  // Redux
   const dispatch = useDispatch();
   const { reports, loading, error } = useSelector(
     (state) => state.reportHistory,
@@ -176,8 +175,6 @@ const Reports = ({ defaultTab = 0 }) => {
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [Url, setUrl] = useState(null);
 
-  // Sync activeTab with URL parameter - runs on mount AND when searchParams change
-  // This is the source of truth approach - URL drives the state
   useEffect(() => {
     const tabParam = searchParams.get("tab");
     if (tabParam !== null) {
@@ -188,7 +185,6 @@ const Reports = ({ defaultTab = 0 }) => {
     }
   }, [searchParams]);
 
-  // Fetch report history when Reports History tab is active
   useEffect(() => {
     if (activeTab === 2) {
       dispatch(fetchReportHistory());
@@ -215,7 +211,6 @@ const Reports = ({ defaultTab = 0 }) => {
     }
   };
 
-  // Adjust columns for mobile by removing the "id" column and adjusting flex
   const mobileColumns = defaultColumns
     .filter((col) => col.field !== "id")
     .map((col) => {
@@ -244,7 +239,7 @@ const Reports = ({ defaultTab = 0 }) => {
         flexDirection: "column",
       }}
     >
-      {/* Header Section */}
+
       <Fade in timeout={500}>
         <Box sx={{ width: "100%", px: 2.5, pt: 0.5, pb: 1, mb: 1.5 }}>
           <Stack
@@ -322,7 +317,6 @@ const Reports = ({ defaultTab = 0 }) => {
         </Box>
       </Fade>
 
-      {/* Main Content Card with Tabs */}
       <Card
         sx={{
           backgroundColor: "var(--color-primary-bg)",
@@ -337,7 +331,7 @@ const Reports = ({ defaultTab = 0 }) => {
           minHeight: 0,
         }}
       >
-        {/* Tabs Header */}
+
         <Box
           sx={{
             borderBottom: `2px solid ${colors.border_color}`,
@@ -395,7 +389,6 @@ const Reports = ({ defaultTab = 0 }) => {
           </Tabs>
         </Box>
 
-        {/* Tab Content */}
         <Box
           sx={{
             flex: 1,
@@ -405,7 +398,7 @@ const Reports = ({ defaultTab = 0 }) => {
             pb: activeTab === 2 ? 0 : 3,
           }}
         >
-          {/* Tab Panel 0: Generate Reports (ExpenseEmail Full Width) */}
+
           {activeTab === 0 && (
             <Fade in timeout={400}>
               <Box sx={{ height: "100%" }}>
@@ -448,7 +441,6 @@ const Reports = ({ defaultTab = 0 }) => {
                         </Typography>
                       </Box>
 
-                      {/* ExpenseEmail Component - Full Width */}
                       <Box>
                         <ExpenseEmail />
                       </Box>
@@ -459,7 +451,6 @@ const Reports = ({ defaultTab = 0 }) => {
             </Fade>
           )}
 
-          {/* Tab Panel 1: Excel Download */}
           {activeTab === 1 && (
             <Fade in timeout={400}>
               <Box sx={{ height: "100%" }}>
@@ -468,7 +459,6 @@ const Reports = ({ defaultTab = 0 }) => {
             </Fade>
           )}
 
-          {/* Tab Panel 2: Reports History */}
           {activeTab === 2 && (
             <Fade in timeout={400}>
               <Box sx={{ height: "100%" }}>
@@ -499,7 +489,6 @@ const Reports = ({ defaultTab = 0 }) => {
             </Fade>
           )}
 
-          {/* Tab Panel 3: Analytics */}
           {activeTab === 3 && (
             <Fade in timeout={400}>
               <Box sx={{ height: "100%" }}>

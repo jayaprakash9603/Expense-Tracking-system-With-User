@@ -3,17 +3,6 @@ import { Typography, LinearProgress, Tooltip, Box, Stack } from "@mui/material";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Budget Status Card showing allocated vs used amounts with progress bar.
- * Used for displaying budget analytics in Category Analytics view.
- *
- * @param {number} allocated - Total allocated amount
- * @param {number} used - Total used amount
- * @param {number} remaining - Remaining amount
- * @param {number} percentage - Usage percentage
- * @param {string} title - Card title
- * @param {string} accentColor - Primary accent color
- */
 const BudgetStatusCard = ({
   allocated = 0,
   used = 0,
@@ -60,7 +49,7 @@ const BudgetStatusCard = ({
 
   return (
     <div style={cardStyle}>
-      {/* Accent stripe */}
+
       <div
         style={{
           position: "absolute",
@@ -72,7 +61,6 @@ const BudgetStatusCard = ({
         }}
       />
 
-      {/* Title */}
       <Typography
         variant="subtitle2"
         sx={{
@@ -84,7 +72,6 @@ const BudgetStatusCard = ({
         {title}
       </Typography>
 
-      {/* Main amounts display */}
       <div
         style={{
           display: "flex",
@@ -112,7 +99,6 @@ const BudgetStatusCard = ({
         </Typography>
       </div>
 
-      {/* Progress bar */}
       <Box sx={{ marginBottom: "12px" }}>
         <LinearProgress
           variant="determinate"
@@ -141,7 +127,6 @@ const BudgetStatusCard = ({
         </Typography>
       </Box>
 
-      {/* Bottom stats */}
       <div
         style={{
           display: "flex",
@@ -200,7 +185,6 @@ const BudgetStatusCard = ({
         )}
       </div>
 
-      {/* Over budget warning */}
       {percentage > 100 && (
         <div
           style={{

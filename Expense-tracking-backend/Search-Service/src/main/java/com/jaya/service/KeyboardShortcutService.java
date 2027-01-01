@@ -12,15 +12,6 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
-
-
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -28,18 +19,13 @@ public class KeyboardShortcutService {
 
     private final KeyboardShortcutRepository repository;
 
-    
     private static final Set<String> RESERVED_KEYS = Set.of(
             "mod+t", "mod+w", "mod+q", "mod+n", "mod+c", "mod+v", "mod+x",
             "mod+z", "mod+a", "mod+s", "mod+p", "mod+f", "f12");
 
-    
     private static final Set<String> DESTRUCTIVE_ACTIONS = Set.of(
             "DELETE_EXPENSE", "DELETE_BUDGET", "DELETE_BILL", "DELETE_CATEGORY",
             "DELETE_PAYMENT_METHOD", "DELETE_ACCOUNT", "LOGOUT");
-
-    
-
 
     @Transactional(readOnly = true)
     public ShortcutsResponse getUserShortcuts(Long userId) {
@@ -64,9 +50,6 @@ public class KeyboardShortcutService {
                 .rejectedRecommendationsCount((int) rejectedCount)
                 .build();
     }
-
-    
-
 
     @Transactional
     public ShortcutsResponse updateShortcuts(Long userId, UpdateShortcutsRequest request) {
@@ -106,27 +89,21 @@ public class KeyboardShortcutService {
                 .build();
     }
 
-    
-
-
     private KeyboardShortcut processUpdate(Long userId, UpdateShortcutsRequest.ShortcutUpdate update) {
-        
+
         if (update.getCustomKeys() != null && !update.getCustomKeys().isBlank()) {
             String normalizedKeys = normalizeKeys(update.getCustomKeys());
 
-            
             if (RESERVED_KEYS.contains(normalizedKeys)) {
                 throw new IllegalArgumentException("This key combination is reserved by the browser");
             }
 
-            
             if (repository.existsByUserIdAndCustomKeysAndActionIdNot(
                     userId, normalizedKeys, update.getActionId())) {
                 throw new IllegalArgumentException("This key combination is already in use");
             }
         }
 
-        
         KeyboardShortcut shortcut = repository
                 .findByUserIdAndActionId(userId, update.getActionId())
                 .orElseGet(() -> KeyboardShortcut.builder()
@@ -139,7 +116,6 @@ public class KeyboardShortcutService {
                         .updatedAt(LocalDateTime.now())
                         .build());
 
-        
         if (update.getCustomKeys() != null) {
             shortcut.setCustomKeys(
                     update.getCustomKeys().isBlank() ? null : normalizeKeys(update.getCustomKeys()));
@@ -155,9 +131,6 @@ public class KeyboardShortcutService {
 
         return repository.save(shortcut);
     }
-
-    
-
 
     @Transactional
     public ShortcutsResponse resetToDefaults(Long userId) {
@@ -175,15 +148,12 @@ public class KeyboardShortcutService {
                 .build();
     }
 
-    
-
-
     @Transactional
     public void trackUsage(Long userId, String actionId) {
         int updated = repository.incrementUsageCount(userId, actionId);
 
         if (updated == 0) {
-            
+
             KeyboardShortcut shortcut = KeyboardShortcut.builder()
                     .userId(userId)
                     .actionId(actionId)
@@ -198,30 +168,23 @@ public class KeyboardShortcutService {
         }
     }
 
-    
-
-
     @Transactional(readOnly = true)
     public RecommendationsResponse getRecommendations(Long userId) {
         log.debug("Generating recommendations for user: {}", userId);
 
-        
         List<KeyboardShortcut> userShortcuts = repository.findByUserId(userId);
 
-        
         Set<String> rejectedActions = userShortcuts.stream()
                 .filter(KeyboardShortcut::getRecommendationRejected)
                 .map(KeyboardShortcut::getActionId)
                 .collect(Collectors.toSet());
 
-        
         Map<String, KeyboardShortcut> usageMap = userShortcuts.stream()
                 .collect(Collectors.toMap(
                         KeyboardShortcut::getActionId,
                         s -> s,
                         (a, b) -> a));
 
-        
         List<ShortcutRecommendationDTO> recommendations = generateRecommendations(
                 usageMap, rejectedActions);
 
@@ -233,16 +196,12 @@ public class KeyboardShortcutService {
                 .build();
     }
 
-    
-
-
     private List<ShortcutRecommendationDTO> generateRecommendations(
             Map<String, KeyboardShortcut> usageMap,
             Set<String> rejectedActions) {
 
         List<ShortcutRecommendationDTO> recommendations = new ArrayList<>();
 
-        
         Map<String, ShortcutRecommendationDTO> potentialRecommendations = Map.of(
                 "NEW_EXPENSE", ShortcutRecommendationDTO.builder()
                         .actionId("NEW_EXPENSE")
@@ -280,7 +239,6 @@ public class KeyboardShortcutService {
         for (Map.Entry<String, ShortcutRecommendationDTO> entry : potentialRecommendations.entrySet()) {
             String actionId = entry.getKey();
 
-            
             if (rejectedActions.contains(actionId) || DESTRUCTIVE_ACTIONS.contains(actionId)) {
                 continue;
             }
@@ -288,7 +246,6 @@ public class KeyboardShortcutService {
             KeyboardShortcut usage = usageMap.get(actionId);
             int usageCount = usage != null ? usage.getUsageCount() : 0;
 
-            
             if (usageCount >= 5) {
                 ShortcutRecommendationDTO recommendation = entry.getValue();
                 recommendation.setUiActionCount(usageCount);
@@ -297,17 +254,12 @@ public class KeyboardShortcutService {
             }
         }
 
-        
         recommendations.sort((a, b) -> Double.compare(b.getScore(), a.getScore()));
 
-        
         return recommendations.stream()
                 .limit(5)
                 .collect(Collectors.toList());
     }
-
-    
-
 
     private double calculateScore(int usageCount, KeyboardShortcut usage) {
         double frequencyScore = Math.min(usageCount / 50.0, 1.0);
@@ -322,9 +274,6 @@ public class KeyboardShortcutService {
         return (0.6 * frequencyScore) + (0.4 * recencyScore);
     }
 
-    
-
-
     private String normalizeKeys(String keys) {
         if (keys == null)
             return null;
@@ -336,9 +285,6 @@ public class KeyboardShortcutService {
                 .replaceAll("\\s+", "")
                 .trim();
     }
-
-    
-
 
     private KeyboardShortcutDTO toDTO(KeyboardShortcut entity) {
         return KeyboardShortcutDTO.builder()

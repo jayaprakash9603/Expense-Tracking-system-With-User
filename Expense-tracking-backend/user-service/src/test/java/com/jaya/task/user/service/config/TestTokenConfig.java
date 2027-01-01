@@ -89,7 +89,6 @@ public class TestTokenConfig {
             this.adminUsersEndpoint = adminUsersEndpoint;
         }
 
-        
         public String getAdminToken() {
             return "Bearer " + adminToken;
         }
@@ -106,7 +105,6 @@ public class TestTokenConfig {
             return userToken;
         }
 
-        
         public String getAdminEmail() {
             return adminEmail;
         }
@@ -123,7 +121,6 @@ public class TestTokenConfig {
             return regularUserName;
         }
 
-        
         public String getSignupEndpoint() {
             return signupEndpoint;
         }
@@ -148,7 +145,6 @@ public class TestTokenConfig {
             return adminUsersEndpoint;
         }
 
-        
         public String getUserByIdEndpoint(Long userId) {
             return userBaseEndpoint + "/" + userId;
         }

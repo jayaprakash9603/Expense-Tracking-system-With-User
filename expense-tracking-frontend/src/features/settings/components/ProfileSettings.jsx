@@ -9,22 +9,11 @@ import {
 } from "../../../components/Profile";
 import ToastNotification from "../../../shared/ui/feedback/ToastNotification";
 
-/**
- * Profile Component
- * Main profile page component that displays and manages user profile information
- *
- * Features:
- * - View and edit profile information
- * - Upload profile and cover images
- * - Responsive design for mobile and desktop
- * - Form validation and error handling
- */
 const Profile = () => {
   const { colors } = useTheme();
   const isSmallScreen = useMediaQuery("(max-width:900px)");
   const location = useLocation();
 
-  // Use custom hook for profile form logic
   const {
     user,
     loading,
@@ -45,14 +34,12 @@ const Profile = () => {
     getInitials,
   } = useProfileForm();
 
-  // Auto-enable edit mode if navigated from settings
   React.useEffect(() => {
     if (location.state?.editMode) {
       setIsEditMode(true);
     }
   }, [location.state, setIsEditMode]);
 
-  // Loading state
   if (loading && !user) {
     return (
       <Box
@@ -89,7 +76,7 @@ const Profile = () => {
         position: "relative",
       }}
     >
-      {/* Profile Header */}
+
       <ProfileHeader
         formData={formData}
         user={user}
@@ -107,7 +94,6 @@ const Profile = () => {
         getInitials={getInitials}
       />
 
-      {/* Profile Content */}
       <ProfileContent
         formData={formData}
         setFormData={setFormData}
@@ -117,7 +103,6 @@ const Profile = () => {
         isSmallScreen={isSmallScreen}
       />
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}

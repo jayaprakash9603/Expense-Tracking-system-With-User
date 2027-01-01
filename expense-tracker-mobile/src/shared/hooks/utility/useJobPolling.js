@@ -3,20 +3,6 @@ import { jobApi } from "@/infrastructure/api/jobApi";
 
 const TERMINAL_STATES = ["COMPLETED", "FAILED", "CANCELLED"];
 
-/**
- * Shared polling hook that supports standard statuses, backoff, bounded retries,
- * AbortController/unmount cleanup, and Idempotency-Key.
- *
- * @param {string} jobId - The ID of the job to poll
- * @param {Object} [options] - Polling options
- * @param {number} [options.interval=2000] - Initial polling interval in ms
- * @param {number} [options.maxRetries=30] - Max consecutive retries
- * @param {number} [options.backoffMultiplier=1.2] - Multiplier for exponential backoff
- * @param {Function} [options.onSuccess] - Callback when job completes successfully
- * @param {Function} [options.onError] - Callback when job fails or cancels
- * @param {boolean} [options.autoStart=true] - Whether to start polling immediately
- * @returns {Object} { status, data, error, start, stop }
- */
 export function useJobPolling(jobId, options = {}) {
   const {
     interval = 2000,
@@ -27,10 +13,10 @@ export function useJobPolling(jobId, options = {}) {
     autoStart = true
   } = options;
 
-  const [status, setStatus] = useState("IDLE"); // IDLE, POLLING, COMPLETED, FAILED, CANCELLED
+  const [status, setStatus] = useState("IDLE");
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  
+
   const pollingRef = useRef(null);
   const retryCountRef = useRef(0);
   const currentIntervalRef = useRef(interval);
@@ -86,7 +72,7 @@ export function useJobPolling(jobId, options = {}) {
     } catch (err) {
       if (!isMountedRef.current) return;
       if (err.name === "AbortError" || err.message === "canceled" || err?.raw?.name === "CanceledError") return;
-      
+
       setStatus("FAILED");
       setError(err);
       if (onError) onError(err);

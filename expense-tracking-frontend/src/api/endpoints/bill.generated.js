@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "bill".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const BILL_ENDPOINTS = {
   "bills.bulk-add": { key: "bills.bulk-add", service: "bill", method: "POST", path: "/api/bills/add-multiple", auth: true },
   "bills.bulk-add-tracked": { key: "bills.bulk-add-tracked", service: "bill", method: "POST", path: "/api/bills/add-multiple/tracked", auth: true },

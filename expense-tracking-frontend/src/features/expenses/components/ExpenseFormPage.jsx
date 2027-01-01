@@ -136,7 +136,7 @@ export default function ExpenseFormPage({ mode, onClose, onSuccess }) {
         }),
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [isEditMode, expenseId, dispatch, friendId]);
 
   useEffect(() => {
@@ -161,7 +161,7 @@ export default function ExpenseFormPage({ mode, onClose, onSuccess }) {
         categoryName: expense.categoryName || "",
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [expense, setFormData]);
 
   useEffect(() => {
@@ -180,7 +180,7 @@ export default function ExpenseFormPage({ mode, onClose, onSuccess }) {
         transactionType: computeSalaryType(dateFromQuery),
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [dateFromQuery]);
 
   const pageTitle = t(`${i18nPrefix}.title`);
@@ -256,7 +256,7 @@ export default function ExpenseFormPage({ mode, onClose, onSuccess }) {
 
   const transactionTypeFilterOptions = useMemo(
     () => createFuzzyFilterOptions({ getOptionLabel: getTransactionTypeLabel }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
     [transactionTypeLabels],
   );
 

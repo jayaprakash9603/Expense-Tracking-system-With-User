@@ -1,4 +1,3 @@
-// Action types for chat
 export const SEND_GROUP_CHAT = "SEND_GROUP_CHAT";
 export const SEND_GROUP_CHAT_SUCCESS = "SEND_GROUP_CHAT_SUCCESS";
 export const SEND_GROUP_CHAT_FAILURE = "SEND_GROUP_CHAT_FAILURE";
@@ -33,7 +32,6 @@ export const FETCH_UNREAD_GROUP_CHAT_SUCCESS =
 export const FETCH_UNREAD_GROUP_CHAT_FAILURE =
   "FETCH_UNREAD_GROUP_CHAT_FAILURE";
 
-// Reply to a chat message
 export const REPLY_CHAT = "REPLY_CHAT";
 export const REPLY_CHAT_SUCCESS = "REPLY_CHAT_SUCCESS";
 export const REPLY_CHAT_FAILURE = "REPLY_CHAT_FAILURE";

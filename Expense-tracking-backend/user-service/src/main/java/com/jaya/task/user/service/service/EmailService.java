@@ -67,14 +67,12 @@ public class EmailService implements com.jaya.common.email.EmailService {
 
         mailSender.send(message);
 
-        
         EmailLog emailLog = new EmailLog();
         emailLog.setToEmail(to);
         emailLog.setSubject(subject);
         emailLog.setText(text);
         emailLog.setSentAt(LocalDateTime.now());
 
-        
         Map<String, String> attachmentDetails = new HashMap<>();
         attachmentDetails.put("filename", attachmentFilename);
         attachmentDetails.put("size", String.valueOf(attachment.contentLength()));

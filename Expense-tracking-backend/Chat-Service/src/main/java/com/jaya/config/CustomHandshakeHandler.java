@@ -8,10 +8,6 @@ import org.springframework.web.socket.server.support.DefaultHandshakeHandler;
 import java.security.Principal;
 import java.util.Map;
 
-/**
- * Custom handshake handler that sets the user Principal from the userId header or query param.
- * This allows convertAndSendToUser to route messages correctly.
- */
 public class CustomHandshakeHandler extends DefaultHandshakeHandler {
 
     @Override
@@ -19,7 +15,6 @@ public class CustomHandshakeHandler extends DefaultHandshakeHandler {
                                        Map<String, Object> attributes) {
         String userId = null;
 
-        // Try to get userId from query parameters
         String query = request.getURI().getQuery();
         if (query != null) {
             for (String param : query.split("&")) {
@@ -31,13 +26,11 @@ public class CustomHandshakeHandler extends DefaultHandshakeHandler {
             }
         }
 
-        // Try to get from attributes (set by interceptor)
         if (userId == null && attributes.containsKey("userId")) {
             Object userIdObj = attributes.get("userId");
             userId = userIdObj != null ? userIdObj.toString() : null;
         }
 
-        // Fallback: try servlet request headers
         if (userId == null && request instanceof ServletServerHttpRequest) {
             ServletServerHttpRequest servletRequest = (ServletServerHttpRequest) request;
             userId = servletRequest.getServletRequest().getHeader("userId");

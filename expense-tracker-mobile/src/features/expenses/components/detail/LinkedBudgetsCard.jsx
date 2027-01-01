@@ -87,7 +87,7 @@ export function LinkedBudgetsCard({ budgets }) {
           className="py-8"
         />
       ) : (
-        // Long budget lists scroll inside the card so the detail page itself never scrolls on desktop.
+
         <div className="min-h-0 flex-1 overflow-auto">
           <AppDataTable
             columns={columns}

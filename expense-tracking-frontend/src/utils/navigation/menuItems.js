@@ -6,7 +6,7 @@ export const menuItems = [
   {
     label: "Dashboard",
     path: "/",
-    icon: <DashboardIcon />, // Pass the actual icon component
+    icon: <DashboardIcon />,
   },
   {
     label: "Add Expense",

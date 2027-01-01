@@ -3,8 +3,6 @@ import { OTPField, OTPFieldInput } from "@/shared/components/app-shadcn";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { OTP_LENGTH } from "../../constants/authFlow";
 
-// Authenticator (TOTP) code entry built on the OTP field. Same props as OtpCodeInput,
-// so TOTP call sites only switch the component name. Email codes keep OtpCodeInput.
 export function TotpCodeInput({
   value,
   onChange,

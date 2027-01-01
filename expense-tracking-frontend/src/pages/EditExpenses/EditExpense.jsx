@@ -48,21 +48,20 @@ function EditExpense() {
   useEffect(() => {
     if (id) {
       const fetchedData = dispatch(getExpenseAction(id));
-      //  console.log("get expense data",fetchedData)
+
     }
   }, [dispatch, id]);
   const { expense } = useSelector((state) => state.expenses);
 
   useEffect(() => {
     if (expense) {
-      // Convert to new format
-      const fetchedData = [expense]; // Wrapping data in an array
+
+      const fetchedData = [expense];
 
       const convertedData = convertToNewFormat(fetchedData);
 
       setNewFormatData(convertedData);
 
-      // Set state with the fetched expense
       setExpenses({
         expenseName: expense.expense.expenseName || "",
         amount: expense.expense.amount || "",
@@ -94,7 +93,6 @@ function EditExpense() {
       creditDue = -parseFloat(expenses.amount);
     }
 
-    // Convert the updated state to old format
     const updatedData = [
       {
         id: id,
@@ -139,7 +137,6 @@ function EditExpense() {
     }
   };
 
-  // Update state and filter suggestions on change
   const handleChange = (e) => {
     const value = e.target.value;
     setExpenses((prevExpenses) => ({
@@ -156,7 +153,7 @@ function EditExpense() {
       setFilteredSuggestions([]);
     }
 
-    setSelectedIndex(-1); // Reset the selection index
+    setSelectedIndex(-1);
   };
 
   const handleClick = () => {
@@ -176,18 +173,18 @@ function EditExpense() {
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // Prevent form submission on Enter
+      e.preventDefault();
       const selectedSuggestion =
         selectedIndex >= 0
           ? filteredSuggestions[selectedIndex]
-          : filteredSuggestions[0]; // Default to the first item if none is selected
+          : filteredSuggestions[0];
 
       if (selectedSuggestion) {
         setExpenses((prevExpenses) => ({
           ...prevExpenses,
-          expenseName: selectedSuggestion, // Update the input with the selected suggestion
+          expenseName: selectedSuggestion,
         }));
-        setFilteredSuggestions([]); // Clear suggestions after selecting
+        setFilteredSuggestions([]);
       }
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -218,7 +215,7 @@ function EditExpense() {
   }, []);
   const handleKeyDown1 = (e) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // Prevent form submission on Enter
+      e.preventDefault();
     }
   };
   return (

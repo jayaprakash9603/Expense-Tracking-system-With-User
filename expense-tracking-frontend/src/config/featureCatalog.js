@@ -248,7 +248,6 @@ export const ALL_FEATURE_KEYS = Object.values(FEATURE_KEYS).filter(
 
 export const ALL_SUB_FEATURE_KEYS = Object.values(SUB_FEATURE_KEYS);
 
-/** Hub tiles on /utilities — section is dormant when none of these are enabled. */
 export const UTILITIES_HUB_FEATURE_KEYS = [
   SUB_FEATURE_KEYS.SHARING_MY_SHARES,
   SUB_FEATURE_KEYS.SHARING_PUBLIC,
@@ -337,7 +336,6 @@ export const getParentModule = (featureKey) => {
   return featureKey.split(".")[0];
 };
 
-/** Matches backend dormant defaults so APIs do not fire before flags load. */
 const DEFAULT_DORMANT_MODULES = new Set();
 
 const DEFAULT_DORMANT_SUB_FEATURES = new Set();

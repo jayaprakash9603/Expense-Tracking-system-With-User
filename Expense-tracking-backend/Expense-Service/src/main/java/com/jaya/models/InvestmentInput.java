@@ -1,6 +1,5 @@
 package com.jaya.models;
 
-
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +16,6 @@ public class InvestmentInput {
     @Min(value = 0, message = "Inflation rate must be non-negative")
     private double inflationRate;
 
-    
     public List<SipPeriod> getSipPeriods() {
         return sipPeriods;
     }

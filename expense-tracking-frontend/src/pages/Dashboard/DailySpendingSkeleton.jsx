@@ -2,19 +2,6 @@ import React from "react";
 import { useMediaQuery } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * DailySpendingSkeleton - Customizable skeleton loader for Daily Spending Pattern chart
- *
- * Props:
- * @param {string} title - Chart title (default: "Daily Spending Pattern")
- * @param {number} height - Override chart body height
- * @param {boolean} showControls - Show time selector and toggle controls (default: true)
- * @param {boolean} showYAxis - Show Y-axis skeleton labels (default: true)
- * @param {boolean} showXAxis - Show X-axis skeleton labels (default: true)
- * @param {number} xAxisLabels - Number of X-axis labels to show (default: 8)
- * @param {number} yAxisLabels - Number of Y-axis labels to show (default: 5)
- * @param {string} variant - "line" | "area" | "bar" (affects skeleton shape, default: "area")
- */
 const DailySpendingSkeleton = ({
   title = "Daily Spending Pattern",
   height: overrideHeight,
@@ -29,11 +16,9 @@ const DailySpendingSkeleton = ({
   const isMobile = useMediaQuery("(max-width:600px)");
   const isTablet = useMediaQuery("(max-width:1024px)");
 
-  // Responsive height calculation matching actual chart
   const computed = isMobile ? 220 : isTablet ? 260 : 300;
   const chartHeight = overrideHeight || computed;
 
-  // Skeleton shimmer style
   const getSkeletonStyle = (customStyle = {}) => ({
     background:
       mode === "dark"
@@ -45,7 +30,6 @@ const DailySpendingSkeleton = ({
     ...customStyle,
   });
 
-  // Generate wave path for area/line skeleton
   const generateWavePath = () => {
     const points = [
       { x: 0, y: 70 },
@@ -74,7 +58,7 @@ const DailySpendingSkeleton = ({
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Header */}
+
       <div
         className="chart-header"
         style={{
@@ -84,7 +68,7 @@ const DailySpendingSkeleton = ({
           marginBottom: "16px",
         }}
       >
-        {/* Title */}
+
         <div
           style={{
             ...getSkeletonStyle(),
@@ -93,7 +77,6 @@ const DailySpendingSkeleton = ({
           }}
         />
 
-        {/* Controls */}
         {showControls && (
           <div
             style={{
@@ -102,7 +85,7 @@ const DailySpendingSkeleton = ({
               alignItems: "center",
             }}
           >
-            {/* Time selector */}
+
             <div
               style={{
                 ...getSkeletonStyle(),
@@ -111,7 +94,7 @@ const DailySpendingSkeleton = ({
                 borderRadius: "6px",
               }}
             />
-            {/* Toggle buttons */}
+
             <div style={{ display: "flex", gap: "4px" }}>
               <div
                 style={{
@@ -134,7 +117,6 @@ const DailySpendingSkeleton = ({
         )}
       </div>
 
-      {/* Chart Body */}
       <div
         className="chart-body"
         style={{
@@ -143,7 +125,7 @@ const DailySpendingSkeleton = ({
           position: "relative",
         }}
       >
-        {/* Y-Axis Labels */}
+
         {showYAxis && (
           <div
             style={{
@@ -167,7 +149,6 @@ const DailySpendingSkeleton = ({
           </div>
         )}
 
-        {/* Chart Area */}
         <div
           style={{
             flex: 1,
@@ -176,7 +157,7 @@ const DailySpendingSkeleton = ({
             position: "relative",
           }}
         >
-          {/* Grid Lines + Wave Area */}
+
           <div
             style={{
               flex: 1,
@@ -189,7 +170,7 @@ const DailySpendingSkeleton = ({
               }`,
             }}
           >
-            {/* Horizontal Grid Lines */}
+
             {[...Array(yAxisLabels - 1)].map((_, i) => (
               <div
                 key={i}
@@ -205,7 +186,6 @@ const DailySpendingSkeleton = ({
               />
             ))}
 
-            {/* Animated Wave SVG */}
             <svg
               width="100%"
               height="100%"
@@ -277,7 +257,6 @@ const DailySpendingSkeleton = ({
             </svg>
           </div>
 
-          {/* X-Axis Labels */}
           {showXAxis && (
             <div
               style={{

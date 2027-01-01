@@ -3,18 +3,6 @@ import { Box, Paper, Typography, Grid } from "@mui/material";
 import { Person as PersonIcon } from "@mui/icons-material";
 import ProfileFormFields from "./ProfileFormFields";
 
-/**
- * ProfileContent Component
- * Renders the main content section with personal information form
- *
- * @param {Object} props
- * @param {Object} props.formData - Form data object
- * @param {Function} props.setFormData - Function to update form data
- * @param {Function} props.handleInputChange - Handle input changes
- * @param {boolean} props.isEditMode - Edit mode flag
- * @param {Object} props.colors - Theme colors
- * @param {boolean} props.isSmallScreen - Responsive flag
- */
 const ProfileContent = ({
   formData,
   setFormData,
@@ -59,7 +47,7 @@ const ProfileContent = ({
               boxShadow: "none",
             }}
           >
-            {/* Section Header */}
+
             <Box
               sx={{
                 display: "flex",
@@ -95,7 +83,6 @@ const ProfileContent = ({
               </Typography>
             </Box>
 
-            {/* Form Fields */}
             <ProfileFormFields
               formData={formData}
               setFormData={setFormData}

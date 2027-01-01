@@ -30,11 +30,6 @@ import {
 import { useTheme } from "../../../hooks/useTheme";
 import { useTranslation } from "../../../hooks/useTranslation";
 
-/**
- * Terms of Service Page Component
- * Read our terms and conditions
- */
-
 const SECTIONS = [
   {
     id: "acceptance",
@@ -165,7 +160,7 @@ const TermsOfService = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -195,7 +190,6 @@ const TermsOfService = () => {
         </Box>
       </Box>
 
-      {/* Content */}
       <Box
         sx={{
           flex: 1,
@@ -210,7 +204,7 @@ const TermsOfService = () => {
           },
         }}
       >
-        {/* Table of Contents - Sidebar */}
+
         {!isSmallScreen && (
           <Paper
             sx={{
@@ -269,7 +263,6 @@ const TermsOfService = () => {
           </Paper>
         )}
 
-        {/* Main Content */}
         <Box
           sx={{
             flex: 1,
@@ -277,7 +270,7 @@ const TermsOfService = () => {
             overflow: "auto",
           }}
         >
-          {/* Last Updated */}
+
           <Paper
             sx={{
               p: 2,
@@ -300,7 +293,6 @@ const TermsOfService = () => {
             </Typography>
           </Paper>
 
-          {/* Sections Grid */}
           <Grid container spacing={3}>
             {SECTIONS.map((section, index) => {
               const SectionIcon = section.icon;

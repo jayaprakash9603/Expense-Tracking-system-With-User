@@ -1,11 +1,5 @@
 import { useMemo, useState } from "react";
 
-/**
- * useFlowCards
- * Shared hook for CategoryFlow & PaymentMethodFlow to handle search filtering and sorting.
- * Expects cards array with fields: categoryName, totalAmount.
- * Sort types: 'high' | 'low' | 'recent'.
- */
 export default function useFlowCards(
   cards = [],
   search = "",

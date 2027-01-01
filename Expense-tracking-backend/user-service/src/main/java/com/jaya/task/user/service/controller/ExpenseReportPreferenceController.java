@@ -27,10 +27,6 @@ public class ExpenseReportPreferenceController {
 
     private final ExpenseReportPreferenceService expenseReportPreferenceService;
 
-    
-
-
-
     @GetMapping
     public ResponseEntity<Object> getExpenseReportPreference(
             @RequestHeader("Authorization") String jwt) {
@@ -46,9 +42,6 @@ public class ExpenseReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to fetch expense report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @PostMapping
     public ResponseEntity<Object> saveExpenseReportPreference(
@@ -69,9 +62,6 @@ public class ExpenseReportPreferenceController {
                     .body(Map.of(ERROR_KEY, "Failed to save expense report preference: " + e.getMessage()));
         }
     }
-
-    
-
 
     @DeleteMapping
     public ResponseEntity<Object> resetExpenseReportPreference(

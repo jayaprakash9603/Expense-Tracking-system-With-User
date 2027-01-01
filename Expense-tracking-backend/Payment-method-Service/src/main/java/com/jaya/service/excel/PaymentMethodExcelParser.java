@@ -19,11 +19,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Reads payment methods from an uploaded workbook. The "Payment Methods" sheet is preferred, then the
- * "Payment Method Summary" sheet from the report export (its name column is "Payment Method"), then the first sheet.
- * Columns are matched by header name, so their order does not matter.
- */
 @Component
 public class PaymentMethodExcelParser {
 
@@ -42,9 +37,6 @@ public class PaymentMethodExcelParser {
             "icon", List.of("icon"),
             "global", List.of("isglobal", "global"));
 
-    /**
-     * Payment methods that passed the checks, plus the number of non-empty rows that were skipped.
-     */
     public record ParseResult(List<PaymentMethod> paymentMethods, int skippedRows) {
     }
 
@@ -119,7 +111,6 @@ public class PaymentMethodExcelParser {
         return paymentMethod;
     }
 
-    /** Known types are kept; blank or unknown values fall back to the app's default "expense" type. */
     private static String normalizeType(String text) {
         String normalized = text.toLowerCase(Locale.ROOT);
         return TYPES.contains(normalized) ? normalized : DEFAULT_TYPE;

@@ -53,7 +53,6 @@ const AuditLogs = () => {
     (state) => state.auditLogs || {},
   );
 
-  // State for filters
   const [filters, setFilters] = useState({
     logType: "all",
     actionType: "",
@@ -67,7 +66,6 @@ const AuditLogs = () => {
     month: new Date().getMonth() + 1,
   });
 
-  // State for UI
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -75,7 +73,6 @@ const AuditLogs = () => {
   const [emailAddress, setEmailAddress] = useState("");
   const [showFilters, setShowFilters] = useState(false);
 
-  // Log type options
   const logTypeOptions = [
     { value: "all", label: "All Audit Logs" },
     { value: "today", label: "Today Logs" },
@@ -399,7 +396,7 @@ const AuditLogs = () => {
 
   return (
     <Box sx={{ p: 3 }}>
-      {/* Header */}
+
       <Box
         sx={{
           display: "flex",
@@ -437,7 +434,6 @@ const AuditLogs = () => {
         </Box>
       </Box>
 
-      {/* Error Alert */}
       {error && (
         <Alert
           severity="error"
@@ -455,10 +451,8 @@ const AuditLogs = () => {
         </Alert>
       )}
 
-      {/* Stats Cards */}
       {renderStatsCards()}
 
-      {/* Filters Section */}
       {showFilters && (
         <Paper sx={{ p: 3, mb: 3 }}>
           <Typography
@@ -513,7 +507,6 @@ const AuditLogs = () => {
         </Paper>
       )}
 
-      {/* Search Bar */}
       <Paper
         sx={{
           p: 2,
@@ -536,7 +529,6 @@ const AuditLogs = () => {
         />
       </Paper>
 
-      {/* Audit Logs Table */}
       <Paper
         sx={{ backgroundColor: "var(--color-primary-bg)", color: "var(--color-primary-text)" }}
       >
@@ -667,7 +659,6 @@ const AuditLogs = () => {
         )}
       </Paper>
 
-      {/* Email Dialog */}
       <Dialog
         open={emailDialog}
         onClose={() => setEmailDialog(false)}

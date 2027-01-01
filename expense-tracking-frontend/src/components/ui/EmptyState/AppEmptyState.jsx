@@ -6,17 +6,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS, SPACING } from "@shared/theme/tokens";
 import { PrimaryButton, GhostButton } from "../Button";
 
-/**
- * AppEmptyState — centered placeholder for lists, tables, and panels.
- *
- * @example
- * <AppEmptyState
- *   title="No expenses yet"
- *   description="Create your first expense to get started."
- *   actionLabel="Add expense"
- *   onAction={handleAdd}
- * />
- */
 const AppEmptyState = React.forwardRef(
   (
     {

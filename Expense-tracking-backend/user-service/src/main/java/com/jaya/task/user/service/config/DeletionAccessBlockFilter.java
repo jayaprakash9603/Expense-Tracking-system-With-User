@@ -21,11 +21,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Blocks API access only for terminal / in-progress purge states.
- * During {@link AccountStatus#DELETION_PENDING} the user may sign in, use the
- * app, export data, and cancel deletion before the scheduled purge date.
- */
 @Component
 @RequiredArgsConstructor
 public class DeletionAccessBlockFilter extends OncePerRequestFilter {

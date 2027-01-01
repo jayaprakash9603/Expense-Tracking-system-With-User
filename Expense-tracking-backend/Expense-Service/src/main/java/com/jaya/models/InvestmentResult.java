@@ -1,11 +1,10 @@
 package com.jaya.models;
 
-
 import java.util.List;
 
 public class InvestmentResult {
-    private double totalFutureValue; 
-    private double realFutureValue; 
+    private double totalFutureValue;
+    private double realFutureValue;
     private List<SipContribution> sipContributions;
     private List<LumpsumContribution> lumpsumContributions;
 
@@ -75,7 +74,6 @@ public class InvestmentResult {
         }
     }
 
-    
     public double getTotalFutureValue() {
         return totalFutureValue;
     }

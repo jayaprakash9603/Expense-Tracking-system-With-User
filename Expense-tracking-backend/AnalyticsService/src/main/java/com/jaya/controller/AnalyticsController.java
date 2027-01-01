@@ -51,7 +51,6 @@ public class AnalyticsController {
             @RequestHeader("Authorization") String jwt,
             @RequestBody AnalyticsRequestDTO request) {
 
-        // Apply default dates if not provided
         LocalDate endDate = request.getEndDate() != null ? request.getEndDate() : LocalDate.now();
         LocalDate startDate = request.getStartDate() != null ? request.getStartDate() : endDate.minusMonths(6);
         String trendType = request.getTrendType() != null ? request.getTrendType() : "MONTHLY";

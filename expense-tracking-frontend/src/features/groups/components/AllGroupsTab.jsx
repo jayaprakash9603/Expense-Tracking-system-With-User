@@ -22,7 +22,6 @@ const AllGroupsTab = ({ groups = [], searchQuery = "" }) => {
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Format amount to 1k, 1m, 1b, etc.
   const formatAmount = (amount) => {
     if (amount == null) return `${currencySymbol}0`;
     if (amount >= 1_000_000_000)
@@ -40,7 +39,6 @@ const AllGroupsTab = ({ groups = [], searchQuery = "" }) => {
     return `${currencySymbol}${amount}`;
   };
 
-  // Hide menu when clicking outside
   useEffect(() => {
     if (!openMenuId) return;
     const handleClick = (e) => {
@@ -86,7 +84,7 @@ const AllGroupsTab = ({ groups = [], searchQuery = "" }) => {
     });
     setOpenMenuId(null);
   };
-  // Get logged-in user id from localStorage (or Redux if available)
+
   const userId = useSelector((state) => state.auth?.user?.id);
   const filteredGroups = groups.filter(
     (group) =>
@@ -114,7 +112,7 @@ const AllGroupsTab = ({ groups = [], searchQuery = "" }) => {
                 e.currentTarget.style.boxShadow = "";
               }}
             >
-              {/* Three dots menu */}
+
               <div className="absolute top-4 right-4 z-10">
                 <button
                   onClick={() => handleMenuToggle(group.id)}
@@ -167,7 +165,6 @@ const AllGroupsTab = ({ groups = [], searchQuery = "" }) => {
                   </div>
                 </button>
 
-                {/* Dropdown menu */}
                 {openMenuId === group.id && (
                   <div
                     className="absolute right-0 mt-2 w-48 rounded-lg py-2 z-20 group-menu-dropdown"

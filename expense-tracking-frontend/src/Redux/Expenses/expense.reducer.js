@@ -79,8 +79,8 @@ import {
 const initialState = {
   expenses: [],
   previousExpenses: [],
-  expense: null, // For single expense
-  expenseDetailedView: null, // For detailed expense view
+  expense: null,
+  expenseDetailedView: null,
   expenseDetailedViewLoading: false,
   expenseDetailedViewError: null,
   loading: false,
@@ -105,7 +105,7 @@ const initialState = {
   uploadCategoriesLoading: false,
   uploadCategoriesError: null,
   uploadedCategoriesPreview: [],
-  // Paginated expenses for share page
+
   paginatedExpenses: [],
   paginatedExpensesLoading: false,
   paginatedExpensesError: null,
@@ -113,7 +113,7 @@ const initialState = {
   paginatedExpensesTotalPages: 0,
   paginatedExpensesTotalElements: 0,
   paginatedExpensesHasMore: false,
-  // Timestamp set on create/edit/delete success - triggers CashFlow refetch
+
   lastExpenseMutationAt: null,
 };
 
@@ -131,7 +131,7 @@ const clearExpenseFlowCaches = (state) => ({
 
 export const expenseReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Request actions
+
     case GET_ALL_EXPENSES_REQUEST:
     case CREATE_EXPENSE_REQUEST:
     case EDIT_EXPENSE_REQUEST:
@@ -157,8 +157,6 @@ export const expenseReducer = (state = initialState, action) => {
         uploadCategoriesLoading: true,
         uploadCategoriesError: null,
       };
-
-    // Success actions
 
     case FETCH_CATEGORIES_WITH_EXPENSES_SUCCESS: {
       const signature = action.meta?.requestSignature ?? null;
@@ -230,7 +228,6 @@ export const expenseReducer = (state = initialState, action) => {
         error: null,
       };
 
-    // Paginated expenses for share page
     case GET_PAGINATED_EXPENSES_REQUEST:
       return {
         ...state,
@@ -342,7 +339,7 @@ export const expenseReducer = (state = initialState, action) => {
     case GET_EXPENSE_SUMMARY_SUCCESS:
       return {
         ...state,
-        summary: action.payload, // ✅ CORRECT
+        summary: action.payload,
         loading: false,
         error: null,
       };
@@ -353,7 +350,6 @@ export const expenseReducer = (state = initialState, action) => {
     case DELETE_EXPENSE_SUCCESS: {
       const updatedExpenses = { ...state.expenses };
 
-      // Loop through each date key and filter the deleted expense by id
       Object.keys(updatedExpenses).forEach((date) => {
         updatedExpenses[date] = updatedExpenses[date].filter(
           (expense) => expense.id !== action.payload,
@@ -376,7 +372,6 @@ export const expenseReducer = (state = initialState, action) => {
     case SAVE_EXPENSES_SUCCESS:
       return clearExpenseFlowCaches(state);
 
-    // Failure actions
     case GET_ALL_EXPENSES_FAILURE:
     case GET_EXPENSE_FAILURE:
     case DELETE_EXPENSE_FAILURE:
@@ -420,7 +415,6 @@ export const expenseReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Detailed Expense View
     case GET_EXPENSE_DETAILED_VIEW_REQUEST:
       return {
         ...state,
@@ -453,7 +447,6 @@ export const expenseReducer = (state = initialState, action) => {
         lastExpenseMutationAt: Date.now(),
       };
 
-    // Default case
     default:
       return state;
   }

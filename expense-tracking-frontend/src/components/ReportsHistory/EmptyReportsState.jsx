@@ -3,15 +3,6 @@ import { Box, Typography, Stack } from "@mui/material";
 import { Description as EmptyIcon } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * EmptyReportsState - Component shown when no reports exist
- * 
- * Features:
- * - Centered empty state
- * - Icon and message
- * - Theme-aware styling
- * - Helpful guidance text
- */
 const EmptyReportsState = () => {
   const { colors } = useTheme();
 

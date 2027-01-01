@@ -14,12 +14,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
-/**
- * Self-service endpoints for the five-day deletion lifecycle. All routes
- * require a valid end-user JWT that resolves to the same user being modified;
- * cross-user calls are always rejected here (admin flows live under
- * {@link AdminDeletionController}).
- */
 @RestController
 @RequestMapping("/api/user/me/deletion-request")
 @RequiredArgsConstructor

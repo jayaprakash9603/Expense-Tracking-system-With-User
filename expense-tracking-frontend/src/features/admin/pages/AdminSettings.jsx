@@ -15,22 +15,19 @@ import {
 } from "../components";
 
 const AdminSettings = () => {
-  // Notification Settings
+
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [pushNotifications, setPushNotifications] = useState(true);
   const [notificationFrequency, setNotificationFrequency] = useState("instant");
 
-  // Security Settings
   const [twoFactorAuth, setTwoFactorAuth] = useState(true);
   const [sessionTimeout, setSessionTimeout] = useState("30");
   const [passwordExpiry, setPasswordExpiry] = useState("90");
 
-  // Appearance Settings
   const [defaultTheme, setDefaultTheme] = useState("dark");
   const [compactMode, setCompactMode] = useState(false);
   const [animationsEnabled, setAnimationsEnabled] = useState(true);
 
-  // System Settings
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [autoBackup, setAutoBackup] = useState(true);
   const [backupFrequency, setBackupFrequency] = useState("daily");
@@ -38,17 +35,17 @@ const AdminSettings = () => {
 
   const handleSaveSettings = () => {
     console.log("Saving settings...");
-    // Save logic here
+
   };
 
   const handleResetSettings = () => {
     console.log("Resetting to defaults...");
-    // Reset logic here
+
   };
 
   return (
     <AdminPanelContainer>
-      {/* Page Header */}
+
       <AdminPageHeader
         title="Settings"
         description="Configure system preferences and behavior"
@@ -76,7 +73,6 @@ const AdminSettings = () => {
         }
       />
 
-      {/* Notification Settings */}
       <SectionCard title="Notification Settings" className="mb-6">
         <div className="space-y-4">
           <FormControlLabel
@@ -122,7 +118,6 @@ const AdminSettings = () => {
         </div>
       </SectionCard>
 
-      {/* Security Settings */}
       <SectionCard title="Security Settings" className="mb-6">
         <div className="space-y-4">
           <FormControlLabel
@@ -170,7 +165,6 @@ const AdminSettings = () => {
         </div>
       </SectionCard>
 
-      {/* Appearance Settings */}
       <SectionCard title="Appearance Settings" className="mb-6">
         <div className="space-y-4">
           <AppSelect
@@ -214,7 +208,6 @@ const AdminSettings = () => {
         </div>
       </SectionCard>
 
-      {/* System Settings */}
       <SectionCard title="System Settings" className="mb-6">
         <div className="space-y-4">
           <FormControlLabel
@@ -261,7 +254,6 @@ const AdminSettings = () => {
         </div>
       </SectionCard>
 
-      {/* Application Info */}
       <SectionCard title="Application Information">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>

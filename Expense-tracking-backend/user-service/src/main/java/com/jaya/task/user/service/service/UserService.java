@@ -25,10 +25,8 @@ public interface UserService {
 
     public void updatePassword(User user, String newPassword);
 
-    
     public User signup(SignupRequest signupRequest);
 
-    
     public User switchUserMode(String jwt, String newMode);
 
 }

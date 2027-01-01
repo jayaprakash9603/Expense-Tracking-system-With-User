@@ -82,8 +82,8 @@ const ModernOverviewCard = ({
   value,
   icon,
   percentage,
-  trend = "up", // "up" or "down"
-  sparklineData = [3, 4, 3, 5, 8, 6, 7], // default dummy data
+  trend = "up",
+  sparklineData = [3, 4, 3, 5, 8, 6, 7],
   variant = "blue",
   compact = false,
 }) => {
@@ -110,7 +110,7 @@ const ModernOverviewCard = ({
         boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
       }}
     >
-      {/* Subtle Dot Pattern */}
+
       <div
         style={{
           position: "absolute",
@@ -142,7 +142,7 @@ const ModernOverviewCard = ({
         >
           {icon}
         </div>
-        
+
         {percentage && (
           <div
             style={{

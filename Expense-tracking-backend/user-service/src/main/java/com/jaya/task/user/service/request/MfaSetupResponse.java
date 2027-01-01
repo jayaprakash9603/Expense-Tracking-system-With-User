@@ -2,46 +2,16 @@ package com.jaya.task.user.service.request;
 
 import java.util.List;
 
-
-
-
-
-
-
-
-
-
-
-
-
 public class MfaSetupResponse {
-
-    
-
-
 
     private String secret;
 
-    
-
-
-
-
     private String qrCodeDataUri;
-
-    
-
-
-
 
     private String otpAuthUri;
 
-    
-
-
     private String issuer;
 
-    
     public MfaSetupResponse() {
     }
 
@@ -52,7 +22,6 @@ public class MfaSetupResponse {
         this.issuer = issuer;
     }
 
-    
     public String getSecret() {
         return secret;
     }

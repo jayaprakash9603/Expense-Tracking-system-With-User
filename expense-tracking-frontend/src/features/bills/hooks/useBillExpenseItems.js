@@ -114,7 +114,7 @@ export default function useBillExpenseItems({ isCreateMode, t }) {
         setHasUnsavedExpenseChanges(false);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [showExpenseTable, expenses]);
 
   const handleCloseExpenseTableWithConfirmation = useCallback(() => {

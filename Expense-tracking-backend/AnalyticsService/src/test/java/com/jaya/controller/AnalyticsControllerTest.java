@@ -40,8 +40,6 @@ class AnalyticsControllerTest {
 
     private static final String JWT = TestDataFactory.TEST_JWT;
 
-    // ─── getApplicationOverview Tests ───────────────────────────────
-
     @Nested
     @DisplayName("GET /api/analytics/overview")
     class GetOverviewTests {
@@ -75,8 +73,6 @@ class AnalyticsControllerTest {
             verify(analyticsOverviewService).getOverview(JWT, null);
         }
     }
-
-    // ─── getEntityAnalytics Tests ───────────────────────────────────
 
     @Nested
     @DisplayName("POST /api/analytics/entity")
@@ -146,8 +142,6 @@ class AnalyticsControllerTest {
             ));
         }
     }
-
-    // ─── downloadVisualReport Tests ─────────────────────────────────
 
     @Nested
     @DisplayName("GET /api/analytics/report/excel")

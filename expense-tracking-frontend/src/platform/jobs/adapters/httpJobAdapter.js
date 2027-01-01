@@ -1,9 +1,3 @@
-/**
- * Job adapter backed by HttpPort.
- * 
- * @param {{ httpPort: import('../../http/httpPort').HttpPort }} deps
- * @returns {import('../jobPort').JobPort}
- */
 export const createHttpJobAdapter = ({ httpPort }) => {
   return {
     createJob: async (type, payload, config = {}) => {

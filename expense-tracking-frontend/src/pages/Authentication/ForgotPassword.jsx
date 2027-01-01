@@ -31,7 +31,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     severity: "success",
   });
 
-  // If prefilled email is provided (OAuth user), start OTP flow immediately
   useEffect(() => {
     if (prefilledEmail && isPasswordCreation) {
       if (!otpVerified) {
@@ -43,7 +42,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     }
   }, [prefilledEmail, isPasswordCreation, otpVerified]);
 
-  // If otpVerified is present but email is missing, bounce back to start
   useEffect(() => {
     if (otpVerified && !prefilledEmail) {
       setStep(1);
@@ -79,7 +77,7 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     setIsLoading(true);
     setError("");
     try {
-      // Check if user is OAuth user without password
+
       try {
         const authCheckResponse = await api.get(
           `/auth/check-auth-method?email=${encodeURIComponent(values.email)}`,
@@ -93,7 +91,7 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           setIsOAuthUser(true);
         }
       } catch (e) {
-        // Ignore check errors
+
       }
 
       await api.post("/auth/send-otp", { email: values.email }, { skipAuth: true });
@@ -117,8 +115,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     }
   };
 
-  // OTP verification step is handled in /otp-verification route
-
   const handleResetPassword = async (values) => {
     setIsLoading(true);
     setError("");
@@ -135,7 +131,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           : "Password reset successfully!";
       setToast({ open: true, message: successMessage, severity: "success" });
 
-      // Auto-login after successful password reset/create
       const loginResult = await dispatch(
         loginUserAction({ data: { email, password: values.password } }),
       );
@@ -159,8 +154,8 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
       }
 
       const { currentMode, role, user } = loginResult;
-      const isActuallyAdminMode = 
-        currentMode === "ADMIN" || 
+      const isActuallyAdminMode =
+        currentMode === "ADMIN" ||
         (!currentMode && (role === "ADMIN" || user?.role === "ADMIN" || user?.roles?.includes("ADMIN") || user?.roles?.includes("ROLE_ADMIN")));
 
       if (isActuallyAdminMode) {
@@ -178,13 +173,9 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     }
   };
 
-  // Resend OTP is handled in /otp-verification route
-
   const emailSchema = Yup.object({
     email: Yup.string().email("Invalid email").required("Email is required"),
   });
-
-  // OTP schema not needed; handled by /otp-verification
 
   const passwordSchema = Yup.object({
     password: Yup.string()
@@ -217,7 +208,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
 
   const getProgress = () => (step / 3) * 100;
 
-  // Step indicator component
   const StepIndicator = ({ stepNumber, label, isActive, isCompleted }) => (
     <div className="flex flex-col items-center">
       <div
@@ -264,7 +254,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
     </div>
   );
 
-  // Connector line between steps
   const StepConnector = ({ isCompleted }) => (
     <div
       style={{
@@ -281,7 +270,7 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
   return (
     <>
       <div className="space-y-5" style={{ padding: "24px" }}>
-        {/* Back to Login - Top Left */}
+
         <div style={{ marginBottom: "8px" }}>
           <Button
             onClick={() => navigate("/login")}
@@ -301,7 +290,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </Button>
         </div>
 
-        {/* Header: Icon and Title in same row */}
         <div
           style={{
             display: "flex",
@@ -336,7 +324,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </h2>
         </div>
 
-        {/* Step Progress Indicator */}
         <Box
           sx={{
             display: "flex",
@@ -368,7 +355,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           />
         </Box>
 
-        {/* Error Message */}
         {error && (
           <div
             style={{
@@ -385,7 +371,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </div>
         )}
 
-        {/* Step 1: Loading state for auto-send */}
         {step === 1 && prefilledEmail && isLoading && (
           <div className="text-center py-6">
             <CircularProgress style={{ color: "#14b8a6" }} size={40} />
@@ -401,7 +386,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </div>
         )}
 
-        {/* Step 1: Error with retry for auto-send */}
         {step === 1 && prefilledEmail && !isLoading && error && (
           <div className="flex flex-col gap-3">
             <Button
@@ -423,7 +407,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </div>
         )}
 
-        {/* Step 1: Email Form */}
         {step === 1 && !prefilledEmail && (
           <Formik
             onSubmit={handleSendOtp}
@@ -485,7 +468,6 @@ const ForgotPassword = ({ isPasswordCreation = false }) => {
           </Formik>
         )}
 
-        {/* Step 3: New Password */}
         {step === 3 && (
           <Formik
             onSubmit={handleResetPassword}

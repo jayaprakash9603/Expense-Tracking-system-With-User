@@ -2,7 +2,7 @@
   width: calc(100vw - 370px);
   height: calc(100vh - 100px);
   margin-right: 20px;
-  /* margin-top: 50px; */
+
   padding: 0 20px 20px 20px;
   background: var(--report-bg, #0b0b0b);
   border-radius: 12px;
@@ -15,7 +15,6 @@
   position: relative;
 }
 
-/* Theme Variables */
 .light.expense-report,
 .light .expense-report {
   --report-bg: #ffffff;
@@ -42,18 +41,16 @@
   --primary-accent: #14b8a6;
 }
 
-/* Hide scrollbars visually for the main report container but keep scrolling */
 .expense-report {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .expense-report::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
   width: 0;
   height: 0;
 }
 
-/* New header aligned with Category/Payment styles (unique class names) */
 .expense-report-header {
   display: flex;
   justify-content: space-between;
@@ -61,7 +58,7 @@
   margin-bottom: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--border-color, #2a2a2a);
-  /* sticky within the scrollable container */
+
   position: sticky;
   top: 0;
   z-index: 20;
@@ -104,7 +101,7 @@
   border-radius: 6px;
   font-size: 14px;
 }
-/* smooth scrolling on touch devices */
+
 .expense-report {
   -webkit-overflow-scrolling: touch;
 }
@@ -115,7 +112,6 @@
   font-weight: 700;
 }
 
-/* ensure the content area can position overlays (used by the empty-state) */
 .report-content {
   position: relative;
 }
@@ -125,7 +121,6 @@
   gap: 15px;
 }
 
-/* New header action wrapper to keep filters beside action button */
 .header-actions {
   display: flex;
   align-items: center;
@@ -281,7 +276,6 @@
   overflow-x: auto;
 }
 
-/* Hide horizontal scrollbar for table wrapper while preserving scroll */
 .table-wrapper {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -314,7 +308,7 @@
 }
 
 .bills-table tr:hover {
-  /* Slightly lighter hover so item chips remain visible */
+
   background: #141414;
   transition: background 160ms ease;
 }
@@ -323,8 +317,8 @@
   display: -webkit-box;
   color: #ffffff;
   margin-bottom: 5px;
-  width: 350px; /* fixed width for bill name */
-  -webkit-line-clamp: 2; /* clamp to 2 lines */
+  width: 350px;
+  -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -336,15 +330,15 @@
 .bill-name small {
   color: #cccccc;
   font-size: 0.85rem;
-  /* fixed width for description and clamp to 4 lines with ellipsis */
+
   width: 200px;
-  display: -webkit-box; /* for line clamping */
-  -webkit-line-clamp: 4; /* show max 4 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
   line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: normal; /* allow wrapping */
+  white-space: normal;
   word-break: break-word;
 }
 
@@ -389,10 +383,9 @@
   border: 1px solid #f59e0b;
 }
 
-/* Credit-related payment method badges */
 .payment-method.creditNeedToPaid {
-  background: linear-gradient(135deg, #4b5563 0%, #374151 100%); /* dark gray */
-  color: #fca5a5; /* soft red/pink to indicate due */
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  color: #fca5a5;
   border: 1px solid rgba(252, 165, 165, 0.18);
 }
 
@@ -401,17 +394,17 @@
     135deg,
     #064e3b 0%,
     #0f766e 100%
-  ); /* teal/green */
-  color: #bbf7d0; /* light green */
+  );
+  color: #bbf7d0;
   border: 1px solid rgba(34, 197, 94, 0.14);
 }
 
 .items-list {
   max-width: 200px;
-  /* show up to ~5 items; let the list scroll internally if more items exist */
-  max-height: 160px; /* approx. 5 items at ~30px each */
+
+  max-height: 160px;
   overflow-y: auto;
-  padding-right: 6px; /* room for scrollbar */
+  padding-right: 6px;
 }
 
 .expense-item {
@@ -424,7 +417,6 @@
   border: 1px solid #333333;
 }
 
-/* scrollbar styling for items-list (dark theme) */
 .items-list::-webkit-scrollbar {
   width: 8px;
 }
@@ -440,7 +432,6 @@
   background: #0d9488;
 }
 
-/* Pagination controls */
 .pagination-controls {
   display: flex;
   align-items: center;
@@ -449,7 +440,6 @@
   padding: 12px 0 24px 0;
 }
 
-/* Light theme pagination */
 .light .page-btn,
 .light .page-number {
   background: var(--primary-bg, #ffffff);
@@ -471,7 +461,6 @@
   border-color: var(--primary-accent, #14b8a6);
 }
 
-/* Dark theme pagination */
 .dark .page-btn,
 .dark .page-number {
   background: var(--primary-bg, #0b0b0b);
@@ -493,7 +482,6 @@
   border-color: var(--primary-accent, #14b8a6);
 }
 
-/* Legacy fallback for components not using theme classes */
 .page-btn,
 .page-number {
   background: #0b0b0b;
@@ -542,12 +530,11 @@
 
 .category-grid {
   display: grid;
-  /* prevent single/dual cards from stretching full width by capping
-     the max column size and centering the grid content */
+
   grid-template-columns: repeat(auto-fit, minmax(300px, 340px));
   gap: 20px;
-  justify-content: start; /* left-align when few items */
-  margin: 0; /* keep aligned to container's padding */
+  justify-content: start;
+  margin: 0;
 }
 
 .category-card {
@@ -557,7 +544,7 @@
   border-left: 4px solid #14b8a6;
   border: 1px solid #333333;
   transition: transform 0.3s ease;
-  max-width: 440px; /* avoid overly wide single cards */
+  max-width: 440px;
   width: 100%;
 }
 
@@ -589,7 +576,6 @@
   color: #ffffff;
 }
 
-/* Chart customization for dark theme - scoped to expense reports */
 .expense-report .recharts-cartesian-grid-horizontal line,
 .expense-report .recharts-cartesian-grid-vertical line {
   stroke: #333333;
@@ -602,12 +588,6 @@
 .expense-report .recharts-legend-item-text {
   color: #ffffff !important;
 }
-
-/* .recharts-tooltip-wrapper {
-  background: #1b1b1b !important;
-  border: 1px solid #333333 !important;
-  border-radius: 8px !important;
-} */
 
 .expense-report .recharts-default-tooltip {
   background: #1b1b1b !important;
@@ -624,7 +604,6 @@
   color: #ffffff !important;
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
   .expense-report {
     width: calc(100vw - 40px);
@@ -673,7 +652,6 @@
   }
 }
 
-/* Scrollbar Styling for dark theme */
 .expense-report::-webkit-scrollbar {
   width: 8px;
 }
@@ -692,7 +670,6 @@
   background: #0d9488;
 }
 
-/* Animation for loading */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -710,7 +687,6 @@
   animation: fadeInUp 0.6s ease-out;
 }
 
-/* Additional dark theme enhancements */
 .recharts-surface {
   background: transparent !important;
 }
@@ -723,12 +699,10 @@
   fill: #ffffff !important;
 }
 
-/* Custom tooltip styling */
 .recharts-tooltip-cursor {
   fill: rgba(20, 184, 166, 0.1) !important;
 }
 
-/* Legend styling */
 .recharts-legend-wrapper {
   color: #ffffff !important;
 }
@@ -737,7 +711,6 @@
   color: #ffffff !important;
 }
 
-/* Axis styling - scoped to expense reports */
 .expense-report .recharts-cartesian-axis-tick-value {
   fill: #ffffff !important;
 }
@@ -750,51 +723,46 @@
   fill: #ffffff !important;
 }
 
-/* Reference line styling */
 .recharts-reference-line-line {
   stroke: #333333 !important;
 }
 
-/* DailySpendingChart specific overrides to allow theme-aware colors */
 .daily-spending-chart .recharts-cartesian-axis-tick-value {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
 .daily-spending-chart .recharts-text {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
-/* ReusablePieChart specific overrides to allow theme-aware colors */
 .reusable-pie-chart .recharts-text {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
 .reusable-pie-chart .recharts-legend-item-text {
-  color: inherit !important; /* Allow theme colors to work */
+  color: inherit !important;
 }
 
 .reusable-pie-chart .recharts-pie-label-text {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
 .reusable-pie-chart .recharts-label {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
-/* More specific overrides for pie chart labels */
 .light .reusable-pie-chart .recharts-text,
 .light .reusable-pie-chart .recharts-pie-label-text,
 .light .reusable-pie-chart .recharts-label {
-  fill: #1a1a1a !important; /* Force dark text in light theme */
+  fill: #1a1a1a !important;
 }
 
 .dark .reusable-pie-chart .recharts-text,
 .dark .reusable-pie-chart .recharts-pie-label-text,
 .dark .reusable-pie-chart .recharts-label {
-  fill: #ffffff !important; /* Force white text in dark theme */
+  fill: #ffffff !important;
 }
 
-/* Even more aggressive overrides for SVG text elements */
 .light .reusable-pie-chart svg text {
   fill: #1a1a1a !important;
 }
@@ -803,7 +771,6 @@
   fill: #ffffff !important;
 }
 
-/* Target recharts generated text elements specifically */
 .light .reusable-pie-chart .recharts-wrapper text {
   fill: #1a1a1a !important;
 }
@@ -812,7 +779,6 @@
   fill: #ffffff !important;
 }
 
-/* NUCLEAR OPTION: Override all text in pie charts based on parent theme class */
 .light .chart-container.reusable-pie-chart text,
 .light .reusable-pie-chart text,
 .light [class*="reusable-pie-chart"] text {
@@ -827,7 +793,6 @@
   color: #ffffff !important;
 }
 
-/* Dropdown/Select styling for chart components */
 .light .time-selector,
 .light .chart-controls select {
   background-color: #e8e8e8 !important;
@@ -854,7 +819,6 @@
   color: #ffffff !important;
 }
 
-/* Legend specific overrides */
 .light .reusable-pie-chart .recharts-legend-item {
   color: #1a1a1a !important;
 }
@@ -871,45 +835,39 @@
   color: #ffffff !important;
 }
 
-/* CashFlow and other chart components - more generic overrides */
 .cashflow .recharts-cartesian-axis-tick-value,
 .cash-flow .recharts-cartesian-axis-tick-value,
 .expense-chart .recharts-cartesian-axis-tick-value,
 .chart-component .recharts-cartesian-axis-tick-value {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
 .cashflow .recharts-text,
 .cash-flow .recharts-text,
 .expense-chart .recharts-text,
 .chart-component .recharts-text {
-  fill: inherit !important; /* Allow theme colors to work */
+  fill: inherit !important;
 }
 
-/* Active dot styling */
 .recharts-active-dot {
   stroke: #14b8a6 !important;
   fill: #14b8a6 !important;
 }
 
-/* THEME-AWARE OVERRIDES FOR ALL CHARTS */
-/* These overrides ensure that charts respect the theme system instead of being forced to white text */
-/* Apply to any container that wants theme-aware chart text */
 .light .recharts-cartesian-axis-tick-value,
 .light .recharts-text,
 .light .recharts-pie-label-text,
 .light .recharts-label {
-  fill: #1a1a1a !important; /* Dark text for light theme */
+  fill: #1a1a1a !important;
 }
 
 .dark .recharts-cartesian-axis-tick-value,
 .dark .recharts-text,
 .dark .recharts-pie-label-text,
 .dark .recharts-label {
-  fill: #ffffff !important; /* White text for dark theme */
+  fill: #ffffff !important;
 }
 
-/* Brush styling for dark theme */
 .recharts-brush {
   fill: #1b1b1b !important;
 }
@@ -921,8 +879,6 @@
 .recharts-brush-texts {
   fill: #ffffff !important;
 }
-
-/* Add these new styles after the existing chart-container styles */
 
 .chart-half-width {
   flex: 1;
@@ -945,7 +901,6 @@
   flex: 1;
 }
 
-/* Update the existing charts-grid to use flexbox for better control */
 .charts-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -957,7 +912,6 @@
   grid-column: 1 / -1;
 }
 
-/* Responsive adjustments */
 @media (max-width: 1200px) {
   .charts-grid {
     grid-template-columns: 1fr;
@@ -968,9 +922,6 @@
   }
 }
 
-/* Add these styles after the existing styles */
-
-/* Custom tooltip styling */
 .custom-tooltip {
   background: #1b1b1b !important;
   border: 1px solid #333333 !important;
@@ -1007,7 +958,6 @@
   font-size: 13px !important;
 }
 
-/* Radial chart legend styling */
 .recharts-legend-item {
   margin-right: 10px !important;
 }
@@ -1017,7 +967,6 @@
   color: #ffffff !important;
 }
 
-/* Update charts grid for better layout */
 .charts-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1026,7 +975,6 @@
   margin-bottom: 30px;
 }
 
-/* Responsive adjustments */
 @media (max-width: 1200px) {
   .charts-grid {
     grid-template-columns: 1fr;
@@ -1054,7 +1002,6 @@
   }
 }
 
-/* No-data / empty state card */
 .no-data-message {
   display: flex;
   flex-direction: column;
@@ -1110,21 +1057,16 @@
   max-width: 520px;
 }
 
-/* Hide visible scrollbars but keep scrolling functional */
 .no-data-message {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .no-data-message::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
+  display: none;
   width: 0;
   height: 0;
 }
-
-/* ----------------------------- */
-/* Skeleton / Loading placeholders */
-/* ----------------------------- */
 
 @keyframes skeletonShimmer {
   0% {
@@ -1147,7 +1089,6 @@
   width: 30%;
 }
 
-/* Header skeleton alignment for expense-report-header */
 .expense-report-header .skeleton-title.large {
   width: 280px;
 }
@@ -1247,7 +1188,6 @@
   border-radius: 6px;
 }
 
-/* Pie/Donut skeleton */
 .skeleton-pie {
   position: relative;
   height: 220px;
@@ -1277,7 +1217,6 @@
   border: 1px solid #222;
 }
 
-/* Line/Area skeleton */
 .skeleton-line-chart {
   position: relative;
   height: 220px;
@@ -1328,7 +1267,6 @@
   animation: skeletonShimmer 1.6s linear infinite;
 }
 
-/* Radial skeleton */
 .skeleton-radial {
   position: relative;
   height: 260px;
@@ -1371,7 +1309,6 @@
   border-radius: 6px;
 }
 
-/* apply shimmer to all skeleton pieces */
 .skeleton-title,
 .skeleton-select,
 .summary-card-skeleton,
@@ -1380,17 +1317,11 @@
 .skeleton-number,
 .skeleton-bar,
 .skeleton-cell {
-  /* background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    rgba(255, 255, 255, 0.02) 100%
-  ); */
+
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s linear infinite;
 }
 
-/* ensure skeletons don't get hidden under absolute empty-state overlays */
 .expense-report .summary-cards,
 .expense-report .charts-grid,
 .expense-report .bills-table-container {
@@ -1398,7 +1329,6 @@
   z-index: 1;
 }
 
-/* subtle pulse animation for the icon to draw attention without being distracting */
 @keyframes subtlePulse {
   0% {
     transform: scale(1);
@@ -1415,7 +1345,6 @@
   animation: subtlePulse 2.6s ease-in-out infinite;
 }
 
-/* Responsive tweaks */
 @media (max-width: 768px) {
   .no-data-message {
     margin: 24px 12px;
@@ -1429,9 +1358,6 @@
   }
 }
 
-/* Force two-column layout for charts grid so category + payment method
-   are shown side-by-side on wider viewports. Keep a single column on
-   smaller screens. Use !important to override previous conflicting rules. */
 .chart-report-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1440,7 +1366,7 @@
 }
 
 .chart-container.chart-half-width {
-  grid-column: auto !important; /* ensure these occupy one grid column each */
+  grid-column: auto !important;
 }
 
 @media (max-width: 900px) {
@@ -1449,7 +1375,6 @@
   }
 }
 
-/* MonthlyTrendChart specific overrides */
 .light .monthly-trend .recharts-tooltip-wrapper {
   color: #1a1a1a !important;
 }
@@ -1496,7 +1421,6 @@
   color: #ffffff !important;
 }
 
-/* CashFlow Chart Tooltip Theme Support */
 .light .recharts-tooltip-label,
 .light .recharts-tooltip-item {
   color: #1a1a1a !important;

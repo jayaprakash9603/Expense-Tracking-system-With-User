@@ -1,17 +1,3 @@
-/**
- * FloatingNotificationItem Component
- *
- * A single floating notification with:
- * - Smooth animations (slide in/out)
- * - Auto-dismiss with progress bar
- * - Interactive actions (close, click)
- * - Theme support (dark/light)
- * - Priority-based styling
- * - Accessibility support
- *
- * Follows Material Design principles and React best practices
- */
-
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Box, IconButton, Typography, Fade, Slide } from "@mui/material";
 import { Close as CloseIcon } from "@mui/icons-material";
@@ -20,16 +6,6 @@ import {
   getAdjustedDuration,
 } from "./constants/notificationTypes";
 
-/**
- * Props Interface:
- * @param {Object} notification - Notification data object
- * @param {Function} onClose - Callback when notification is closed
- * @param {Function} onClick - Callback when notification is clicked
- * @param {Object} colors - Theme colors object
- * @param {boolean} isDark - Dark mode flag
- * @param {number} index - Position index for stacking
- * @param {boolean} pauseOnHover - Pause auto-dismiss on hover
- */
 const FloatingNotificationItem = ({
   notification,
   onClose,
@@ -39,54 +15,41 @@ const FloatingNotificationItem = ({
   index = 0,
   pauseOnHover = true,
 }) => {
-  // State
+
   const [isVisible, setIsVisible] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(100);
   const [isHovered, setIsHovered] = useState(false);
-  const [isReady, setIsReady] = useState(false); // Delay before starting timer
+  const [isReady, setIsReady] = useState(false);
 
-  // Get notification configuration
   const config = useMemo(
     () => getNotificationConfig(notification.type || "DEFAULT"),
     [notification.type]
   );
 
-  // Get adjusted duration based on priority
   const duration = useMemo(
     () => getAdjustedDuration(notification.type, notification.duration),
     [notification.type, notification.duration]
   );
 
-  // Icon component
   const IconComponent = config.icon;
 
-  /**
-   * Handle close with animation
-   */
   const handleClose = useCallback(() => {
     setIsVisible(false);
-    // Wait for animation to complete before calling onClose
+
     setTimeout(() => {
       onClose(notification.id);
     }, 300);
   }, [notification.id, onClose]);
 
-  /**
-   * Handle notification click (body click, not close button)
-   */
   const handleBodyClick = useCallback(() => {
     if (onClick) {
       onClick(notification);
     }
   }, [notification, onClick]);
 
-  /**
-   * Auto-dismiss timer with progress
-   * Wait for animation to complete before starting timer
-   */
   useEffect(() => {
-    // Wait 500ms for entrance animation to complete before starting timer
+
     const startDelay = setTimeout(() => {
       setIsReady(true);
     }, 500);
@@ -97,7 +60,7 @@ const FloatingNotificationItem = ({
   useEffect(() => {
     if (!isVisible || isPaused || !isReady) return;
 
-    const interval = 50; // Update every 50ms for smooth animation
+    const interval = 50;
     const decrement = (interval / duration) * 100;
 
     const timer = setInterval(() => {
@@ -114,24 +77,18 @@ const FloatingNotificationItem = ({
     return () => clearInterval(timer);
   }, [isVisible, isPaused, isReady, duration, handleClose]);
 
-  /**
-   * Pause on hover
-   */
   useEffect(() => {
     if (pauseOnHover) {
       setIsPaused(isHovered);
     }
   }, [isHovered, pauseOnHover]);
 
-  /**
-   * Format timestamp
-   */
   const formatTime = (timestamp) => {
     if (!timestamp) return "Just now";
 
     const now = new Date();
     const notificationTime = new Date(timestamp);
-    const diff = Math.floor((now - notificationTime) / 1000); // seconds
+    const diff = Math.floor((now - notificationTime) / 1000);
 
     if (diff < 60) return "Just now";
     if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
@@ -139,9 +96,6 @@ const FloatingNotificationItem = ({
     return `${Math.floor(diff / 86400)}d ago`;
   };
 
-  /**
-   * Theme-aware colors
-   */
   const themeColors = {
     cardBg: isDark ? "rgba(26, 26, 26, 0.98)" : "rgba(255, 255, 255, 0.98)",
     cardBgHover: isDark
@@ -195,7 +149,7 @@ const FloatingNotificationItem = ({
             },
           }}
         >
-          {/* Progress Bar - Only show when timer is active */}
+
           {isReady && (
             <Box
               sx={{
@@ -218,7 +172,6 @@ const FloatingNotificationItem = ({
             </Box>
           )}
 
-          {/* Left Color Bar */}
           <Box
             sx={{
               position: "absolute",
@@ -230,7 +183,6 @@ const FloatingNotificationItem = ({
             }}
           />
 
-          {/* Content */}
           <Box
             sx={{
               backgroundColor: themeColors.cardBg,
@@ -245,7 +197,7 @@ const FloatingNotificationItem = ({
               },
             }}
           >
-            {/* Icon */}
+
             <Box
               sx={{
                 flexShrink: 0,
@@ -271,7 +223,6 @@ const FloatingNotificationItem = ({
               <IconComponent sx={{ fontSize: 24, color: "#ffffff" }} />
             </Box>
 
-            {/* Text Content */}
             <Box sx={{ flex: 1, minWidth: 0, pt: 0.25 }}>
               <Typography
                 variant="body2"
@@ -307,7 +258,6 @@ const FloatingNotificationItem = ({
                 {notification.message || notification.body || ""}
               </Typography>
 
-              {/* Timestamp */}
               <Typography
                 variant="caption"
                 sx={{
@@ -322,7 +272,6 @@ const FloatingNotificationItem = ({
               </Typography>
             </Box>
 
-            {/* Close Button */}
             <IconButton
               size="small"
               onClick={(e) => {

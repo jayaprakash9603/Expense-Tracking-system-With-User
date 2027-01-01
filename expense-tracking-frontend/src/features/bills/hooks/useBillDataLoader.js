@@ -59,7 +59,7 @@ export default function useBillDataLoader({
     if (isEditMode) {
       loadBillData();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [isEditMode, currentBillId, dispatch, friendId, expenseId]);
 
   return { isLoading, loadError };

@@ -6,19 +6,6 @@ import {
   applyFriendlyLabels,
 } from "../../../utils/data/dataTransformers";
 
-/**
- * usePaymentMethodsData
- *
- * Fetches and normalizes payment method distribution with timeframe + flow type filters.
- * Uses shared normalizers for consistent data handling.
- *
- * @param {Object} config
- * @param {string} [config.timeframe="month"] - Timeframe (week|month|quarter|year|this_month|last_month|last_3_months)
- * @param {string} [config.flowType="outflow"] - Flow type (all|inflow|outflow|loss|gain)
- * @param {*} [config.refreshTrigger] - Dependency to trigger refetch
- * @param {boolean} [config.useFriendlyLabels=true] - Whether to apply friendly labels
- * @returns {{ data, loading, error }}
- */
 export default function usePaymentMethodsData({
   timeframe = "month",
   flowType = "outflow",
@@ -26,15 +13,11 @@ export default function usePaymentMethodsData({
   useFriendlyLabels = true,
   skip = false,
 } = {}) {
-  const [data, setData] = useState(null); // normalized { labels, datasets: [{ data }] }
-  const [rawData, setRawData] = useState(null); // original API response with full details
+  const [data, setData] = useState(null);
+  const [rawData, setRawData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  /**
-   * Build API params with support for multiple timeframe formats
-   * Handles UI tokens (this_month, last_month) and report tokens (month, week, year)
-   */
   const buildParams = useCallback(() => {
     const params = {};
     const fmt = (d) => {
@@ -45,13 +28,11 @@ export default function usePaymentMethodsData({
     };
     const now = new Date();
 
-    // Normalize flowType: accept 'loss'/'gain' (chart UI) or 'outflow'/'inflow' (reports)
     let reportFlow = flowType;
     if (flowType === "loss") reportFlow = "outflow";
     else if (flowType === "gain") reportFlow = "inflow";
     else if (!flowType) reportFlow = "all";
 
-    // Handle explicit 'last' ranges requiring custom date calculations
     if (timeframe === "last_month") {
       const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       const end = new Date(now.getFullYear(), now.getMonth(), 0);
@@ -88,18 +69,17 @@ export default function usePaymentMethodsData({
         buildReportParams({ timeframe: "all_time", flowType: reportFlow })
       );
     } else {
-      // Fallback: try buildReportParams with given timeframe
+
       try {
         Object.assign(
           params,
           buildReportParams({ timeframe, flowType: reportFlow })
         );
       } catch (err) {
-        // Silently proceed with params built so far
+
       }
     }
 
-    // Add backend-expected params for all cases (buildReportParams adds these for its cases)
     if (reportFlow === "inflow") params.type = "gain";
     if (reportFlow === "outflow") params.type = "loss";
     if (reportFlow && reportFlow !== "all") params.flowType = reportFlow;
@@ -108,7 +88,7 @@ export default function usePaymentMethodsData({
   }, [timeframe, flowType]);
 
   useEffect(() => {
-    // Skip API call if skip flag is true
+
     if (skip) {
       setData(null);
       setRawData(null);
@@ -130,13 +110,10 @@ export default function usePaymentMethodsData({
 
         if (controller.signal.aborted) return;
 
-        // Store raw response for tooltip access
         setRawData(res);
 
-        // Use shared normalizer to handle multiple API shapes
         let normalized = normalizePaymentMethodData(res);
 
-        // Optionally apply friendly labels
         if (normalized && useFriendlyLabels) {
           normalized = applyFriendlyLabels(normalized);
         }

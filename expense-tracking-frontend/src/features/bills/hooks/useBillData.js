@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { fetchBills, deleteBill } from "../../../Redux/Bill/bill.action";
-// import { fetchBills, deleteBill } from '../Redux/Bill/bill.action';
 
 export const useBillData = (friendId) => {
   const [billsData, setBillsData] = useState([]);

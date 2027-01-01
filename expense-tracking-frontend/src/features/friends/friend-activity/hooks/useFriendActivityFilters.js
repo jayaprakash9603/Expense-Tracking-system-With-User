@@ -1,8 +1,3 @@
-/**
- * useFriendActivityFilters Hook
- * Handles filtering, sorting, and searching of friend activities.
- */
-
 import { useState, useMemo, useCallback } from "react";
 import {
   SERVICES,
@@ -16,38 +11,21 @@ import {
 import { getSearchableText } from "../utils";
 import dayjs from "dayjs";
 
-/**
- * Custom hook for filtering and sorting friend activities
- * @param {Array} activities - Array of activity objects
- * @returns {Object} Filtered data and filter management functions
- */
 export const useFriendActivityFilters = (activities = []) => {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
-  /**
-   * Update a single filter value
-   */
   const updateFilter = useCallback((key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
   }, []);
 
-  /**
-   * Update multiple filter values
-   */
   const updateFilters = useCallback((updates) => {
     setFilters((prev) => ({ ...prev, ...updates }));
   }, []);
 
-  /**
-   * Reset all filters to defaults
-   */
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
   }, []);
 
-  /**
-   * Check if any filter is active
-   */
   const hasActiveFilters = useMemo(() => {
     return (
       filters.searchTerm !== "" ||
@@ -59,9 +37,6 @@ export const useFriendActivityFilters = (activities = []) => {
     );
   }, [filters]);
 
-  /**
-   * Filter activities by time range
-   */
   const filterByTimeRange = useCallback((items, timeRange, dateRange) => {
     if (timeRange === TIME_RANGES.ALL && !dateRange) return items;
 
@@ -91,13 +66,9 @@ export const useFriendActivityFilters = (activities = []) => {
     });
   }, []);
 
-  /**
-   * Apply all filters to activities
-   */
   const filteredActivities = useMemo(() => {
     let result = [...activities];
 
-    // Search filter
     if (filters.searchTerm) {
       const searchLower = filters.searchTerm.toLowerCase();
       result = result.filter((activity) =>
@@ -105,21 +76,18 @@ export const useFriendActivityFilters = (activities = []) => {
       );
     }
 
-    // Service filter
     if (filters.serviceFilter !== SERVICES.ALL) {
       result = result.filter(
         (activity) => activity.sourceService === filters.serviceFilter,
       );
     }
 
-    // Action filter
     if (filters.actionFilter !== ACTIONS.ALL) {
       result = result.filter(
         (activity) => activity.action === filters.actionFilter,
       );
     }
 
-    // Friend filter
     if (filters.friendFilter !== null) {
       result = result.filter(
         (activity) =>
@@ -127,16 +95,13 @@ export const useFriendActivityFilters = (activities = []) => {
       );
     }
 
-    // Time range filter
     result = filterByTimeRange(result, filters.timeRange, filters.dateRange);
 
-    // Read status filter
     if (filters.readStatus !== READ_STATUS.ALL) {
       const isRead = filters.readStatus === READ_STATUS.READ;
       result = result.filter((activity) => activity.isRead === isRead);
     }
 
-    // Sort
     result.sort((a, b) => {
       let comparison = 0;
 
@@ -170,9 +135,6 @@ export const useFriendActivityFilters = (activities = []) => {
     return result;
   }, [activities, filters, filterByTimeRange]);
 
-  /**
-   * Calculate statistics for filtered data
-   */
   const filterStats = useMemo(() => {
     const total = activities.length;
     const filtered = filteredActivities.length;
@@ -186,9 +148,6 @@ export const useFriendActivityFilters = (activities = []) => {
     };
   }, [activities, filteredActivities]);
 
-  /**
-   * Get unique friends from activities for filter dropdown
-   */
   const uniqueFriends = useMemo(() => {
     const friendMap = new Map();
 
@@ -208,18 +167,15 @@ export const useFriendActivityFilters = (activities = []) => {
   }, [activities]);
 
   return {
-    // Filter state
+
     filters,
 
-    // Filtered data
     filteredActivities,
     filterStats,
 
-    // Filter options
     uniqueFriends,
     hasActiveFilters,
 
-    // Actions
     updateFilter,
     updateFilters,
     resetFilters,

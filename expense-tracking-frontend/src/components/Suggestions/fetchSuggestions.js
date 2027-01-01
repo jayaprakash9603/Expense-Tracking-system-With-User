@@ -1,6 +1,5 @@
 import { api } from "../../config/api";
 
-// fetchSuggestions.js
 export const getSuggestions = async (setSuggestions, targetId = "") => {
   try {
     const payload = { topN: 500, targetId: targetId || "" };

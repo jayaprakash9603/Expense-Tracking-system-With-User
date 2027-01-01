@@ -1,107 +1,3 @@
-/**
- * ============================================================================
- * DailySpendingChart Component
- * ============================================================================
- *
- * A highly modular and configurable chart component for visualizing daily spending patterns.
- *
- * USAGE EXAMPLES:
- * ---------------
- *
- * 1. Basic usage (with default options):
- *    <DailySpendingChart
- *      data={spendingData}
- *      timeframe="this_month"
- *      onTimeframeChange={setTimeframe}
- *      selectedType="loss"
- *      onTypeToggle={setType}
- *    />
- *
- * 2. Hide type toggle (Loss/Gain buttons):
- *    <DailySpendingChart
- *      data={spendingData}
- *      timeframe="this_month"
- *      onTimeframeChange={setTimeframe}
- *      typeOptions={[]}  // Pass empty array to hide type toggle
- *    />
- *
- * 3. Custom timeframe options:
- *    <DailySpendingChart
- *      data={spendingData}
- *      timeframe="this_week"
- *      onTimeframeChange={setTimeframe}
- *      timeframeOptions={[
- *        { value: "this_week", label: "This Week" },
- *        { value: "this_month", label: "This Month" },
- *        { value: "this_year", label: "This Year" },
- *      ]}
- *      selectedType="loss"
- *      onTypeToggle={setType}
- *    />
- *
- * 4. Custom title and height:
- *    <DailySpendingChart
- *      data={spendingData}
- *      title="My Custom Title"
- *      height={400}
- *      timeframe="this_month"
- *      onTimeframeChange={setTimeframe}
- *      selectedType="loss"
- *      onTypeToggle={setType}
- *    />
- *
- * 5. Custom tooltip configuration:
- *    <DailySpendingChart
- *      data={spendingData}
- *      timeframe="this_month"
- *      onTimeframeChange={setTimeframe}
- *      tooltipConfig={{
- *        maxExpensesToShow: 10,
- *        minWidth: 250,
- *        maxWidth: 350,
- *        borderRadius: 16,
- *        amountFontSize: 20
- *      }}
- *      selectedType="loss"
- *      onTypeToggle={setType}
- *    />
- *
- * 6. Using tooltip style presets:
- *    import { TOOLTIP_STYLE_PRESETS } from "../../config/chartConfig";
- *
- *    <DailySpendingChart
- *      data={spendingData}
- *      timeframe="this_month"
- *      onTimeframeChange={setTimeframe}
- *      tooltipConfig={{ ...TOOLTIP_CONFIG, ...TOOLTIP_STYLE_PRESETS.comfortable }}
- *      selectedType="loss"
- *      onTypeToggle={setType}
- *    />
- *
- * EXTENDING THE COMPONENT:
- * ------------------------
- *
- * A. Add new timeframe options:
- *    - Update DEFAULT_TIMEFRAME_OPTIONS constant (line ~20)
- *    - Update the hook's buildDateRange function to handle new timeframes
- *
- * B. Add new type options (e.g., "all", "pending"):
- *    - Update DEFAULT_TYPE_OPTIONS constant (line ~28)
- *    - Add corresponding colors in CHART_THEME constant (line ~37)
- *
- * C. Customize tooltip behavior:
- *    - Modify TOOLTIP_CONFIG constant (line ~32)
- *    - Update TooltipContent component (line ~87)
- *
- * D. Change chart styling:
- *    - Update CHART_THEME constant for colors
- *    - Modify chart height breakpoints in component (line ~187)
- *
- * E. Disable type filtering in API:
- *    - In the hook, set includeTypeInRequest: false
- *    - This will fetch all types but still filter in the UI
- */
-
 import React, { useCallback, useState } from "react";
 import { useTheme } from "../../hooks/useTheme";
 import useUserSettings from "../../hooks/useUserSettings";
@@ -123,14 +19,12 @@ import {
   applyAccentToIcon,
 } from "../../utils/ui/iconMapping";
 
-// Import separate components
 import ChartTimeframeSelector from "../../components/charts/ChartTimeframeSelector";
 import ChartTypeToggle from "../../components/charts/ChartTypeToggle";
 import SpendingChartTooltip from "../../components/charts/SpendingChartTooltip";
 import DailySpendingBreakdownTooltip from "../../components/charts/DailySpendingBreakdownTooltip";
 import EmptyStateCard from "../../components/EmptyStateCard";
 
-// Import configuration and utilities
 import {
   DEFAULT_TIMEFRAME_OPTIONS,
   DEFAULT_TYPE_OPTIONS,
@@ -146,26 +40,6 @@ import {
   transformChartData,
 } from "../../utils/charts/chartHelpers";
 
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
-
-/**
- * DailySpendingChart - Modular and configurable daily spending visualization
- *
- * @param {Array} data - Chart data array
- * @param {string} timeframe - Selected timeframe value
- * @param {function} onTimeframeChange - Callback for timeframe changes
- * @param {Array} timeframeOptions - Custom timeframe options (optional)
- * @param {string} selectedType - Selected type (loss/gain)
- * @param {function} onTypeToggle - Callback for type changes
- * @param {Array} typeOptions - Custom type options (optional, pass [] to hide)
- * @param {string} title - Chart title (optional)
- * @param {string} icon - Chart icon (optional)
- * @param {number} height - Chart height (optional)
- * @param {object} tooltipConfig - Tooltip configuration (optional)
- * @param {boolean} loading - Loading state (optional, shows loading message when skeleton is disabled)
- */
 const DailySpendingChart = ({
   data,
   timeframe,
@@ -198,7 +72,6 @@ const DailySpendingChart = ({
   const currencySymbol = settings.getCurrency().symbol;
   const locale = settings.language || "en";
 
-  // Responsive breakpoints
   const isMobile = useMediaQuery("(max-width:600px)");
   const isTablet = useMediaQuery("(max-width:900px)");
   const [mobileDetailPoint, setMobileDetailPoint] = useState(null);
@@ -206,7 +79,6 @@ const DailySpendingChart = ({
   const isYearView = timeframe === "this_year" || timeframe === "last_year";
   const isAllTimeView = timeframe === "all_time";
 
-  // Chart plot needs enough vertical room on phones (axis + line readable)
   const chartHeight = height || (isMobile ? 300 : isTablet ? 300 : 320);
   const plotHeight = isMobile
     ? Math.max(Number(chartHeight) || 0, 300)
@@ -702,7 +574,6 @@ const DailySpendingChart = ({
       const point = state?.activePayload?.[0]?.payload;
       if (!point) return;
 
-      // Small screens: full-screen detail sheet unless parent owns drilldown
       if (isMobile && typeof onPointClick !== "function") {
         setMobileDetailPoint(point);
       }
@@ -829,7 +700,6 @@ const DailySpendingChart = ({
     return value;
   };
 
-  // Theme and styling
   const theme = getThemeColors(
     isOverlayAllMode ? "loss" : activeType,
     CHART_THEME,
@@ -999,7 +869,7 @@ const DailySpendingChart = ({
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Chart header — compact single row: title | dropdown + Loss/Gain */}
+
       <div className="chart-header dashboard-chart-header daily-spending-header">
         <h3
           className="daily-spending-title"
@@ -1036,7 +906,6 @@ const DailySpendingChart = ({
         ) : null}
       </div>
 
-      {/* Chart visualization */}
       {showEmpty ? (
         <EmptyStateCard
           icon="spending"
@@ -1157,7 +1026,7 @@ const DailySpendingChart = ({
               animationDuration={150}
               animationEasing="ease-out"
               content={(props) => {
-                // Mobile uses full-screen SpendingDayDetailSheet on tap
+
                 if (isMobile) return null;
 
                 const point = props?.payload?.[0]?.payload;
@@ -1285,7 +1154,6 @@ const DailySpendingChart = ({
         </div>
       )}
 
-      {/* Mobile: tooltip-style day detail covering the full screen */}
       {isMobile ? (
         <SpendingDayDetailSheet
           open={Boolean(mobileDetailPoint)}

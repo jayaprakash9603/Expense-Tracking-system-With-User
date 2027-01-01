@@ -1,5 +1,3 @@
-// utils/handleSearchEvents.js
-
 export const handleClick = (
   searchTerm,
   logTypes,

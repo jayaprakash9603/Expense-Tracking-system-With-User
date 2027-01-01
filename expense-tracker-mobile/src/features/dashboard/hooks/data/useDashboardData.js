@@ -16,7 +16,7 @@ export function useDashboardData() {
     overviewData = ctx.overviewData;
     overviewLoading = ctx.overviewLoading;
   } catch {
-    // useDashboardData can be used outside DashboardProvider -- fall back to Redux
+
   }
 
   const loading = overviewLoading || expenses?.loading || budgets?.loading || bills?.loading;

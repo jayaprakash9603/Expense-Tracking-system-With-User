@@ -1,18 +1,3 @@
-/**
- * =============================================================================
- * useShareData - Custom Hook for Share Creation Data Management
- * =============================================================================
- *
- * Manages data fetching and state for the share creation flow:
- * - Fetches expenses, categories, and budgets
- * - Handles item selection and filtering
- * - Manages share configuration state
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -26,10 +11,6 @@ import { fetchAllPaymentMethods } from "../../../Redux/Payment Method/paymentMet
 import { fetchAllBills } from "../../../Redux/Bill/bill.action";
 import { createShare, clearShareError } from "../../../Redux/Shares/shares.actions";
 import { fetchFriends } from "../../../Redux/Friends/friendsActions";
-
-// =============================================================================
-// Constants
-// =============================================================================
 
 export const DATA_TYPE_OPTIONS = [
   { value: "EXPENSE", label: "Expenses", description: "Share expense records" },
@@ -81,23 +62,17 @@ export const VISIBILITY_OPTIONS = [
 
 export const STEPS = ["Select Data", "Configure Access", "Review & Generate"];
 
-// =============================================================================
-// Hook
-// =============================================================================
-
 const useShareData = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Get pre-selected items from route state (from ShareSelectedButton)
   const preSelectedType = location.state?.preSelectedType;
   const preSelectedItems = location.state?.preSelectedItems || [];
-  // Get return route info for back navigation
+
   const returnRoute = location.state?.returnRoute;
   const returnRouteState = location.state?.returnRouteState;
 
-  // Redux state
   const {
     paginatedExpenses = [],
     paginatedExpensesLoading,
@@ -118,16 +93,13 @@ const useShareData = () => {
     (state) => state.friends,
   );
 
-  // Step management
   const [activeStep, setActiveStep] = useState(0);
 
-  // Data selection state
   const [activeTab, setActiveTab] = useState(0);
   const [resourceType, setResourceType] = useState("EXPENSE");
   const [selectedItems, setSelectedItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Share configuration state
   const [shareName, setShareName] = useState("");
   const [permission, setPermission] = useState("VIEW");
   const [expiryOption, setExpiryOption] = useState("7");
@@ -135,7 +107,6 @@ const useShareData = () => {
   const [visibility, setVisibility] = useState("LINK_ONLY");
   const [selectedFriends, setSelectedFriends] = useState([]);
 
-  // UI state
   const [error, setError] = useState("");
   const [showQrModal, setShowQrModal] = useState(false);
   const [createdShare, setCreatedShare] = useState(null);
@@ -143,15 +114,10 @@ const useShareData = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadingRef = useRef(false);
 
-  // Check if we're in pre-selected mode (coming from CashFlow with selected items)
   const hasPreSelectedItems = preSelectedItems && preSelectedItems.length > 0;
 
-  // ---------------------------------------------------------------------------
-  // Data Fetching - Skip expenses if we have pre-selected items
-  // ---------------------------------------------------------------------------
-
   useEffect(() => {
-    // Only fetch data if we're NOT in pre-selected mode
+
     if (!hasPreSelectedItems) {
       dispatch(resetPaginatedExpenses());
       dispatch(getPaginatedExpensesAction(0, 100, "desc"));
@@ -172,10 +138,6 @@ const useShareData = () => {
       dispatch(resetPaginatedExpenses());
     };
   }, [dispatch, hasPreSelectedItems]);
-
-  // ---------------------------------------------------------------------------
-  // Load More Expenses on Scroll
-  // ---------------------------------------------------------------------------
 
   const loadMoreExpenses = useCallback(() => {
     if (
@@ -203,10 +165,6 @@ const useShareData = () => {
     paginatedExpensesPage,
     dispatch,
   ]);
-
-  // ---------------------------------------------------------------------------
-  // Pre-selected Items Handling
-  // ---------------------------------------------------------------------------
 
   useEffect(() => {
     if (preSelectedType) {
@@ -237,10 +195,6 @@ const useShareData = () => {
     }
   }, [preSelectedType, preSelectedItems]);
 
-  // ---------------------------------------------------------------------------
-  // Tab/Type Sync - Don't clear selection in pre-selected mode
-  // ---------------------------------------------------------------------------
-
   useEffect(() => {
     const types = [
       "EXPENSE",
@@ -250,7 +204,7 @@ const useShareData = () => {
       "BUDGET",
     ];
     setResourceType(types[activeTab] || "EXPENSE");
-    // Only clear selection when switching tabs manually (not in pre-selected mode)
+
     if (initialLoadDone && !hasPreSelectedItems) {
       setSelectedItems([]);
       setSearchTerm("");
@@ -264,21 +218,13 @@ const useShareData = () => {
     }
   }, [initialLoadDone]);
 
-  // ---------------------------------------------------------------------------
-  // Error Reset
-  // ---------------------------------------------------------------------------
-
   useEffect(() => {
     setError("");
     dispatch(clearShareError());
   }, [activeStep, dispatch]);
 
-  // ---------------------------------------------------------------------------
-  // Available Items - Use pre-selected items if provided, otherwise fetch from Redux
-  // ---------------------------------------------------------------------------
-
   const availableItems = useMemo(() => {
-    // If we have pre-selected items, use ONLY those items
+
     if (hasPreSelectedItems) {
       return preSelectedItems.map((item) => ({
         id: item.internalId || item.id,
@@ -296,7 +242,6 @@ const useShareData = () => {
       }));
     }
 
-    // Otherwise, get items from Redux based on resource type
     const expenseList = Array.isArray(paginatedExpenses)
       ? paginatedExpenses
       : paginatedExpenses?.content || [];
@@ -395,10 +340,6 @@ const useShareData = () => {
     );
   }, [availableItems, searchTerm]);
 
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
-
   const handleToggleItem = useCallback((item) => {
     setSelectedItems((prev) => {
       const exists = prev.find((i) => i.externalRef === item.externalRef);
@@ -430,9 +371,6 @@ const useShareData = () => {
     setActiveStep((prev) => prev + 1);
   }, [activeStep, selectedItems.length]);
 
-  /**
-   * Navigate back - to previous step or to return route/my-shares
-   */
   const navigateToReturnRoute = useCallback(() => {
     if (returnRoute) {
       navigate(returnRoute, { state: returnRouteState });
@@ -456,7 +394,6 @@ const useShareData = () => {
       return;
     }
 
-    // Validate specific friends selection
     if (visibility === "SPECIFIC_USERS" && selectedFriends.length === 0) {
       setError("Please select at least one friend for specific sharing");
       return;
@@ -504,20 +441,15 @@ const useShareData = () => {
 
   const handleQrModalClose = useCallback(() => {
     setShowQrModal(false);
-    // Navigate back to return route or my-shares
+
     navigateToReturnRoute();
   }, [navigateToReturnRoute]);
 
-  // ---------------------------------------------------------------------------
-  // Return
-  // ---------------------------------------------------------------------------
-
   return {
-    // Step management
+
     activeStep,
     setActiveStep,
 
-    // Data selection
     activeTab,
     resourceType,
     selectedItems,
@@ -526,7 +458,6 @@ const useShareData = () => {
     availableItems,
     filteredItems,
 
-    // Share configuration
     shareName,
     setShareName,
     permission,
@@ -540,34 +471,28 @@ const useShareData = () => {
     selectedFriends,
     setSelectedFriends,
 
-    // Friends data
     friends,
     loadingFriends,
 
-    // UI state
     error,
     showQrModal,
     createdShare,
     createShareLoading,
     createShareError,
 
-    // Navigation
     returnRoute,
     returnRouteState,
     navigateToReturnRoute,
 
-    // Pre-selected mode
     hasPreSelectedItems,
     preSelectedType,
 
-    // Pagination
     loadMoreExpenses,
     isLoadingMore,
     hasMoreExpenses: paginatedExpensesHasMore,
     totalExpenses: paginatedExpensesTotalElements,
     isLoadingExpenses: paginatedExpensesLoading,
 
-    // Handlers
     handleToggleItem,
     handleSelectAll,
     handleTabChange,
@@ -576,7 +501,6 @@ const useShareData = () => {
     handleCreateShare,
     handleQrModalClose,
 
-    // Constants
     DATA_TYPE_OPTIONS,
     EXPIRY_OPTIONS,
     VISIBILITY_OPTIONS,

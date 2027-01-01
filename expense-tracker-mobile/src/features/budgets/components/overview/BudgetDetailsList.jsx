@@ -16,10 +16,6 @@ import { BUDGET_SCROLL_CHUNK_SIZE } from "@/features/budgets/config/budgetConfig
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import dayjs from "dayjs";
 
-/**
- * Budget list shown in the Details view of the shared flow layout.
- * Renders inside the cards area, so the range, flow tabs and view toggle stay where they are.
- */
 export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAfterDelete }) {
   const { t } = useLanguage();
   const dispatch = useDispatch();
@@ -48,14 +44,12 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
     let result = items;
     const now = new Date();
 
-    // Tab filter
     if (activeTab === "active") {
       result = result.filter((b) => new Date(b.endDate) >= now);
     } else if (activeTab === "expired") {
       result = result.filter((b) => new Date(b.endDate) < now);
     }
 
-    // Date filter
     if (filterDate) {
       const fDate = dayjs(filterDate);
       result = result.filter((b) => {
@@ -108,7 +102,7 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
   return (
     <>
       <div className="flex min-h-0 flex-1 flex-col">
-        {/* Tabs */}
+
         <div className="mb-4 bg-card border border-border rounded-xl p-1 shadow-sm">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3 h-12 bg-transparent">
@@ -134,7 +128,6 @@ export function BudgetDetailsList({ budgetList, onEditBudget, onAddBudget, onAft
           </Tabs>
         </div>
 
-        {/* Filters */}
         <div className="mb-4 bg-card border border-border rounded-xl p-3 shadow-sm flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
             <AppIcon icon={Search} color="muted" size="sm" className="absolute left-3 top-1/2 -translate-y-1/2" />

@@ -103,13 +103,11 @@ import {
   FETCH_FRIENDSHIP_BY_ID_FAILURE,
 } from "./friendsActionTypes";
 
-// Fetch friend suggestions
 export const fetchFriendSuggestions = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIEND_SUGGESTIONS_REQUEST });
 
   try {
     const response = await api.get("/api/friendships/suggestions");
-    // console.log("Friend suggestions response:", response.data);
 
     dispatch({
       type: FETCH_FRIEND_SUGGESTIONS_SUCCESS,
@@ -133,7 +131,6 @@ export const fetchFriendSuggestions = () => async (dispatch) => {
   }
 };
 
-// Send friend request
 export const sendFriendRequest = (recipientId) => async (dispatch) => {
   dispatch({ type: SEND_FRIEND_REQUEST_REQUEST });
 
@@ -168,13 +165,11 @@ export const sendFriendRequest = (recipientId) => async (dispatch) => {
   }
 };
 
-// Fetch incoming friend requests
 export const fetchFriendRequests = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIEND_REQUESTS_REQUEST });
 
   try {
     const response = await api.get("/api/friendships/pending/incoming");
-    // console.log("Friend requests response:", response.data);
 
     dispatch({
       type: FETCH_FRIEND_REQUESTS_SUCCESS,
@@ -198,13 +193,11 @@ export const fetchFriendRequests = () => async (dispatch) => {
   }
 };
 
-// Fetch user's friends
 export const fetchFriends = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIENDS_REQUEST });
 
   try {
     const response = await api.get("/api/friendships/friends");
-    // console.log("Friends response:", response.data);
 
     dispatch({
       type: FETCH_FRIENDS_SUCCESS,
@@ -228,20 +221,15 @@ export const fetchFriends = () => async (dispatch) => {
   }
 };
 
-// Respond to friend request (accept/reject)
 export const respondToFriendRequest =
   (friendshipId, accept) => async (dispatch) => {
     dispatch({ type: RESPOND_TO_FRIEND_REQUEST_REQUEST });
 
     try {
-      // The accept parameter is already a boolean, so we don't need to convert it
+
       const response = await api.put(
         `/api/friendships/${friendshipId}/respond?accept=${accept}`
       );
-      // console.log(
-      //   `${accept ? "Accept" : "Reject"} friend request response:`,
-      //   response.data
-      // );
 
       dispatch({
         type: RESPOND_TO_FRIEND_REQUEST_SUCCESS,
@@ -272,7 +260,6 @@ export const respondToFriendRequest =
     }
   };
 
-// Add this new action
 export const addNewFriendRequest = (friendship) => (dispatch) => {
   dispatch({
     type: ADD_NEW_FRIEND_REQUEST,
@@ -280,7 +267,6 @@ export const addNewFriendRequest = (friendship) => (dispatch) => {
   });
 };
 
-// Remove friend request from Redux store
 export const removeFriendRequest = (friendshipId) => (dispatch) => {
   dispatch({
     type: REMOVE_FRIEND_REQUEST,
@@ -288,7 +274,6 @@ export const removeFriendRequest = (friendshipId) => (dispatch) => {
   });
 };
 
-// Set access level for a friendship
 export const setAccessLevel =
   (friendshipId, accessLevel) => async (dispatch) => {
     dispatch({ type: SET_ACCESS_LEVEL_REQUEST });
@@ -297,7 +282,6 @@ export const setAccessLevel =
       const response = await api.put(
         `/api/friendships/${friendshipId}/access?accessLevel=${accessLevel}`
       );
-      // console.log("Set access level response:", response.data);
 
       dispatch({
         type: SET_ACCESS_LEVEL_SUCCESS,
@@ -325,13 +309,11 @@ export const setAccessLevel =
     }
   };
 
-// Fetch users I've shared expenses with
 export const fetchISharedWith = () => async (dispatch) => {
   dispatch({ type: FETCH_I_SHARED_WITH_REQUEST });
 
   try {
     const response = await api.get("/api/friendships/i-shared-with");
-    // console.log("I shared with response:", response.data);
 
     dispatch({
       type: FETCH_I_SHARED_WITH_SUCCESS,
@@ -355,13 +337,11 @@ export const fetchISharedWith = () => async (dispatch) => {
   }
 };
 
-// Fetch users who have shared expenses with me
 export const fetchSharedWithMe = () => async (dispatch) => {
   dispatch({ type: FETCH_SHARED_WITH_ME_REQUEST });
 
   try {
     const response = await api.get("/api/friendships/shared-with-me");
-    // console.log("Shared with me response:", response.data);
 
     dispatch({
       type: FETCH_SHARED_WITH_ME_SUCCESS,
@@ -385,7 +365,6 @@ export const fetchSharedWithMe = () => async (dispatch) => {
   }
 };
 
-// Fetch friends' expenses
 export const fetchFriendsExpenses = (userId) => async (dispatch) => {
   try {
     const response = await api.get(`api/expenses/user/${userId}`);
@@ -426,18 +405,17 @@ export const fetchFriendsDetailed = () => async (dispatch) => {
   try {
     const response = await api.get("/api/friendships/friends/detailed");
     dispatch({
-      type: FETCH_FRIENDS_SUCCESS, // Ensure this matches the constant
+      type: FETCH_FRIENDS_SUCCESS,
       payload: response.data,
     });
   } catch (error) {
     dispatch({
-      type: FETCH_FRIENDS_FAILURE, // Ensure this matches the constant
+      type: FETCH_FRIENDS_FAILURE,
       payload: error.response?.data?.message || error.message,
     });
   }
 };
 
-// Cancel friend request
 export const cancelFriendRequest = (friendshipId) => async (dispatch) => {
   dispatch({ type: CANCEL_FRIEND_REQUEST_REQUEST });
 
@@ -468,7 +446,6 @@ export const cancelFriendRequest = (friendshipId) => async (dispatch) => {
   }
 };
 
-// Remove friendship
 export const removeFriendship = (friendshipId) => async (dispatch) => {
   dispatch({ type: REMOVE_FRIENDSHIP_REQUEST });
 
@@ -497,7 +474,6 @@ export const removeFriendship = (friendshipId) => async (dispatch) => {
   }
 };
 
-// Block user
 export const blockUser = (userId) => async (dispatch) => {
   dispatch({ type: BLOCK_USER_REQUEST });
 
@@ -524,7 +500,6 @@ export const blockUser = (userId) => async (dispatch) => {
   }
 };
 
-// Unblock user
 export const unblockUser = (userId) => async (dispatch) => {
   dispatch({ type: UNBLOCK_USER_REQUEST });
 
@@ -553,7 +528,6 @@ export const unblockUser = (userId) => async (dispatch) => {
   }
 };
 
-// Get blocked users
 export const fetchBlockedUsers = () => async (dispatch) => {
   dispatch({ type: FETCH_BLOCKED_USERS_REQUEST });
 
@@ -582,7 +556,6 @@ export const fetchBlockedUsers = () => async (dispatch) => {
   }
 };
 
-// Get friendship stats
 export const fetchFriendshipStats = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIENDSHIP_STATS_REQUEST });
 
@@ -611,7 +584,6 @@ export const fetchFriendshipStats = () => async (dispatch) => {
   }
 };
 
-// Get mutual friends
 export const fetchMutualFriends = (userId) => async (dispatch) => {
   dispatch({ type: FETCH_MUTUAL_FRIENDS_REQUEST });
 
@@ -640,7 +612,6 @@ export const fetchMutualFriends = (userId) => async (dispatch) => {
   }
 };
 
-// Search friends
 export const searchFriends = (query) => async (dispatch) => {
   dispatch({ type: SEARCH_FRIENDS_REQUEST });
 
@@ -669,7 +640,6 @@ export const searchFriends = (query) => async (dispatch) => {
   }
 };
 
-// Get outgoing requests
 export const fetchOutgoingRequests = () => async (dispatch) => {
   dispatch({ type: FETCH_OUTGOING_REQUESTS_REQUEST });
 
@@ -698,7 +668,6 @@ export const fetchOutgoingRequests = () => async (dispatch) => {
   }
 };
 
-// Get expense sharing summary
 export const fetchExpenseSharingSummary = () => async (dispatch) => {
   dispatch({ type: FETCH_EXPENSE_SHARING_SUMMARY_REQUEST });
 
@@ -727,7 +696,6 @@ export const fetchExpenseSharingSummary = () => async (dispatch) => {
   }
 };
 
-// Quick share expenses
 export const quickShareExpenses = (userId, accessLevel) => async (dispatch) => {
   dispatch({ type: QUICK_SHARE_EXPENSES_REQUEST });
 
@@ -758,7 +726,6 @@ export const quickShareExpenses = (userId, accessLevel) => async (dispatch) => {
   }
 };
 
-// Batch share expenses
 export const batchShareExpenses = (requests) => async (dispatch) => {
   dispatch({ type: BATCH_SHARE_EXPENSES_REQUEST });
 
@@ -787,7 +754,6 @@ export const batchShareExpenses = (requests) => async (dispatch) => {
   }
 };
 
-// Get recommended to share
 export const fetchRecommendedToShare = () => async (dispatch) => {
   dispatch({ type: FETCH_RECOMMENDED_TO_SHARE_REQUEST });
 
@@ -816,18 +782,6 @@ export const fetchRecommendedToShare = () => async (dispatch) => {
   }
 };
 
-/**
- * Fetch friendship report with filtering and sorting
- * @param {Object} filters - Filter options
- * @param {Date} filters.fromDate - Start date filter
- * @param {Date} filters.toDate - End date filter
- * @param {string} filters.status - Status filter (PENDING, ACCEPTED, REJECTED)
- * @param {string} filters.accessLevel - Access level filter (NONE, READ, WRITE, FULL)
- * @param {string} filters.sortBy - Sort field (createdAt, updatedAt, status)
- * @param {string} filters.sortDirection - Sort direction (asc, desc)
- * @param {number} filters.page - Page number
- * @param {number} filters.size - Page size
- */
 export const fetchFriendshipReport =
   (filters = {}) =>
   async (dispatch) => {
@@ -890,12 +844,10 @@ export const fetchFriendshipReport =
     }
   };
 
-// Clear friendship report
 export const clearFriendshipReport = () => ({
   type: CLEAR_FRIENDSHIP_REPORT,
 });
 
-// Check if two users are friends (requester derived from JWT)
 export const checkAreFriends = (otherUserId) => async (dispatch) => {
   dispatch({ type: CHECK_ARE_FRIENDS_REQUEST });
   try {
@@ -909,7 +861,6 @@ export const checkAreFriends = (otherUserId) => async (dispatch) => {
   }
 };
 
-// Fetch friend IDs for the authenticated user
 export const fetchFriendIds = () => async (dispatch) => {
   dispatch({ type: FETCH_FRIEND_IDS_REQUEST });
   try {
@@ -923,7 +874,6 @@ export const fetchFriendIds = () => async (dispatch) => {
   }
 };
 
-// Fetch all pending requests (incoming and outgoing)
 export const fetchAllPendingRequests = () => async (dispatch) => {
   dispatch({ type: FETCH_ALL_PENDING_REQUESTS_REQUEST });
   try {
@@ -937,7 +887,6 @@ export const fetchAllPendingRequests = () => async (dispatch) => {
   }
 };
 
-// Check friendship status with a specific user
 export const checkFriendshipStatus = (userId) => async (dispatch) => {
   dispatch({ type: CHECK_FRIENDSHIP_STATUS_REQUEST });
   try {
@@ -951,7 +900,6 @@ export const checkFriendshipStatus = (userId) => async (dispatch) => {
   }
 };
 
-// Check expense access for a specific user
 export const checkExpenseAccess = (userId) => async (dispatch) => {
   dispatch({ type: CHECK_EXPENSE_ACCESS_REQUEST });
   try {
@@ -965,7 +913,6 @@ export const checkExpenseAccess = (userId) => async (dispatch) => {
   }
 };
 
-// Check if user can access expenses (requester derived from JWT)
 export const checkCanAccessExpenses = (targetUserId) => async (dispatch) => {
   dispatch({ type: CHECK_CAN_ACCESS_EXPENSES_REQUEST });
   try {
@@ -979,7 +926,6 @@ export const checkCanAccessExpenses = (targetUserId) => async (dispatch) => {
   }
 };
 
-// Check if user can modify expenses (requester derived from JWT)
 export const checkCanModifyExpenses = (targetUserId) => async (dispatch) => {
   dispatch({ type: CHECK_CAN_MODIFY_EXPENSES_REQUEST });
   try {
@@ -993,7 +939,6 @@ export const checkCanModifyExpenses = (targetUserId) => async (dispatch) => {
   }
 };
 
-// Fetch user access level (viewer derived from JWT)
 export const fetchUserAccessLevel = (userId) => async (dispatch) => {
   dispatch({ type: FETCH_USER_ACCESS_LEVEL_REQUEST });
   try {
@@ -1007,7 +952,6 @@ export const fetchUserAccessLevel = (userId) => async (dispatch) => {
   }
 };
 
-// Fetch friendship by ID
 export const fetchFriendshipById = (friendshipId) => async (dispatch) => {
   dispatch({ type: FETCH_FRIENDSHIP_BY_ID_REQUEST });
   try {

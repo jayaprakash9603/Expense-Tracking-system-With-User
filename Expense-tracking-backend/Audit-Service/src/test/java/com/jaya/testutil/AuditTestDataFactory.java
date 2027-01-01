@@ -22,8 +22,6 @@ public class AuditTestDataFactory {
     public static final String TEST_SESSION_ID = "session-abc-123";
     public static final String TEST_SERVICE_NAME = "expense-service";
 
-    // ─── AuditEvent builders ────────────────────────────────────────
-
     public static AuditEvent buildAuditEvent() {
         return AuditEvent.builder()
                 .userId(TEST_USER_ID)
@@ -89,8 +87,6 @@ public class AuditTestDataFactory {
                 .build();
     }
 
-    // ─── AuditExpense builders ──────────────────────────────────────
-
     public static AuditExpense buildAuditExpense() {
         return AuditExpense.builder()
                 .id(1L)
@@ -130,8 +126,6 @@ public class AuditTestDataFactory {
         expense.setId(null);
         return expense;
     }
-
-    // ─── AdminReport builders ───────────────────────────────────────
 
     public static AdminReport buildAdminReport() {
         return AdminReport.builder()
@@ -190,8 +184,6 @@ public class AuditTestDataFactory {
                 .build();
     }
 
-    // ─── UnifiedActivityEventDTO builder ────────────────────────────
-
     public static UnifiedActivityEventDTO buildUnifiedActivityEvent() {
         return UnifiedActivityEventDTO.builder()
                 .eventId("event-001")
@@ -226,8 +218,6 @@ public class AuditTestDataFactory {
         event.setRequiresAudit(false);
         return event;
     }
-
-    // ─── Helper maps ────────────────────────────────────────────────
 
     public static Map<String, Object> buildOldValues() {
         Map<String, Object> oldValues = new HashMap<>();

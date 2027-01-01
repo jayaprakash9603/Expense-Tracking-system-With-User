@@ -22,12 +22,6 @@ export function hexToRgba(hex, alpha) {
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a})`;
 }
 
-/**
- * Heatmap background builder.
- *
- * Supports both spending + income on the same day via a diagonal split.
- * Normalization is per-month (caller passes max values).
- */
 export function buildHeatmapBackground({
   baseBg,
   accentColor,

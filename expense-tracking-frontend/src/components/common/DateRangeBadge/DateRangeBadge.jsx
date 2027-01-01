@@ -59,8 +59,6 @@ function CustomDay(props) {
   } = props;
   const { colors } = useTheme();
 
-  // If day is outside the current month, hide it but keep layout space
-  // This prevents the flex row from collapsing/shifting for partial weeks
   if (outsideCurrentMonth) {
     return (
       <PickersDay
@@ -73,7 +71,7 @@ function CustomDay(props) {
           height: 36,
           opacity: 0,
           pointerEvents: "none",
-          flex: "0 0 36px", // Enforce width
+          flex: "0 0 36px",
         }}
       />
     );
@@ -101,30 +99,27 @@ function CustomDay(props) {
 
   const isStartOfWeek = day.day() === 0;
   const isEndOfWeek = day.day() === 6;
-  // Ensure intermediate excludes start/end to prevent style conflicts
+
   const isIntermediate = !isSelected && (isWithinRange || isWithinHover);
 
   const styles = {
     margin: 0,
     width: 36,
     height: 36,
-    borderRadius: "50%", // Default to circle for hover/selection base
+    borderRadius: "50%",
 
-    // Case 1: Intermediate Range Days (Base Layer)
     ...(isIntermediate && {
-      borderRadius: 0, // Reset to rectangle/custom shape
+      borderRadius: 0,
       color: "var(--color-primary-text)",
       backgroundColor: `${colors.primary_accent}15`,
 
-      // Determine shape based on week position
       ...(isStartOfWeek && { borderRadius: "50% 0 0 50%" }),
       ...(isEndOfWeek && { borderRadius: "0 50% 50% 0" }),
 
-      // Optional dashed border for hover preview
       ...(isWithinHover && {
         borderTop: `1px dashed ${colors.primary_accent}`,
         borderBottom: `1px dashed ${colors.primary_accent}`,
-        // Fix borders for curved ends
+
         ...(isStartOfWeek && {
           borderLeft: `1px dashed ${colors.primary_accent}`,
         }),
@@ -134,16 +129,15 @@ function CustomDay(props) {
       }),
     }),
 
-    // Case 2: Start of Range (Selected or Hover-End acting as start in reverse? No, assuming forward selection)
     ...(isSelectedStart && {
       backgroundColor: colors.primary_accent,
       color: "#fff",
-      fontWeight: "bold", // Highlight text
+      fontWeight: "bold",
       borderRadius: "50%",
       "&:hover": { backgroundColor: colors.primary_accent },
       position: "relative",
       zIndex: 1,
-      // Add strip to the right if not end of week and not single day selection
+
       ...(!isEndOfWeek &&
         !(isSelectedEnd || isHoveredEnd) && {
           "&::before": {
@@ -159,16 +153,15 @@ function CustomDay(props) {
         }),
     }),
 
-    // Case 3: End of Range (Selected Final or Hover Preview)
     ...((isSelectedEnd || isHoveredEnd) && {
       backgroundColor: colors.primary_accent,
       color: "#fff",
-      fontWeight: "bold", // Highlight text
+      fontWeight: "bold",
       borderRadius: "50%",
       "&:hover": { backgroundColor: colors.primary_accent },
       position: "relative",
       zIndex: 1,
-      // Add strip to the left if not start of week and not single day selection
+
       ...(!isStartOfWeek &&
         !isSelectedStart && {
           "&::before": {
@@ -184,7 +177,6 @@ function CustomDay(props) {
         }),
     }),
 
-    // Case 4: Hover on empty day
     ...(!isSelected &&
       !isIntermediate && {
         "&:hover": {
@@ -222,7 +214,6 @@ const DateRangeBadge = ({
   const [range, setRange] = useState({ from: null, to: null });
   const [hoveredDate, setHoveredDate] = useState(null);
 
-  // Independent months for left and right calendars
   const [leftMonth, setLeftMonth] = useState(dayjs());
   const [rightMonth, setRightMonth] = useState(dayjs().add(1, "month"));
 
@@ -331,10 +322,10 @@ const DateRangeBadge = ({
           <Box
             sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}
           >
-            {/* Calendars Section */}
+
             <Box sx={{ display: "flex", p: 2, gap: 2 }}>
               <DateCalendar
-                value={range.from} // Bind to range start
+                value={range.from}
                 referenceDate={leftMonth}
                 onMonthChange={(newMonth) => setLeftMonth(newMonth)}
                 onChange={handleDayClick}
@@ -348,7 +339,7 @@ const DateRangeBadge = ({
                 }}
                 views={["day"]}
                 disableHighlightToday
-                showDaysOutsideCurrentMonth={true} // Enabled to maintain grid structure
+                showDaysOutsideCurrentMonth={true}
                 sx={{
                   width: 300,
                   m: 0,
@@ -356,11 +347,11 @@ const DateRangeBadge = ({
                     pl: 2,
                     pr: 2,
                   },
-                  // Ensure standard week row height
+
                   "& .MuiDayCalendar-weekContainer": {
                     margin: 0,
-                    minHeight: 36, // Ensure consistent height
-                    justifyContent: "center", // Center the grid (layout maintained by hidden days)
+                    minHeight: 36,
+                    justifyContent: "center",
                   },
                 }}
               />
@@ -372,7 +363,7 @@ const DateRangeBadge = ({
                 }}
               />
               <DateCalendar
-                value={range.to} // Bind to range end
+                value={range.to}
                 referenceDate={rightMonth}
                 onMonthChange={(newMonth) => setRightMonth(newMonth)}
                 onChange={handleDayClick}
@@ -386,7 +377,7 @@ const DateRangeBadge = ({
                 }}
                 views={["day"]}
                 disableHighlightToday
-                showDaysOutsideCurrentMonth={true} // Enabled to maintain grid structure
+                showDaysOutsideCurrentMonth={true}
                 sx={{
                   width: 300,
                   m: 0,
@@ -394,17 +385,16 @@ const DateRangeBadge = ({
                     pl: 2,
                     pr: 2,
                   },
-                  // Ensure standard week row height
+
                   "& .MuiDayCalendar-weekContainer": {
                     margin: 0,
                     minHeight: 36,
-                    justifyContent: "center", // Center the grid
+                    justifyContent: "center",
                   },
                 }}
               />
             </Box>
 
-            {/* Shortcuts Section */}
             <Box
               sx={{
                 borderLeft: { xs: 0, md: `1px solid ${colors.border_color}` },

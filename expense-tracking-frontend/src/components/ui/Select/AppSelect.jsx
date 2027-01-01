@@ -17,27 +17,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import "./AppSelect.css";
 
-/**
- * AppSelect — theme-aware MUI Select for Expensio.
- *
- * Follows MUI Select a11y (labelId / aria-label) and supports:
- * - options API or MenuItem children
- * - icons + secondary text on options
- * - grouped options
- * - compact density for chart/toolbar headers
- * - native select on small screens when `preferNativeOnMobile`
- *
- * @example
- * <AppSelect
- *   label="Category"
- *   value={category}
- *   onChange={(e) => setCategory(e.target.value)}
- *   options={[
- *     { value: "food", label: "Food", icon: <RestaurantIcon /> },
- *     { value: "transport", label: "Transport" },
- *   ]}
- * />
- */
 const AppSelect = React.forwardRef(
   (
     {
@@ -95,8 +74,6 @@ const AppSelect = React.forwardRef(
     const currentSize =
       sizeConfig[isCompact ? "compact" : size] || sizeConfig.medium;
 
-    // Rest state stays neutral like a native select; the accent only appears on
-    // hover and focus so toolbars aren't dominated by tinted controls.
     const bgColor = colors.input_bg || colors.secondary_bg || "#222222";
     const hoverBgColor = colors.button_inactive || bgColor;
     const textColor = colors.primary_text || "#fff";

@@ -9,10 +9,6 @@ const defaultDataResolver = (response) =>
     ? response.data
     : response;
 
-/**
- * Wraps an API request so callers can safely await without try/catch.
- * Returns `{ data, error }` where `error` is a normalized system error payload.
- */
 export const safeApiCall = async (requestFn, options = {}) => {
   if (typeof requestFn !== "function") {
     throw new Error("safeApiCall expects a function that returns a promise");

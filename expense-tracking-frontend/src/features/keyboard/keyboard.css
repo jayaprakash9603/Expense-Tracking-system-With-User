@@ -1,10 +1,3 @@
-/**
- * Keyboard Shortcuts Styles
- * 
- * Styles for shortcut-related UI components
- */
-
-/* Recommendation Toast */
 .shortcut-recommendation-toast {
   position: fixed;
   bottom: 24px;
@@ -137,7 +130,6 @@
   text-decoration: underline;
 }
 
-/* Keyboard Key Styling (for inline hints) */
 .keyboard-key {
   display: inline-flex;
   align-items: center;
@@ -161,7 +153,6 @@
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Shortcut hint inline styles */
 .shortcut-hint-inline {
   display: inline-flex;
   align-items: center;
@@ -175,7 +166,6 @@
   opacity: 1;
 }
 
-/* Shortcut badge (for icon buttons) */
 .shortcut-badge {
   position: absolute;
   font-family: "SF Mono", "Monaco", "Menlo", monospace;
@@ -189,7 +179,6 @@
   z-index: 1;
 }
 
-/* Help modal overrides */
 .shortcut-guide-modal .MuiDialog-paper {
   max-height: 80vh;
 }
@@ -236,14 +225,12 @@
   margin-top: 8px;
 }
 
-/* Sequence separator */
 .sequence-separator {
   font-size: 10px;
   color: var(--text-tertiary, #9ca3af);
   margin: 0 4px;
 }
 
-/* Destructive action warning */
 .shortcut-destructive {
   display: inline-flex;
   align-items: center;
@@ -256,7 +243,6 @@
   margin-left: 8px;
 }
 
-/* Disabled shortcut */
 .shortcut-disabled {
   opacity: 0.4;
   pointer-events: none;

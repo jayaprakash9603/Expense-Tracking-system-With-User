@@ -34,22 +34,19 @@ public class OtpService {
 
     @Transactional
     public String generateAndSendOtp(String email) {
-        
+
         otpRepository.deleteByEmail(email);
 
-        
         String otp = generateOtp();
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime expiresAt = now.plusMinutes(OTP_VALIDITY_MINUTES);
 
-        
         Otp otpEntity = new Otp(email, otp, now, expiresAt);
         otpRepository.save(otpEntity);
 
-        
         emailService.sendOtpEmail(email, otp);
 
-        return otp; 
+        return otp;
     }
 
     @Transactional
@@ -58,10 +55,10 @@ public class OtpService {
         if (otpEntity.isPresent()) {
             Otp storedOtp = otpEntity.get();
             if (LocalDateTime.now().isBefore(storedOtp.getExpiresAt())) {
-                otpRepository.deleteByEmail(email); 
+                otpRepository.deleteByEmail(email);
                 return true;
             }
-            otpRepository.deleteByEmail(email); 
+            otpRepository.deleteByEmail(email);
         }
         return false;
     }

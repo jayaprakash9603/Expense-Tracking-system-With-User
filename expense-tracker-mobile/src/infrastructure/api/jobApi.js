@@ -16,6 +16,6 @@ export const jobApi = {
   list: (params, config) => v1Api.get("/api/v1/jobs", { params, ...config }),
   results: (jobId, config) => v1Api.get(`/api/v1/jobs/${jobId}/results`, config),
   cancel: (jobId, config) => v1Api.post(`/api/v1/jobs/${jobId}/cancel`, {}, withIdempotency(config)),
-  downloadArtifact: (jobId, artifactId, config) => 
+  downloadArtifact: (jobId, artifactId, config) =>
     safeApiCall(() => api.get(`/api/v1/jobs/${jobId}/artifacts/${artifactId}`, { ...config, responseType: "blob" }))
 };

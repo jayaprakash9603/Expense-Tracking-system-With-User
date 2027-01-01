@@ -35,9 +35,8 @@ import AllSectionsHiddenCard from "../../../components/common/AllSectionsHiddenC
 import ReportActionsMenu, {
   createDefaultReportMenuItems,
 } from "../../../components/common/ReportActionsMenu";
-import "../../payment-methods/styles/PaymentReport.css"; // Reuse existing payment report styles
+import "../../payment-methods/styles/PaymentReport.css";
 
-// Combined Expenses Report: Overview, payment method distribution, usage, category distribution, expenses accordion.
 const COLORS = getChartColors(12);
 
 export default function CombinedExpenseReport() {
@@ -45,23 +44,18 @@ export default function CombinedExpenseReport() {
   const navigate = useNavigate();
   const { colors, mode } = useTheme();
 
-  // Layout configuration for section customization
   const layoutConfig = useExpenseReportLayout();
 
-  // Check if all sections are hidden early
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
 
-  // State for customization modal
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
-  // Independent state for each chart
   const [categoryTimeframe, setCategoryTimeframe] = useState("this_month");
   const [categoryFlowType, setCategoryFlowType] = useState("loss");
   const [paymentMethodTimeframe, setPaymentMethodTimeframe] =
     useState("this_month");
   const [paymentMethodFlowType, setPaymentMethodFlowType] = useState("loss");
 
-  // Skip API calls when all sections are hidden
   const {
     timeframe,
     setTimeframe,
@@ -104,7 +98,6 @@ export default function CombinedExpenseReport() {
     summary,
   });
 
-  // Fetch category data with independent state (skip if all sections hidden or category not visible)
   const categoryVisible = layoutConfig.visibleSections.some(
     (s) => s.id === "category-breakdown"
   );
@@ -116,7 +109,6 @@ export default function CombinedExpenseReport() {
       skip: allSectionsHidden || !categoryVisible,
     });
 
-  // Fetch payment methods data using independent state (skip if all sections hidden or payment not visible)
   const paymentVisible = layoutConfig.visibleSections.some(
     (s) => s.id === "payment-methods"
   );
@@ -131,8 +123,6 @@ export default function CombinedExpenseReport() {
     skip: allSectionsHidden || !paymentVisible,
   });
 
-  // Removed category and fallback category spending logic
-
   const handleBack = () => {
     if (friendId && friendId !== "undefined") {
       navigate(`/friends/expenses/${friendId}`);
@@ -144,14 +134,14 @@ export default function CombinedExpenseReport() {
   };
 
   const handleExport = () => {
-    // Perform export using latest data (placeholder for real export logic/hook)
+
     console.log(
       "Export triggered for timeframe",
       timeframe,
       "flowType",
       flowType
     );
-    // Could integrate download logic here or via new hook (future enhancement)
+
   };
 
   const chartTimeframe = useMemo(() => {
@@ -202,7 +192,6 @@ export default function CombinedExpenseReport() {
     setDailyDrawerOpen(false);
   }, []);
 
-  // Helper to check if a section is visible
   const isSectionVisible = (sectionId) => {
     const section = layoutConfig.visibleSections.find(
       (s) => s.id === sectionId
@@ -210,7 +199,6 @@ export default function CombinedExpenseReport() {
     return Boolean(section);
   };
 
-  // Three-dot menu component using reusable ReportActionsMenu
   const reportHeaderActions = (
     <ReportActionsMenu
       exportFeatureKey={SUB_FEATURE_KEYS.EXPENSES_EXPORT}
@@ -222,7 +210,6 @@ export default function CombinedExpenseReport() {
     />
   );
 
-  // If all sections are hidden, show AllSectionsHiddenCard immediately (no loading/skeleton)
   if (allSectionsHidden) {
     return (
       <div
@@ -273,7 +260,7 @@ export default function CombinedExpenseReport() {
             height={280}
           />
         </div>
-        {/* Customization Modal */}
+
         <ExpenseReportCustomizationModal
           open={customizationOpen}
           onClose={() => setCustomizationOpen(false)}
@@ -287,7 +274,6 @@ export default function CombinedExpenseReport() {
     );
   }
 
-  // Render aligned skeleton based on visible sections order
   if (loading) {
     return (
       <div
@@ -354,9 +340,9 @@ export default function CombinedExpenseReport() {
                   );
                   const pmVisible = pmIdx !== -1;
                   const adjacent = pmVisible && Math.abs(catIdx - pmIdx) === 1;
-                  // Skip if payment-methods comes before and they are adjacent (payment will render both)
+
                   if (adjacent && pmIdx < catIdx) return null;
-                  // If payment-methods comes right after, render them side-by-side
+
                   if (adjacent && pmIdx > catIdx) {
                     return (
                       <div
@@ -373,7 +359,7 @@ export default function CombinedExpenseReport() {
                       </div>
                     );
                   }
-                  // Render category alone (full width)
+
                   return (
                     <div key={section.id} className="chart-row full-width">
                       <PieChartSkeleton height={360} chipCount={7} />
@@ -390,9 +376,9 @@ export default function CombinedExpenseReport() {
                   const catVisible2 = catIdx2 !== -1;
                   const adjacent2 =
                     catVisible2 && Math.abs(catIdx2 - pmIdx2) === 1;
-                  // Skip if category-breakdown comes before and they are adjacent (category will render both)
+
                   if (adjacent2 && catIdx2 < pmIdx2) return null;
-                  // If category-breakdown comes right after, render them side-by-side
+
                   if (adjacent2 && pmIdx2 < catIdx2) {
                     return (
                       <div
@@ -409,7 +395,7 @@ export default function CombinedExpenseReport() {
                       </div>
                     );
                   }
-                  // Render payment alone (full width)
+
                   return (
                     <div key={section.id} className="chart-row full-width">
                       <PieChartSkeleton height={360} chipCount={7} />
@@ -506,7 +492,6 @@ export default function CombinedExpenseReport() {
           </div>
         )}
 
-        {/* Render sections in the order defined by layout config */}
         <div
           className="charts-grid"
           style={{
@@ -516,7 +501,7 @@ export default function CombinedExpenseReport() {
           }}
         >
           {layoutConfig.visibleSections.map((section) => {
-            // Render each section based on its id
+
             switch (section.id) {
               case "overview-cards":
                 return (
@@ -562,7 +547,7 @@ export default function CombinedExpenseReport() {
                 );
 
               case "category-breakdown":
-                // Check if payment-methods is also visible and adjacent
+
                 const categoryIndex = layoutConfig.visibleSections.findIndex(
                   (s) => s.id === "category-breakdown"
                 );
@@ -574,12 +559,10 @@ export default function CombinedExpenseReport() {
                   isPaymentVisible &&
                   Math.abs(categoryIndex - paymentIndex) === 1;
 
-                // Skip if already rendered with payment-methods (payment came first)
                 if (areAdjacent && paymentIndex < categoryIndex) {
                   return null;
                 }
 
-                // If payment-methods comes right after, render them together
                 if (areAdjacent && paymentIndex > categoryIndex) {
                   return (
                     <div
@@ -630,7 +613,6 @@ export default function CombinedExpenseReport() {
                   );
                 }
 
-                // Render category-breakdown alone
                 return (
                   <div
                     key={section.id}
@@ -658,7 +640,7 @@ export default function CombinedExpenseReport() {
                 );
 
               case "payment-methods":
-                // Check if already rendered with category-breakdown
+
                 const pmIndex = layoutConfig.visibleSections.findIndex(
                   (s) => s.id === "payment-methods"
                 );
@@ -671,12 +653,10 @@ export default function CombinedExpenseReport() {
                   Math.abs(catIndex - pmIndex) === 1 &&
                   catIndex < pmIndex;
 
-                // Skip if already rendered with category-breakdown
                 if (alreadyRenderedWithCategory) {
                   return null;
                 }
 
-                // Check if category comes right after payment
                 const shouldRenderTogether =
                   isCatVisible &&
                   Math.abs(catIndex - pmIndex) === 1 &&
@@ -732,7 +712,6 @@ export default function CombinedExpenseReport() {
                   );
                 }
 
-                // Render payment-methods alone
                 return (
                   <div
                     key={section.id}
@@ -785,7 +764,6 @@ export default function CombinedExpenseReport() {
         </div>
       </div>
 
-      {/* Customization Modal */}
       <ExpenseReportCustomizationModal
         open={customizationOpen}
         onClose={() => setCustomizationOpen(false)}

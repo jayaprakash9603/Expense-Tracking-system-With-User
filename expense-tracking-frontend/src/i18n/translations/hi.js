@@ -1,8 +1,5 @@
-/**
- * Hindi Translations (हिन्दी)
- */
 export const hi = {
-  // Common
+
   common: {
     save: "सहेजें",
     cancel: "रद्द करें",
@@ -33,7 +30,6 @@ export const hi = {
     skip: "Skip",
   },
 
-  // नेविगेशन
   navigation: {
     adminPanelHeading: "एडमिन पैनल",
     dashboard: "डैशबोर्ड",
@@ -61,7 +57,6 @@ export const hi = {
     sharedWithMe: "मेरे साथ साझा",
   },
 
-  // Flows
   flows: {
     entities: {
       category: {
@@ -201,7 +196,6 @@ export const hi = {
     },
   },
 
-  // नया खर्च
   newExpense: {
     title: "नया खर्च",
     header: {
@@ -264,7 +258,6 @@ export const hi = {
     },
   },
 
-  // खर्च संपादित करें
   editExpense: {
     title: "खर्च संपादित करें",
     actions: {
@@ -328,7 +321,6 @@ export const hi = {
     },
   },
 
-  // नया बजट
   newBudget: {
     title: "नया बजट",
     actions: {
@@ -377,7 +369,6 @@ export const hi = {
     },
   },
 
-  // बजट संपादित करें
   editBudget: {
     title: "बजट संपादित करें",
     actions: {
@@ -427,7 +418,6 @@ export const hi = {
     },
   },
 
-  // बिल साझा अनुवाद
   billCommon: {
     fields: {
       name: "बिल का नाम",
@@ -527,7 +517,6 @@ export const hi = {
     },
   },
 
-  // बिल बनाएँ
   createBill: {
     title: "बिल बनाएँ",
     labels: {
@@ -544,7 +533,6 @@ export const hi = {
     },
   },
 
-  // बिल संपादित करें (पूरक)
   editBill: {
     title: "बिल संपादित करें",
     labels: {
@@ -566,7 +554,6 @@ export const hi = {
     },
   },
 
-  // Cashflow
   cashflow: {
     searchPlaceholder: "खर्च खोजें...",
     genericSearchPlaceholder: "खोजें...",
@@ -748,7 +735,6 @@ export const hi = {
     },
   },
 
-  // Dashboard
   dashboard: {
     title: "वित्तीय डैशबोर्ड",
     subtitle: "आपके वित्तीय स्वास्थ्य पर रीयल-टाइम जानकारी",
@@ -820,12 +806,10 @@ export const hi = {
     },
   },
 
-  // Settings
   settings: {
     title: "सेटिंग्स",
     subtitle: "अपनी प्राथमिकताएं और खाता सेटिंग्स प्रबंधित करें",
 
-    // मुख्य अनुभाग
     appearance: "दिखावट",
     preferences: "प्राथमिकताएं",
     privacySecurity: "गोपनीयता और सुरक्षा",
@@ -836,7 +820,6 @@ export const hi = {
     helpSupport: "सहायता और समर्थन",
     about: "के बारे में",
 
-    // दिखावट सेटिंग्स
     theme: "थीम मोड",
     themeLight: "उज्ज्वल वातावरण में बेहतर दृश्यता के लिए लाइट मोड",
     themeDark: "आंखों के तनाव को कम करने के लिए डार्क मोड",
@@ -853,7 +836,6 @@ export const hi = {
     highContrastMode: "हाई कंट्रास्ट मोड",
     highContrastModeDescription: "बेहतर पहुंच के लिए बेहतर दृश्यता",
 
-    // प्राथमिकताएं
     language: "भाषा",
     languageDescription: "अपनी पसंदीदा भाषा चुनें",
     defaultCurrency: "डिफ़ॉल्ट मुद्रा",
@@ -863,7 +845,6 @@ export const hi = {
     timeFormat: "समय प्रारूप",
     timeFormatDescription: "12-घंटे या 24-घंटे का समय प्रारूप चुनें",
 
-    // गोपनीयता और सुरक्षा
     profileVisibility: "प्रोफ़ाइल दृश्यता",
     profileVisibilityDescription:
       "नियंत्रित करें कि आपकी प्रोफ़ाइल और खर्च की जानकारी कौन देख सकता है",
@@ -886,7 +867,6 @@ export const hi = {
     sessionTimeout: "सत्र समयबाह्य",
     sessionTimeoutDescription: "निष्क्रियता समयबाह्य अवधि",
 
-    // डेटा और स्टोरेज
     autoBackup: "स्वचालित बैकअप",
     autoBackupDescription: "अपने डेटा को स्वचालित रूप से क्लाउड पर बैकअप करें",
     backupFrequency: "बैकअप आवृत्ति",
@@ -898,7 +878,6 @@ export const hi = {
     clearCache: "कैश साफ़ करें",
     clearCacheDescription: "कैश किए गए डेटा को साफ़ करके स्थान मुक्त करें",
 
-    // स्मार्ट फीचर्स
     autoCategorize: "स्वतः श्रेणीबद्ध खर्च",
     autoCategorizeDescription: "AI-संचालित स्वचालित खर्च श्रेणीकरण",
     smartBudgeting: "स्मार्ट बजट सुझाव",
@@ -911,7 +890,6 @@ export const hi = {
     predictiveAnalyticsDescription:
       "पैटर्न के आधार पर भविष्य के खर्चों का पूर्वानुमान लगाएं",
 
-    // सुगम्यता
     screenReaderSupport: "स्क्रीन रीडर सपोर्ट",
     screenReaderSupportDescription: "स्क्रीन रीडर के लिए बेहतर सपोर्ट",
     keyboardShortcuts: "कीबोर्ड शॉर्टकट",
@@ -927,7 +905,6 @@ export const hi = {
     keyboardShortcutsGuide: "कीबोर्ड शॉर्टकट गाइड",
     keyboardShortcutsGuideDescription: "सभी उपलब्ध कीबोर्ड शॉर्टकट देखें",
 
-    // खाता प्रबंधन
     notificationSettings: "सूचना सेटिंग्स",
     notificationSettingsDescription:
       "सभी सूचना प्राथमिकताओं और चैनलों को प्रबंधित करें",
@@ -942,7 +919,6 @@ export const hi = {
     deleteAccountWarning:
       "आपका सभी डेटा, जिसमें खर्च, बजट और मित्र शामिल हैं, स्थायी रूप से हटा दिया जाएगा।",
 
-    // सहायता और समर्थन
     restartTour: "टूर फिर से शुरू करें",
     restartTourDescription: "एप्लिकेशन का गाइडेड टूर दोबारा शुरू करें",
     helpCenter: "सहायता केंद्र",
@@ -954,12 +930,10 @@ export const hi = {
     privacyPolicy: "गोपनीयता नीति",
     privacyPolicyDescription: "जानें कि हम आपके डेटा की सुरक्षा कैसे करते हैं",
 
-    // ऐप जानकारी
     appVersion: "ऐप संस्करण",
     lastUpdated: "अंतिम अपडेट",
     buildNumber: "बिल्ड नंबर",
 
-    // बटन लेबल
     enable: "सक्षम करें",
     manage: "प्रबंधित करें",
     change: "बदलें",
@@ -970,46 +944,38 @@ export const hi = {
     edit: "संपादित करें",
     delete: "हटाएं",
 
-    // विकल्प चुनें
     small: "छोटा",
     medium: "मध्यम (डिफ़ॉल्ट)",
     large: "बड़ा",
     extraLarge: "अतिरिक्त बड़ा",
 
-    // प्रोफ़ाइल दृश्यता विकल्प
     public: "सार्वजनिक - कोई भी देख सकता है",
     friendsOnly: "केवल मित्र - प्रतिबंधित पहुंच",
     private: "निजी - केवल आप",
 
-    // प्रोफ़ाइल दृश्यता लेबल (चिप्स के लिए)
     publicLabel: "सार्वजनिक",
     friendsLabel: "मित्र",
     privateLabel: "निजी",
 
-    // समय प्रारूप विकल्प
     time12h: "12-घंटे (3:00 PM)",
     time24h: "24-घंटे (15:00)",
 
-    // बैकअप आवृत्ति विकल्प
     daily: "दैनिक",
     weekly: "साप्ताहिक",
     monthly: "मासिक",
     manualOnly: "केवल मैनुअल",
 
-    // रिपोर्ट अनुसूची विकल्प
     dailySummary: "दैनिक सारांश",
     weeklySummary: "साप्ताहिक सारांश",
     monthlySummary: "मासिक सारांश",
     noScheduledReports: "कोई अनुसूचित रिपोर्ट नहीं",
 
-    // मुद्रा विकल्प
     currencyUSD: "USD - यूएस डॉलर ($)",
     currencyEUR: "EUR - यूरो (€)",
     currencyGBP: "GBP - ब्रिटिश पाउंड (£)",
     currencyINR: "INR - भारतीय रुपया (₹)",
     currencyJPY: "JPY - जापानी येन (¥)",
 
-    // तिथि प्रारूप विकल्प
     dateFormatUS: "MM/DD/YYYY (US)",
     dateFormatUK: "DD/MM/YYYY (UK/EU)",
     dateFormatISO: "YYYY-MM-DD (ISO)",
@@ -1019,12 +985,10 @@ export const hi = {
     inr: "INR - भारतीय रुपया (₹)",
     jpy: "JPY - जापानी येन (¥)",
 
-    // तिथि प्रारूप विकल्प
     mmddyyyy: "MM/DD/YYYY (US)",
     ddmmyyyy: "DD/MM/YYYY (UK/EU)",
     yyyymmdd: "YYYY-MM-DD (ISO)",
 
-    // स्थिति संदेश
     profileVisibilityPublic:
       "आपकी प्रोफ़ाइल अब सार्वजनिक है - कोई भी आपकी जानकारी देख सकता है",
     profileVisibilityFriends:
@@ -1033,13 +997,11 @@ export const hi = {
       "आपकी प्रोफ़ाइल अब निजी है - केवल आप अपनी जानकारी देख सकते हैं",
   },
 
-  // मोडल्स
   modals: {
     logoutTitle: "लॉगआउट पुष्टि",
     logoutPrompt: "क्या आप वाकई लॉगआउट करना चाहते हैं?",
   },
 
-  // हेडर
   header: {
     showAmounts: "राशि दिखाएं",
     hideAmounts: "राशि छिपाएं",
@@ -1051,7 +1013,6 @@ export const hi = {
     switchToAdminMode: "एडमिन मोड पर स्विच करें",
   },
 
-  // Auth
   auth: {
     login: "लॉग इन करें",
     logout: "लॉग आउट करें",
@@ -1070,7 +1031,6 @@ export const hi = {
     viewProfile: "प्रोफ़ाइल देखें",
   },
 
-  // Expenses
   expenses: {
     title: "खर्चे",
     addExpense: "खर्च जोड़ें",
@@ -1084,7 +1044,6 @@ export const hi = {
     noExpenses: "कोई खर्च नहीं मिला",
   },
 
-  // Budget
   budget: {
     title: "बजट",
     addBudget: "बजट जोड़ें",
@@ -1099,7 +1058,6 @@ export const hi = {
     noBudgets: "कोई बजट नहीं मिला",
   },
 
-  // Categories
   categories: {
     title: "श्रेणियां",
     addCategory: "श्रेणी जोड़ें",
@@ -1110,7 +1068,6 @@ export const hi = {
     color: "रंग",
   },
 
-  // Messages
   messages: {
     saveSuccess: "सफलतापूर्वक सहेजा गया",
     updateSuccess: "सफलतापूर्वक अपडेट किया गया",
@@ -1123,7 +1080,6 @@ export const hi = {
     languageChanged: "भाषा सफलतापूर्वक बदल गई",
   },
 
-  // OCR रसीद स्कैनिंग
   ocr: {
     title: "रसीद स्कैन करें",
     subtitle: "OCR से खर्च विवरण स्वचालित रूप से निकालें",
@@ -1182,7 +1138,6 @@ export const hi = {
     },
   },
 
-  // MFA (मल्टी-फैक्टर ऑथेंटिकेशन)
   mfa: {
     verification: {
       title: "दो-कारक प्रमाणीकरण",
@@ -1287,7 +1242,6 @@ export const hi = {
     },
   },
 
-  // Universal Search (सार्वभौमिक खोज)
   search: {
     placeholder: "खर्चे, बजट, कार्यों को खोजें...",
     openSearch: "खोजें",
@@ -1300,7 +1254,6 @@ export const hi = {
     close: "बंद करें",
     poweredBy: "सार्वभौमिक खोज",
 
-    // Section Headers
     sections: {
       admin: "एडमिन",
       quickActions: "त्वरित कार्य",
@@ -1317,7 +1270,6 @@ export const hi = {
       notifications: "सूचनाएं",
     },
 
-    // Admin Mode Actions
     admin: {
       dashboard: "एडमिन डैशबोर्ड",
       dashboardDesc: "सिस्टम अवलोकन और मेट्रिक्स",
@@ -1335,9 +1287,8 @@ export const hi = {
       settingsDesc: "सिस्टम-व्यापी सेटिंग्स कॉन्फ़िगर करें",
     },
 
-    // Quick Actions
     actions: {
-      // Expense Actions
+
       addExpense: "खर्च जोड़ें",
       addExpenseDesc: "नया खर्च बनाएं",
       viewExpenses: "सभी खर्चे देखें",
@@ -1345,7 +1296,6 @@ export const hi = {
       expenseReports: "खर्च रिपोर्ट्स",
       expenseReportsDesc: "खर्च विश्लेषण देखें",
 
-      // Budget Actions
       createBudget: "बजट बनाएं",
       createBudgetDesc: "नया बजट सेट करें",
       viewBudgets: "बजट देखें",
@@ -1353,7 +1303,6 @@ export const hi = {
       budgetReports: "बजट रिपोर्ट्स",
       budgetReportsDesc: "बजट विश्लेषण देखें",
 
-      // Bill Actions
       createBill: "बिल बनाएं",
       createBillDesc: "नया आवर्ती बिल जोड़ें",
       viewBills: "बिल देखें",
@@ -1363,7 +1312,6 @@ export const hi = {
       billReports: "बिल रिपोर्ट्स",
       billReportsDesc: "बिल विश्लेषण देखें",
 
-      // Category Actions
       createCategory: "श्रेणी बनाएं",
       createCategoryDesc: "नई खर्च श्रेणी जोड़ें",
       viewCategories: "श्रेणियां देखें",
@@ -1371,7 +1319,6 @@ export const hi = {
       categoryReports: "श्रेणी रिपोर्ट्स",
       categoryReportsDesc: "श्रेणी के अनुसार खर्च देखें",
 
-      // Payment Method Actions
       addPaymentMethod: "भुगतान विधि जोड़ें",
       addPaymentMethodDesc: "नई भुगतान विधि जोड़ें",
       viewPaymentMethods: "भुगतान विधियां देखें",
@@ -1379,7 +1326,6 @@ export const hi = {
       paymentReports: "भुगतान विधि रिपोर्ट्स",
       paymentReportsDesc: "भुगतान विधि के अनुसार खर्च देखें",
 
-      // Dashboard & General
       dashboard: "डैशबोर्ड",
       dashboardDesc: "मुख्य डैशबोर्ड पर जाएं",
       calendarView: "कैलेंडर दृश्य",
@@ -1391,19 +1337,16 @@ export const hi = {
       insights: "अंतर्दृष्टि",
       insightsDesc: "खर्च की अंतर्दृष्टि देखें",
 
-      // Friends
       viewFriends: "मित्र",
       viewFriendsDesc: "अपने मित्र प्रबंधित करें",
       friendActivity: "मित्र गतिविधि",
       friendActivityDesc: "मित्रों की गतिविधियां देखें",
 
-      // Groups
       viewGroups: "समूह",
       viewGroupsDesc: "खर्च समूह प्रबंधित करें",
       createGroup: "समूह बनाएं",
       createGroupDesc: "नया खर्च समूह बनाएं",
 
-      // Settings
       settings: "सेटिंग्स",
       settingsDesc: "ऐप सेटिंग्स और प्राथमिकताएं",
       profile: "प्रोफ़ाइल",
@@ -1411,22 +1354,18 @@ export const hi = {
       notificationSettings: "सूचना सेटिंग्स",
       notificationSettingsDesc: "सूचना प्राथमिकताएं प्रबंधित करें",
 
-      // Upload
       uploadExpenses: "खर्चे अपलोड करें",
       uploadExpensesDesc: "फ़ाइल से खर्चे थोक में अपलोड करें",
       uploadBills: "बिल अपलोड करें",
       uploadBillsDesc: "फ़ाइल से बिल थोक में अपलोड करें",
 
-      // Chat
       chat: "चैट",
       chatDesc: "मित्रों के साथ चैट खोलें",
 
-      // Tour
       restartTour: "टूर फिर से शुरू करें",
       restartTourDesc: "एप्लिकेशन का गाइडेड टूर दोबारा शुरू करें",
     },
 
-    // सेटिंग्स खोज आइटम
     settings: {
       keyboardShortcuts: "कीबोर्ड शॉर्टकट",
       keyboardShortcutsDesc: "कीबोर्ड नेविगेशन शॉर्टकट सक्षम करें",
@@ -1443,7 +1382,6 @@ export const hi = {
     },
   },
 
-  // कीबोर्ड Alt ओवरले
   keyboard: {
     pressLetter: "एक अक्षर दबाएं:",
     escToCancel: "रद्द करने के लिए Esc",
@@ -1452,31 +1390,31 @@ export const hi = {
     toggleMasking: "मास्किंग",
     search: "खोजें",
     help: "सहायता",
-    // हेडर क्रियाएं
+
     notifications: "सूचनाएं",
     profile: "प्रोफ़ाइल",
-    // सूचना पैनल के चाइल्ड शॉर्टकट
+
     markAllRead: "सभी को पढ़ा हुआ करें",
     clearAll: "सभी साफ़ करें",
     close: "बंद करें",
-    // प्रोफ़ाइल ड्रॉपडाउन चाइल्ड शॉर्टकट
+
     viewProfile: "प्रोफ़ाइल देखें",
     settings: "सेटिंग्स",
     switchMode: "मोड बदलें",
     logout: "लॉग आउट",
-    // मोडल शॉर्टकट
+
     yes: "हाँ",
     no: "नहीं",
     confirm: "पुष्टि करें",
     cancel: "रद्द करें",
-    // फ्लो पेज शॉर्टकट
+
     week: "सप्ताह",
     month: "महीना",
     year: "वर्ष",
     previous: "पिछला",
     next: "अगला",
     flowToggle: "फ्लो टॉगल",
-    // फ्लो नेविगेशन बार शॉर्टकट (क्रमिक 1-7)
+
     flowNav1: "नेविगेशन 1",
     flowNav2: "नेविगेशन 2",
     flowNav3: "नेविगेशन 3",
@@ -1666,7 +1604,6 @@ export const hi = {
     loginRequired: "मित्रों को देखने के लिए लॉग इन करें",
   },
 
-  // Tour
   tour: {
     welcomeTitle: "Expensio में आपका स्वागत है!",
     welcomeMessage: "आइए शुरुआत करने में आपकी मदद के लिए एक त्वरित दौरा करें।",

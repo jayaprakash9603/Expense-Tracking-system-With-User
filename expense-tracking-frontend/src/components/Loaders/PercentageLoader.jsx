@@ -12,17 +12,15 @@ const PercentageLoader = ({
   label = "",
   processed = null,
   total = null,
-  message = "", // New prop for additional message
+  message = "",
 }) => {
   const { colors, mode } = useTheme();
 
-  // Use theme colors if not explicitly provided
-  // Better track color based on theme mode
   const defaultTrackColor = mode === "dark" ? "#2a2a2a" : "#e5e7eb";
   const finalTrackColor = trackColor || defaultTrackColor;
   const finalProgressColor = progressColor || colors.primary_accent;
   const finalTextColor = textColor || colors.primary_text;
-  // Size configurations
+
   const sizeConfig = {
     sm: { width: 60, height: 60, thickness: 3, fontSize: "0.75rem" },
     md: { width: 80, height: 80, thickness: 4, fontSize: "0.875rem" },
@@ -43,7 +41,7 @@ const PercentageLoader = ({
         gap: 1,
       }}
     >
-      {/* Background Circle */}
+
       <Box sx={{ position: "relative" }}>
         <CircularProgress
           variant="determinate"
@@ -56,7 +54,6 @@ const PercentageLoader = ({
           }}
         />
 
-        {/* Progress Circle */}
         <CircularProgress
           variant="determinate"
           value={Math.min(Math.max(percentage, 0), 100)}
@@ -72,7 +69,6 @@ const PercentageLoader = ({
           }}
         />
 
-        {/* Percentage Text */}
         {showPercentage && (
           <Box
             sx={{
@@ -101,7 +97,6 @@ const PercentageLoader = ({
         )}
       </Box>
 
-      {/* Optional Label or processed/total */}
       {(label || (processed !== null && total !== null)) && (
         <Typography
           variant="body2"
@@ -116,7 +111,6 @@ const PercentageLoader = ({
         </Typography>
       )}
 
-      {/* Optional processed/total items text */}
       {processed !== null && total !== null && total > 0 && (
         <Typography
           variant="caption"
@@ -130,7 +124,6 @@ const PercentageLoader = ({
         </Typography>
       )}
 
-      {/* Optional Message */}
       {message && (
         <Typography
           variant="body2"

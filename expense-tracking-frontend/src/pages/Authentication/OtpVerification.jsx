@@ -8,7 +8,7 @@ import { verifyTwoFactorOtpAction } from "../../Redux/Auth/auth.action";
 import ToastNotification from "../../shared/ui/feedback/ToastNotification";
 
 const OTP_LENGTH = 6;
-const TIMER_SECONDS = 30; // 30 seconds
+const TIMER_SECONDS = 30;
 
 const formatTime = (seconds) => {
   const minutes = Math.floor(seconds / 60);
@@ -23,7 +23,7 @@ const OtpVerification = () => {
   const location = useLocation();
   const [searchParams] = useSearchParams();
 
-  const mode = (searchParams.get("mode") || "login").toLowerCase(); // login | reset
+  const mode = (searchParams.get("mode") || "login").toLowerCase();
   const email = searchParams.get("email") || "";
   const isPasswordCreation = searchParams.get("isPasswordCreation") === "1";
 
@@ -158,12 +158,11 @@ const OtpVerification = () => {
         return;
       }
 
-      // Auth action already fetched profile; route accordingly
       const { currentMode, role, user } = result;
       const normalizedMode = String(currentMode || "").toUpperCase();
       const normalizedRole = String(role || user?.role || "").toUpperCase();
       const roles = user?.roles || [];
-      const isActuallyAdminMode = 
+      const isActuallyAdminMode =
         normalizedMode === "ADMIN" ||
         (!normalizedMode &&
           (["ADMIN", "ROLE_ADMIN"].includes(normalizedRole) ||

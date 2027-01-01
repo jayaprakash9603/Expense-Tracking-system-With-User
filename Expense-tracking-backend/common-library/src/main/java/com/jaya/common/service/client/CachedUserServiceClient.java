@@ -12,11 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Caching decorator around {@link FeignUserServiceClient}.
- * <p>
- * Architecture: L1 per-request ThreadLocal → L2 Caffeine (per service JVM) → HTTP → user-service origin cache → DB.
- */
 @Service
 @Primary
 @Profile("!monolithic")

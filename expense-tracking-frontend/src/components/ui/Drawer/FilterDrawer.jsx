@@ -1,25 +1,3 @@
-/**
- * FilterDrawer - Theme-aware left-side filter drawer
- *
- * Usage:
- *   <FilterDrawer
- *     open={isOpen}
- *     onClose={handleClose}
- *     title="Filters"
- *     onApply={handleApply}
- *     onReset={handleReset}
- *   >
- *     <FilterSection label="Categories">
- *       <CheckboxGroup ... />
- *     </FilterSection>
- *   </FilterDrawer>
- *
- * Features:
- * - Left anchor by default (filter panel pattern)
- * - Apply/Reset buttons in footer
- * - Active filters count badge
- * - Section components for organization
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import { Box, Typography, Button, Badge, Divider } from "@mui/material";
@@ -30,17 +8,15 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const FilterDrawer = forwardRef(function FilterDrawer(
   {
-    // Core
+
     open = false,
     onClose,
     children,
 
-    // Header
     title = "Filters",
     subtitle = "Refine your results",
     activeFilterCount = 0,
 
-    // Actions
     onApply,
     onReset,
     applyLabel = "Apply Filters",
@@ -49,10 +25,8 @@ const FilterDrawer = forwardRef(function FilterDrawer(
     showReset = true,
     applyDisabled = false,
 
-    // Styling
     width = 360,
 
-    // Pass-through
     ...rest
   },
   ref,
@@ -62,7 +36,6 @@ const FilterDrawer = forwardRef(function FilterDrawer(
   const brandBg = colors.secondary_accent || colors.primary_accent || "#00DAC6";
   const brandText = mode === "dark" ? "#0f0f0f" : "#ffffff";
 
-  // Header with filter icon and badge
   const headerContent = (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flex: 1 }}>
       <Badge
@@ -106,7 +79,6 @@ const FilterDrawer = forwardRef(function FilterDrawer(
     </Box>
   );
 
-  // Footer with Apply/Reset buttons
   const footer = (
     <Box
       sx={{
@@ -175,9 +147,6 @@ const FilterDrawer = forwardRef(function FilterDrawer(
   );
 });
 
-/**
- * FilterSection - Section component for organizing filter groups
- */
 export const FilterSection = ({
   label,
   helperText,
@@ -222,52 +191,46 @@ export const FilterSection = ({
 };
 
 FilterSection.propTypes = {
-  /** Section label */
+
   label: PropTypes.string.isRequired,
-  /** Helper text below label */
+
   helperText: PropTypes.string,
-  /** Section content */
+
   children: PropTypes.node,
-  /** Is first section (no top margin) */
+
   first: PropTypes.bool,
-  /** Show divider after section */
+
   divider: PropTypes.bool,
 };
 
 FilterDrawer.propTypes = {
-  /** Whether drawer is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Filter content */
+
   children: PropTypes.node,
 
-  // Header
-  /** Header title */
   title: PropTypes.string,
-  /** Header subtitle */
+
   subtitle: PropTypes.string,
-  /** Active filters count for badge */
+
   activeFilterCount: PropTypes.number,
 
-  // Actions
-  /** Apply filters handler */
   onApply: PropTypes.func,
-  /** Reset filters handler */
+
   onReset: PropTypes.func,
-  /** Apply button label */
+
   applyLabel: PropTypes.string,
-  /** Reset button label */
+
   resetLabel: PropTypes.string,
-  /** Show apply button */
+
   showApply: PropTypes.bool,
-  /** Show reset button */
+
   showReset: PropTypes.bool,
-  /** Disable apply button */
+
   applyDisabled: PropTypes.bool,
 
-  // Styling
-  /** Width on desktop */
   width: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 };
 

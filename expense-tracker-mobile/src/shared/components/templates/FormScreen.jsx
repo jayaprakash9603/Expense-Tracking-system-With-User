@@ -3,9 +3,6 @@ import { AppContainer } from "@/shared/components/layout/AppContainer";
 import { AppSection } from "@/shared/components/layout/AppSection";
 import { AsyncStateView } from "@/shared/components/feedback/AsyncStateView";
 
-/**
- * @param {{title: string, description?: string, actions?: React.ReactNode, status?: string, errorProps?: object, loadingProps?: object, children: React.ReactNode}} props
- */
 export function FormScreen({
   title,
   description,

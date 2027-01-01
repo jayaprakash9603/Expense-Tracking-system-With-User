@@ -10,7 +10,7 @@ import {
 } from "../../../../Redux/Admin/admin.action";
 import { getAccentFunctionalIcon } from "../../../../utils/ui/iconMapping";
 import { useTheme } from "../../../../hooks/useTheme";
-import { AppSelect } from "../../../../components/ui";
+import { AppSelect, AppCheckbox } from "../../../../components/ui";
 import "./AdminDashboard.css";
 
 const AdminDashboard = () => {
@@ -21,7 +21,6 @@ const AdminDashboard = () => {
       sx: { fontSize: size },
     });
 
-  // Redux state
   const { analytics, users, roles, loading, error } = useSelector(
     (state) => state.admin,
   );
@@ -34,12 +33,10 @@ const AdminDashboard = () => {
   const [statusFilter, setStatusFilter] = useState("all");
   const [roleFilter, setRoleFilter] = useState("ALL");
 
-  // Fetch dashboard data on mount and when timeRange changes
   useEffect(() => {
     dispatch(fetchDashboardAnalytics(timeRange));
   }, [dispatch, timeRange]);
 
-  // Fetch users when user tab is active or filters change
   useEffect(() => {
     if (activeTab === "users") {
       dispatch(
@@ -54,14 +51,12 @@ const AdminDashboard = () => {
     }
   }, [dispatch, activeTab, currentPage, statusFilter, roleFilter, searchQuery]);
 
-  // Fetch roles when roles tab is active
   useEffect(() => {
     if (activeTab === "roles") {
       dispatch(fetchAllRoles());
     }
   }, [dispatch, activeTab]);
 
-  // Derive dashboard data from Redux state with fallbacks
   const dashboardData = {
     overview: {
       totalUsers: analytics.overview?.totalUsers || 0,
@@ -296,7 +291,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="expense-chart-placeholder">
-              {/* Top Categories Section */}
+
               <div className="expense-top-categories">
                 <h4>Top Expense Categories</h4>
                 {dashboardData.topCategories.length > 0 ? (
@@ -468,9 +463,13 @@ const AdminDashboard = () => {
         <div className="expense-user-table">
           <div className="expense-table-header">
             <div className="expense-table-cell">
-              <input
-                type="checkbox"
+              <AppCheckbox
+                size="small"
                 checked={selectedUsers.length === filteredUsers.length}
+                indeterminate={
+                  selectedUsers.length > 0 &&
+                  selectedUsers.length < filteredUsers.length
+                }
                 onChange={(e) => {
                   if (e.target.checked) {
                     setSelectedUsers(filteredUsers.map((user) => user.id));
@@ -491,8 +490,8 @@ const AdminDashboard = () => {
           {filteredUsers.map((user) => (
             <div key={user.id} className="expense-table-row">
               <div className="expense-table-cell">
-                <input
-                  type="checkbox"
+                <AppCheckbox
+                  size="small"
                   checked={selectedUsers.includes(user.id)}
                   onChange={() => handleUserSelect(user.id)}
                 />

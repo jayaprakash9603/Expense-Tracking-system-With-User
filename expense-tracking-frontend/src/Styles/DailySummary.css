@@ -2,7 +2,7 @@
   width: 79vw;
   height: 100vh;
   margin-left: 10px;
-  /* padding: 15px; */
+
   border-radius: 8px;
   background-color: #fbfbfb;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -16,8 +16,7 @@
   width: 78vw;
   height: 79vh;
   border-collapse: collapse;
-  /* margin: 20px 0; */
-  /* background-color: #2874f0; */
+
   table-layout: auto;
   overflow: auto;
   display: block;
@@ -76,11 +75,11 @@
   background-color: #ffffff;
   color: #444;
   border-bottom: 1px solid #ddd;
-  /* padding: 12px 15px; */
+
   text-align: left;
   font-size: 14px;
   white-space: nowrap;
-  /* width: 20%; */
+
 }
 
 .budget-table td,
@@ -89,7 +88,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   word-wrap: break-word;
-  /* max-width: 200px; */
+
 }
 
 .filter-row {
@@ -101,7 +100,7 @@
 }
 
 .filter-row td {
-  /* padding: 12px 15px; */
+
   text-align: left;
   font-size: 14px;
   white-space: nowrap;
@@ -118,7 +117,7 @@
   bottom: 0;
   background-color: #f9f9f9;
   padding: 10px 0;
-  /* z-index: 1; */
+
 }
 
 .pagination button {
@@ -175,9 +174,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Full viewport height */
+  height: 100vh;
   width: 100%;
-  position: fixed; /* Keeps it in the center of the screen */
+  position: fixed;
   top: 0;
   left: 0;
   background-color: rgba(
@@ -185,13 +184,13 @@
     255,
     255,
     0.9
-  ); /* Optional background for better visibility */
-  z-index: 9999; /* Ensures it's above other elements */
+  );
+  z-index: 9999;
 }
 
 .loader {
-  border: 8px solid #f3f3f3; /* Light gray */
-  border-top: 8px solid #3498db; /* Blue */
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
   border-radius: 50%;
   width: 50px;
   height: 50px;
@@ -230,5 +229,5 @@
   height: 8vh;
   align-items: center;
   justify-content: center;
-  /* background-color: #212121; */
+
 }

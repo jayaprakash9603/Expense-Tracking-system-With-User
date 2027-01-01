@@ -1,8 +1,3 @@
-/**
- * ActivityAccordion Component
- * Displays activities grouped in expandable accordion sections.
- */
-
 import React, { useState, useCallback, useMemo } from "react";
 import {
   Box,
@@ -36,12 +31,11 @@ const ActivityAccordion = ({
   onViewDetails,
   defaultExpanded = null,
   showPagination = true,
-  groupType = "date", // date, service, friend
+  groupType = "date",
 }) => {
   const { colors } = useTheme();
   const [expandedGroup, setExpandedGroup] = useState(defaultExpanded);
 
-  // Handle accordion toggle
   const toggleGroup = useCallback((groupKey) => {
     setExpandedGroup((prev) => (prev === groupKey ? null : groupKey));
   }, []);
@@ -62,7 +56,7 @@ const ActivityAccordion = ({
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-      {/* Accordion Groups - Render all passed groups (pagination handled by parent) */}
+
       {groups.map((group) => (
         <AccordionItem
           key={group.key}
@@ -80,9 +74,6 @@ const ActivityAccordion = ({
   );
 };
 
-/**
- * Individual Accordion Item
- */
 const AccordionItem = React.memo(
   ({
     group,
@@ -96,7 +87,6 @@ const AccordionItem = React.memo(
   }) => {
     const { label, items = [], key, service, actorUser, friendId } = group;
 
-    // Pagination for items
     const {
       paginatedData,
       currentPage,
@@ -106,7 +96,6 @@ const AccordionItem = React.memo(
       changePageSize,
     } = usePagination(items, PAGINATION.DEFAULT_PAGE_SIZE);
 
-    // Calculate stats
     const unreadCount = useMemo(
       () => items.filter((item) => !item.isRead).length,
       [items],
@@ -121,7 +110,6 @@ const AccordionItem = React.memo(
       [items],
     );
 
-    // Get accent color based on group type
     const accentColor = useMemo(() => {
       if (groupType === "service" && service) {
         return getEntityColor(service);
@@ -129,7 +117,6 @@ const AccordionItem = React.memo(
       return colors.primary_accent;
     }, [groupType, service, colors]);
 
-    // Get friend avatar and details for friend group type
     const friendInfo = useMemo(() => {
       if (groupType !== "friend" || !actorUser) return null;
 
@@ -151,7 +138,6 @@ const AccordionItem = React.memo(
       };
     }, [groupType, actorUser, label]);
 
-    // Generate avatar initials from name
     const avatarInitials = useMemo(() => {
       if (!label) return null;
       const words = label.split(" ").filter(Boolean);
@@ -161,7 +147,6 @@ const AccordionItem = React.memo(
       return label.substring(0, 2).toUpperCase();
     }, [label]);
 
-    // Generate consistent avatar color based on friendId or label
     const avatarBgColor = useMemo(() => {
       const seed = friendId || label || "default";
       const colors = [
@@ -202,7 +187,7 @@ const AccordionItem = React.memo(
           }),
         }}
       >
-        {/* Header */}
+
         <Box
           onClick={onToggle}
           sx={{
@@ -219,7 +204,7 @@ const AccordionItem = React.memo(
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            {/* Friend Avatar - Only for friend group type */}
+
             {groupType === "friend" && (
               <Avatar
                 src={friendInfo?.image}
@@ -238,9 +223,8 @@ const AccordionItem = React.memo(
               </Avatar>
             )}
 
-            {/* Friend Info Container */}
             <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
-              {/* Group Label / Friend Name */}
+
               <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                 <Typography
                   variant="subtitle1"
@@ -252,7 +236,6 @@ const AccordionItem = React.memo(
                   {label}
                 </Typography>
 
-                {/* Item Count */}
                 <Chip
                   size="small"
                   label={`${items.length} ${items.length === 1 ? "item" : "items"}`}
@@ -264,7 +247,6 @@ const AccordionItem = React.memo(
                   }}
                 />
 
-                {/* Unread Badge */}
                 {unreadCount > 0 && (
                   <Badge
                     badgeContent={unreadCount}
@@ -287,7 +269,6 @@ const AccordionItem = React.memo(
                 )}
               </Box>
 
-              {/* Friend Details - Only for friend group type when expanded or always show email */}
               {groupType === "friend" && friendInfo && (
                 <Box
                   sx={{
@@ -297,7 +278,7 @@ const AccordionItem = React.memo(
                     flexWrap: "wrap",
                   }}
                 >
-                  {/* Email */}
+
                   {friendInfo.email && (
                     <Tooltip title="Email" arrow placement="top">
                       <Box
@@ -319,7 +300,6 @@ const AccordionItem = React.memo(
                     </Tooltip>
                   )}
 
-                  {/* Phone - Show if available */}
                   {friendInfo.phone && (
                     <Tooltip title="Phone" arrow placement="top">
                       <Box
@@ -341,7 +321,6 @@ const AccordionItem = React.memo(
                     </Tooltip>
                   )}
 
-                  {/* Location - Show if available */}
                   {friendInfo.location && (
                     <Tooltip title="Location" arrow placement="top">
                       <Box
@@ -363,7 +342,6 @@ const AccordionItem = React.memo(
                     </Tooltip>
                   )}
 
-                  {/* Username - Show if different from name */}
                   {friendInfo.username && friendInfo.username !== label && (
                     <Tooltip title="Username" arrow placement="top">
                       <Box
@@ -390,7 +368,7 @@ const AccordionItem = React.memo(
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            {/* Total Amount (if applicable) */}
+
             {totalAmount > 0 && (
               <Typography
                 variant="body2"
@@ -407,7 +385,6 @@ const AccordionItem = React.memo(
               </Typography>
             )}
 
-            {/* Expand Icon */}
             <IconButton
               size="small"
               sx={{
@@ -421,21 +398,20 @@ const AccordionItem = React.memo(
           </Box>
         </Box>
 
-        {/* Content */}
         <Collapse in={isExpanded}>
           <Box
             sx={{
               borderTop: `1px solid ${colors.border_color}`,
             }}
           >
-            {/* Activity Cards Container - No fixed height, parent handles scroll */}
+
             <Box
               sx={{
                 p: 2,
                 pt: 1,
               }}
             >
-              {/* Activity Cards */}
+
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
                 {paginatedData.map((activity) => (
                   <ActivityCard
@@ -450,7 +426,6 @@ const AccordionItem = React.memo(
               </Box>
             </Box>
 
-            {/* Pagination - Fixed at bottom, outside scroll area */}
             {showPagination &&
               items.length > PAGINATION.PAGE_SIZE_OPTIONS[0] && (
                 <Box
@@ -466,7 +441,7 @@ const AccordionItem = React.memo(
                     backgroundColor: "var(--color-secondary-bg)",
                   }}
                 >
-                  {/* Per Page Selector */}
+
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                     <Typography
                       variant="caption"
@@ -491,7 +466,6 @@ const AccordionItem = React.memo(
                     />
                   </Box>
 
-                  {/* Pagination Controls - Only if more than 1 page */}
                   {totalPages > 1 && (
                     <Pagination
                       count={totalPages}
@@ -512,7 +486,6 @@ const AccordionItem = React.memo(
                     />
                   )}
 
-                  {/* Items Count */}
                   <Typography
                     variant="caption"
                     sx={{ color: colors.tertiary_text, fontSize: "0.7rem" }}

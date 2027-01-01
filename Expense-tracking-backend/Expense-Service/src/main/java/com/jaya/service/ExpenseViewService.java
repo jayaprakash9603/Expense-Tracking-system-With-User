@@ -14,11 +14,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -28,17 +23,9 @@ public class ExpenseViewService {
     private final BudgetServices budgetService;
     private final CategoryServiceWrapper categoryService;
 
-    
-
-
-
-
-
-
     public ExpenseViewDTO getExpenseDetailedView(Integer expenseId, Integer userId) {
         log.debug("Building detailed view for expense {} UserDTO {}", expenseId, userId);
 
-        
         Expense expense = expenseService.getExpenseById(expenseId, userId);
         if (expense == null) {
             throw new RuntimeException("Expense not found with ID: " + expenseId);
@@ -46,7 +33,6 @@ public class ExpenseViewService {
 
         ExpenseDetails details = expense.getExpense();
 
-        
         ExpenseViewDTO.ExpenseViewDTOBuilder builder = ExpenseViewDTO.builder()
                 .id(expense.getId())
                 .date(expense.getDate())
@@ -54,7 +40,6 @@ public class ExpenseViewService {
                 .isBill(expense.isBill())
                 .userId(expense.getUserId());
 
-        
         if (details != null) {
             builder.expenseName(details.getExpenseName())
                     .amount(details.getAmount())
@@ -65,23 +50,16 @@ public class ExpenseViewService {
                     .creditDue(details.getCreditDue());
         }
 
-        
         builder.category(buildCategoryInfo(expense, userId));
 
-        
         builder.paymentMethodInfo(buildPaymentMethodInfo(expense, userId));
 
-        
         builder.linkedBudgets(buildBudgetInfoList(expense, userId));
 
-        
         builder.occurrenceInfo(buildOccurrenceInfo(expense, userId));
 
         return builder.build();
     }
-
-    
-
 
     private ExpenseViewDTO.CategoryInfo buildCategoryInfo(Expense expense, Integer userId) {
         if (expense.getCategoryId() == null || expense.getCategoryId() == 0) {
@@ -100,16 +78,13 @@ public class ExpenseViewService {
                         .build();
             }
 
-            
             List<Expense> categoryExpenses = expenseService.getExpensesByCategoryId(expense.getCategoryId(), userId);
             long totalCount = categoryExpenses != null ? categoryExpenses.size() : 0;
 
-            
             List<Expense> allUserExpenses = expenseService.getAllExpenses(userId);
             long totalUserExpenses = allUserExpenses != null ? allUserExpenses.size() : 0;
             double percentageOfTotal = totalUserExpenses > 0 ? (totalCount * 100.0 / totalUserExpenses) : 0;
 
-            
             DoubleSummaryStatistics amountStats = new DoubleSummaryStatistics();
             LocalDate firstExpense = null;
             LocalDate lastExpense = null;
@@ -164,9 +139,6 @@ public class ExpenseViewService {
         }
     }
 
-    
-
-
     private ExpenseViewDTO.PaymentMethodInfo buildPaymentMethodInfo(Expense expense, Integer userId) {
         ExpenseDetails details = expense.getExpense();
         if (details == null || details.getPaymentMethod() == null) {
@@ -176,16 +148,14 @@ public class ExpenseViewService {
         String paymentMethod = details.getPaymentMethod();
 
         try {
-            
+
             List<Expense> pmExpenses = expenseService.getExpensesByPaymentMethod(paymentMethod, userId);
             long totalCount = pmExpenses != null ? pmExpenses.size() : 0;
 
-            
             List<Expense> allUserExpenses = expenseService.getAllExpenses(userId);
             long totalUserExpenses = allUserExpenses != null ? allUserExpenses.size() : 0;
             double percentageOfTotal = totalUserExpenses > 0 ? (totalCount * 100.0 / totalUserExpenses) : 0;
 
-            
             DoubleSummaryStatistics amountStats = new DoubleSummaryStatistics();
             LocalDate firstExpense = null;
             LocalDate lastExpense = null;
@@ -238,9 +208,6 @@ public class ExpenseViewService {
         }
     }
 
-    
-
-
     private List<ExpenseViewDTO.BudgetInfo> buildBudgetInfoList(Expense expense, Integer userId) {
         Set<Integer> budgetIds = expense.getBudgetIds();
         if (budgetIds == null || budgetIds.isEmpty()) {
@@ -281,9 +248,6 @@ public class ExpenseViewService {
         return budgetInfoList;
     }
 
-    
-
-
     private ExpenseViewDTO.OccurrenceInfo buildOccurrenceInfo(Expense expense, Integer userId) {
         ExpenseDetails details = expense.getExpense();
         if (details == null || details.getExpenseName() == null || details.getExpenseName().isEmpty()) {
@@ -295,7 +259,7 @@ public class ExpenseViewService {
         String expenseName = details.getExpenseName();
 
         try {
-            
+
             List<Expense> similarExpenses = expenseService.searchExpensesByName(expenseName, userId);
 
             if (similarExpenses == null || similarExpenses.isEmpty()) {
@@ -310,7 +274,6 @@ public class ExpenseViewService {
                         .build();
             }
 
-            
             LocalDate now = LocalDate.now();
             LocalDate startOfMonth = now.withDayOfMonth(1);
             LocalDate startOfYear = now.withDayOfYear(1);
@@ -337,7 +300,6 @@ public class ExpenseViewService {
                     .max(LocalDate::compareTo)
                     .orElse(expense.getDate());
 
-            
             DoubleSummaryStatistics amountStats = similarExpenses.stream()
                     .filter(e -> e.getExpense() != null)
                     .mapToDouble(e -> e.getExpense().getAmount())
@@ -365,9 +327,6 @@ public class ExpenseViewService {
         }
     }
 
-    
-
-
     private String formatPaymentMethodName(String paymentMethod) {
         if (paymentMethod == null)
             return "Unknown";
@@ -388,7 +347,7 @@ public class ExpenseViewService {
             case "netbanking":
                 return "Net Banking";
             default:
-                
+
                 return paymentMethod.replaceAll("([A-Z])", " $1")
                         .trim()
                         .substring(0, 1).toUpperCase() +
@@ -397,9 +356,6 @@ public class ExpenseViewService {
                                 .substring(1);
         }
     }
-
-    
-
 
     private String determineBudgetStatus(BudgetModel BudgetModel) {
         LocalDate now = LocalDate.now();
@@ -425,5 +381,4 @@ public class ExpenseViewService {
         return "ACTIVE";
     }
 }
-
 

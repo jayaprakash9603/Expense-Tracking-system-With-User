@@ -15,9 +15,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-
-
-
 @Service
 @RequiredArgsConstructor
 public class ExpenseServiceImpl implements ExpenseService {
@@ -30,7 +27,6 @@ public class ExpenseServiceImpl implements ExpenseService {
     private final ExpenseBillService expenseBillService;
     private final ExpenseCategoryService expenseCategoryService;
 
-    
     @Override
     public ExpenseCoreService getCoreService() {
         return expenseCoreService;
@@ -66,7 +62,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCategoryService;
     }
 
-    
     @Override
     public ExpenseDTO addExpense(ExpenseDTO expenseDTO, Integer userId) throws Exception {
         return expenseCoreService.addExpense(expenseDTO, userId);
@@ -112,7 +107,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         expenseBillService.deleteAllExpenses(userId, expenses);
     }
 
-    
     @Override
     public List<Expense> addMultipleExpenses(List<Expense> expenses, Integer userId) throws Exception {
         return expenseCoreService.addMultipleExpenses(expenses, userId);
@@ -139,7 +133,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCoreService.saveExpenses(expenseDTOs, userId);
     }
 
-    
     @Override
     public Expense getExpenseById(Integer id, Integer userId) {
         return expenseCoreService.getExpenseById(id, userId);
@@ -170,7 +163,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCoreService.getExpensesByUserAndSort(userId, sortOrder);
     }
 
-    
     @Override
     public List<Expense> getExpensesByDate(LocalDate date, Integer userId) {
         return expenseQueryService.getExpensesByDate(date, userId);
@@ -221,7 +213,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.getExpensesByMonth(year, month);
     }
 
-    
     @Override
     public List<Expense> searchExpensesByName(String expenseName, Integer userId) {
         return expenseQueryService.searchExpensesByName(expenseName, userId);
@@ -234,7 +225,6 @@ public class ExpenseServiceImpl implements ExpenseService {
                 maxAmount, userId);
     }
 
-    
     @Override
     public List<Expense> getExpensesByType(String type, Integer userId) {
         return expenseQueryService.getExpensesByType(type, userId);
@@ -255,7 +245,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.getLossExpenses(userId);
     }
 
-    
     @Override
     public List<Expense> getTopNExpenses(int n, Integer userId) {
         return expenseQueryService.getTopNExpenses(n, userId);
@@ -271,7 +260,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.getTopLosses(userId);
     }
 
-    
     @Override
     public List<ExpenseDetails> getExpenseDetailsByAmount(double amount, Integer userId) {
         return expenseQueryService.getExpenseDetailsByAmount(amount, userId);
@@ -287,7 +275,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.getExpensesByName(expenseName, userId);
     }
 
-    
     @Override
     public List<Expense> getExpensesByCategoryId(Integer categoryId, Integer userId) {
         return expenseCategoryService.getExpensesByCategoryId(categoryId, userId);
@@ -304,7 +291,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCategoryService.getAllExpensesByCategories(userId);
     }
 
-    
     @Override
     public Expense getExpensesBeforeDate(Integer userId, String expenseName, LocalDate date) {
         return expenseQueryService.getExpensesBeforeDate(userId, expenseName, date);
@@ -354,7 +340,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.getFilteredExpensesByPaymentMethod(userId, rangeType, offset, flowType);
     }
 
-    
     @Override
     public MonthlySummary getMonthlySummary(Integer year, Integer month, Integer userId) {
         return expenseAnalyticsService.getMonthlySummary(year, month, userId);
@@ -381,7 +366,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseAnalyticsService.generateExpenseSummary(userId);
     }
 
-    
     @Override
     public Map<String, Double> getTotalByDate(Integer userId) {
         return expenseAnalyticsService.getTotalByDate(userId);
@@ -417,7 +401,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCategoryService.getTotalByCategory(userId);
     }
 
-    
     @Override
     public Map<String, Double> getPaymentWiseTotalForCurrentMonth(Integer userId) {
         return expenseAnalyticsService.getPaymentWiseTotalForCurrentMonth(userId);
@@ -454,7 +437,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseAnalyticsService.getTotalExpensesGroupedByPaymentMethod(userId);
     }
 
-    
     @Override
     public Map<String, Object> getExpenseNameOverTime(Integer userId, int year, int limit) throws Exception {
         return expenseAnalyticsService.getExpenseNameOverTime(userId, year, limit);
@@ -526,7 +508,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseAnalyticsService.getExpenseDistributionCurrentMonth(userId);
     }
 
-    
     @Override
     public List<String> getTopExpenseNames(int topN, Integer userId) {
         return expenseUtilityService.getTopExpenseNames(topN, userId);
@@ -582,7 +563,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseUtilityService.getExpensesTypes();
     }
 
-    
     @Override
     public Map<String, List<Map<String, Object>>> getExpensesGroupedByDate(Integer userId, String sortOrder) {
         return expenseUtilityService.getExpensesGroupedByDate(userId, sortOrder);
@@ -608,7 +588,6 @@ public class ExpenseServiceImpl implements ExpenseService {
                 type);
     }
 
-    
     @Override
     public String getCommentsForExpense(Integer expenseId, Integer userId) {
         return expenseCoreService.getCommentsForExpense(expenseId, userId);
@@ -619,7 +598,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseCoreService.removeCommentFromExpense(expenseId, userId);
     }
 
-    
     @Override
     public ExpenseReport generateExpenseReport(Integer expenseId, Integer userId) {
         return expenseReportService.generateExpenseReport(expenseId, userId);
@@ -646,7 +624,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseReportService.generateAndSendMonthlyReport(request);
     }
 
-    
     @Override
     public List<ExpenseDTO> validateAndProcessExpenses(List<ExpenseDTO> expenses) {
         return expenseUtilityService.validateAndProcessExpenses(expenses);
@@ -687,5 +664,4 @@ public class ExpenseServiceImpl implements ExpenseService {
         return expenseQueryService.searchExpensesFuzzy(userId, query, limit);
     }
 }
-
 

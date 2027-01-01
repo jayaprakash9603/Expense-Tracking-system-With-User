@@ -26,7 +26,6 @@ export const cashflowCache = {
       const entry = { data, expiry: Date.now() + ttl };
       localStorage.setItem(getCacheKey(key), JSON.stringify(entry));
     } catch {
-      /* storage full */
     }
   },
 

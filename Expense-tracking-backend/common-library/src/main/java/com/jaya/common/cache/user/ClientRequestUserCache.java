@@ -5,7 +5,6 @@ import com.jaya.common.dto.UserDTO;
 import java.util.HashMap;
 import java.util.Map;
 
-/** L1 per-request cache for user profiles in consuming microservices. */
 public final class ClientRequestUserCache {
 
     private static final ThreadLocal<Map<Integer, UserDTO>> BY_ID = ThreadLocal.withInitial(HashMap::new);

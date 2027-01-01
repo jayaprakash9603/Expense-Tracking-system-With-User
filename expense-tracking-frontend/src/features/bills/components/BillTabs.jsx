@@ -52,7 +52,7 @@ const BillTabs = ({ activeTab, onTabChange, billStats }) => {
           "& .MuiTabs-flexContainer": {
             position: "relative",
           },
-          // Add smooth background transition for the entire tab container
+
           transition: "background-color 0.3s ease",
         }}
       >
@@ -62,10 +62,10 @@ const BillTabs = ({ activeTab, onTabChange, billStats }) => {
           label={`All Bills (${billStats?.total || 0})`}
           sx={{
             "& .MuiSvgIcon-root": {
-              transition: "transform 0.2s ease", // Icon animation
+              transition: "transform 0.2s ease",
             },
             "&.Mui-selected .MuiSvgIcon-root": {
-              transform: "rotate(360deg)", // Icon rotation on selection
+              transform: "rotate(360deg)",
             },
           }}
         />
@@ -78,7 +78,7 @@ const BillTabs = ({ activeTab, onTabChange, billStats }) => {
               transition: "transform 0.2s ease",
             },
             "&.Mui-selected .MuiSvgIcon-root": {
-              transform: "translateY(-2px)", // Upward movement for income
+              transform: "translateY(-2px)",
             },
           }}
         />
@@ -91,7 +91,7 @@ const BillTabs = ({ activeTab, onTabChange, billStats }) => {
               transition: "transform 0.2s ease",
             },
             "&.Mui-selected .MuiSvgIcon-root": {
-              transform: "translateY(2px)", // Downward movement for expense
+              transform: "translateY(2px)",
             },
           }}
         />

@@ -2,12 +2,12 @@ import React from "react";
 import { Draggable } from "react-beautiful-dnd";
 import {
   Box,
-  Checkbox,
   IconButton,
   Typography,
   Chip,
   Tooltip,
 } from "@mui/material";
+import { AppCheckbox } from "../../ui";
 import {
   DragIndicator as DragIcon,
   Visibility as VisibilityIcon,
@@ -15,10 +15,6 @@ import {
 } from "@mui/icons-material";
 import { getDraggableItemStyles, getChipStyles } from "./customizationStyles";
 
-/**
- * SectionItem - Single draggable section item
- * Follows Single Responsibility: Only renders one section item
- */
 const SectionItem = ({
   section,
   index,
@@ -50,7 +46,8 @@ const SectionItem = ({
             "&:active": { cursor: "grabbing" },
           }}
         >
-          <Checkbox
+          <AppCheckbox
+            size="small"
             checked={isSelected}
             onChange={() => onSelect(section.id)}
             onClick={(e) => e.stopPropagation()}
@@ -60,7 +57,6 @@ const SectionItem = ({
               color: isActive
                 ? (colors.primary_accent || "#14b8a6")
                 : colors.secondary_text,
-              "&.Mui-checked": { color: "var(--color-primary-accent)" || "#14b8a6" },
             }}
           />
           <Box

@@ -43,7 +43,6 @@ const BillHeader = ({
   const reportsEnabled = isFeatureEnabledInState(featureFlags, SUB_FEATURE_KEYS.BILLS_REPORTS);
   const calendarEnabled = isFeatureEnabledInState(featureFlags, SUB_FEATURE_KEYS.BILLS_CALENDAR);
 
-  // Shared button styles for reusability
   const baseButtonSx = {
     fontWeight: 600,
     px: 2.5,
@@ -92,7 +91,7 @@ const BillHeader = ({
   );
 
   const handleDirectCreateBill = () => {
-    // Utilize existing menu routing logic by calling onMenuItemClick with 'new'
+
     onMenuItemClick("new");
   };
 

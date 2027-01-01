@@ -147,7 +147,7 @@ const chatReducer = (state = initialState, action) => {
     case FETCH_CONVERSATIONS_LIST:
       return { ...state, conversationsLoading: true, error: null };
     case FETCH_CONVERSATIONS_LIST_SUCCESS: {
-      // Map backend response to frontend expected format
+
       const mappedConversations = (action.payload || []).map((conv) => ({
         ...conv,
         lastMessageTime: conv.timestamp || conv.lastMessageTime,
@@ -200,10 +200,9 @@ const chatReducer = (state = initialState, action) => {
         message.conversationId || message.sender?.id || message.senderId;
       const existingMessages = state.oneToOneMessages[conversationId] || [];
 
-      // Check by id first (for status updates on existing messages)
       const existingById = existingMessages.find((m) => m.id === message.id);
       if (existingById) {
-        // Update existing message with new status (delivered/read)
+
         return {
           ...state,
           oneToOneMessages: {
@@ -215,7 +214,6 @@ const chatReducer = (state = initialState, action) => {
         };
       }
 
-      // Check for optimistic message by tempId
       if (message.tempId) {
         const existingByTempId = existingMessages.find(
           (m) => m.tempId === message.tempId,
@@ -235,11 +233,9 @@ const chatReducer = (state = initialState, action) => {
         }
       }
 
-      // Match optimistic message by content+timestamp (sender confirmation)
-      // This handles when server returns message without tempId
       const pendingMatch = existingMessages.find((m) => {
         if (!m.pending && !m.tempId) return false;
-        // Match by content and approximate timestamp (within 10 seconds)
+
         const sameContent = m.content === message.content;
         const timeDiff = Math.abs(
           new Date(m.timestamp).getTime() -
@@ -249,7 +245,7 @@ const chatReducer = (state = initialState, action) => {
       });
 
       if (pendingMatch) {
-        // Replace pending/optimistic message with confirmed one
+
         return {
           ...state,
           oneToOneMessages: {
@@ -264,7 +260,6 @@ const chatReducer = (state = initialState, action) => {
         };
       }
 
-      // New message from other user - add it
       return {
         ...state,
         oneToOneMessages: {
@@ -274,7 +269,6 @@ const chatReducer = (state = initialState, action) => {
       };
     }
 
-    // Batch receive multiple messages in one update (optimized for rapid messaging)
     case RECEIVE_MESSAGES_BATCH: {
       const messages = action.payload;
       const newMessages = { ...state.oneToOneMessages };
@@ -284,7 +278,6 @@ const chatReducer = (state = initialState, action) => {
           message.conversationId || message.sender?.id || message.senderId;
         const existing = newMessages[conversationId] || [];
 
-        // Check by ID first (status update on existing message)
         const existingById = existing.find((m) => m.id === message.id);
         if (existingById) {
           newMessages[conversationId] = existing.map((m) =>
@@ -293,7 +286,6 @@ const chatReducer = (state = initialState, action) => {
           return;
         }
 
-        // Check by tempId (optimistic confirmation)
         if (message.tempId) {
           const existingByTempId = existing.find(
             (m) => m.tempId === message.tempId,
@@ -308,7 +300,6 @@ const chatReducer = (state = initialState, action) => {
           }
         }
 
-        // Match by content+timestamp for sender confirmation
         const pendingMatch = existing.find((m) => {
           if (!m.pending && !m.tempId) return false;
           const sameContent = m.content === message.content;
@@ -329,7 +320,6 @@ const chatReducer = (state = initialState, action) => {
           return;
         }
 
-        // New message - add it
         newMessages[conversationId] = [...existing, message];
       });
 
@@ -339,7 +329,6 @@ const chatReducer = (state = initialState, action) => {
       };
     }
 
-    // Add optimistic message immediately before server confirmation
     case ADD_OPTIMISTIC_MESSAGE: {
       const { message, conversationId } = action.payload;
       const existingMessages = state.oneToOneMessages[conversationId] || [];
@@ -355,7 +344,6 @@ const chatReducer = (state = initialState, action) => {
       };
     }
 
-    // Confirm optimistic message after server response
     case CONFIRM_OPTIMISTIC_MESSAGE: {
       const { tempId, confirmedMessage, conversationId } = action.payload;
       const existingMessages = state.oneToOneMessages[conversationId] || [];
@@ -438,7 +426,6 @@ const chatReducer = (state = initialState, action) => {
       return { ...state, oneToOneMessages: updatedOneToOneMessages };
     }
 
-    // Update message delivery/read status (tick -> double tick -> blue tick)
     case UPDATE_MESSAGE_STATUS: {
       const { messageId, conversationId, status } = action.payload;
       const messages = state.oneToOneMessages[conversationId];

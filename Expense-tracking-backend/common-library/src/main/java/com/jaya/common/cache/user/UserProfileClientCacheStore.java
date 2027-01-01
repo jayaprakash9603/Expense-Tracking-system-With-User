@@ -8,10 +8,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
-/**
- * L2 Caffeine cache for {@link UserDTO} in consuming microservices.
- * Eviction: TTL + max-size. Null results are not cached.
- */
 public class UserProfileClientCacheStore {
 
     private final Cache<Integer, UserDTO> byId;

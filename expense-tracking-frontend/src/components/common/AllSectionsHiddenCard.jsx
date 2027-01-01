@@ -3,18 +3,6 @@ import { Box, Typography, Button } from "@mui/material";
 import { VisibilityOff, Settings } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * AllSectionsHiddenCard - Reusable component displayed when all sections are hidden
- *
- * Props:
- * - title: Main heading text (default: "All Sections Hidden")
- * - message: Description message (default: "You've hidden all sections...")
- * - icon: Custom icon component (default: VisibilityOff)
- * - onCustomize: Callback to open customization modal (optional)
- * - customizeButtonLabel: Label for customize button (default: "Customize Layout")
- * - height: Container height (default: 300)
- * - showCustomizeButton: Whether to show the customize button (default: true)
- */
 export default function AllSectionsHiddenCard({
   title = "All Sections Hidden",
   message = "You've hidden all sections from this view. Use the customization options to restore them.",

@@ -36,7 +36,7 @@ public class CategoryExpenseEventConsumer {
 
         for (Object rawPayload : eventsRaw) {
             try {
-                // Unwrap ConsumerRecord if needed (monolithic mode)
+
                 Object actualPayload = rawPayload;
                 while (actualPayload instanceof ConsumerRecord) {
                     actualPayload = ((ConsumerRecord<?, ?>) actualPayload).value();

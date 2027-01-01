@@ -39,22 +39,15 @@ import "../../payment-methods/styles/PaymentReport.css";
 
 const COLORS = getChartColors();
 
-/**
- * All Budgets Report Component
- * Displays comprehensive budget analytics with overview, category breakdown, payment method breakdown, and individual budgets
- */
 const AllBudgetsReport = () => {
   const { colors, mode } = useTheme();
   const { friendId } = useParams();
   const navigate = useNavigate();
 
-  // Layout configuration for section customization
   const layoutConfig = useBudgetReportLayout();
 
-  // Check if all sections are hidden early
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
 
-  // State for customization modal
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
   const {
@@ -219,7 +212,6 @@ const AllBudgetsReport = () => {
     }
   };
 
-  // Three-dot menu using reusable component
   const reportHeaderActions = (
     <ReportActionsMenu
       exportFeatureKey={SUB_FEATURE_KEYS.BUDGETS_EXPORT}
@@ -231,7 +223,6 @@ const AllBudgetsReport = () => {
     />
   );
 
-  // If all sections are hidden, show AllSectionsHiddenCard immediately (no loading/skeleton)
   if (allSectionsHidden) {
     return (
       <div
@@ -278,7 +269,6 @@ const AllBudgetsReport = () => {
     );
   }
 
-  // Render aligned skeleton based on visible sections order
   if (loading) {
     return (
       <div
@@ -457,7 +447,6 @@ const AllBudgetsReport = () => {
         </div>
       ) : null}
 
-      {/* Render sections in the order defined by layout config */}
       <div
         className="charts-grid"
         style={{
@@ -696,7 +685,6 @@ const AllBudgetsReport = () => {
         })()}
       </div>
 
-      {/* Customization Modal */}
       <BudgetReportCustomizationModal
         open={customizationOpen}
         onClose={() => setCustomizationOpen(false)}

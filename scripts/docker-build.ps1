@@ -1,12 +1,3 @@
-# Build versioned Docker images for monolith + frontend (local).
-# Maven builds the monolith JAR outside Docker (reuses target/*.jar if present).
-#
-# Usage:
-#   .\scripts\docker-build.ps1              # reuse JAR if present, else mvn + docker build
-#   .\scripts\docker-build.ps1 -RebuildJar  # force mvn clean install -P monolithic
-#   .\scripts\docker-build.ps1 -WithGitSha  # also tag :<version>-<gitsha>
-#   .\scripts\docker-build.ps1 -Push        # push version + latest tags to registry
-
 param(
     [switch]$RebuildJar,
     [switch]$WithGitSha,

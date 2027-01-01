@@ -1,6 +1,6 @@
 export const emojiCategories = {
   "Smileys & People": [
-    // Basic Smileys
+
     "😀",
     "😃",
     "😄",
@@ -113,7 +113,6 @@ export const emojiCategories = {
     "😿",
     "😾",
 
-    // People & Body Parts
     "👶",
     "🧒",
     "👦",
@@ -281,7 +280,6 @@ export const emojiCategories = {
     "🧗‍♂️",
     "🧗‍♀️",
 
-    // Hand Gestures & Body Parts
     "👋",
     "🤚",
     "🖐️",
@@ -343,7 +341,7 @@ export const emojiCategories = {
   ],
 
   "Animals & Nature": [
-    // Mammals
+
     "🐶",
     "🐱",
     "🐭",
@@ -409,7 +407,6 @@ export const emojiCategories = {
     "🐾",
     "🦒",
 
-    // Birds
     "🐔",
     "🐓",
     "🐣",
@@ -432,7 +429,6 @@ export const emojiCategories = {
     "🐦‍🔥",
     "🪽",
 
-    // Marine Life & Reptiles
     "🦈",
     "🐙",
     "🦑",
@@ -480,7 +476,6 @@ export const emojiCategories = {
     "🐚",
     "🪸",
 
-    // Plants & Trees
     "🌲",
     "🌳",
     "🌴",
@@ -541,7 +536,6 @@ export const emojiCategories = {
     "🪨",
     "🪵",
 
-    // Weather & Sky
     "🌞",
     "🌝",
     "🌛",
@@ -595,7 +589,7 @@ export const emojiCategories = {
   ],
 
   "Food & Drink": [
-    // Fruits
+
     "🍎",
     "🍏",
     "🍐",
@@ -617,7 +611,6 @@ export const emojiCategories = {
     "🫒",
     "🥑",
 
-    // Vegetables
     "🍆",
     "🥦",
     "🥬",
@@ -634,7 +627,6 @@ export const emojiCategories = {
     "🥜",
     "🌰",
 
-    // Bread & Dairy
     "🥐",
     "🥯",
     "🍞",
@@ -697,7 +689,6 @@ export const emojiCategories = {
     "🍪",
     "🍯",
 
-    // Drinks
     "🥛",
     "🍼",
     "☕",
@@ -718,7 +709,6 @@ export const emojiCategories = {
     "🧊",
     "🫖",
 
-    // Utensils
     "🥄",
     "🍴",
     "🍽️",
@@ -731,7 +721,7 @@ export const emojiCategories = {
   ],
 
   "Activities & Sports": [
-    // Ball Sports
+
     "⚽",
     "🏀",
     "🏈",
@@ -753,7 +743,6 @@ export const emojiCategories = {
     "🥅",
     "⛳",
 
-    // Recreation & Activities
     "🪁",
     "🏹",
     "🎣",
@@ -875,7 +864,7 @@ export const emojiCategories = {
   ],
 
   "Travel & Places": [
-    // Transportation
+
     "🚗",
     "🚕",
     "🚙",
@@ -950,7 +939,6 @@ export const emojiCategories = {
     "🛑",
     "🚧",
 
-    // Buildings & Places
     "🏠",
     "🏡",
     "🏘️",
@@ -1024,7 +1012,6 @@ export const emojiCategories = {
     "⛺",
     "🛖",
 
-    // Geography & Landmarks
     "🌍",
     "🌎",
     "🌏",
@@ -1074,7 +1061,7 @@ export const emojiCategories = {
   ],
 
   "Objects & Technology": [
-    // Electronics
+
     "⌚",
     "📱",
     "📲",
@@ -1138,7 +1125,6 @@ export const emojiCategories = {
     "🪛",
     "🪝",
 
-    // Money & Business
     "💸",
     "💵",
     "💴",
@@ -1197,7 +1183,6 @@ export const emojiCategories = {
     "🧲",
     "🪜",
 
-    // Household Items
     "🧹",
     "🧺",
     "🧻",
@@ -1256,7 +1241,7 @@ export const emojiCategories = {
   ],
 
   "Symbols & Flags": [
-    // Hearts & Love
+
     "❤️",
     "🧡",
     "💛",
@@ -1281,7 +1266,6 @@ export const emojiCategories = {
     "💍",
     "💎",
 
-    // Religious & Spiritual
     "☮️",
     "✝️",
     "☪️",
@@ -1307,7 +1291,6 @@ export const emojiCategories = {
     "♒",
     "♓",
 
-    // Arrows & Directions
     "⬆️",
     "↗️",
     "➡️",
@@ -1331,7 +1314,6 @@ export const emojiCategories = {
     "🔝",
     "🛐",
 
-    // Math & Science
     "⚛️",
     "🔬",
     "🧪",
@@ -1389,7 +1371,6 @@ export const emojiCategories = {
     "⚛️",
     "🧮",
 
-    // Warning & Info Signs
     "⚠️",
     "🚸",
     "⛔",
@@ -1424,7 +1405,6 @@ export const emojiCategories = {
     "🔜",
     "🔝",
 
-    // Numbers & Letters
     "🔢",
     "🔣",
     "ℹ️",
@@ -1491,7 +1471,6 @@ export const emojiCategories = {
     "🔳",
     "🔲",
 
-    // Punctuation & Symbols
     "🏁",
     "🚩",
     "🎌",
@@ -1764,7 +1743,7 @@ export const emojiCategories = {
   ],
 
   "Clothing & Accessories": [
-    // Clothing
+
     "👕",
     "👔",
     "👖",
@@ -1855,7 +1834,7 @@ export const emojiCategories = {
   ],
 
   "Office & School": [
-    // Writing & Office Supplies
+
     "✏️",
     "✒️",
     "🖋️",
@@ -1918,7 +1897,6 @@ export const emojiCategories = {
     "🧲",
     "🪜",
 
-    // Books & Education
     "📚",
     "📖",
     "📗",
@@ -1974,7 +1952,7 @@ export const emojiCategories = {
   ],
 
   "Medical & Health": [
-    // Medical Equipment
+
     "🏥",
     "🚑",
     "⚕️",

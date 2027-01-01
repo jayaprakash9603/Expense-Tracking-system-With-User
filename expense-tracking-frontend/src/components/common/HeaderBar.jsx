@@ -16,11 +16,6 @@ import { useTranslation } from "../../hooks/useTranslation";
 import GlobalHeaderMessageSlot from "./GlobalHeaderMessage/GlobalHeaderMessageSlot";
 import { InlineSearchBar, UniversalSearchModal } from "./UniversalSearch";
 
-/**
- * HeaderBar Component
- * Displays notifications icon, theme toggle, user profile with dropdown menu
- * Used in the main layout when not in friend view
- */
 const HeaderBar = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -38,7 +33,6 @@ const HeaderBar = () => {
     color: colors.icon_default,
   };
 
-  // Calculate total selected items for sharing
   const sharedSelection = useSelector((state) => state.sharedSelection) || {
     selectedExpenses: [],
     selectedCategories: [],
@@ -56,14 +50,12 @@ const HeaderBar = () => {
   const handleThemeToggle = () => {
     dispatch(toggleTheme());
 
-    // Update user settings in backend
     const newMode = isDark ? "light" : "dark";
     dispatch(updateUserSettings({ themeMode: newMode })).catch((error) => {
       console.error("Failed to update theme setting:", error);
     });
   };
 
-  // Get full lists to map names for CreateSharePage
   const expenses = useSelector((state) => state.expenses?.expenses);
   const categories = useSelector((state) => state.categories?.categories);
   const budgets = useSelector((state) => state.budgets?.budgets);
@@ -109,7 +101,6 @@ const HeaderBar = () => {
       };
     });
 
-    // CreateSharePage supports one type at a time - use the type with most items
     const typeCounts = {
       EXPENSE: expenseItems.length,
       CATEGORY: categoryItems.length,
@@ -141,7 +132,7 @@ const HeaderBar = () => {
 
   return (
     <>
-      {/* Universal Search Modal - Opens with Ctrl/Cmd + K */}
+
       <UniversalSearchModal />
 
       <div
@@ -150,29 +141,26 @@ const HeaderBar = () => {
           backgroundColor: "var(--color-primary-bg)",
         }}
       >
-        {/* Left Section: Empty or logo */}
+
         <div className="flex items-center gap-3">
-          {/* Placeholder for left content */}
+
         </div>
 
-        {/* Center Section: Global messages */}
         <div className="flex-1 flex justify-end px-2">
           <div className="w-full" style={{ maxWidth: 500 }}>
             <GlobalHeaderMessageSlot className="justify-end" />
           </div>
         </div>
 
-        {/* Right Section: Search, Masking Toggle, Theme Toggle & Profile */}
         <div
           className="flex items-center gap-3 sm:gap-4"
           style={{ color: colors.icon_default }}
         >
-          {/* Inline Search Bar */}
+
           <div id="header-search">
             <InlineSearchBar />
           </div>
 
-          {/* Masking Toggle Button */}
           <button
             id="header-masking"
             onClick={toggleMasking}
@@ -190,7 +178,6 @@ const HeaderBar = () => {
             )}
           </button>
 
-          {/* Theme Toggle Button */}
           <button
             id="header-theme"
             onClick={handleThemeToggle}
@@ -202,7 +189,7 @@ const HeaderBar = () => {
             }
           >
             {isDark ? (
-              // Sun Icon (Light Mode)
+
               <svg
                 className="w-5 h-5"
                 fill="currentColor"
@@ -216,7 +203,7 @@ const HeaderBar = () => {
                 />
               </svg>
             ) : (
-              // Moon Icon (Dark Mode)
+
               <svg
                 className="w-5 h-5"
                 fill="currentColor"
@@ -230,7 +217,6 @@ const HeaderBar = () => {
 
           <SystemErrorIndicator isDark={isDark} />
 
-          {/* Share Button */}
           {totalSelectedItems > 0 && (
             <div className="relative">
               <button
@@ -259,7 +245,6 @@ const HeaderBar = () => {
             </div>
           )}
 
-          {/* Notifications Button */}
           <div className="relative">
             <button
               id="header-notifications"
@@ -294,14 +279,12 @@ const HeaderBar = () => {
             </button>
           </div>
 
-          {/* Profile Dropdown */}
           <div id="header-profile">
             <ProfileDropdown />
           </div>
         </div>
       </div>
 
-      {/* Notifications Panel */}
       <NotificationsPanelRedux
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}

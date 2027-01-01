@@ -1,7 +1,3 @@
-// itemService.js
-// Central place to implement API calls for item names.
-// Currently returns a local dummy list; replace the internals with a real fetch to your backend when ready.
-
 import { api } from "../config/api";
 
 const dummyItemNames = [
@@ -63,7 +59,6 @@ const dummyItemNames = [
   "VPN Subscription",
 ];
 
-// simple in-memory cache to avoid repeated network calls
 let cachedItems = null;
 
 export async function getAllItems(forceRefresh = false) {
@@ -84,7 +79,7 @@ export async function getAllItems(forceRefresh = false) {
       } else if (Array.isArray(data.items)) {
         items = data.items;
       } else {
-        // flatten string values
+
         try {
           items = Object.values(data)
             .flat()
@@ -96,7 +91,7 @@ export async function getAllItems(forceRefresh = false) {
     }
 
     if (!items || items.length === 0) {
-      // fallback to bundled dummy list
+
       cachedItems = [...dummyItemNames];
     } else {
       cachedItems = items;
@@ -105,7 +100,7 @@ export async function getAllItems(forceRefresh = false) {
     return cachedItems;
   } catch (err) {
     console.error("itemService.getAllItems error:", err);
-    // on error, return the dummy list as fallback
+
     cachedItems = [...dummyItemNames];
     return cachedItems;
   }

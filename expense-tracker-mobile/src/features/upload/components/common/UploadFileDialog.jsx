@@ -22,7 +22,7 @@ export function UploadFileDialog({
     <AppDialog
       open={open}
       onOpenChange={(next) => {
-        // Keep the dialog open while the file is being processed.
+
         if (!next && !isProcessing) onClose();
       }}
       title={title}

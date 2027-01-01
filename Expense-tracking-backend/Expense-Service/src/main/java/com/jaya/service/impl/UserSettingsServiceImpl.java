@@ -14,24 +14,6 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -40,16 +22,6 @@ public class UserSettingsServiceImpl implements UserSettingsService {
 
     private final UserSettingsRepository settingsRepository;
     private final UserSettingsMapper settingsMapper;
-
-    
-
-
-
-
-
-
-
-
 
     @Override
     @Cacheable(value = "userSettings", key = "#userId")
@@ -65,54 +37,31 @@ public class UserSettingsServiceImpl implements UserSettingsService {
         return settingsMapper.toDTO(settings);
     }
 
-    
-
-
-
-
-
-
-
-
-
-
     @Override
     @CacheEvict(value = "userSettings", key = "#userId")
     public UserSettingsDTO updateUserSettings(Integer userId, UpdateUserSettingsRequest request) {
         log.debug("Updating settings for UserDTO ID: {}", userId);
 
-        
         if (request == null) {
             throw new IllegalArgumentException("Update request cannot be null");
         }
 
-        
         UserSettings settings = settingsRepository.findByUserId(userId)
                 .orElseGet(() -> createAndSaveDefaultSettings(userId));
 
-        
         settingsMapper.updateEntityFromRequest(settings, request);
 
-        
         UserSettings updatedSettings = settingsRepository.save(settings);
         log.info("Successfully updated settings for UserDTO ID: {}", userId);
 
         return settingsMapper.toDTO(updatedSettings);
     }
 
-    
-
-
-
-
-
-
     @Override
     @CacheEvict(value = "userSettings", key = "#userId")
     public UserSettingsDTO createDefaultSettings(Integer userId) {
         log.debug("Creating default settings for UserDTO ID: {}", userId);
 
-        
         if (settingsRepository.existsByUserId(userId)) {
             log.warn("Settings already exist for UserDTO ID: {}. Returning existing settings.", userId);
             return getUserSettings(userId);
@@ -121,13 +70,6 @@ public class UserSettingsServiceImpl implements UserSettingsService {
         UserSettings settings = createAndSaveDefaultSettings(userId);
         return settingsMapper.toDTO(settings);
     }
-
-    
-
-
-
-
-
 
     @Override
     @CacheEvict(value = "userSettings", key = "#userId")
@@ -143,45 +85,24 @@ public class UserSettingsServiceImpl implements UserSettingsService {
         log.info("Successfully deleted settings for UserDTO ID: {}", userId);
     }
 
-    
-
-
-
-
-
     @Override
     @Transactional(readOnly = true)
     public boolean settingsExist(Integer userId) {
         return settingsRepository.existsByUserId(userId);
     }
 
-    
-
-
-
-
-
-
     @Override
     @CacheEvict(value = "userSettings", key = "#userId")
     public UserSettingsDTO resetToDefaults(Integer userId) {
         log.debug("Resetting settings to defaults for UserDTO ID: {}", userId);
 
-        
         settingsRepository.deleteByUserId(userId);
 
-        
         UserSettings settings = createAndSaveDefaultSettings(userId);
         log.info("Successfully reset settings to defaults for UserDTO ID: {}", userId);
 
         return settingsMapper.toDTO(settings);
     }
-
-    
-
-
-
-
 
     private UserSettings createAndSaveDefaultSettings(Integer userId) {
         UserSettings defaultSettings = UserSettings.createDefaultSettings(userId);

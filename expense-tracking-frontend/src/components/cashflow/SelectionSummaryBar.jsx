@@ -245,7 +245,7 @@ const SelectionSummaryBar = ({
               <span style={{ letterSpacing: 0.5 }}>Clear</span>
             </button>
           </div>
-          {/* Expense list removed per request: only showing aggregated stats now */}
+
         </div>
       </div>
     </div>

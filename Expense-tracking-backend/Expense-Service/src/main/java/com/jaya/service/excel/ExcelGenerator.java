@@ -10,13 +10,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 
-
-
-
-
-
-
-
 public class ExcelGenerator<T> {
 
     private final ExcelColumnDefinition<T> columnDefinition;
@@ -25,9 +18,6 @@ public class ExcelGenerator<T> {
         this.columnDefinition = columnDefinition;
     }
 
-    
-
-
     public ByteArrayInputStream generate(List<T> entities) throws IOException {
         try (Workbook workbook = new XSSFWorkbook();
                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -35,13 +25,10 @@ public class ExcelGenerator<T> {
             Sheet sheet = workbook.createSheet(columnDefinition.getSheetName());
             CellStyle headerStyle = ExcelStyleFactory.createHeaderStyle(workbook);
 
-            
             createHeaderRow(sheet, headerStyle);
 
-            
             createDataRows(sheet, entities);
 
-            
             autoSizeColumns(sheet);
 
             workbook.write(out);
@@ -49,22 +36,13 @@ public class ExcelGenerator<T> {
         }
     }
 
-    
-
-
     public ByteArrayInputStream generateSingle(T entity) throws IOException {
         return generate(List.of(entity));
     }
 
-    
-
-
     public ByteArrayInputStream generateEmpty() throws IOException {
         return generate(List.of());
     }
-
-    
-
 
     private void createHeaderRow(Sheet sheet, CellStyle headerStyle) {
         Row headerRow = sheet.createRow(0);
@@ -74,9 +52,6 @@ public class ExcelGenerator<T> {
             ExcelCellWriter.createHeaderCell(headerRow, i, columns.get(i).getHeader(), headerStyle);
         }
     }
-
-    
-
 
     private void createDataRows(Sheet sheet, List<T> entities) {
         int rowIndex = 1;
@@ -92,9 +67,6 @@ public class ExcelGenerator<T> {
             }
         }
     }
-
-    
-
 
     private void autoSizeColumns(Sheet sheet) {
         if (sheet.getPhysicalNumberOfRows() > 0) {

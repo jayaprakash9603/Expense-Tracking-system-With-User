@@ -1,22 +1,3 @@
-/**
- * ConfirmationModal - Modal for simple confirmations (approve/decline)
- *
- * Usage:
- *   <ConfirmationModal
- *     open={showConfirm}
- *     onClose={() => setShowConfirm(false)}
- *     title="Confirm Delete"
- *     message="Are you sure you want to delete this item?"
- *     onConfirm={handleDelete}
- *     variant="danger"
- *   />
- *
- * Features:
- * - Pre-styled for confirmation prompts
- * - Three variants: default, danger, warning
- * - Optional data display
- * - Keyboard shortcuts (Y/N)
- */
 import React, { forwardRef, useEffect, useCallback } from "react";
 import PropTypes from "prop-types";
 import { Box, Button, Typography } from "@mui/material";
@@ -32,13 +13,12 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const ConfirmationModal = forwardRef(function ConfirmationModal(
   {
-    // Core props
+
     open,
     onClose,
     title = "Confirmation",
     message = "Are you sure you want to proceed?",
 
-    // Actions
     onConfirm,
     onDecline,
     confirmText = "Confirm",
@@ -46,25 +26,20 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
     confirmIcon,
     declineIcon,
 
-    // Variant
-    variant = "default", // 'default' | 'danger' | 'warning'
+    variant = "default",
 
-    // Optional data display
     data,
     dataLabels = {},
 
-    // Behavior
     loading = false,
     enableKeyboardShortcuts = true,
 
-    // AppModal pass-through
     ...rest
   },
   ref,
 ) {
   const { colors } = useTheme();
 
-  // Variant configurations
   const variantConfig = {
     default: {
       confirmColor: colors.primary_accent,
@@ -88,7 +63,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
 
   const config = variantConfig[variant] || variantConfig.default;
 
-  // Handle confirm
   const handleConfirm = useCallback(
     (event) => {
       onConfirm?.(event);
@@ -96,7 +70,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
     [onConfirm],
   );
 
-  // Handle decline
   const handleDecline = useCallback(
     (event) => {
       onDecline?.(event);
@@ -105,7 +78,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
     [onDecline, onClose],
   );
 
-  // Keyboard shortcuts
   useEffect(() => {
     if (!open || !enableKeyboardShortcuts || loading) return;
 
@@ -123,10 +95,8 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, enableKeyboardShortcuts, loading, handleConfirm, handleDecline]);
 
-  // Check if data exists
   const hasData = data && Object.keys(data).length > 0;
 
-  // Footer actions
   const footer = (
     <Box
       sx={{
@@ -136,7 +106,7 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
         justifyContent: hasData ? "space-between" : "center",
       }}
     >
-      {/* Decline Button */}
+
       <Button
         onClick={handleDecline}
         disabled={loading}
@@ -158,7 +128,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
         {declineText}
       </Button>
 
-      {/* Confirm Button */}
       <Button
         onClick={handleConfirm}
         disabled={loading}
@@ -201,7 +170,7 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
           py: hasData ? 1 : 2,
         }}
       >
-        {/* Icon */}
+
         {!hasData && (
           <Box
             sx={{
@@ -220,7 +189,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
           </Box>
         )}
 
-        {/* Message */}
         <Typography
           variant="body1"
           sx={{
@@ -234,7 +202,6 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
           {message}
         </Typography>
 
-        {/* Data display */}
         {hasData && (
           <Box
             sx={{
@@ -282,35 +249,35 @@ const ConfirmationModal = forwardRef(function ConfirmationModal(
 });
 
 ConfirmationModal.propTypes = {
-  /** Control visibility */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Modal title */
+
   title: PropTypes.string,
-  /** Confirmation message */
+
   message: PropTypes.node,
-  /** Confirm action handler */
+
   onConfirm: PropTypes.func,
-  /** Decline action handler */
+
   onDecline: PropTypes.func,
-  /** Confirm button text */
+
   confirmText: PropTypes.string,
-  /** Decline button text */
+
   declineText: PropTypes.string,
-  /** Custom confirm icon */
+
   confirmIcon: PropTypes.node,
-  /** Custom decline icon */
+
   declineIcon: PropTypes.node,
-  /** Visual variant */
+
   variant: PropTypes.oneOf(["default", "danger", "warning"]),
-  /** Key-value data to display */
+
   data: PropTypes.object,
-  /** Labels for data keys */
+
   dataLabels: PropTypes.object,
-  /** Loading state */
+
   loading: PropTypes.bool,
-  /** Enable Y/N keyboard shortcuts */
+
   enableKeyboardShortcuts: PropTypes.bool,
 };
 

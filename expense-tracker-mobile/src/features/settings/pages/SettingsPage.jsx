@@ -43,18 +43,15 @@ export function SettingsPage() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const highlightId = params.get("highlight");
-    
+
     if (highlightId && itemRefs.current[highlightId]) {
       const element = itemRefs.current[highlightId];
-      
-      // Add highlight class
+
       element.classList.add("bg-primary/10", "ring-2", "ring-primary/50", "rounded-lg", "transition-all", "duration-1000");
-      
-      // Scroll into view
+
       setTimeout(() => {
         element.scrollIntoView({ behavior: "smooth", block: "center" });
-        
-        // Remove highlight after a few seconds
+
         setTimeout(() => {
           element.classList.remove("bg-primary/10", "ring-2", "ring-primary/50");
         }, 3000);
@@ -82,8 +79,8 @@ export function SettingsPage() {
     return (
       <SettingSection key={section.id} icon={section.icon} titleKey={section.titleKey}>
         {section.items.map((item) => (
-          <div 
-            key={item.id} 
+          <div
+            key={item.id}
             ref={(el) => (itemRefs.current[item.id] = el)}
             className="px-2 -mx-2"
           >

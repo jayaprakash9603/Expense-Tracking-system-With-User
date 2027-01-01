@@ -1,4 +1,3 @@
-// DefaultColumnFilter.jsx (JSX file)
 import React from "react";
 
 const DefaultColumnFilter = ({ column: { filterValue, setFilter } }) => {

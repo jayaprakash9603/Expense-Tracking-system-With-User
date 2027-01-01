@@ -1,4 +1,3 @@
-// components/FilterComponent.jsx
 import React from "react";
 import useFilter from "./useFilter";
 import FilterDropdown from "./FilterDropdown";
@@ -19,7 +18,6 @@ const FilterComponent = ({ inputData, setFilteredData }) => {
     resetFilters,
   } = useFilter(inputData);
 
-  // Update the parent state whenever filtered data changes
   React.useEffect(() => {
     setFilteredData(filteredData);
   }, [filteredData, setFilteredData]);

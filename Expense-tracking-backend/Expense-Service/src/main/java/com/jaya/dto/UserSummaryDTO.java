@@ -1,4 +1,3 @@
-
 package com.jaya.dto;
 
 import lombok.AllArgsConstructor;
@@ -15,8 +14,6 @@ public class UserSummaryDTO {
     private String firstName;
     private String lastName;
     private String image;
-
-    
 
     public static UserSummaryDTO fromUser(com.jaya.common.dto.UserDTO UserDTO) {
         if (UserDTO == null) return null;

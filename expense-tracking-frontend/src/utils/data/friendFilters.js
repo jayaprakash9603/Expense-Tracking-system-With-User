@@ -1,7 +1,3 @@
-// Reusable filtering functions for Friends module (DRY)
-// Each function receives raw data and filter criteria objects.
-
-// Text match helper
 const matchesSearch = (text = "", term = "") =>
   text.toLowerCase().includes(term.toLowerCase());
 
@@ -67,7 +63,7 @@ export const filterRequests = (
       return filters.some((f) => {
         switch (f) {
           case "incoming":
-            // All current requests are incoming to the user; keep logic for extensibility
+
             return true;
           case "recent":
             return (
@@ -86,7 +82,7 @@ export const filterRequests = (
 export const normalizeFriends = (friends = []) =>
   friends
     .map((fr) => {
-      const other = fr.recipient; // Assuming recipient is always the other user
+      const other = fr.recipient;
       if (other) other.friendship = fr;
       return other;
     })

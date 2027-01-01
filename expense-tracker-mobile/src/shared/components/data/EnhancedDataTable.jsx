@@ -253,10 +253,9 @@ export function EnhancedDataTable({
   showColumnVisibility = false,
   showPagination = true,
   defaultPageSize = 10,
-  // Controlled rows-per-page (e.g. fitted to the available height). User changes
-  // through the rows select still work; this only syncs when the prop changes.
+
   pageSize: controlledPageSize,
-  // Optional classes for the pagination footer wrapper (e.g. clearance for a FAB).
+
   paginationClassName,
   pageSizeOptions = [10, 20, 30, 50],
   onRowClick,
@@ -450,7 +449,6 @@ export function EnhancedDataTable({
     ...(filterRowGlobalFn ? { globalFilterFn: filterRowGlobalFn } : {}),
   });
 
-  // Keep the latest table instance reachable from the page-size effect below.
   const tableRef = useRef(null);
   tableRef.current = table;
 
@@ -458,7 +456,7 @@ export function EnhancedDataTable({
     if (controlledPageSize == null) return;
     setPagination((prev) => {
       if (prev.pageSize === controlledPageSize) return prev;
-      // Keep the current page when it still exists at the new page size.
+
       const rowTotal = tableRef.current?.getFilteredRowModel().rows.length ?? 0;
       const lastPageIndex = Math.max(0, Math.ceil(rowTotal / controlledPageSize) - 1);
       return {

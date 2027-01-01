@@ -3,8 +3,8 @@ server:
 
 logging:
   level:
-    org.springframework.cloud.gateway: DEBUG # For Gateway specific logs
-    org.springframework.cloud.openfeign: DEBUG # For Feign client logs
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
 
 spring:
   application:
@@ -26,12 +26,12 @@ spring:
           uri: ${JOB_SERVICE_URL:http://localhost:6011}
           predicates:
             - Path=/api/v1/jobs/**
-        # Admin Audit Logs & Reports - More specific routes must come before general /api/admin/**
+
         - id: ADMIN-AUDIT-SERVICE
           uri: ${AUDIT_SERVICE_URL:http://localhost:6004}
           predicates:
             - Path=/api/admin/audit-logs/**, /api/admin/reports/**
-        # Story Service - Must come before USER-SERVICE to handle /api/admin/stories/**
+
         - id: STORY-SERVICE
           uri: ${STORY_SERVICE_URL:http://localhost:6010}
           predicates:
@@ -92,7 +92,7 @@ spring:
         - name: DedupeResponseHeader
           args:
             name: "Access-Control-Allow-Origin"
-            strategy: "RETAIN_FIRST" # Choose "RETAIN_FIRST", "RETAIN_LAST", or "RETAIN_UNIQUE"
+            strategy: "RETAIN_FIRST"
         - name: DedupeResponseHeader
           args:
             name: "Access-Control-Allow-Credentials"
@@ -149,8 +149,6 @@ gateway:
   internal-block:
     enabled: true
 
-# Feature dormancy — configure here for microservices mode (Gateway serves GET /api/config/features).
-# Example: features.modules.groups: false
 features:
   dormancy:
     enabled: true
@@ -178,9 +176,9 @@ features:
     helpSupport: true
     admin: true
     auth: true
-    # Theme customization (accent color + light/dark toggle). false = dark mode only, no color/mode switching in Settings.
+
     themeCustomization: true
-  # Sub-feature toggles (parent module false → all children off). Keys match FeatureSubCatalog.
+
   subFeatures:
     expenses:
       create: true
@@ -303,7 +301,6 @@ features:
       mfa: true
       emailOtp: true
 
-# Internal service-to-service auth (same static token as monolith / services)
 common-library:
   internal-service-auth:
     enabled: true

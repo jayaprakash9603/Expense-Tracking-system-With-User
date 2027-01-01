@@ -14,7 +14,7 @@ import { AppSelect } from "../ui";
 
 function CreateExpenses() {
   const location = useLocation();
-  // Get date from query param if present
+
   const searchParams = new URLSearchParams(location.search);
   const dateFromQuery = searchParams.get("date");
   const { friendId } = useParams();
@@ -24,7 +24,7 @@ function CreateExpenses() {
     expenseName: "",
     amount: "",
     date: dateFromQuery || new Date().toISOString().split("T")[0],
-    type: "loss", // Default to loss
+    type: "loss",
     paymentMethod: "cash",
     comments: "",
   };
@@ -70,7 +70,7 @@ function CreateExpenses() {
           setPaymentMethods(mappedMethods);
           setFormState((prevState) => ({
             ...prevState,
-            paymentMethod: mappedMethods[0], // Set payment method to the first item
+            paymentMethod: mappedMethods[0],
           }));
         } else {
           const defaultMethods = ["cash", "creditNeedToPaid", "creditPaid"];
@@ -80,7 +80,7 @@ function CreateExpenses() {
           setPaymentMethods(mappedMethods);
           setFormState((prevState) => ({
             ...prevState,
-            paymentMethod: mappedMethods[0], // Ensure default method is set
+            paymentMethod: mappedMethods[0],
           }));
         }
       })
@@ -92,7 +92,7 @@ function CreateExpenses() {
         setPaymentMethods(mappedMethods);
         setFormState((prevState) => ({
           ...prevState,
-          paymentMethod: mappedMethods[0], // Set payment method to default
+          paymentMethod: mappedMethods[0],
         }));
       });
   }, []);
@@ -101,26 +101,22 @@ function CreateExpenses() {
     getSuggestions(setSuggestions, friendId || "");
   };
   {
-    // console.log(formState);
+
   }
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Form validation
     const validationError = validateForm();
     if (validationError) {
       setError(validationError);
       return;
     }
 
-    // Extract values from formState
     const { expenseName, amount, date, type, paymentMethod, comments } =
       formState;
 
-    // Calculate netAmount based on expense type
     const netAmount = type === GAIN ? parseFloat(amount) : -parseFloat(amount);
 
-    // Determine creditDue based on payment method
     let creditDue = 0;
     if (paymentMethod === CREDIT_NEED_TO_PAID) {
       creditDue = parseFloat(amount);
@@ -128,7 +124,6 @@ function CreateExpenses() {
       creditDue = -parseFloat(amount);
     }
 
-    // Create the newExpense object
     const newExpense = {
       expenseName,
       amount: parseFloat(amount),
@@ -139,9 +134,8 @@ function CreateExpenses() {
       comments,
     };
 
-    // Send the request to the backend
     try {
-      if (!hasWriteAccess) return; // safety no-op
+      if (!hasWriteAccess) return;
       dispatch(
         createExpenseAction({
           date,
@@ -151,7 +145,7 @@ function CreateExpenses() {
 
       dispatch(fetchPreviousExpenses(expenseName, date));
 
-      navigate("/"); // Navigate after submission
+      navigate("/");
       dispatch(getExpensesAction());
     } catch (error) {
       console.error(
@@ -165,7 +159,7 @@ function CreateExpenses() {
     const { id, value } = e.target;
 
     setFormState((prevState) => {
-      // If the value is for paymentMethod, we need to make sure we update correctly
+
       if (id === "paymentMethod") {
         return {
           ...prevState,
@@ -190,10 +184,10 @@ function CreateExpenses() {
     let salaryDate = lastDayOfMonth;
 
     if (salaryDate.getDay() === 6) {
-      // If it's Saturday, adjust to Friday
+
       salaryDate.setDate(salaryDate.getDate() - 1);
     } else if (salaryDate.getDay() === 0) {
-      // If it's Sunday, adjust to Friday
+
       salaryDate.setDate(salaryDate.getDate() - 2);
     }
 
@@ -202,10 +196,10 @@ function CreateExpenses() {
     setFormState((prevState) => ({
       ...prevState,
       date: value,
-      type: isSalary ? "gain" : "loss", // Ensure type is set correctly
+      type: isSalary ? "gain" : "loss",
     }));
   };
-  // Update state and filter suggestions on change
+
   const handleChange1 = (e) => {
     const value = e.target.value;
     setFormState((prevExpenses) => ({
@@ -222,7 +216,7 @@ function CreateExpenses() {
       setFilteredSuggestions([]);
     }
 
-    setSelectedIndex(-1); // Reset the selection index
+    setSelectedIndex(-1);
   };
 
   const handleClick = () => {
@@ -242,18 +236,18 @@ function CreateExpenses() {
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // Prevent form submission on Enter
+      e.preventDefault();
       const selectedSuggestion =
         selectedIndex >= 0
           ? filteredSuggestions[selectedIndex]
-          : filteredSuggestions[0]; // Default to the first item if none is selected
+          : filteredSuggestions[0];
 
       if (selectedSuggestion) {
         setFormState((prevExpenses) => ({
           ...prevExpenses,
-          expenseName: selectedSuggestion, // Update the input with the selected suggestion
+          expenseName: selectedSuggestion,
         }));
-        setFilteredSuggestions([]); // Clear suggestions after selecting
+        setFilteredSuggestions([]);
       }
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -284,10 +278,10 @@ function CreateExpenses() {
   }, []);
   const handleKeyDown1 = (e) => {
     if (e.key === "Enter") {
-      e.preventDefault(); // Prevent form submission on Enter
+      e.preventDefault();
     }
   };
-  // Redirect guard for read-only users accessing create expense directly
+
   useEffect(() => {
     if (hasWriteAccess) return;
     const from = location?.state?.from;
@@ -313,7 +307,7 @@ function CreateExpenses() {
                 id="expenseName"
                 className="form-control"
                 value={formState.expenseName}
-                onChange={handleChange1} // Trigger handleChange on input change
+                onChange={handleChange1}
                 onClick={handleClick}
                 onBlur={handleBlur}
                 onKeyDown={handleKeyDown}
@@ -322,13 +316,7 @@ function CreateExpenses() {
                 style={{
                   width: "100%",
                   marginTop: "5px",
-                  // padding: "10px",
-                  // borderRadius: "5px",
-                  // border: "2px solid #6A42C2",
-                  // boxSizing: "border-box",
-                  // fontSize: "14px",
-                  // backgroundColor: "white",
-                  // color: "#333",
+
                   fontFamily: "Arial, sans-serif",
                   zIndex: 1,
                 }}

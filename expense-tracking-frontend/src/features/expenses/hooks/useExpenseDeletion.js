@@ -8,7 +8,6 @@ import {
 } from "../../../Redux/Expenses/expense.action";
 import { deleteBill, getBillByExpenseId } from "../../../Redux/Bill/bill.action";
 
-// Handles single & multi deletion flow, toast messaging, and reset
 export default function useExpenseDeletion({
   activeRange,
   offset,
@@ -83,7 +82,7 @@ export default function useExpenseDeletion({
             isFriendView ? friendId : undefined
           )
         );
-        // CashFlow refetches automatically via lastExpenseMutationAt in reducer
+
         setToastMessage("Selected expenses deleted successfully.");
         setToastOpen(true);
       } catch (err) {
@@ -112,7 +111,7 @@ export default function useExpenseDeletion({
           ? deleteBill(bill.id, friendId || "")
           : deleteExpenseAction(expenseToDelete, friendId || "")
       );
-      // Bill delete doesn't trigger DELETE_EXPENSE_SUCCESS, so invalidate manually
+
       if (bill) dispatch(invalidateCashflow());
       setToastMessage(
         bill ? "Bill deleted successfully" : "Expense deleted successfully."
@@ -133,7 +132,7 @@ export default function useExpenseDeletion({
   };
 
   return {
-    // state
+
     isDeleteModalOpen,
     expenseData,
     expenseToDelete,
@@ -141,7 +140,7 @@ export default function useExpenseDeletion({
     confirmationText,
     toastOpen,
     toastMessage,
-    // actions
+
     openMultiDelete,
     openSingleDelete,
     cancelDelete,

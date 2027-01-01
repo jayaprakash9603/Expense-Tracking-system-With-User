@@ -2,12 +2,6 @@ import React from "react";
 import { Skeleton, Box } from "@mui/material";
 import { useTheme } from "../hooks/useTheme";
 
-/* Reusable list skeleton
- * Props:
- *  count: number of placeholder rows/cards
- *  variant: 'user' | 'sharing'
- *  dense: boolean - smaller height
- */
 const ListSkeleton = ({ count = 3, variant = "user", dense = false }) => {
   const { colors } = useTheme();
   const items = Array.from({ length: count });

@@ -1,7 +1,3 @@
-/**
- * Language Context
- * Provides language state and translation functions throughout the app
- */
 import React, { createContext, useState, useEffect, useCallback } from "react";
 import { translations } from "./translations";
 import {
@@ -46,7 +42,6 @@ export const LanguageProvider = ({ children }) => {
   const [language, setLanguageState] = useState(DEFAULT_LANGUAGE);
   const [direction, setDirection] = useState("ltr");
 
-  // Initialize language from localStorage or browser
   useEffect(() => {
     const storedLanguage = localStorage.getItem("language");
     const initialLanguage = storedLanguage || getBrowserLanguage();
@@ -55,13 +50,11 @@ export const LanguageProvider = ({ children }) => {
       setLanguageState(initialLanguage);
       setDirection(getLanguageDirection(initialLanguage));
 
-      // Set HTML dir attribute for RTL support
       document.documentElement.dir = getLanguageDirection(initialLanguage);
       document.documentElement.lang = initialLanguage;
     }
   }, []);
 
-  // Translation function with fallback
   const t = useCallback(
     (key, variables = {}) => {
       const translation = resolveTranslationPath(translations[language], key);
@@ -84,7 +77,6 @@ export const LanguageProvider = ({ children }) => {
     [language]
   );
 
-  // Set language with side effects
   const setLanguage = useCallback((newLanguage) => {
     if (translations[newLanguage]) {
       setLanguageState(newLanguage);
@@ -93,7 +85,6 @@ export const LanguageProvider = ({ children }) => {
       const newDirection = getLanguageDirection(newLanguage);
       setDirection(newDirection);
 
-      // Update HTML attributes
       document.documentElement.dir = newDirection;
       document.documentElement.lang = newLanguage;
     }

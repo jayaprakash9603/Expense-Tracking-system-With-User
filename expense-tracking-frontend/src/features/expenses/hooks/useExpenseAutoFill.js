@@ -96,7 +96,7 @@ export default function useExpenseAutoFill(
         }, AUTO_FILL_CLEAR_DELAY);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [previousExpense, expenseName]);
 
   const markUserModified = useCallback((field) => {

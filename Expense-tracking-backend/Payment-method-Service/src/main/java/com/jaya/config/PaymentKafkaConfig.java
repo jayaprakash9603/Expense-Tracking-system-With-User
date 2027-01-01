@@ -1,4 +1,3 @@
-
 package com.jaya.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,7 +32,6 @@ public class PaymentKafkaConfig {
     @Value("${kafka.consumer.group-id}")
     private String groupId;
 
-    
     @Bean
     public ProducerFactory<String, Object> producerFactory() {
         Map<String, Object> configProps = new HashMap<>();
@@ -53,7 +51,6 @@ public class PaymentKafkaConfig {
         return new KafkaTemplate<>(producerFactory());
     }
 
-    
     @Bean
     public ConsumerFactory<String, Object> consumerFactory() {
         Map<String, Object> props = new HashMap<>();
@@ -62,7 +59,7 @@ public class PaymentKafkaConfig {
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, JsonDeserializer.class);
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");
-        
+
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
         props.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
         props.put(JsonDeserializer.USE_TYPE_INFO_HEADERS, false);
@@ -78,7 +75,6 @@ public class PaymentKafkaConfig {
         return factory;
     }
 
-    
     @Bean
     public ConcurrentKafkaListenerContainerFactory<String, Object> objectKafkaListenerContainerFactory() {
         ConcurrentKafkaListenerContainerFactory<String, Object> factory = new ConcurrentKafkaListenerContainerFactory<>();

@@ -7,11 +7,6 @@ import org.springframework.web.client.RestClient;
 
 import java.util.Map;
 
-/**
- * Small HTTP adapter used by domain services when the durable Job-Service is
- * deployed separately. Domain workers remain responsible for business rules;
- * this client only records durable lifecycle/progress state.
- */
 @Component
 public class DurableJobClient {
     private final RestClient client;

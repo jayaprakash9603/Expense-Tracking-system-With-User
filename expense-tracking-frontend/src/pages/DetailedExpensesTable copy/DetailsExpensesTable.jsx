@@ -33,7 +33,7 @@ const DetailedExpensesTable = ({ data: initialData, loading, error }) => {
   );
 
   useEffect(() => {
-    setTableData(initialData); // Update if parent data changes
+    setTableData(initialData);
   }, [initialData]);
 
   const toggleRowSelected = (rowIndex, rowData) => {
@@ -82,8 +82,8 @@ const DetailedExpensesTable = ({ data: initialData, loading, error }) => {
       setSelectedRows({});
       setTimeout(() => {
         navigate("/");
-        // alert("Saved successfully!");
-      }, 1000); // brief delay before redirecting
+
+      }, 1000);
     } catch (err) {
       console.error("Save failed", err);
     }
@@ -215,7 +215,7 @@ const DetailedExpensesTable = ({ data: initialData, loading, error }) => {
           className="d-flex gap-2 align-items-center"
           style={{ marginRight: "50px", marginTop: "30px" }}
         >
-          {/* Apply "invisible" class if no rows are selected */}
+
           <button
             className={`clear-all-btn ${
               Object.keys(selectedRows).length === 0 ? "invisible" : ""

@@ -1,5 +1,5 @@
 import React from "react";
-// Original icon imports (keeping all existing imports)
+
 import FastfoodIcon from "@mui/icons-material/Fastfood";
 import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
 import TheaterComedyIcon from "@mui/icons-material/TheaterComedy";
@@ -21,7 +21,7 @@ import LocalBarIcon from "@mui/icons-material/LocalBar";
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
 import ChildCareIcon from "@mui/icons-material/ChildCare";
 import PetsIcon from "@mui/icons-material/Pets";
-// Additional icon imports
+
 import LocalAtmIcon from "@mui/icons-material/LocalAtm";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
@@ -98,7 +98,6 @@ import ChurchIcon from "@mui/icons-material/Church";
 import TempleHinduIcon from "@mui/icons-material/TempleHindu";
 import SynagogueIcon from "@mui/icons-material/Synagogue";
 
-// Previously added icon imports
 import AirplanemodeActiveIcon from "@mui/icons-material/AirplanemodeActive";
 import ApartmentIcon from "@mui/icons-material/Apartment";
 import BabyChangingStationIcon from "@mui/icons-material/BabyChangingStation";
@@ -157,7 +156,6 @@ import PianoIcon from "@mui/icons-material/Piano";
 import PoolIcon from "@mui/icons-material/Pool";
 import RiceBowlIcon from "@mui/icons-material/RiceBowl";
 
-// 50 Additional safe icon imports
 import AccessAlarmIcon from "@mui/icons-material/AccessAlarm";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
@@ -209,9 +207,8 @@ import CabinIcon from "@mui/icons-material/Cabin";
 import CalculateIcon from "@mui/icons-material/Calculate";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 
-// Category icons mapping
 const CATEGORY_ICONS = {
-  // Original icons
+
   food: <FastfoodIcon />,
   transport: <DirectionsCarIcon />,
   entertainment: <TheaterComedyIcon />,
@@ -233,7 +230,6 @@ const CATEGORY_ICONS = {
   children: <ChildCareIcon />,
   pets: <PetsIcon />,
 
-  // Financial categories
   cash: <LocalAtmIcon />,
   creditCard: <CreditCardIcon />,
   income: <AttachMoneyIcon />,
@@ -243,12 +239,10 @@ const CATEGORY_ICONS = {
   exchange: <CurrencyExchangeIcon />,
   invoice: <ReceiptLongIcon />,
 
-  // Utility bills
   water: <WaterIcon />,
   electricity: <ElectricBoltIcon />,
   gas: <LocalGasStationIcon />,
 
-  // Entertainment
   television: <TvIcon />,
   movies: <MovieIcon />,
   gaming: <SportsEsportsIcon />,
@@ -256,11 +250,9 @@ const CATEGORY_ICONS = {
   music: <MusicNoteIcon />,
   books: <BookIcon />,
 
-  // Events
   party: <CelebrationIcon />,
   birthday: <CakeIcon />,
 
-  // Home related
   gardening: <LocalFloristIcon />,
   cleaning: <CleaningServicesIcon />,
   repairs: <HandymanIcon />,
@@ -270,19 +262,16 @@ const CATEGORY_ICONS = {
   chair: <ChairIcon />,
   kitchen: <KitchenIcon />,
 
-  // Electronics
   devices: <DevicesIcon />,
   computer: <ComputerIcon />,
   smartphone: <SmartphoneIcon />,
   headphones: <HeadphonesIcon />,
   camera: <CameraAltIcon />,
 
-  // Personal items
   clothing: <CheckroomIcon />,
   jewelry: <DiamondIcon />,
   watch: <WatchIcon />,
 
-  // Travel and transportation
   beach: <BeachAccessIcon />,
   hotel: <HotelIcon />,
   boat: <DirectionsBoatIcon />,
@@ -291,21 +280,18 @@ const CATEGORY_ICONS = {
   taxi: <LocalTaxiIcon />,
   motorcycle: <TwoWheelerIcon />,
 
-  // Health and wellness
   medicalServices: <MedicalServicesIcon />,
   medication: <MedicationIcon />,
   spa: <SpaIcon />,
   beauty: <FaceIcon />,
   haircut: <ContentCutIcon />,
 
-  // Business and work
   business: <BusinessIcon />,
   corporate: <CorporateFareIcon />,
   payment: <PaidIcon />,
   donation: <VolunteerActivismIcon />,
   briefcase: <CasesIcon />,
 
-  // Miscellaneous
   internet2: <LanguageIcon />,
   global: <PublicIcon />,
   activities: <SportsIcon />,
@@ -321,20 +307,17 @@ const CATEGORY_ICONS = {
   police: <LocalPoliceIcon />,
   awards: <EmojiEventsIcon />,
 
-  // People
   friends: <EmojiPeopleIcon />,
   family: <FamilyRestroomIcon />,
   group: <PeopleIcon />,
   personal: <PersonIcon />,
   wellness: <SelfImprovementIcon />,
 
-  // Religious
   mosque: <MosqueIcon />,
   church: <ChurchIcon />,
   temple: <TempleHinduIcon />,
   synagogue: <SynagogueIcon />,
 
-  // Previously added icons
   airplane: <AirplanemodeActiveIcon />,
   apartment: <ApartmentIcon />,
   babyStation: <BabyChangingStationIcon />,
@@ -394,7 +377,6 @@ const CATEGORY_ICONS = {
   swimming: <PoolIcon />,
   asianFood: <RiceBowlIcon />,
 
-  // Additional safe icons
   alarm: <AccessAlarmIcon />,
   time: <AccessTimeIcon />,
   addToCart: <AddShoppingCartIcon />,
@@ -446,11 +428,9 @@ const CATEGORY_ICONS = {
   calculator: <CalculateIcon />,
   today: <CalendarTodayIcon />,
 
-  // Default
   other: <MoreHorizIcon />,
 };
 
-// Category types for dropdown
 const CATEGORY_TYPES = [
   "Expense",
   "Income",

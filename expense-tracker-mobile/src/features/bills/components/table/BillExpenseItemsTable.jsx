@@ -64,12 +64,12 @@ export function BillExpenseItemsTable({
           <Tooltip>
             <TooltipTrigger asChild>
               <div className={`flex-1 sm:flex-none ${!lastComplete ? 'cursor-not-allowed' : ''}`} tabIndex={0}>
-                <Button 
-                  type="button" 
-                  variant="outline" 
-                  size="sm" 
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
                   className={`w-full ${!lastComplete ? 'pointer-events-none' : ''}`}
-                  onClick={onAddRow} 
+                  onClick={onAddRow}
                   disabled={!lastComplete}
                 >
                   <Plus className="mr-1 h-4 w-4 shrink-0" />

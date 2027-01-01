@@ -8,11 +8,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
-/**
- * Kafka/in-memory command asking a participant service to purge (or anonymize) all
- * data owned by {@code userId}. Handlers MUST be idempotent: replays with the same
- * {@code idempotencyKey} must be no-ops after the first successful execution.
- */
 @Data
 @Builder
 @NoArgsConstructor

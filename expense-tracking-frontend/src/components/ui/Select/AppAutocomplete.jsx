@@ -9,19 +9,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import HighlightedText from "../../common/HighlightedText";
 import { createFuzzyFilterOptions } from "../../../utils/data/fuzzyMatchUtils";
 
-/**
- * AppAutocomplete - Base wrapper for MUI Autocomplete component
- *
- * Built on the same patterns as the existing ReusableAutocomplete.
- *
- * @example
- * <AppAutocomplete
- *   options={categories}
- *   value={selectedCategory}
- *   onChange={(e, newValue) => setSelectedCategory(newValue)}
- *   placeholder="Search categories..."
- * />
- */
 const AppAutocomplete = React.forwardRef(
   (
     {
@@ -58,7 +45,6 @@ const AppAutocomplete = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Theme-aware colors
     const bgColor = colors.primary_bg || "#1f1f23";
     const textColor = colors.primary_text || "#fff";
     const borderColor = colors.border_color || "rgb(75, 85, 99)";
@@ -110,17 +96,15 @@ const AppAutocomplete = React.forwardRef(
       ...sx,
     };
 
-    // Default fuzzy filter options
     const defaultFilterOptions = useMemo(() => {
       try {
         return createFuzzyFilterOptions({ getOptionLabel });
       } catch {
-        // Fallback if fuzzyMatchUtils not available
+
         return undefined;
       }
     }, [getOptionLabel]);
 
-    // Default render option with highlighting
     const defaultRenderOption = (props, option, { inputValue }) => {
       const label = getOptionLabel(option);
       return (
@@ -209,59 +193,59 @@ const AppAutocomplete = React.forwardRef(
 AppAutocomplete.displayName = "AppAutocomplete";
 
 AppAutocomplete.propTypes = {
-  /** Array of options */
+
   options: PropTypes.array,
-  /** Selected value */
+
   value: PropTypes.any,
-  /** Change handler */
+
   onChange: PropTypes.func,
-  /** Input change handler */
+
   onInputChange: PropTypes.func,
-  /** Function to get option label */
+
   getOptionLabel: PropTypes.func,
-  /** Function to compare options */
+
   isOptionEqualToValue: PropTypes.func,
-  /** Custom filter function */
+
   filterOptions: PropTypes.func,
-  /** Custom option renderer */
+
   renderOption: PropTypes.func,
-  /** Placeholder text */
+
   placeholder: PropTypes.string,
-  /** Error state */
+
   error: PropTypes.bool,
-  /** Helper text */
+
   helperText: PropTypes.string,
-  /** Disabled state */
+
   disabled: PropTypes.bool,
-  /** Loading state */
+
   loading: PropTypes.bool,
-  /** Loading text */
+
   loadingText: PropTypes.string,
-  /** No options text */
+
   noOptionsText: PropTypes.string,
-  /** Input size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Auto highlight first option */
+
   autoHighlight: PropTypes.bool,
-  /** Auto focus on mount */
+
   autoFocus: PropTypes.bool,
-  /** Clear on blur */
+
   clearOnBlur: PropTypes.bool,
-  /** Clear on escape */
+
   clearOnEscape: PropTypes.bool,
-  /** Disable clear button */
+
   disableClearable: PropTypes.bool,
-  /** Allow free text input */
+
   freeSolo: PropTypes.bool,
-  /** Allow multiple selections */
+
   multiple: PropTypes.bool,
-  /** Start adornment */
+
   startAdornment: PropTypes.node,
-  /** End adornment */
+
   endAdornment: PropTypes.node,
-  /** Component ID */
+
   id: PropTypes.string,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

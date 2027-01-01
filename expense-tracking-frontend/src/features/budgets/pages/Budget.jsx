@@ -72,7 +72,7 @@ import useUserSettings from "../../../hooks/useUserSettings";
 import SharedOverviewCards from "../../../components/charts/SharedOverviewCards";
 import BudgetCardsSkeleton from "../../../components/skeletons/BudgetCardsSkeleton";
 import usePreserveNavigationState from "../../../hooks/usePreserveNavigationState";
-import { AppSelect } from "../../../components/ui";
+import { AppSelect, AppGridCheckbox } from "../../../components/ui";
 import { useOrderedSelection } from "../../../hooks/useOrderedSelection";
 import { setBudgetSelection } from "../../../Redux/SharedSelection/sharedSelection.action";
 import {
@@ -97,27 +97,23 @@ const Budget = () => {
   const currencySymbol = settings.getCurrency().symbol;
   const dateFormat = settings.dateFormat || "DD/MM/YYYY";
 
-  // View States
-  const [viewMode, setViewMode] = useState("cards"); // 'cards' or 'table'
-  const [activeTab, setActiveTab] = useState(0); // 0: All, 1: Active, 2: Expired, 3: Reports
+  const [viewMode, setViewMode] = useState("cards");
+  const [activeTab, setActiveTab] = useState(0);
 
-  // Filter & Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [filterDate, setFilterDate] = useState("");
-  const [sortBy, setSortBy] = useState("name"); // 'name', 'amount', 'remaining', 'date'
-  const [sortOrder, setSortOrder] = useState("asc"); // 'asc' or 'desc'
+  const [sortBy, setSortBy] = useState("name");
+  const [sortOrder, setSortOrder] = useState("asc");
 
-  // Table States
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize, setPageSize] = useState(5);
   const [sortModel, setSortModel] = useState([]);
-  
+
   const selectedRows = useSelector(state => state.sharedSelection?.selectedBudgets || []);
   const setSelectedRows = (newSelection) => {
     dispatch(setBudgetSelection(newSelection));
   };
 
-  // Menu & Modal States
   const [menuAnchor, setMenuAnchor] = useState(null);
   const [menuBudgetId, setMenuBudgetId] = useState(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -125,11 +121,9 @@ const Budget = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [toast, setToast] = useState({ open: false, message: "" });
 
-  // Responsive
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const isMediumScreen = useMediaQuery("(max-width: 1024px)");
 
-  // Router
   const { friendId } = useParams();
   const { navigateWithState, preservedState } = usePreserveNavigationState();
   const hideBackButton = preservedState?.fromSidebar === true;
@@ -167,7 +161,6 @@ const Budget = () => {
     dispatch(getExpensesAction("desc", friendId));
   }, [dispatch, friendId]);
 
-  // Filter budgets by date when filterDate changes
   useEffect(() => {
     if (filterDate) {
       dispatch(getListOfBudgetsById(filterDate, friendId));
@@ -176,7 +169,6 @@ const Budget = () => {
     }
   }, [filterDate, dispatch, friendId]);
 
-  // Calculate budget statistics
   const budgetStats = useMemo(() => {
     if (!budgets || budgets.length === 0) {
       return {
@@ -216,13 +208,11 @@ const Budget = () => {
     };
   }, [budgets]);
 
-  // Filter and sort budgets
   const filteredBudgets = useMemo(() => {
     if (!budgets) return [];
 
     let filtered = [...budgets];
 
-    // Search filter
     if (searchQuery) {
       filtered = filtered.filter(
         (b) =>
@@ -231,23 +221,21 @@ const Budget = () => {
       );
     }
 
-    // Tab filter
     const today = new Date();
     if (activeTab === 1) {
-      // Active budgets
+
       filtered = filtered.filter((b) => {
         const endDate = new Date(b.endDate);
         return endDate >= today;
       });
     } else if (activeTab === 2) {
-      // Expired budgets
+
       filtered = filtered.filter((b) => {
         const endDate = new Date(b.endDate);
         return endDate < today;
       });
     }
 
-    // Sort
     filtered.sort((a, b) => {
       let comparison = 0;
       switch (sortBy) {
@@ -278,7 +266,6 @@ const Budget = () => {
     onChange: setSelectedRows,
   });
 
-  // Prepare data for SharedOverviewCards (budget mode)
   const overviewCardsData = useMemo(() => {
     return [
       {
@@ -328,7 +315,7 @@ const Budget = () => {
 
   const handleReport = async (budgetId) => {
     const id = budgetId || menuBudgetId;
-    // Call the detailed budget report API
+
     await dispatch(getDetailedBudgetReport(id, friendId || ""));
     handleMenuClose();
     if (friendId && friendId !== "undefined") {
@@ -409,7 +396,6 @@ const Budget = () => {
     }
   };
 
-  // Render Budget Card
   const renderBudgetCard = (budget, index) => {
     const statusInfo = getBudgetStatus(budget);
     const spent = (budget.amount || 0) - (budget.remainingAmount || 0);
@@ -479,7 +465,7 @@ const Budget = () => {
           />
         )}
         <CardContent sx={{ pb: 1, flex: 1, display: "flex", flexDirection: "column" }}>
-          {/* Header */}
+
           <Box
             sx={{
               display: "flex",
@@ -531,7 +517,6 @@ const Budget = () => {
             </Box>
           </Box>
 
-          {/* Description */}
           {budget.description && (
             <Typography
               variant="body2"
@@ -546,7 +531,6 @@ const Budget = () => {
             </Typography>
           )}
 
-          {/* Amount Info */}
           <Box sx={{ mb: 2 }}>
             <Box
               sx={{
@@ -618,7 +602,6 @@ const Budget = () => {
             </Box>
           </Box>
 
-          {/* Date Range */}
           <Box
             sx={{
               display: "flex",
@@ -667,9 +650,6 @@ const Budget = () => {
     );
   };
 
-  // Define columns based on screen size.
-  // For small screens: only name, start date, end date and remaining (short headers)
-  // For larger screens: include description, amount and action button.
   const columns = useMemo(() => {
     const baseSmall = [
       {
@@ -1042,7 +1022,7 @@ const Budget = () => {
           overflow: "hidden",
         }}
       >
-        {/* Header Section */}
+
         <Box
           sx={{
             display: "flex",
@@ -1099,7 +1079,6 @@ const Budget = () => {
             </Typography>
           </Box>
 
-          {/* Action Buttons */}
           <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
             {reportsEnabled && (
             <Button
@@ -1173,14 +1152,12 @@ const Budget = () => {
 
         <Divider sx={{ borderColor: "var(--color-border-color)", mb: 1.5 }} />
 
-        {/* Statistics Cards */}
         <SharedOverviewCards
           data={overviewCardsData}
           mode="budget"
           currencySymbol={currencySymbol}
         />
 
-        {/* Tabs */}
         <Box
           sx={{
             mb: 2,
@@ -1230,7 +1207,6 @@ const Budget = () => {
           </Tabs>
         </Box>
 
-        {/* Filters & Search Bar - Redesigned with MUI Components */}
         <Box
           sx={{
             background: colors.primary_bg,
@@ -1248,7 +1224,7 @@ const Budget = () => {
               alignItems: "stretch",
             }}
           >
-            {/* Search Input - Takes Half Width */}
+
             <Box sx={{ flex: isSmallScreen ? 1 : 0.5 }}>
               <TextField
                 placeholder="Search by name or description..."
@@ -1298,7 +1274,6 @@ const Budget = () => {
               />
             </Box>
 
-            {/* Filter and Sort Controls - Takes Half Width */}
             <Box
               sx={{
                 flex: isSmallScreen ? 1 : 0.5,
@@ -1307,7 +1282,7 @@ const Budget = () => {
                 gap: 2,
               }}
             >
-              {/* Date Filter with MUI DatePicker */}
+
               <Box sx={{ flex: 1, display: "flex", gap: 1 }}>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <DatePicker
@@ -1433,7 +1408,6 @@ const Budget = () => {
                 )}
               </Box>
 
-              {/* Sort Controls */}
               <Box
                 sx={{
                   display: "flex",
@@ -1515,7 +1489,6 @@ const Budget = () => {
           </Box>
         </Box>
 
-        {/* Content Section with Scroll */}
         <Box
           sx={{
             flex: 1,
@@ -1623,6 +1596,7 @@ const Budget = () => {
                 paginationMode="client"
                 sortingMode="client"
                 checkboxSelection={hasWriteAccess}
+                slots={{ baseCheckbox: AppGridCheckbox }}
                 disableRowSelectionOnClick
                 initialState={{
                   pagination: { paginationModel: { page: 0, pageSize: 5 } },
@@ -1716,7 +1690,6 @@ const Budget = () => {
           )}
         </Box>
 
-        {/* Action Menu */}
         {hasWriteAccess && (
           <Popover
             open={Boolean(menuAnchor)}
@@ -1783,7 +1756,6 @@ const Budget = () => {
         )}
       </Box>
 
-      {/* Delete Confirmation Modal */}
       <Modal
         isOpen={isDeleteModalOpen}
         onClose={isDeleting ? undefined : handleCancelDelete}
@@ -1826,7 +1798,6 @@ const Budget = () => {
         declineDisabled={isDeleting}
       />
 
-      {/* Toast Notification */}
       <ToastNotification
         open={toast.open}
         message={toast.message}
@@ -1834,7 +1805,6 @@ const Budget = () => {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       />
 
-      {/* Spinner Animation */}
       <style>{`
         @keyframes spin {
           0% { transform: rotate(0deg); }

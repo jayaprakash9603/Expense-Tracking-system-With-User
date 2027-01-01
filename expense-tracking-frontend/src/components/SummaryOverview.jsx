@@ -14,10 +14,6 @@ const formatNumber0 = (v) =>
     minimumFractionDigits: 0,
   });
 
-/**
- * SummaryOverview
- * Application metrics card — responsive: full-width individual cards on small screens.
- */
 const SummaryOverview = ({ summary, loading = false }) => {
   const { colors } = useTheme();
   const settings = useUserSettings();
@@ -145,7 +141,7 @@ const SummaryOverview = ({ summary, loading = false }) => {
       }`}
       style={containerStyle}
     >
-      {/* Header */}
+
       <div
         className="chart-header dashboard-chart-header summary-overview-header"
         style={{
@@ -224,7 +220,6 @@ const SummaryOverview = ({ summary, loading = false }) => {
         </div>
       </div>
 
-      {/* Metric cards — full-width stack on mobile */}
       <div className="summary-metrics-section" style={{ padding: sectionPad }}>
         <div
           className="summary-metrics-grid"
@@ -329,7 +324,6 @@ const SummaryOverview = ({ summary, loading = false }) => {
         </div>
       </div>
 
-      {/* KPI cards — always stacked on mobile */}
       <div className="summary-kpi-section" style={{ padding: sectionPadBottom }}>
         <div
           className="summary-kpi-grid"
@@ -430,7 +424,6 @@ const SummaryOverview = ({ summary, loading = false }) => {
         </div>
       </div>
 
-      {/* Top Expenses — individual rows */}
       <div
         className="summary-top-expenses-section"
         style={{ padding: isMobile ? "0 12px 12px" : "0 24px 24px" }}
@@ -473,7 +466,7 @@ const SummaryOverview = ({ summary, loading = false }) => {
               style={{
                 padding: isMobile ? 10 : 12,
                 display: "grid",
-                // Mobile: single column. Tablet/desktop: 2-up to fill wide overview.
+
                 gridTemplateColumns: isMobile
                   ? "1fr"
                   : "repeat(2, minmax(0, 1fr))",

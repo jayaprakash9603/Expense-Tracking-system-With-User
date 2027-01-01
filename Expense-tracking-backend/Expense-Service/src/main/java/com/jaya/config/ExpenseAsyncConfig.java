@@ -9,10 +9,6 @@ import com.jaya.common.config.SharedAsyncConfig;
 
 import java.util.concurrent.ThreadPoolExecutor;
 
-/**
- * Expense-Service async configuration.
- * friendActivityExecutor bean is now provided by SharedAsyncConfig in common-library.
- */
 @Configuration
 @EnableAsync
 @Import(SharedAsyncConfig.class)
@@ -32,5 +28,5 @@ public class ExpenseAsyncConfig {
         ex.initialize();
         return ex;
     }
-    // friendActivityExecutor moved to common-library SharedAsyncConfig
+
 }

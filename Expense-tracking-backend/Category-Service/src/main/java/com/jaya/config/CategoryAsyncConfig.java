@@ -9,10 +9,6 @@ import com.jaya.common.config.SharedAsyncConfig;
 
 import java.util.concurrent.Executor;
 
-/**
- * Category-Service async configuration.
- * friendActivityExecutor bean is now provided by SharedAsyncConfig in common-library.
- */
 @Configuration
 @EnableAsync
 @Import(SharedAsyncConfig.class)
@@ -28,5 +24,5 @@ public class CategoryAsyncConfig {
         executor.initialize();
         return executor;
     }
-    // friendActivityExecutor moved to common-library SharedAsyncConfig
+
 }

@@ -13,40 +13,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Abstract base class for all Cucumber step definitions.
- * <p>
- * Adopts the company test-automation {@code AbstractTaskDefinition} pattern:
- * <ul>
- * <li>ThreadLocal {@code Map<String, TestContext>} for ID-based multi-scenario
- * tracking</li>
- * <li>{@link #toTestContext(DataTable)} for DataTable → TestContext conversion
- * keyed by {@code id} column</li>
- * <li>REUSE_ID mechanism for reusing previously stored context across
- * modify/cascade flows</li>
- * </ul>
- * <p>
- * Also provides the existing StepDataSupport utilities: dynamic value
- * resolution,
- * DataTable mapping, and BddWorld integration.
- */
 public abstract class AbstractStepDefinition {
     private static final AutomationLogger LOG = LoggerFactory.getLogger(AbstractStepDefinition.class);
 
-    /** Column name for the scenario ID in DataTables */
     protected static final String ID = "id";
-    /** Column name for reusing a previous scenario's context */
+
     protected static final String REUSE_ID = "reuseId";
 
-    /**
-     * ThreadLocal map holding TestContext instances keyed by scenario ID.
-     * Mirrors company AbstractTaskDefinition's ThreadLocal&lt;Map&lt;String,
-     * TestContext&gt;&gt; pattern.
-     * Thread-safe for parallel Cucumber execution.
-     */
     private static final ThreadLocal<Map<String, TestContext>> TEST_CONTEXT_MAP = ThreadLocal.withInitial(HashMap::new);
-
-    // ── ID-based multi-scenario context management ──
 
     public static Map<String, TestContext> getTestContextMap() {
         return TEST_CONTEXT_MAP.get();
@@ -60,19 +34,6 @@ public abstract class AbstractStepDefinition {
         TEST_CONTEXT_MAP.get().put(id, testContext);
     }
 
-    /**
-     * Convert a Cucumber DataTable into the ID-keyed TestContext map.
-     * Each row must have an {@code id} column. Known domain columns are mapped
-     * to typed fields on TestContext; remaining columns stored in ScenarioContext.
-     * <p>
-     * If a row includes a {@code reuseId} column, the referenced context's state
-     * is copied into the new context before applying overrides.
-     * <p>
-     * Pattern reference: company
-     * {@code AbstractTaskDefinition.toTestContext(DataTable)}
-     *
-     * @return the full context map (including contexts from prior steps)
-     */
     public Map<String, TestContext> toTestContext(DataTable dataTable) {
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
         Map<String, TestContext> contextMap = TEST_CONTEXT_MAP.get();
@@ -90,7 +51,6 @@ public abstract class AbstractStepDefinition {
                 context = new TestContext(resolveConfig());
             }
 
-            // REUSE_ID — copy state from a previously stored context
             String reuseId = columns.get(REUSE_ID);
             if (reuseId != null && !reuseId.isBlank()) {
                 TestContext sourceContext = contextMap.get(reuseId);
@@ -103,10 +63,8 @@ public abstract class AbstractStepDefinition {
                 }
             }
 
-            // Apply DataTable column values to the TestContext
             context.applyDataTableColumns(columns);
 
-            // Register in BddWorld for scoped value tracking
             BddWorld.registerScenarioId(id);
 
             contextMap.put(id, context);
@@ -115,12 +73,6 @@ public abstract class AbstractStepDefinition {
         return contextMap;
     }
 
-    /**
-     * Get all reuse TestContext objects referenced by a comma-separated reuseId
-     * string.
-     * Pattern reference: company
-     * {@code ManageOrderHelper.getReuseTestContextObjects}
-     */
     public List<TestContext> getReuseTestContextObjects(String reuseIds) {
         if (reuseIds == null || reuseIds.isBlank()) {
             return List.of();
@@ -139,10 +91,6 @@ public abstract class AbstractStepDefinition {
                 .toList();
     }
 
-    /**
-     * Retrieve the UiEngine (Playwright Page) for a specific scenario ID.
-     * Pattern reference: company {@code AbstractTaskDefinition.getPage(id)}
-     */
     public UiEngine getUiEngine(String id) {
         TestContext context = getTestContext(id);
         if (context == null) {
@@ -150,7 +98,7 @@ public abstract class AbstractStepDefinition {
         }
         UiEngine engine = context.uiEngine();
         if (engine == null) {
-            // Fall back to the BddWorld UiEngine
+
             engine = BddWorld.testContext().uiEngine();
             if (engine != null) {
                 context.setUiEngine(engine);
@@ -159,16 +107,10 @@ public abstract class AbstractStepDefinition {
         return engine;
     }
 
-    /**
-     * Clean up ThreadLocal context map. Called from hooks after scenario
-     * completion.
-     */
     public static void clearContextMap() {
         TEST_CONTEXT_MAP.get().clear();
         TEST_CONTEXT_MAP.remove();
     }
-
-    // ── Dynamic value resolution (existing StepDataSupport methods) ──
 
     protected String resolveDynamic(String value) {
         return BddWorld.scenarioDataBinder().resolveValue(value);
@@ -189,8 +131,6 @@ public abstract class AbstractStepDefinition {
     protected Map<String, Object> objectMap(DataTable dataTable) {
         return BddWorld.scenarioDataBinder().objectMap(dataTable);
     }
-
-    // ── Internal helpers ──
 
     private AutomationConfig resolveConfig() {
         try {

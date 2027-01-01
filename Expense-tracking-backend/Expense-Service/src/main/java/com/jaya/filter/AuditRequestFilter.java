@@ -12,10 +12,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.UUID;
 
-
-
-
-
 @Component
 @Order(1)
 public class AuditRequestFilter extends OncePerRequestFilter {
@@ -31,7 +27,6 @@ public class AuditRequestFilter extends OncePerRequestFilter {
         long start = System.currentTimeMillis();
         request.setAttribute(ATTR_START_TIME, start);
 
-        
         String correlationId = request.getHeader(HDR_CORRELATION_ID);
         if (correlationId == null || correlationId.isBlank()) {
             correlationId = generateCorrelationId();

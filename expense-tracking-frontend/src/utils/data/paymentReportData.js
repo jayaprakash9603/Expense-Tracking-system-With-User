@@ -1,9 +1,3 @@
-// Utility helpers for Payment Methods Report data transformations
-// These functions are extracted from the original component to keep UI lean.
-
-// Build transaction size histogram bins
-// Note: Bin labels now use dynamic currency symbol passed as parameter.
-// UI components should pass user's currency preference when calling this function.
 export const buildTxSizeBins = (methods = [], currencySymbol = "₹") => {
   const bins = [
     { label: `${currencySymbol}0-100`, min: 0, max: 100 },
@@ -61,9 +55,8 @@ const getExpenseCategoryLabel = (expense) =>
   expense?.details?.expenseName ||
   "Uncategorized";
 
-// Build category-wise breakdown aggregated by payment method
 export const buildCategoryBreakdown = (methods = [], flow = "all") => {
-  const map = new Map(); // key: categoryName -> { category, [method]: amount }
+  const map = new Map();
   methods.forEach((m) => {
     const method = m.method;
     (m.expenses || []).forEach((e) => {
@@ -90,9 +83,8 @@ export const buildCategoryBreakdown = (methods = [], flow = "all") => {
   return arr;
 };
 
-// Extract unique categories directly from expenses for generic use (filters, chips, etc.)
 export const extractCategoriesFromExpenses = (methods = [], flow = "all") => {
-  const map = new Map(); // name -> { name, totalAmount, transactions }
+  const map = new Map();
   methods.forEach((m) => {
     (m.expenses || []).forEach((e) => {
       const t = getExpenseTypeLower(e);
@@ -110,7 +102,6 @@ export const extractCategoriesFromExpenses = (methods = [], flow = "all") => {
   return Array.from(map.values()).sort((a, b) => b.totalAmount - a.totalAmount);
 };
 
-// Assemble full report data from raw API response
 export const assemblePaymentReport = (
   raw,
   flowType = "all",

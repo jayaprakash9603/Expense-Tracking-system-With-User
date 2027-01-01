@@ -10,22 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @RestController
 @RequestMapping("/api/search")
 @RequiredArgsConstructor
@@ -33,11 +17,6 @@ import java.time.LocalDate;
 public class SearchController {
 
     private final UniversalSearchService searchService;
-
-    
-
-
-
 
     @GetMapping
     public ResponseEntity<UniversalSearchResponse> search(
@@ -53,21 +32,18 @@ public class SearchController {
             @RequestParam(value = "mode", defaultValue = "USER") String mode,
             @RequestHeader("Authorization") String authToken) {
 
-        
         if (query == null || query.trim().length() < 2) {
             return ResponseEntity.badRequest().build();
         }
 
-        
         if (limit < 1)
             limit = 5;
         if (limit > 50)
             limit = 50;
-            
+
         if (offset < 0)
             offset = 0;
 
-        
         SearchRequestDTO request = SearchRequestDTO.builder()
                 .query(query.trim())
                 .limit(limit)
@@ -84,14 +60,10 @@ public class SearchController {
         log.info("Search request received: query='{}', limit={}, sections={}, mode={}",
                 query, limit, sections, mode);
 
-        
         UniversalSearchResponse response = searchService.search(request, authToken);
 
         return ResponseEntity.ok(response);
     }
-
-    
-
 
     @GetMapping("/health")
     public ResponseEntity<String> health() {

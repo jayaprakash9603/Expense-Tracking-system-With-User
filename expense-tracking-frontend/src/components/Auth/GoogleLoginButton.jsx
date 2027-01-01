@@ -12,7 +12,6 @@ import {
 import { normalizeUserProfile } from "../../utils/user/resolveUserProfileImage";
 import { GOOGLE_CLIENT_ID } from "../../config/googleOAuth";
 
-// Google Icon SVG Component
 const GoogleIcon = () => (
   <svg
     width="20"
@@ -39,11 +38,6 @@ const GoogleIcon = () => (
   </svg>
 );
 
-/**
- * Google Sign-In/Sign-Up button component.
- * Uses manual OAuth 2.0 popup flow (doesn't rely on GSI client script).
- * This approach works even when Google's GSI script is blocked by network.
- */
 const GoogleLoginButton = ({
   mode = "signin",
   onSuccess,
@@ -54,13 +48,12 @@ const GoogleLoginButton = ({
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
 
-  // Handle the OAuth callback
   const handleOAuthCallback = useCallback(
     async (accessToken) => {
       setIsLoading(true);
 
       try {
-        // Get basic user info from Google userinfo endpoint
+
         const userInfoResponse = await fetch(
           "https://www.googleapis.com/oauth2/v3/userinfo",
           {
@@ -74,7 +67,6 @@ const GoogleLoginButton = ({
 
         const userInfo = await userInfoResponse.json();
 
-        // Send to our backend for authentication (basic info only)
         const response = await api.post(
           "/auth/oauth2/google",
           {
@@ -91,12 +83,11 @@ const GoogleLoginButton = ({
         );
 
         if (response.data?.jwt) {
-          // Store JWT and update Redux state
+
           localStorage.setItem("jwt", response.data.jwt);
           dispatch({ type: LOGIN_SUCCESS, payload: response.data.jwt });
           updateAuthHeader();
 
-          // Fetch user profile
           dispatch({ type: GET_PROFILE_REQUEST });
           try {
             const profileResponse = await api.get("/api/user/profile", {
@@ -110,7 +101,6 @@ const GoogleLoginButton = ({
             const userProfile = normalizeUserProfile(profileResponse.data);
             onSuccess?.({ success: true, user: userProfile });
 
-            // Navigate based on user role
             if (
               userProfile?.currentMode === "ADMIN" ||
               userProfile?.role === "ADMIN"
@@ -142,10 +132,9 @@ const GoogleLoginButton = ({
     [dispatch, navigate, onSuccess, onError],
   );
 
-  // Listen for OAuth callback message from popup
   useEffect(() => {
     const handleMessage = (event) => {
-      // Only accept messages from our own origin
+
       if (event.origin !== window.location.origin) return;
 
       if (
@@ -164,7 +153,7 @@ const GoogleLoginButton = ({
   }, [handleOAuthCallback, onError]);
 
   const handleClick = () => {
-    // Check if Client ID is properly configured
+
     if (
       !GOOGLE_CLIENT_ID ||
       GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID_HERE"
@@ -177,11 +166,10 @@ const GoogleLoginButton = ({
 
     setIsLoading(true);
 
-    // Build Google OAuth URL manually
     const redirectUri = `${window.location.origin}/oauth/callback`;
-    // Use only basic non-sensitive scopes (no verification required)
+
     const scope = "openid email profile";
-    const responseType = "token"; // Implicit flow returns token directly
+    const responseType = "token";
 
     const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     authUrl.searchParams.set("client_id", GOOGLE_CLIENT_ID);
@@ -190,7 +178,6 @@ const GoogleLoginButton = ({
     authUrl.searchParams.set("scope", scope);
     authUrl.searchParams.set("prompt", "select_account");
 
-    // Open popup
     const width = 500;
     const height = 600;
     const left = window.screenX + (window.outerWidth - width) / 2;
@@ -210,11 +197,10 @@ const GoogleLoginButton = ({
       return;
     }
 
-    // Check if popup was closed without completing auth
     const checkClosed = setInterval(() => {
       if (popup.closed) {
         clearInterval(checkClosed);
-        // Only reset loading if we haven't received a success message
+
         setTimeout(() => {
           setIsLoading(false);
         }, 1000);

@@ -1,12 +1,12 @@
 .width {
   margin-left: 1vw;
   width: 18vw;
-  /* background-color: aqua; */
+
 }
 .log-period {
   margin-left: 1vw;
   width: 18vw;
-  /* background-color: aqua; */
+
   padding: 2px;
   border-radius: 7px;
   border: none;
@@ -18,7 +18,7 @@
 .audit-container {
   width: 20vw;
   height: 100vh;
-  /* background-color: aqua; */
+
 }
 .audit-expense-period-div {
   width: 18vw;
@@ -34,19 +34,19 @@
 .error-message {
   display: flex;
   align-items: center;
-  /* background-color: green; */
+
 }
 .error-message {
   color: red;
   width: 20vw;
   height: 4vh;
-  /* background-color: red; */
+
 }
 .error-message-div {
   display: flex;
   align-items: center;
   margin-left: 1vw;
-  /* background-color: green; */
+
 }
 
 .error-icon {
@@ -69,9 +69,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Full viewport height */
+  height: 100vh;
   width: 100%;
-  position: fixed; /* Keeps it in the center of the screen */
+  position: fixed;
   top: 0;
   left: 0;
   background-color: rgba(
@@ -79,13 +79,13 @@
     255,
     255,
     0.9
-  ); /* Optional background for better visibility */
-  z-index: 9999; /* Ensures it's above other elements */
+  );
+  z-index: 9999;
 }
 
 .loader {
-  border: 8px solid #f3f3f3; /* Light gray */
-  border-top: 8px solid #3498db; /* Blue */
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
   border-radius: 50%;
   width: 50px;
   height: 50px;

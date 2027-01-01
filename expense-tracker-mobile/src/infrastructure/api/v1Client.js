@@ -11,21 +11,21 @@ export function normalizeV1Envelope(responseData) {
 export async function safeV1ApiCall(apiCallFn) {
   const result = await safeApiCall(apiCallFn);
   if (result.error) return result;
-  
+
   const rawData = result.data;
   if (rawData && typeof rawData === "object" && "success" in rawData) {
     if (!rawData.success) {
-      return { 
-        data: null, 
-        error: { 
-          message: rawData.message || "API Error", 
-          status: rawData.status, 
-          raw: rawData 
-        } 
+      return {
+        data: null,
+        error: {
+          message: rawData.message || "API Error",
+          status: rawData.status,
+          raw: rawData
+        }
       };
     }
   }
-  
+
   return { data: normalizeV1Envelope(result.data), error: null };
 }
 

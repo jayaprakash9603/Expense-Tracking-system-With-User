@@ -1,24 +1,3 @@
-/**
- * FormModal - Modal optimized for forms with save/cancel actions
- *
- * Usage:
- *   <FormModal
- *     open={isOpen}
- *     onClose={handleClose}
- *     title="Edit Profile"
- *     onSave={handleSave}
- *     loading={isSubmitting}
- *   >
- *     <AppTextField label="Name" value={name} onChange={setName} />
- *   </FormModal>
- *
- * Features:
- * - Built-in Save/Cancel actions
- * - Loading state support
- * - Form validation integration
- * - Dirty state tracking option
- * - Customizable action buttons
- */
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 import { Box, Button, CircularProgress } from "@mui/material";
@@ -28,13 +7,12 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const FormModal = forwardRef(function FormModal(
   {
-    // Core props
+
     open,
     onClose,
     children,
     title,
 
-    // Actions
     onSave,
     onCancel,
     saveText = "Save",
@@ -44,16 +22,13 @@ const FormModal = forwardRef(function FormModal(
     showSaveIcon = true,
     showCancelIcon = false,
 
-    // State
     loading = false,
     disabled = false,
     saveDisabled = false,
 
-    // Behavior
     closeOnSave = false,
-    confirmClose = false, // Show confirmation when closing with unsaved changes
+    confirmClose = false,
 
-    // AppModal pass-through
     size = "md",
     ...rest
   },
@@ -61,7 +36,6 @@ const FormModal = forwardRef(function FormModal(
 ) {
   const { colors } = useTheme();
 
-  // Handle save click
   const handleSave = async (event) => {
     if (onSave) {
       const result = await onSave(event);
@@ -71,7 +45,6 @@ const FormModal = forwardRef(function FormModal(
     }
   };
 
-  // Handle cancel click
   const handleCancel = (event) => {
     if (onCancel) {
       onCancel(event);
@@ -79,7 +52,6 @@ const FormModal = forwardRef(function FormModal(
     onClose?.(event, "cancel");
   };
 
-  // Footer with action buttons
   const footer = (
     <Box
       sx={{
@@ -89,7 +61,7 @@ const FormModal = forwardRef(function FormModal(
         justifyContent: "flex-end",
       }}
     >
-      {/* Cancel Button */}
+
       <Button
         onClick={handleCancel}
         disabled={loading}
@@ -107,7 +79,6 @@ const FormModal = forwardRef(function FormModal(
         {cancelText}
       </Button>
 
-      {/* Save Button */}
       <Button
         onClick={handleSave}
         disabled={loading || disabled || saveDisabled}
@@ -141,7 +112,7 @@ const FormModal = forwardRef(function FormModal(
     <AppModal
       ref={ref}
       open={open}
-      onClose={loading ? undefined : onClose} // Prevent close while loading
+      onClose={loading ? undefined : onClose}
       title={title}
       footer={footer}
       footerAlign="right"
@@ -156,41 +127,41 @@ const FormModal = forwardRef(function FormModal(
 });
 
 FormModal.propTypes = {
-  /** Control visibility */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func.isRequired,
-  /** Form content */
+
   children: PropTypes.node,
-  /** Modal title */
+
   title: PropTypes.node,
-  /** Save handler (return false to prevent auto-close) */
+
   onSave: PropTypes.func,
-  /** Cancel handler */
+
   onCancel: PropTypes.func,
-  /** Save button text */
+
   saveText: PropTypes.string,
-  /** Cancel button text */
+
   cancelText: PropTypes.string,
-  /** Custom save icon */
+
   saveIcon: PropTypes.node,
-  /** Custom cancel icon */
+
   cancelIcon: PropTypes.node,
-  /** Show icon on save button */
+
   showSaveIcon: PropTypes.bool,
-  /** Show icon on cancel button */
+
   showCancelIcon: PropTypes.bool,
-  /** Show loading state */
+
   loading: PropTypes.bool,
-  /** Disable all actions */
+
   disabled: PropTypes.bool,
-  /** Disable save button specifically */
+
   saveDisabled: PropTypes.bool,
-  /** Close modal automatically after successful save */
+
   closeOnSave: PropTypes.bool,
-  /** Require confirmation before closing */
+
   confirmClose: PropTypes.bool,
-  /** Modal size */
+
   size: PropTypes.oneOf(["sm", "md", "lg", "xl", "fullWidth"]),
 };
 

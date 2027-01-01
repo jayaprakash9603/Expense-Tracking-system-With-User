@@ -9,7 +9,7 @@ describe("httpJobAdapter", () => {
     const adapter = createHttpJobAdapter({ httpPort: mockHttpPort });
 
     const result = await adapter.createJob("BULK_UPLOAD", { items: [] }, { idempotencyKey: "idem-456" });
-    
+
     expect(mockHttpPort.request).toHaveBeenCalledWith({
       endpointId: "jobs.create",
       body: { type: "BULK_UPLOAD", payload: { items: [] } },
@@ -25,7 +25,7 @@ describe("httpJobAdapter", () => {
     const adapter = createHttpJobAdapter({ httpPort: mockHttpPort });
 
     const result = await adapter.listJobs({ status: "COMPLETED" });
-    
+
     expect(mockHttpPort.request).toHaveBeenCalledWith({
       endpointId: "jobs.list",
       query: { status: "COMPLETED" },

@@ -23,29 +23,25 @@ import {
   getEntityExpenses,
   filterExpensesForRangeBucket,
 } from "../../utils/flows/flowEntityUtils";
-import { rangeTypes } from "../../utils/flows/flowDateUtils"; // Added missing import
+import { rangeTypes } from "../../utils/flows/flowDateUtils";
 import { useTheme } from "../../hooks/useTheme";
 import { useTranslation } from "../../hooks/useTranslation";
 
-/**
- * GenericFlowPage
- * Reusable layout for entity flows (Category, Payment Method, etc.).
- */
 const GenericFlowPage = ({
-  flowData, // { activeRange,setActiveRange,offset,setOffset,flowTab,setFlowTab,loading,totals,pieData,cards,barSegments,stackedChartData,xAxisKey,rangeLabel,expensesMap }
-  entityConfig, // { singular, plural, idKey, nameKey, routeBase, addNewOptions, navItems, deletionConfirmText }
+  flowData,
+  entityConfig,
   chartComponent: ChartComponent,
   formatCompactNumber,
   friendId,
   isFriendView,
   hasWriteAccess,
   createDialog: { open, setOpen, title, Component, onCreated } = {},
-  onDeleteAction, // async (entityId, friendId) => Promise
-  onRefresh, // () => void
+  onDeleteAction,
+  onRefresh,
   navigate,
   showBackButton = false,
   onPageBack,
-  selectedIds = [], // NEW: array of selected entity IDs
+  selectedIds = [],
   onSelectionChange,
 }) => {
   const {
@@ -298,7 +294,7 @@ const GenericFlowPage = ({
           minWidth: 0,
           maxWidth: "100%",
           boxSizing: "border-box",
-          // Allow chart tooltips to paint above cards below (overflow:hidden clips them)
+
           overflow: "visible",
           position: "relative",
           zIndex: 20,

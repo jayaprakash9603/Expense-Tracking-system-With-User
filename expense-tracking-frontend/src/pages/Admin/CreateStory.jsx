@@ -1,7 +1,3 @@
-/**
- * CreateStory Page
- * Full page component for creating new stories with media upload support
- */
 import React from "react";
 import { AutoStories } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
@@ -50,7 +46,7 @@ const CreateStory = () => {
           overflow: "auto",
         }}
       >
-        {/* Header */}
+
         <PageHeader
           title="Create New Story"
           onClose={handleClose}
@@ -78,7 +74,6 @@ const CreateStory = () => {
         />
       </div>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}

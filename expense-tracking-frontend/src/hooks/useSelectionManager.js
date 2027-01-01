@@ -6,11 +6,10 @@ export default function useSelectionManager({ chartData, activeRange }) {
   const [selectedCardIdx, setSelectedCardIdx] = useState([]);
   const [lastBarSelectedIdx, setLastBarSelectedIdx] = useState(null);
   const [lastSelectedIdx, setLastSelectedIdx] = useState(null);
-  // Use ref for hover state to prevent re-renders of child components
+
   const hoverBarIndexRef = useRef(null);
   const [hoverBarIndex, setHoverBarIndexState] = useState(null);
 
-  // Memoized setter that only updates state when value actually changes
   const setHoverBarIndex = useCallback((newIndex) => {
     if (hoverBarIndexRef.current !== newIndex) {
       hoverBarIndexRef.current = newIndex;
@@ -91,7 +90,7 @@ export default function useSelectionManager({ chartData, activeRange }) {
       } else {
         setSelectedCardIdx((prev) => {
           if (prev.includes(idx)) {
-            // Toggle off - deselect when clicking already selected card
+
             return prev.filter((i) => i !== idx);
           }
           return [idx];
@@ -115,7 +114,7 @@ export default function useSelectionManager({ chartData, activeRange }) {
       if (v < min) min = v;
       if (v > max) max = v;
     });
-    // Gather expenses list from each selected bar (chartData now includes expenses array per bar)
+
     const expenseList = base.flatMap((d) =>
       Array.isArray(d.expenses) ? d.expenses : [],
     );

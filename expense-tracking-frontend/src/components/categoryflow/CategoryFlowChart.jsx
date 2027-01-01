@@ -1,11 +1,6 @@
 import React from "react";
 import FlowStackedChart from "../common/FlowStackedChart";
 
-/**
- * CategoryFlowChart
- * Wrapper around FlowStackedChart for CategoryFlow page.
- * Props: stackedChartData, barSegments, xAxisKey, isMobile, isTablet, formatCompactNumber, onSegmentClick
- */
 const CategoryFlowChart = ({
   stackedChartData,
   barSegments,

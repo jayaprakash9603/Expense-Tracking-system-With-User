@@ -7,18 +7,6 @@ import {
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppLinearProgress - Base wrapper for MUI LinearProgress component
- *
- * Provides consistent theming and optional label/value display.
- *
- * @example
- * // Indeterminate loading
- * <AppLinearProgress />
- *
- * // With value and label
- * <AppLinearProgress value={75} label="Budget Used" showValue />
- */
 const AppLinearProgress = React.forwardRef(
   (
     {
@@ -36,7 +24,6 @@ const AppLinearProgress = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Size configurations (height)
     const sizeConfig = {
       small: 4,
       medium: 8,
@@ -46,7 +33,6 @@ const AppLinearProgress = React.forwardRef(
     const currentHeight =
       typeof size === "number" ? size : sizeConfig[size] || sizeConfig.medium;
 
-    // Color configurations
     const colorStyles = {
       primary: {
         bar: colors.primary_accent || "#00DAC6",
@@ -70,7 +56,6 @@ const AppLinearProgress = React.forwardRef(
       },
     };
 
-    // Auto-select color based on value thresholds
     const getAutoColor = () => {
       if (value === undefined) return colorStyles.primary;
       if (value >= 100) return colorStyles.error;
@@ -94,7 +79,6 @@ const AppLinearProgress = React.forwardRef(
       ...sx,
     };
 
-    // No label or value display
     if (!label && !showValue) {
       return (
         <MuiLinearProgress
@@ -107,7 +91,6 @@ const AppLinearProgress = React.forwardRef(
       );
     }
 
-    // With label and/or value
     return (
       <Box sx={{ width: "100%" }}>
         {(label || (showValue && valuePosition === "top")) && (
@@ -179,13 +162,13 @@ const AppLinearProgress = React.forwardRef(
 AppLinearProgress.displayName = "AppLinearProgress";
 
 AppLinearProgress.propTypes = {
-  /** Progress value (0-100) for determinate variant */
+
   value: PropTypes.number,
-  /** Label text */
+
   label: PropTypes.string,
-  /** Progress variant */
+
   variant: PropTypes.oneOf(["determinate", "indeterminate", "buffer", "query"]),
-  /** Progress color (use "auto" for threshold-based coloring) */
+
   color: PropTypes.oneOf([
     "primary",
     "secondary",
@@ -194,16 +177,16 @@ AppLinearProgress.propTypes = {
     "error",
     "auto",
   ]),
-  /** Size (height) of the progress bar */
+
   size: PropTypes.oneOfType([
     PropTypes.oneOf(["small", "medium", "large"]),
     PropTypes.number,
   ]),
-  /** Show value text */
+
   showValue: PropTypes.bool,
-  /** Position of the value text */
+
   valuePosition: PropTypes.oneOf(["top", "right"]),
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

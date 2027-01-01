@@ -37,9 +37,6 @@ const applySettingsPreferences = (dispatch, settings, themeLocked = false) => {
   }
 };
 
-/**
- * Preloads dashboard layout, theme, and language in parallel (single /api/settings call).
- */
 export const preloadUserPreferences = async (dispatch, themeLocked = false) => {
   const [, settings] = await Promise.all([
     preloadDashboardPreferences(),

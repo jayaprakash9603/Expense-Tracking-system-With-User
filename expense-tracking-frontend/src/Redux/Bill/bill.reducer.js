@@ -46,7 +46,7 @@ const initialState = {
   loading: false,
   error: null,
   filter: {
-    type: "all", // 'all', 'gain', 'loss'
+    type: "all",
   },
   bill: {},
   pagination: {
@@ -62,7 +62,7 @@ const initialState = {
     incomeCount: 0,
     expenseCount: 0,
   },
-  // OCR Receipt Scanning State
+
   ocr: {
     scanning: false,
     scanResult: null,
@@ -222,7 +222,7 @@ const billReducer = (state = initialState, action) => {
         filteredBills: typeFilteredBills,
         pagination: {
           ...state.pagination,
-          currentPage: 1, // Reset to first page when filter changes
+          currentPage: 1,
           totalPages: typeFilterTotalPages,
         },
       };
@@ -259,7 +259,6 @@ const billReducer = (state = initialState, action) => {
     case RESET_BILLS_STATE:
       return initialState;
 
-    // ==================== OCR Receipt Scanning Cases ====================
     case SCAN_RECEIPT_REQUEST:
       return {
         ...state,
@@ -345,7 +344,6 @@ const billReducer = (state = initialState, action) => {
   }
 };
 
-// Helper function to filter bills by type
 const filterBillsByType = (bills, type) => {
   switch (type) {
     case "gain":
@@ -358,7 +356,6 @@ const filterBillsByType = (bills, type) => {
   }
 };
 
-// Helper function to calculate summary
 const calculateSummary = (bills) => {
   const totalBills = bills.length;
   const totalAmount = bills.reduce((sum, bill) => sum + bill.amount, 0);

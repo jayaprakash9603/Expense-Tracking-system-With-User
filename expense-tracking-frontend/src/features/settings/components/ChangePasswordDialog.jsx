@@ -9,11 +9,6 @@ import {
 } from "@mui/material";
 import { useTranslation } from "../../../hooks/useTranslation";
 
-/**
- * ChangePasswordDialog Component
- * Follows Single Responsibility Principle - handles only password change
- * Reusable dialog component following Interface Segregation Principle
- */
 const ChangePasswordDialog = ({
   open,
   onClose,
@@ -36,9 +31,9 @@ const ChangePasswordDialog = ({
   };
 
   const handleSubmit = () => {
-    // Add validation logic here
+
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      // Handle error
+
       return;
     }
     onConfirm(passwordData);

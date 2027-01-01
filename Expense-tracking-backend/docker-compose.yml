@@ -1,25 +1,3 @@
-# Expense Tracker — single Docker Compose file (monolith default).
-#
-# Quick start (recommended — monolith + MySQL + frontend):
-#   cd expense-tracking-backend
-#   copy .env.example .env
-#   docker compose --profile monolith up -d
-#
-# Optional profiles:
-#   docker compose --profile infra up -d          # Kafka + Redis + Zookeeper (local dev)
-#   docker compose --profile sonar up -d          # SonarQube code quality server
-#   docker compose --profile microservices up -d  # Full 14-service microservices stack
-#
-# From repo root (build script):
-#   .\scripts\docker-build.ps1
-#   docker compose -f expense-tracking-backend/docker-compose.yml up -d
-#
-# Access (monolith default):
-#   Frontend  → http://localhost:9999
-#   Backend   → http://localhost:8080
-#   Swagger   → http://localhost:8080/swagger-ui.html
-#   MySQL     → localhost:4000
-
 name: expense-tracker
 
 services:

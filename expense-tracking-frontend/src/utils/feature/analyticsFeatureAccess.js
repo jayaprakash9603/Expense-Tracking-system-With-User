@@ -11,11 +11,6 @@ const ENTITY_ANALYTICS_FEATURE = {
   PAYMENT_METHOD: SUB_FEATURE_KEYS.PAYMENT_METHODS_ANALYTICS,
 };
 
-/**
- * Entity analytics may only run when dormancy flags are loaded and both the
- * analytics module and the entity-specific analytics sub-feature are enabled.
- * Until flags load, treat as blocked so dormant features never fire early.
- */
 export const canFetchEntityAnalytics = (featureFlagsState, entityType) => {
   if (!featureFlagsState?.loaded) {
     return false;

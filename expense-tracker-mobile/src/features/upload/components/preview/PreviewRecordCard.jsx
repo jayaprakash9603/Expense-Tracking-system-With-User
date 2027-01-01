@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 import { AppCard } from "@/shared/components/display/AppCard";
 
-/**
- * Mobile card for one preview row: title/subtitle on top, labelled fields below.
- * Fields with `wide: true` span the full width (used for long text such as comments).
- */
 export function PreviewRecordCard({ title, subtitle, fields = [], actions }) {
   return (
     <AppCard padding="default" intent="neutral" className="rounded-lg shadow-sm">

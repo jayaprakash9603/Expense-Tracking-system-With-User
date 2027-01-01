@@ -1,32 +1,20 @@
--- =====================================================
--- Database Migration Script
--- Version: 2.0
--- Date: October 31, 2025
--- Description: Add enhanced settings columns for new features
--- =====================================================
-
--- ==================== APPEARANCE SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS font_size VARCHAR(20) DEFAULT 'medium' NOT NULL,
 ADD COLUMN IF NOT EXISTS compact_mode BOOLEAN DEFAULT FALSE NOT NULL,
 ADD COLUMN IF NOT EXISTS animations BOOLEAN DEFAULT TRUE NOT NULL,
 ADD COLUMN IF NOT EXISTS high_contrast BOOLEAN DEFAULT FALSE NOT NULL;
 
--- ==================== PREFERENCE SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS time_format VARCHAR(5) DEFAULT '12h' NOT NULL;
 
--- ==================== PRIVACY & SECURITY SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS session_timeout BOOLEAN DEFAULT TRUE NOT NULL;
 
--- ==================== DATA & STORAGE SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS auto_backup BOOLEAN DEFAULT TRUE NOT NULL,
 ADD COLUMN IF NOT EXISTS backup_frequency VARCHAR(10) DEFAULT 'weekly' NOT NULL,
 ADD COLUMN IF NOT EXISTS cloud_sync BOOLEAN DEFAULT TRUE NOT NULL;
 
--- ==================== SMART FEATURES SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS auto_categorize BOOLEAN DEFAULT TRUE NOT NULL,
 ADD COLUMN IF NOT EXISTS smart_budgeting BOOLEAN DEFAULT TRUE NOT NULL,
@@ -34,36 +22,23 @@ ADD COLUMN IF NOT EXISTS scheduled_reports VARCHAR(10) DEFAULT 'weekly' NOT NULL
 ADD COLUMN IF NOT EXISTS expense_reminders BOOLEAN DEFAULT TRUE NOT NULL,
 ADD COLUMN IF NOT EXISTS predictive_analytics BOOLEAN DEFAULT FALSE NOT NULL;
 
--- ==================== ACCESSIBILITY SETTINGS ====================
 ALTER TABLE user_settings
 ADD COLUMN IF NOT EXISTS screen_reader BOOLEAN DEFAULT FALSE NOT NULL,
 ADD COLUMN IF NOT EXISTS keyboard_shortcuts BOOLEAN DEFAULT TRUE NOT NULL,
 ADD COLUMN IF NOT EXISTS reduce_motion BOOLEAN DEFAULT FALSE NOT NULL,
 ADD COLUMN IF NOT EXISTS focus_indicators BOOLEAN DEFAULT FALSE NOT NULL;
 
--- =====================================================
--- Add constraints for enum-like fields
--- =====================================================
-
--- Font size constraint
 ALTER TABLE user_settings
 ADD CONSTRAINT check_font_size CHECK (font_size IN ('small', 'medium', 'large', 'extra-large'));
 
--- Time format constraint
 ALTER TABLE user_settings
 ADD CONSTRAINT check_time_format CHECK (time_format IN ('12h', '24h'));
 
--- Backup frequency constraint
 ALTER TABLE user_settings
 ADD CONSTRAINT check_backup_frequency CHECK (backup_frequency IN ('daily', 'weekly', 'monthly', 'manual'));
 
--- Scheduled reports constraint
 ALTER TABLE user_settings
 ADD CONSTRAINT check_scheduled_reports CHECK (scheduled_reports IN ('daily', 'weekly', 'monthly', 'none'));
-
--- =====================================================
--- Add comments for documentation
--- =====================================================
 
 COMMENT ON COLUMN user_settings.font_size IS 'Font size preference: small, medium, large, extra-large';
 COMMENT ON COLUMN user_settings.compact_mode IS 'Enable compact mode with reduced spacing';
@@ -84,21 +59,13 @@ COMMENT ON COLUMN user_settings.keyboard_shortcuts IS 'Enable keyboard navigatio
 COMMENT ON COLUMN user_settings.reduce_motion IS 'Reduce animations for accessibility';
 COMMENT ON COLUMN user_settings.focus_indicators IS 'Enable enhanced focus indicators';
 
--- =====================================================
--- Create indexes for frequently queried columns
--- =====================================================
-
 CREATE INDEX IF NOT EXISTS idx_settings_auto_categorize ON user_settings(auto_categorize);
 CREATE INDEX IF NOT EXISTS idx_settings_smart_budgeting ON user_settings(smart_budgeting);
 CREATE INDEX IF NOT EXISTS idx_settings_scheduled_reports ON user_settings(scheduled_reports);
 CREATE INDEX IF NOT EXISTS idx_settings_auto_backup ON user_settings(auto_backup);
 
--- =====================================================
--- Update existing records with default values
--- =====================================================
-
 UPDATE user_settings
-SET 
+SET
     font_size = COALESCE(font_size, 'medium'),
     compact_mode = COALESCE(compact_mode, FALSE),
     animations = COALESCE(animations, TRUE),
@@ -118,7 +85,3 @@ SET
     reduce_motion = COALESCE(reduce_motion, FALSE),
     focus_indicators = COALESCE(focus_indicators, FALSE)
 WHERE id IS NOT NULL;
-
--- =====================================================
--- Migration Complete
--- =====================================================

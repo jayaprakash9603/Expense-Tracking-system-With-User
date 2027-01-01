@@ -10,11 +10,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Aggregate root for a five-day account-deletion request. One row per
- * lifecycle instance; a user may have multiple over their lifetime, but at
- * most one open (non-terminal) saga at any given moment.
- */
 @Entity
 @Table(name = "deletion_saga", indexes = {
         @Index(name = "idx_deletion_saga_user_id", columnList = "user_id"),

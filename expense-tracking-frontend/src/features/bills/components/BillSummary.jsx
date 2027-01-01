@@ -11,7 +11,6 @@ import { useTheme } from "../../../hooks/useTheme";
 const BillSummary = ({ billStats, selectedDate, currencySymbol = "$" }) => {
   const { colors } = useTheme();
 
-  // Utility functions
   const formatCurrency = (amount) => {
     return `${currencySymbol}${parseFloat(amount).toFixed(2)}`;
   };
@@ -20,7 +19,6 @@ const BillSummary = ({ billStats, selectedDate, currencySymbol = "$" }) => {
     return date.format("MMMM YYYY");
   };
 
-  // Constants
   const COLORS = {
     primary: colors.primary_accent,
     error: "#f44336",
@@ -31,11 +29,9 @@ const BillSummary = ({ billStats, selectedDate, currencySymbol = "$" }) => {
 
   const HOVER_OPACITY = 0.2;
 
-  // Computed values
   const netAmount = billStats.totalIncome - billStats.totalExpense;
   const isNetPositive = netAmount >= 0;
 
-  // Card configuration factory
   const createCardConfig = (
     id,
     icon,
@@ -56,7 +52,6 @@ const BillSummary = ({ billStats, selectedDate, currencySymbol = "$" }) => {
     formatValue,
   });
 
-  // Card configurations using factory
   const cardConfigs = [
     createCardConfig(
       "total",
@@ -88,7 +83,6 @@ const BillSummary = ({ billStats, selectedDate, currencySymbol = "$" }) => {
     ),
   ];
 
-  // Reusable card component
   const SummaryCard = ({ config }) => {
     const {
       icon: IconComponent,

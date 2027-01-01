@@ -1,9 +1,3 @@
-/**
- * HTTP adapter for ExpenseRepository — uses HttpPort + endpoint catalog.
- *
- * @param {import('../../../platform/http/httpPort').HttpPort} http
- * @returns {import('../ports/expenseRepository.port').ExpenseRepository}
- */
 export const createExpenseHttpRepository = (http) => {
   const request = (endpointId, { pathParams, query, body, skipAuth } = {}) =>
     http.request({

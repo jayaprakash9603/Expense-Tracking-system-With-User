@@ -25,15 +25,15 @@ public class PaymentMethodInitializer {
         createIfNotExists("cash", "Default cash payment", "expense", "#0276bd", "cash",true);
         createIfNotExists("creditPaid", "Default card payment", "expense", "#57187d", "creditCard",true);
         createIfNotExists("creditNeedToPaid", "Others Description", "expense", "#CCCCCC", "creditCard",true);
-        
+
     }
 
     private void createIfNotExists(String name, String description, String type, String color, String icon, boolean isGlobal) {
         try {
             paymentMethodService.getByNameAndTypeOrCreate(name,type);
-            
+
         } catch (EntityNotFoundException ex) {
-            
+
             PaymentMethod paymentMethod = new PaymentMethod();
             paymentMethod.setName(name);
             paymentMethod.setDescription(description);

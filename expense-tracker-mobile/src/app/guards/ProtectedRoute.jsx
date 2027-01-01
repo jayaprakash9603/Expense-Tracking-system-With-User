@@ -15,7 +15,6 @@ export function ProtectedRoute() {
     return <Navigate to="/login" replace />;
   }
 
-  // Enforce mode-aware route access to keep USER and ADMIN surfaces isolated.
   if (!isNotFoundRoute && isAdminMode && !isAdminRoute) {
     return <Navigate to="/admin/dashboard" replace />;
   }

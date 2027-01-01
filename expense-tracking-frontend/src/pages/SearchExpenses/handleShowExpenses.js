@@ -1,4 +1,3 @@
-// utils/handleShowExpenses.js
 import { API_BASE_URL } from "../../config/api";
 
 const handleShowExpenses = (

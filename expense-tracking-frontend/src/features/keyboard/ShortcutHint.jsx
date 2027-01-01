@@ -1,18 +1,8 @@
-/**
- * ShortcutHint - Component to display keyboard shortcut hints
- *
- * Shows a subtle keyboard hint next to buttons and actions.
- * Auto-detects if the action has a shortcut registered.
- */
-
 import React from "react";
 import { Box, Tooltip } from "@mui/material";
 import { useShortcutHint } from "./useKeyboardShortcut";
 import { useTheme } from "../../hooks/useTheme";
 
-/**
- * Inline shortcut hint (small, next to button text)
- */
 export function ShortcutHint({ actionId, showTooltip = true, size = "small" }) {
   const { colors } = useTheme();
   const { keys, formatted } = useShortcutHint(actionId);
@@ -60,9 +50,6 @@ export function ShortcutHint({ actionId, showTooltip = true, size = "small" }) {
   return hint;
 }
 
-/**
- * Badge-style shortcut hint (for icon buttons or menu items)
- */
 export function ShortcutBadge({
   actionId,
   position = "inline",
@@ -118,9 +105,6 @@ export function ShortcutBadge({
   );
 }
 
-/**
- * Tooltip with shortcut info (wrap around any element)
- */
 export function WithShortcutTooltip({ actionId, children, title }) {
   const { formatted } = useShortcutHint(actionId);
 

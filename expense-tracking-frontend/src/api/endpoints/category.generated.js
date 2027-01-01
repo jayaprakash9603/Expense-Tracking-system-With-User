@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "category".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const CATEGORY_ENDPOINTS = {
   "categories.bulk-create": { key: "categories.bulk-create", service: "category", method: "POST", path: "/api/categories/bulk", auth: true },
   "categories.bulk-delete": { key: "categories.bulk-delete", service: "category", method: "DELETE", path: "/api/categories/bulk", auth: true },

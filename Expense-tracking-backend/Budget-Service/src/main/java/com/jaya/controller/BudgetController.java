@@ -32,6 +32,27 @@ import java.util.Map;
 @Slf4j
 public class BudgetController {
 
+    /**
+     * Aggregate totals across the caller's budgets (count, allocated, spent, remaining).
+     * Literal path, so it is matched before {@code /{budgetId}}.
+     */
+    @GetMapping("/overview")
+    public ResponseEntity<?> getBudgetOverview(@RequestHeader("Authorization") String jwt) throws Exception {
+        UserDTO reqUser = authenticate(jwt);
+        List<Budget> budgets = budgetService.getAllBudgetForUser(reqUser.getId());
+        double allocated = 0;
+        double remaining = 0;
+        for (Budget b : budgets) {
+            allocated += b.getAmount();
+            remaining += b.getRemainingAmount();
+        }
+        return ResponseEntity.ok(Map.of(
+                "count", budgets.size(),
+                "totalAllocated", allocated,
+                "totalSpent", allocated - remaining,
+                "totalRemaining", remaining));
+    }
+
     @Autowired
     private BudgetService budgetService;
 
@@ -103,10 +124,6 @@ public class BudgetController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBudget);
     }
 
-    /**
-     * Reads budgets from an uploaded workbook for preview. Nothing is saved until the client posts them to
-     * {@code /add-multiple/tracked}.
-     */
     @PostMapping(value = "/import/excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> importBudgetsFromExcel(
             @RequestParam("file") MultipartFile file,
@@ -126,9 +143,6 @@ public class BudgetController {
         }
     }
 
-    /**
-     * Starts a tracked bulk save. Returns 202 with a job id; poll {@code /add-multiple/progress/{jobId}} for status.
-     */
     @PostMapping("/add-multiple/tracked")
     public ResponseEntity<?> createMultipleBudgetsTracked(
             @RequestBody List<Budget> budgets,

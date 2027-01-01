@@ -1,8 +1,6 @@
 server:
   port: 6009
 
-# Production: set env USER_SERVICE_INTERNAL_TOKEN to the same value configured on USER-SERVICE (Feign -> GET /api/user/all).
-
 spring:
   application:
     name: FRIENDSHIP-SERVICE
@@ -25,7 +23,6 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
 
-  # Kafka Configuration
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -39,7 +36,6 @@ spring:
         enable.idempotence: true
         spring.json.add.type.headers: false
 
-# Kafka Topics Configuration
 kafka:
   topics:
     friendship-events: friendship-events
@@ -47,7 +43,6 @@ kafka:
   consumer:
     group-id: friendship-activity-group
 
-# QR Share Configuration
 app:
   share:
     base-url: ${SHARE_BASE_URL:http://localhost:3000}

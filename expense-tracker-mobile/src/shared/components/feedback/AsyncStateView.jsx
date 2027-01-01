@@ -4,9 +4,6 @@ import { LoadingSpinner } from "@/shared/components/feedback/LoadingSpinner";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { ErrorState } from "@/shared/components/feedback/ErrorState";
 
-/**
- * @param {{status: string, hasData?: boolean, emptyProps?: object, errorProps?: object, loadingProps?: object, children: React.ReactNode}} props
- */
 export function AsyncStateView({
   status,
   hasData = true,

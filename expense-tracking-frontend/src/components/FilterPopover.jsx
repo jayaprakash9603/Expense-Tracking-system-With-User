@@ -3,26 +3,14 @@ import {
   Popover,
   FormGroup,
   FormControlLabel,
-  Checkbox,
   Typography,
   Divider,
   Box,
   Button,
 } from "@mui/material";
 import { useTheme } from "../hooks/useTheme";
+import { AppCheckbox } from "./ui";
 
-/*
-  Reusable FilterPopover
-  Props:
-    anchorEl: element for popover positioning
-    open: boolean
-    onClose: () => void
-    title: string
-    options: Array<{ value: string, label: string }>
-  selected: string[] (committed / external)
-  onApply: (newSelected: string[]) => void
-  onClear?: () => void
-*/
 const FilterPopover = ({
   anchorEl,
   open,
@@ -36,7 +24,6 @@ const FilterPopover = ({
   const { colors } = useTheme();
   const [working, setWorking] = useState(selected);
 
-  // Sync when popover opens with committed selection
   useEffect(() => {
     if (open) setWorking(selected);
   }, [open, selected]);
@@ -103,7 +90,7 @@ const FilterPopover = ({
             </span>
           )}
         </Typography>
-        {/* Removed chip display per user request */}
+
         <FormGroup
           sx={{ maxHeight: 200, overflowY: "auto", pr: 1 }}
           className="custom-scrollbar"
@@ -112,14 +99,11 @@ const FilterPopover = ({
             <FormControlLabel
               key={opt.value}
               control={
-                <Checkbox
+                <AppCheckbox
                   size="small"
                   checked={working.includes(opt.value)}
                   onChange={() => handleToggle(opt.value)}
-                  sx={{
-                    color: colors.icon_muted,
-                    "&.Mui-checked": { color: "var(--color-primary-accent)" },
-                  }}
+                  sx={{ color: colors.icon_muted }}
                 />
               }
               label={<span style={{ fontSize: 13 }}>{opt.label}</span>}

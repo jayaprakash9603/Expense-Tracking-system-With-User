@@ -1,6 +1,3 @@
-/**
- * In-memory realtime adapter for tests and mock transport.
- */
 export const createMockRealtimeAdapter = () => {
   const subscriptions = new Map();
   let connected = false;
@@ -31,7 +28,6 @@ export const createMockRealtimeAdapter = () => {
 
   const isConnected = () => connected;
 
-  /** Test helper: simulate a server push. */
   const emit = (destination, body) => publish(destination, body);
 
   return Object.freeze({

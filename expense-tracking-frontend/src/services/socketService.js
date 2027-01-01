@@ -1,9 +1,3 @@
-/**
- * WebSocket Service for Testing Notification Reception
- * This service directly tests if notifications are being received from the backend
- * Use this to debug notification delivery issues
- */
-
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 import { NOTIFICATION_WS_URL } from "../config/api";
@@ -15,10 +9,6 @@ class SocketService {
     this.subscriptions = new Map();
   }
 
-  /**
-   * Connect to WebSocket and test notification reception
-   * @param {number|string} userId - User ID to test
-   */
   connectAndTest(userId) {
     const jwt = localStorage.getItem("jwt") || "";
 
@@ -52,9 +42,6 @@ class SocketService {
     this.client.activate();
   }
 
-  /**
-   * Subscribe to user notifications
-   */
   subscribeToUserNotifications(userId) {
     const topic = `/topic/user/${userId}/notifications`;
 
@@ -67,13 +54,10 @@ class SocketService {
 
       this.subscriptions.set(topic, subscription);
     } catch {
-      // Subscription failed
+
     }
   }
 
-  /**
-   * Send subscription message to backend
-   */
   sendSubscriptionMessage(userId) {
     try {
       this.client.publish({
@@ -81,13 +65,10 @@ class SocketService {
         body: userId.toString(),
       });
     } catch {
-      // Send failed
+
     }
   }
 
-  /**
-   * Disconnect from WebSocket
-   */
   disconnect() {
     if (this.client) {
       this.subscriptions.forEach((subscription) => {
@@ -101,9 +82,6 @@ class SocketService {
     }
   }
 
-  /**
-   * Get connection status
-   */
   getConnectionStatus() {
     return {
       isConnected: this.isConnected,
@@ -114,15 +92,12 @@ class SocketService {
   }
 }
 
-// Create singleton instance
 const socketService = new SocketService();
 
-// Export for use in browser console and components
 window.socketService = socketService;
 
 export default socketService;
 
-// Test function - call this from browser console
 window.testNotifications = (userId) => {
   if (!userId) return;
   socketService.connectAndTest(userId);

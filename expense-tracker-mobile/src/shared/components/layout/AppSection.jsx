@@ -1,9 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * @param {{title?: string, description?: string, actions?: React.ReactNode, children: React.ReactNode, className?: string}} props
- */
 export function AppSection({ title, description, actions, children, className }) {
   return (
     <section

@@ -1,8 +1,3 @@
-/**
- * ActivityCard Component
- * Displays a single friend activity item with details and actions.
- */
-
 import React, { useMemo, useCallback, useState } from "react";
 import {
   Box,
@@ -54,9 +49,6 @@ import {
   parseMetadata,
 } from "../utils";
 
-/**
- * Get icon component based on entity type
- */
 const getEntityIcon = (entityType) => {
   const icons = {
     EXPENSE: ReceiptIcon,
@@ -69,9 +61,6 @@ const getEntityIcon = (entityType) => {
   return icons[entityType] || ReceiptIcon;
 };
 
-/**
- * Get action icon component
- */
 const getActionIcon = (action) => {
   const icons = {
     CREATE: CreateIcon,
@@ -81,10 +70,6 @@ const getActionIcon = (action) => {
   return icons[action] || UpdateIcon;
 };
 
-/**
- * Detail field configuration by entity type
- * Based on actual API response structure
- */
 const ENTITY_FIELD_CONFIG = {
   EXPENSE: [
     {
@@ -261,7 +246,7 @@ const ENTITY_FIELD_CONFIG = {
     { key: "icon", label: "Icon", icon: LabelIcon },
     { key: "isGlobal", label: "Global", icon: GlobalIcon, isBoolean: true },
   ],
-  // Fallback for PAYMENT (alias)
+
   PAYMENT: [
     { key: "name", label: "Payment Method", icon: PaymentIcon, primary: true },
     {
@@ -284,9 +269,6 @@ const ENTITY_FIELD_CONFIG = {
   ],
 };
 
-/**
- * Format payment method display value
- */
 const formatPaymentMethod = (value) => {
   const paymentMethodLabels = {
     creditNeedToPaid: "Credit (Pending)",
@@ -311,7 +293,6 @@ const ActivityCard = ({
   const settings = useUserSettings();
   const [expanded, setExpanded] = useState(false);
 
-  // Toggle expand/collapse
   const handleToggleExpand = useCallback((e) => {
     e.stopPropagation();
     setExpanded((prev) => !prev);
@@ -334,23 +315,18 @@ const ActivityCard = ({
     metadata: rawMetadata,
   } = activity;
 
-  // Parse metadata
   const metadata = useMemo(() => parseMetadata(rawMetadata), [rawMetadata]);
 
-  // Check if entity has details to show
   const hasEntityDetails = useMemo(() => {
     return entityPayload && Object.keys(entityPayload).length > 0;
   }, [entityPayload]);
 
-  // Get colors
   const entityColor = useMemo(() => getEntityColor(entityType), [entityType]);
   const actionColor = useMemo(() => getActionColor(action), [action]);
 
-  // Get icons
   const EntityIconComponent = getEntityIcon(entityType);
   const ActionIconComponent = getActionIcon(action);
 
-  // Format display values
   const displayAmount = useMemo(() => {
     if (amount == null) return null;
     return formatAmount(amount, currencySymbol);
@@ -362,12 +338,10 @@ const ActivityCard = ({
   );
   const fullDate = useMemo(() => formatSmartDate(timestamp), [timestamp]);
 
-  // Get entity name from payload
   const entityName = useMemo(() => {
     return entityPayload?.name || metadata?.name || null;
   }, [entityPayload, metadata]);
 
-  // Get avatar initials
   const avatarInitials = useMemo(() => {
     if (actorUser?.firstName && actorUser?.lastName) {
       return `${actorUser.firstName[0]}${actorUser.lastName[0]}`.toUpperCase();
@@ -382,12 +356,10 @@ const ActivityCard = ({
     return "??";
   }, [actorUser, actorUserName]);
 
-  // Get avatar image URL
   const avatarImage = useMemo(() => {
     return actorUser?.image || actorUser?.profileImage || null;
   }, [actorUser]);
 
-  // Handle mark as read
   const handleMarkAsRead = useCallback(
     (e) => {
       e.stopPropagation();
@@ -398,7 +370,6 @@ const ActivityCard = ({
     [onMarkAsRead, id, isRead],
   );
 
-  // Handle view details click
   const handleViewDetails = useCallback(
     (e) => {
       e.stopPropagation();
@@ -412,7 +383,6 @@ const ActivityCard = ({
     [onViewDetails, activity, isRead, onMarkAsRead, id],
   );
 
-  // Handle click on card
   const handleClick = useCallback(() => {
     if (!isRead && onMarkAsRead) {
       onMarkAsRead(id);
@@ -421,7 +391,7 @@ const ActivityCard = ({
 
   return (
     <Box>
-      {/* Main Card Row */}
+
       <Box
         onClick={handleClick}
         sx={{
@@ -456,7 +426,7 @@ const ActivityCard = ({
           }),
         }}
       >
-        {/* Avatar / Icon */}
+
         {showAvatar ? (
           <Avatar
             src={avatarImage}
@@ -495,9 +465,8 @@ const ActivityCard = ({
           </Box>
         )}
 
-        {/* Content - Two Lines Layout */}
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          {/* Line 1: Name + Action + Entity Type */}
+
           <Box
             sx={{
               display: "flex",
@@ -547,7 +516,6 @@ const ActivityCard = ({
             />
           </Box>
 
-          {/* Line 2: Description + Time */}
           <Box
             sx={{
               display: "flex",
@@ -585,7 +553,6 @@ const ActivityCard = ({
           </Box>
         </Box>
 
-        {/* Amount */}
         {displayAmount && (
           <Typography
             variant="body2"
@@ -601,7 +568,6 @@ const ActivityCard = ({
           </Typography>
         )}
 
-        {/* Actions: Mark Read + View Details */}
         <Box
           sx={{
             display: "flex",
@@ -640,7 +606,6 @@ const ActivityCard = ({
             </Tooltip>
           )}
 
-          {/* View Details Button - Always show if onViewDetails handler exists */}
           {hasEntityDetails && (
             <Tooltip title={expanded ? "Hide Details" : "View Details"}>
               <IconButton
@@ -666,7 +631,6 @@ const ActivityCard = ({
         </Box>
       </Box>
 
-      {/* Expandable Details Section */}
       <Collapse in={expanded} timeout="auto" unmountOnExit>
         <Box
           sx={{
@@ -680,7 +644,7 @@ const ActivityCard = ({
             }),
           }}
         >
-          {/* Header with Entity Type */}
+
           <Box
             sx={{
               display: "flex",
@@ -717,7 +681,7 @@ const ActivityCard = ({
               </Box>
               {entityType.replace("_", " ")} Details
             </Typography>
-            {/* Type Badge if exists */}
+
             {entityPayload?.type && (
               <Chip
                 size="small"
@@ -746,26 +710,22 @@ const ActivityCard = ({
 
           <Divider sx={{ mb: 1.5, borderColor: "var(--color-border-color)" }} />
 
-          {/* Details Grid */}
           <Grid container spacing={1.5}>
             {(
               ENTITY_FIELD_CONFIG[entityType] ||
               ENTITY_FIELD_CONFIG.PAYMENT ||
               []
             ).map((field) => {
-              // Skip type field as we show it in header
+
               if (field.key === "type") return null;
 
               const value = entityPayload?.[field.key];
 
-              // Handle showIfPositive - only show if value > 0
               if (field.showIfPositive && (!value || value <= 0)) return null;
 
-              // Skip empty/null values
               if (value === undefined || value === null || value === "")
                 return null;
 
-              // Format display value based on field type
               let displayValue = value;
               let valueColor = colors.primary_text;
 
@@ -787,7 +747,7 @@ const ActivityCard = ({
                 displayValue = value ? "Yes" : "No";
                 valueColor = value ? "#22c55e" : colors.tertiary_text;
               } else if (field.isColor) {
-                // Render color as a badge
+
                 displayValue = (
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                     <Box
@@ -891,7 +851,6 @@ const ActivityCard = ({
             })}
           </Grid>
 
-          {/* Date Range for Budget */}
           {entityType === "BUDGET" &&
             entityPayload?.startDate &&
             entityPayload?.endDate && (

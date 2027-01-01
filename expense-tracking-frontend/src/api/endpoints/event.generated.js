@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "event".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const EVENT_ENDPOINTS = {
   "events.analytics": { key: "events.analytics", service: "event", method: "GET", path: "/api/events/{eventId}/analytics/user/{userId}", auth: true },
   "events.budgets.create": { key: "events.budgets.create", service: "event", method: "POST", path: "/api/events/budgets", auth: true },

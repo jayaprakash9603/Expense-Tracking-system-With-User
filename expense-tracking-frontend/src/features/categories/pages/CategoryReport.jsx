@@ -32,24 +32,18 @@ import CategoryDailySpendingChart from "../../../components/category/CategoryDai
 import { useDispatch } from "react-redux";
 import { setCategorySelection } from "../../../Redux/SharedSelection/sharedSelection.action";
 
-const COLORS = getChartColors(10); // limit to first 10 for category distribution
+const COLORS = getChartColors(10);
 
-// COLORS used for fallback pie slice coloring
-
-// Main Category Report Component
 const CategoryReport = () => {
   const { friendId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { colors, mode } = useTheme();
 
-  // Layout configuration for section customization
   const layoutConfig = useCategoryReportLayout();
 
-  // Check if all sections are hidden early
   const allSectionsHidden = layoutConfig.visibleSections.length === 0;
 
-  // State for customization modal
   const [customizationOpen, setCustomizationOpen] = useState(false);
 
   const {
@@ -107,7 +101,6 @@ const CategoryReport = () => {
     }
   };
 
-  // Three-dot menu component using reusable ReportActionsMenu
   const reportHeaderActions = (
     <ReportActionsMenu
       exportFeatureKey={SUB_FEATURE_KEYS.CATEGORIES_EXPORT}
@@ -119,7 +112,6 @@ const CategoryReport = () => {
     />
   );
 
-  // If all sections are hidden, show AllSectionsHiddenCard immediately (no loading/skeleton)
   if (allSectionsHidden) {
     return (
       <div
@@ -157,7 +149,7 @@ const CategoryReport = () => {
             height={280}
           />
         </div>
-        {/* Customization Modal */}
+
         <CategoryReportCustomizationModal
           open={customizationOpen}
           onClose={() => setCustomizationOpen(false)}
@@ -171,7 +163,6 @@ const CategoryReport = () => {
     );
   }
 
-  // Render aligned skeleton based on visible sections order
   if (loading) {
     return (
       <div
@@ -310,7 +301,6 @@ const CategoryReport = () => {
         </div>
       ) : null}
 
-      {/* Render sections in the order defined by layout config */}
       <div
         className="charts-grid"
         style={{
@@ -402,7 +392,6 @@ const CategoryReport = () => {
         })}
       </div>
 
-      {/* Customization Modal */}
       <CategoryReportCustomizationModal
         open={customizationOpen}
         onClose={() => setCustomizationOpen(false)}

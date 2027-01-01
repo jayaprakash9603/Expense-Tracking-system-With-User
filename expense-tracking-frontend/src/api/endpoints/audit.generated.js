@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "audit".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const AUDIT_ENDPOINTS = {
   "audit.admin-by-entity": { key: "audit.admin-by-entity", service: "audit", method: "GET", path: "/api/admin/audit-logs/entity", auth: true },
   "audit.admin-by-user": { key: "audit.admin-by-user", service: "audit", method: "GET", path: "/api/admin/audit-logs/user/{userId}", auth: true },

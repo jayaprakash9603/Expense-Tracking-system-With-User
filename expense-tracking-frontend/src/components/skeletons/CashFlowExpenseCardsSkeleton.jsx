@@ -24,7 +24,7 @@ const CashFlowExpenseCardsSkeleton = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header Skeleton (Date/Sort controls) */}
+
       <Box
         sx={{
           display: "flex",
@@ -47,7 +47,6 @@ const CashFlowExpenseCardsSkeleton = () => {
         />
       </Box>
 
-      {/* Expense Cards Grid */}
       <Box
         sx={{
           display: "grid",
@@ -70,7 +69,7 @@ const CashFlowExpenseCardsSkeleton = () => {
               minHeight: 115,
             }}
           >
-            {/* Title + Meta */}
+
             <Box
               sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}
             >
@@ -88,7 +87,6 @@ const CashFlowExpenseCardsSkeleton = () => {
               />
             </Box>
 
-            {/* Amount Row */}
             <Box
               sx={{
                 display: "flex",
@@ -113,7 +111,6 @@ const CashFlowExpenseCardsSkeleton = () => {
               />
             </Box>
 
-            {/* Tags */}
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
               {[60, 70, 50].map((width, tagIdx) => (
                 <Skeleton
@@ -126,7 +123,6 @@ const CashFlowExpenseCardsSkeleton = () => {
               ))}
             </Box>
 
-            {/* Notes */}
             <Skeleton
               variant="text"
               width="90%"

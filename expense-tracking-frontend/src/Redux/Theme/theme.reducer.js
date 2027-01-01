@@ -1,49 +1,45 @@
-import { 
-  TOGGLE_THEME, 
-  SET_THEME, 
-  SET_PALETTE, 
-  SET_THEME_FULL, 
+import {
+  TOGGLE_THEME,
+  SET_THEME,
+  SET_PALETTE,
+  SET_THEME_FULL,
   SET_SYSTEM_PREFERENCE,
-  RESET_THEME 
+  RESET_THEME
 } from "./theme.actionTypes";
 import { getSystemPreference } from "../../utils/theme/themeInjector";
 import { COLOR_PALETTES } from "../../config/colorPalettes";
 
-// Default values
 const DEFAULT_MODE = "dark";
 const DEFAULT_PALETTE = "teal";
 
-// Local storage keys
 const STORAGE_KEY_MODE = "theme";
 const STORAGE_KEY_PALETTE = "themePalette";
 const STORAGE_KEY_USE_SYSTEM = "themeUseSystem";
 
-// Get initial theme state
 const getInitialState = () => {
-  // Only use localStorage if user is logged in (has jwt token)
+
   const jwt = localStorage.getItem("jwt");
-  
+
   if (jwt) {
     const savedMode = localStorage.getItem(STORAGE_KEY_MODE);
     const savedPalette = localStorage.getItem(STORAGE_KEY_PALETTE);
     const savedUseSystem = localStorage.getItem(STORAGE_KEY_USE_SYSTEM);
-    
+
     const useSystem = savedUseSystem === "true";
-    const mode = useSystem 
-      ? getSystemPreference() 
+    const mode = useSystem
+      ? getSystemPreference()
       : (savedMode || DEFAULT_MODE);
-    const palette = savedPalette && COLOR_PALETTES[savedPalette] 
-      ? savedPalette 
+    const palette = savedPalette && COLOR_PALETTES[savedPalette]
+      ? savedPalette
       : DEFAULT_PALETTE;
-    
+
     return {
       mode,
       palette,
       useSystemPreference: useSystem,
     };
   }
-  
-  // Default state for non-authenticated users
+
   return {
     mode: DEFAULT_MODE,
     palette: DEFAULT_PALETTE,
@@ -53,7 +49,6 @@ const getInitialState = () => {
 
 const initialState = getInitialState();
 
-// Helper to persist theme state
 const persistTheme = (mode, palette, useSystem) => {
   localStorage.setItem(STORAGE_KEY_MODE, mode);
   localStorage.setItem(STORAGE_KEY_PALETTE, palette);
@@ -68,7 +63,7 @@ export const themeReducer = (state = initialState, action) => {
       return {
         ...state,
         mode: newMode,
-        useSystemPreference: false, // Disable system preference when manually toggling
+        useSystemPreference: false,
       };
     }
 
@@ -83,8 +78,8 @@ export const themeReducer = (state = initialState, action) => {
     }
 
     case SET_PALETTE: {
-      const newPalette = COLOR_PALETTES[action.payload] 
-        ? action.payload 
+      const newPalette = COLOR_PALETTES[action.payload]
+        ? action.payload
         : DEFAULT_PALETTE;
       persistTheme(state.mode, newPalette, state.useSystemPreference);
       return {

@@ -15,14 +15,13 @@ export function ResultList({
   hasMore,
 }) {
   const parentRef = useRef(null);
-  
+
   const groupedWithMetadata = useMemo(() => {
     const sections = GROUP_ORDER.map((category) => ({
       category,
       items: groupedResults[category] || [],
     })).filter((section) => section.items.length > 0);
 
-    // If there's an active query, sort sections so the ones with the highest scoring items appear at the top
     if (query?.trim()) {
       sections.sort((a, b) => {
         const maxScoreA = a.items[0]?._score || 0;
@@ -34,7 +33,6 @@ export function ResultList({
     return sections;
   }, [groupedResults, query]);
 
-  // Flatten items and headers for virtualization
   const virtualItems = useMemo(() => {
     const items = [];
     groupedWithMetadata.forEach((section) => {
@@ -59,14 +57,13 @@ export function ResultList({
     count: hasMore ? virtualItems.length + 1 : virtualItems.length,
     getScrollElement: () => parentRef.current,
     estimateSize: useCallback((index) => {
-      if (index >= virtualItems.length) return 50; // Loading indicator size
+      if (index >= virtualItems.length) return 50;
       const item = virtualItems[index];
-      return item.type === 'header' ? 32 : 68; // Header size vs Item size
+      return item.type === 'header' ? 32 : 68;
     }, [virtualItems]),
     overscan: 5,
   });
 
-  // Infinite scroll logic
   const virtualRows = rowVirtualizer.getVirtualItems();
   useEffect(() => {
     const lastItem = virtualRows[virtualRows.length - 1];
@@ -77,15 +74,14 @@ export function ResultList({
     }
   }, [virtualRows, virtualItems.length, hasMore, loadMore]);
 
-  // Scroll to selected index
   useEffect(() => {
     if (selectedIndex < 0 || !flatResults[selectedIndex]) return;
-    
+
     const selectedAction = flatResults[selectedIndex];
     const virtualIndex = virtualItems.findIndex(
       (item) => item.type === 'item' && item.action.id === selectedAction.id
     );
-    
+
     if (virtualIndex !== -1) {
       rowVirtualizer.scrollToIndex(virtualIndex, { align: 'auto' });
     }
@@ -100,7 +96,7 @@ export function ResultList({
   }
 
   return (
-    <div 
+    <div
       ref={parentRef}
       className="palette-scrollbar max-h-[55vh] overflow-y-auto pb-2"
     >
@@ -113,7 +109,7 @@ export function ResultList({
       >
         {virtualRows.map((virtualRow) => {
           const isLoaderRow = virtualRow.index > virtualItems.length - 1;
-          
+
           if (isLoaderRow) {
             return (
               <div

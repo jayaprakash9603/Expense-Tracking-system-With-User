@@ -1,8 +1,3 @@
-/**
- * useFriendActivityData Hook
- * Handles fetching and managing friend activity data.
- */
-
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -15,18 +10,12 @@ import {
   resetActivityFilters,
 } from "../../../../Redux/FriendActivity/friendActivity.actions";
 
-/**
- * Custom hook for managing friend activity data
- * @param {Object} options - Configuration options
- * @returns {Object} Activity data and management functions
- */
 export const useFriendActivityData = (options = {}) => {
   const { autoFetch = true, friendId = null } = options;
 
   const dispatch = useDispatch();
   const [isInitialized, setIsInitialized] = useState(false);
 
-  // Select state from Redux
   const {
     activities,
     loadingActivities,
@@ -36,33 +25,21 @@ export const useFriendActivityData = (options = {}) => {
     filters,
   } = useSelector((state) => state.friendActivity);
 
-  /**
-   * Fetch all activities
-   */
   const fetchActivities = useCallback(async () => {
     const result = await dispatch(fetchFriendActivities());
     return result;
   }, [dispatch]);
 
-  /**
-   * Refresh unread count
-   */
   const refreshUnreadCount = useCallback(async () => {
     const result = await dispatch(fetchUnreadCount());
     return result;
   }, [dispatch]);
 
-  /**
-   * Refresh activity summary
-   */
   const refreshSummary = useCallback(async () => {
     const result = await dispatch(fetchActivitySummary());
     return result;
   }, [dispatch]);
 
-  /**
-   * Mark single activity as read
-   */
   const markAsRead = useCallback(
     async (activityId) => {
       const result = await dispatch(markActivityAsRead(activityId));
@@ -71,17 +48,11 @@ export const useFriendActivityData = (options = {}) => {
     [dispatch],
   );
 
-  /**
-   * Mark all activities as read
-   */
   const markAllAsRead = useCallback(async () => {
     const result = await dispatch(markAllActivitiesAsRead());
     return result;
   }, [dispatch]);
 
-  /**
-   * Update filters
-   */
   const updateFilters = useCallback(
     (newFilters) => {
       dispatch(setActivityFilters(newFilters));
@@ -89,16 +60,10 @@ export const useFriendActivityData = (options = {}) => {
     [dispatch],
   );
 
-  /**
-   * Reset filters to defaults
-   */
   const clearFilters = useCallback(() => {
     dispatch(resetActivityFilters());
   }, [dispatch]);
 
-  /**
-   * Refresh all data
-   */
   const refreshAll = useCallback(async () => {
     await Promise.all([
       fetchActivities(),
@@ -107,7 +72,6 @@ export const useFriendActivityData = (options = {}) => {
     ]);
   }, [fetchActivities, refreshUnreadCount, refreshSummary]);
 
-  // Initial fetch on mount
   useEffect(() => {
     if (autoFetch && !isInitialized) {
       refreshAll();
@@ -115,7 +79,6 @@ export const useFriendActivityData = (options = {}) => {
     }
   }, [autoFetch, isInitialized, refreshAll]);
 
-  // Filter activities by friendId if provided
   const filteredByFriend = useMemo(() => {
     if (!friendId) return activities;
     return activities.filter(
@@ -124,19 +87,17 @@ export const useFriendActivityData = (options = {}) => {
   }, [activities, friendId]);
 
   return {
-    // Data
+
     activities: filteredByFriend,
     allActivities: activities,
     unreadCount,
     summary,
     filters,
 
-    // Loading states
     loading: loadingActivities,
     error: activitiesError,
     isInitialized,
 
-    // Actions
     fetchActivities,
     refreshUnreadCount,
     refreshSummary,

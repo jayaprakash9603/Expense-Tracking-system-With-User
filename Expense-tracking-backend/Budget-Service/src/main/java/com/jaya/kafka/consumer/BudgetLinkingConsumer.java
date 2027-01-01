@@ -54,12 +54,12 @@ public class BudgetLinkingConsumer {
                     break;
 
                 case BUDGET_EXPENSE_BATCH_LINK_UPDATE:
-                    log.debug("Batch link update (handled by Expense Service): {} expenses, budget={}", 
+                    log.debug("Batch link update (handled by Expense Service): {} expenses, budget={}",
                         event.getExpenseIds() != null ? event.getExpenseIds().size() : 0, event.getNewBudgetId());
                     break;
 
                 case BUDGET_EXPENSE_BATCH_REMOVE:
-                    log.debug("Batch remove (handled by Expense Service): {} expenses", 
+                    log.debug("Batch remove (handled by Expense Service): {} expenses",
                         event.getExpenseIds() != null ? event.getExpenseIds().size() : 0);
                     break;
 

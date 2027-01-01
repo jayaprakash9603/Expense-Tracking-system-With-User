@@ -1,9 +1,8 @@
-/* QuickAccess - alternative pill design */
 .quick-access {
   position: relative;
   z-index: 4;
   margin-top: 30px;
-  margin-bottom: 32px; /* Add spacing below Quick Access */
+  margin-bottom: 32px;
   width: 100%;
   background: #1b1b1b;
   border-radius: 12px;
@@ -39,7 +38,7 @@
 
 .qa-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr); /* six equal columns */
+  grid-template-columns: repeat(6, 1fr);
   gap: 12px;
   margin-top: 12px;
 }
@@ -49,8 +48,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 999px; /* pill */
-  background: #0b0b0b; /* card background as requested */
+  border-radius: 999px;
+  background: #0b0b0b;
   border: 1px solid rgba(255, 255, 255, 0.03);
   cursor: pointer;
   min-width: 170px;
@@ -102,7 +101,6 @@
   background: linear-gradient(135deg, #f59e0b, #f97316);
 }
 
-/* responsive */
 @media (max-width: 1200px) {
   .qa-grid {
     grid-template-columns: repeat(3, 1fr);

@@ -1,24 +1,3 @@
-/**
- * AppTable - Theme-aware simple table component
- *
- * Usage:
- *   <AppTable
- *     columns={[
- *       { field: 'name', label: 'Name', width: '200px' },
- *       { field: 'amount', label: 'Amount', align: 'right' },
- *     ]}
- *     data={items}
- *     onRowClick={(row) => console.log(row)}
- *   />
- *
- * Features:
- * - Theme integration via useTheme hook
- * - Column configuration (width, align, sortable, render)
- * - Row click handling
- * - Striped and hoverable rows
- * - Sticky header support
- * - Empty state
- */
 import React, { forwardRef, useState, useCallback, useMemo } from "react";
 import PropTypes from "prop-types";
 import { Box, Typography, Tooltip, Skeleton } from "@mui/material";
@@ -31,28 +10,24 @@ import { useTheme } from "../../../hooks/useTheme";
 
 const AppTable = forwardRef(function AppTable(
   {
-    // Data
+
     columns = [],
     data = [],
 
-    // Behavior
     onRowClick,
     sortable = false,
     defaultSort,
 
-    // Styling
     striped = true,
     hoverable = true,
     stickyHeader = true,
-    size = "medium", // 'small' | 'medium' | 'large'
+    size = "medium",
     maxHeight,
     emptyMessage = "No data available",
 
-    // Loading
     loading = false,
     loadingRows = 5,
 
-    // MUI pass-through
     sx,
     ...rest
   },
@@ -60,12 +35,10 @@ const AppTable = forwardRef(function AppTable(
 ) {
   const { colors } = useTheme();
 
-  // Sort state
   const [sort, setSort] = useState(
     defaultSort || { field: null, direction: "asc" },
   );
 
-  // Size configurations
   const sizeConfig = {
     small: {
       headerPadding: "8px 10px",
@@ -92,7 +65,6 @@ const AppTable = forwardRef(function AppTable(
 
   const config = sizeConfig[size] || sizeConfig.medium;
 
-  // Handle sort
   const handleSort = useCallback(
     (field) => {
       if (!sortable) return;
@@ -105,7 +77,6 @@ const AppTable = forwardRef(function AppTable(
     [sortable],
   );
 
-  // Sorted data
   const sortedData = useMemo(() => {
     if (!sort.field || !sortable) return data;
 
@@ -114,7 +85,6 @@ const AppTable = forwardRef(function AppTable(
       let aVal = a[sort.field];
       let bVal = b[sort.field];
 
-      // Handle sort type
       if (col?.sortType === "number") {
         aVal = Number(aVal) || 0;
         bVal = Number(bVal) || 0;
@@ -132,7 +102,6 @@ const AppTable = forwardRef(function AppTable(
     });
   }, [data, sort, sortable, columns]);
 
-  // Get sort icon
   const getSortIcon = (field) => {
     if (!sortable) return null;
     if (sort.field !== field) {
@@ -149,7 +118,6 @@ const AppTable = forwardRef(function AppTable(
     );
   };
 
-  // Loading state
   if (loading) {
     return (
       <Box
@@ -160,14 +128,14 @@ const AppTable = forwardRef(function AppTable(
           ...sx,
         }}
       >
-        {/* Header skeleton */}
+
         <Skeleton
           variant="rectangular"
           width="100%"
           height={config.rowHeight}
           sx={{ bgcolor: colors.secondary_bg }}
         />
-        {/* Row skeletons */}
+
         {Array.from({ length: loadingRows }).map((_, idx) => (
           <Skeleton
             key={idx}
@@ -185,7 +153,6 @@ const AppTable = forwardRef(function AppTable(
     );
   }
 
-  // Empty state
   if (!data || data.length === 0) {
     return (
       <Box
@@ -226,7 +193,7 @@ const AppTable = forwardRef(function AppTable(
           tableLayout: "fixed",
         }}
       >
-        {/* Header */}
+
         <Box component="thead">
           <Box component="tr" sx={{ backgroundColor: "var(--color-secondary-bg)" }}>
             {columns.map((col) => (
@@ -276,7 +243,6 @@ const AppTable = forwardRef(function AppTable(
           </Box>
         </Box>
 
-        {/* Body */}
         <Box component="tbody">
           {sortedData.map((row, rowIdx) => (
             <Box
@@ -336,59 +302,59 @@ const AppTable = forwardRef(function AppTable(
 });
 
 AppTable.propTypes = {
-  /** Column definitions */
+
   columns: PropTypes.arrayOf(
     PropTypes.shape({
-      /** Field key in data object */
+
       field: PropTypes.string.isRequired,
-      /** Column header label */
+
       label: PropTypes.string.isRequired,
-      /** Column width (CSS value) */
+
       width: PropTypes.string,
-      /** Text alignment */
+
       align: PropTypes.oneOf(["left", "center", "right"]),
-      /** Enable sorting for this column */
+
       sortable: PropTypes.bool,
-      /** Sort type for proper comparison */
+
       sortType: PropTypes.oneOf(["string", "number", "date"]),
-      /** Make text bold */
+
       bold: PropTypes.bool,
-      /** Show tooltip on cell */
+
       tooltip: PropTypes.bool,
-      /** Custom render function: (row, colors) => ReactNode */
+
       render: PropTypes.func,
-      /** Dynamic color function: (row) => color string */
+
       getColor: PropTypes.func,
     }),
   ).isRequired,
-  /** Data array */
+
   data: PropTypes.array.isRequired,
-  /** Row click handler */
+
   onRowClick: PropTypes.func,
-  /** Enable sorting on all columns */
+
   sortable: PropTypes.bool,
-  /** Default sort state */
+
   defaultSort: PropTypes.shape({
     field: PropTypes.string,
     direction: PropTypes.oneOf(["asc", "desc"]),
   }),
-  /** Show alternating row colors */
+
   striped: PropTypes.bool,
-  /** Enable row hover effect */
+
   hoverable: PropTypes.bool,
-  /** Make header sticky */
+
   stickyHeader: PropTypes.bool,
-  /** Size preset */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Max height with scroll */
+
   maxHeight: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  /** Empty state message */
+
   emptyMessage: PropTypes.string,
-  /** Show loading skeleton */
+
   loading: PropTypes.bool,
-  /** Number of skeleton rows */
+
   loadingRows: PropTypes.number,
-  /** Custom styles */
+
   sx: PropTypes.object,
 };
 

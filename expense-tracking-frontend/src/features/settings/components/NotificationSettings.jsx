@@ -11,28 +11,19 @@ import { useTheme } from "../../../hooks/useTheme";
 import { useSearchHighlight } from "../../../hooks/useSearchHighlight";
 import ToastNotification from "../../../shared/ui/feedback/ToastNotification";
 
-// Import modular components
 import SettingsHeader from "./SettingsHeader";
 import SettingItem from "./SettingItem";
 import NotificationServiceCard from "./NotificationServiceCard";
 import NotificationItem from "./NotificationItem";
 
-// Import custom hooks
 import { useSnackbar } from "../hooks/useSnackbar";
 import { useNotificationSettings } from "../hooks/useNotificationSettings";
 
-// Import configuration
 import {
   NOTIFICATION_SERVICES,
   GLOBAL_NOTIFICATION_SETTINGS,
 } from "../constants/notificationConfig";
 
-/**
- * Notification Settings Page Component
- * Comprehensive notification preferences management
- * Follows SOLID principles and DRY principle
- * Reusable architecture for future settings pages
- */
 const NotificationSettings = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -40,12 +31,10 @@ const NotificationSettings = () => {
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
   const isDark = mode === "dark";
 
-  // Search highlight functionality
   const { isItemHighlighted, currentParams } = useSearchHighlight({
     highlightDuration: 4000,
   });
 
-  // Custom hooks
   const { snackbar, showSnackbar, closeSnackbar } = useSnackbar();
   const {
     preferences,
@@ -60,10 +49,8 @@ const NotificationSettings = () => {
     resetToDefaults,
   } = useNotificationSettings(showSnackbar);
 
-  // Expanded state for service cards
   const [expandedServices, setExpandedServices] = useState({});
 
-  // Auto-expand service from URL parameter
   useEffect(() => {
     const serviceFromUrl = currentParams.service;
     if (serviceFromUrl) {
@@ -74,7 +61,6 @@ const NotificationSettings = () => {
     }
   }, [currentParams.service]);
 
-  // Toggle service expansion
   const toggleServiceExpansion = (serviceId) => {
     setExpandedServices((prev) => ({
       ...prev,
@@ -82,7 +68,6 @@ const NotificationSettings = () => {
     }));
   };
 
-  // Helper function to convert snake_case to camelCase
   const toCamelCase = (str) => {
     return str
       .split("_")
@@ -94,11 +79,9 @@ const NotificationSettings = () => {
       .join("");
   };
 
-  // Helper function to check if a notification is enabled
   const isNotificationEnabled = (notificationId) => {
     if (!preferences) return false;
 
-    // If master toggle is OFF, all notifications appear disabled
     if (!preferences.masterEnabled) return false;
 
     const camelCaseId = toCamelCase(notificationId);
@@ -106,11 +89,9 @@ const NotificationSettings = () => {
     return preferences[fieldName] || false;
   };
 
-  // Helper function to check if a service is enabled
   const isServiceEnabled = (serviceId) => {
     if (!preferences) return false;
 
-    // If master toggle is OFF, all services appear disabled
     if (!preferences.masterEnabled) return false;
 
     const camelCaseId = toCamelCase(serviceId);
@@ -118,7 +99,6 @@ const NotificationSettings = () => {
     return preferences[fieldName] || false;
   };
 
-  // Helper function to get notification frequency from JSON
   const getNotificationFrequency = (notificationId) => {
     if (!preferences?.notificationPreferencesJson) return "instant";
 
@@ -131,7 +111,6 @@ const NotificationSettings = () => {
     }
   };
 
-  // Helper function to get delivery methods from JSON
   const getDeliveryMethods = (notificationId) => {
     console.log(`[getDeliveryMethods] Called for: ${notificationId}`);
     console.log(`[getDeliveryMethods] preferences:`, preferences);
@@ -182,7 +161,6 @@ const NotificationSettings = () => {
     }
   };
 
-  // Count enabled notifications for a service
   const getEnabledNotificationsCount = (serviceId) => {
     if (!preferences) return 0;
 
@@ -211,7 +189,7 @@ const NotificationSettings = () => {
         overflow: "hidden",
       }}
     >
-      {/* Header */}
+
       <SettingsHeader
         colors={colors}
         isSmallScreen={isSmallScreen}
@@ -220,7 +198,6 @@ const NotificationSettings = () => {
         subtitle="Manage how and when you receive notifications"
       />
 
-      {/* Content - Scrollable */}
       <Box
         sx={{
           flex: 1,
@@ -231,7 +208,7 @@ const NotificationSettings = () => {
         className="custom-scrollbar"
       >
         <Box sx={{ maxWidth: 1000, mx: "auto" }}>
-          {/* Master Toggle Section */}
+
           <Box
             sx={{
               backgroundColor: "var(--color-primary-bg)",
@@ -295,7 +272,6 @@ const NotificationSettings = () => {
               </Box>
             </Box>
 
-            {/* Quick Actions */}
             <Box
               sx={{
                 display: "flex",
@@ -326,7 +302,6 @@ const NotificationSettings = () => {
             </Box>
           </Box>
 
-          {/* Global Settings */}
           <Box
             sx={{
               backgroundColor: "var(--color-primary-bg)",
@@ -352,7 +327,7 @@ const NotificationSettings = () => {
             </Typography>
 
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-              {/* Do Not Disturb */}
+
               <SettingItem
                 icon={GLOBAL_NOTIFICATION_SETTINGS.DO_NOT_DISTURB.icon}
                 title={GLOBAL_NOTIFICATION_SETTINGS.DO_NOT_DISTURB.title}
@@ -370,7 +345,6 @@ const NotificationSettings = () => {
 
               <Divider sx={{ my: 0.5, borderColor: "var(--color-border-color)" }} />
 
-              {/* Notification Sound */}
               <SettingItem
                 icon={GLOBAL_NOTIFICATION_SETTINGS.NOTIFICATION_SOUND.icon}
                 title={GLOBAL_NOTIFICATION_SETTINGS.NOTIFICATION_SOUND.title}
@@ -388,7 +362,6 @@ const NotificationSettings = () => {
 
               <Divider sx={{ my: 0.5, borderColor: "var(--color-border-color)" }} />
 
-              {/* Browser Notifications */}
               <SettingItem
                 icon={GLOBAL_NOTIFICATION_SETTINGS.BROWSER_NOTIFICATIONS.icon}
                 title={GLOBAL_NOTIFICATION_SETTINGS.BROWSER_NOTIFICATIONS.title}
@@ -406,7 +379,6 @@ const NotificationSettings = () => {
 
               <Divider sx={{ my: 0.5, borderColor: "var(--color-border-color)" }} />
 
-              {/* Floating Notifications */}
               <SettingItem
                 icon={GLOBAL_NOTIFICATION_SETTINGS.FLOATING_NOTIFICATIONS.icon}
                 title={
@@ -427,7 +399,6 @@ const NotificationSettings = () => {
             </Box>
           </Box>
 
-          {/* Service-specific Notifications */}
           <Typography
             variant="h6"
             sx={{
@@ -486,7 +457,7 @@ const NotificationSettings = () => {
                     notificationCount={notificationCount}
                     enabledCount={enabledCount}
                   >
-                    {/* Individual Notifications */}
+
                     <Box
                       sx={{
                         display: "flex",
@@ -552,7 +523,6 @@ const NotificationSettings = () => {
             })}
           </Box>
 
-          {/* Info Box */}
           <Box
             sx={{
               mt: 3,
@@ -590,7 +560,6 @@ const NotificationSettings = () => {
         </Box>
       </Box>
 
-      {/* Toast Notification */}
       <ToastNotification
         open={snackbar.open}
         message={snackbar.message}
@@ -599,7 +568,6 @@ const NotificationSettings = () => {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       />
 
-      {/* Custom Scrollbar Styles + Highlight Animation */}
       <style>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 8px;
@@ -616,8 +584,7 @@ const NotificationSettings = () => {
           background: ${colors.primary_accent};
           opacity: 0.8;
         }
-        
-        /* Highlight animation for search results */
+
         @keyframes settingHighlightPulse {
           0% {
             box-shadow: 0 0 0 0 ${colors.primary_accent}66;
@@ -629,7 +596,7 @@ const NotificationSettings = () => {
             box-shadow: 0 0 0 0 ${colors.primary_accent}00;
           }
         }
-        
+
         .setting-item-highlighted {
           animation: settingHighlightPulse 1s ease-in-out 3;
         }

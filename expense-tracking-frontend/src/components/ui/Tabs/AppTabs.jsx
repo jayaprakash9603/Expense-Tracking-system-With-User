@@ -4,17 +4,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, RADIUS } from "@shared/theme/tokens";
 
-/**
- * AppTabs — theme-aware MUI Tabs for Expensio.
- *
- * Supports density sizing and token-driven indicator/selection colors.
- *
- * @example
- * <AppTabs value={tab} onChange={(_, v) => setTab(v)} tabs={[
- *   { value: "all", label: "All" },
- *   { value: "pending", label: "Pending" },
- * ]} />
- */
 const AppTabs = React.forwardRef(
   (
     {

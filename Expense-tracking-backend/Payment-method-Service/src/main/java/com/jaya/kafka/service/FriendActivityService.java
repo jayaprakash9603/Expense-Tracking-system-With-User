@@ -14,10 +14,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -25,27 +21,16 @@ public class FriendActivityService {
 
     private final FriendActivityProducer friendActivityProducer;
 
-    
-
-
-
     @Async("friendActivityExecutor")
     public void sendPaymentMethodCreatedByFriend(PaymentMethod paymentMethod, Integer targetUserId, UserDTO actorUser) {
         sendPaymentMethodCreatedByFriendInternal(paymentMethod, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodCreatedByFriend(PaymentMethod paymentMethod, Integer targetUserId, UserDTO actorUser,
             UserDTO targetUser) {
         sendPaymentMethodCreatedByFriendInternal(paymentMethod, targetUserId, actorUser, targetUser);
     }
-
-    
-
 
     private void sendPaymentMethodCreatedByFriendInternal(PaymentMethod paymentMethod, Integer targetUserId,
             UserDTO actorUser,
@@ -85,17 +70,10 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendPaymentMethodUpdatedByFriend(PaymentMethod paymentMethod, Integer targetUserId, UserDTO actorUser) {
         sendPaymentMethodUpdatedByFriendInternal(paymentMethod, null, targetUserId, actorUser, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodUpdatedByFriend(PaymentMethod paymentMethod, PaymentMethod previousPaymentMethod,
@@ -103,9 +81,6 @@ public class FriendActivityService {
         sendPaymentMethodUpdatedByFriendInternal(paymentMethod, previousPaymentMethod, targetUserId, actorUser,
                 targetUser);
     }
-
-    
-
 
     private void sendPaymentMethodUpdatedByFriendInternal(PaymentMethod paymentMethod,
             PaymentMethod previousPaymentMethod,
@@ -143,19 +118,12 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendPaymentMethodDeletedByFriend(Integer paymentMethodId, String paymentMethodName,
             Integer targetUserId, UserDTO actorUser) {
         sendPaymentMethodDeletedByFriendInternal(paymentMethodId, paymentMethodName, null, targetUserId, actorUser,
                 null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendPaymentMethodDeletedByFriend(Integer paymentMethodId, String paymentMethodName,
@@ -164,9 +132,6 @@ public class FriendActivityService {
         sendPaymentMethodDeletedByFriendInternal(paymentMethodId, paymentMethodName, deletedPaymentMethod, targetUserId,
                 actorUser, targetUser);
     }
-
-    
-
 
     private void sendPaymentMethodDeletedByFriendInternal(Integer paymentMethodId, String paymentMethodName,
             PaymentMethod deletedPaymentMethod,
@@ -204,26 +169,16 @@ public class FriendActivityService {
         }
     }
 
-    
-
-
     @Async("friendActivityExecutor")
     public void sendAllPaymentMethodsDeletedByFriend(Integer targetUserId, UserDTO actorUser, int count) {
         sendAllPaymentMethodsDeletedByFriendInternal(targetUserId, actorUser, null, count, null);
     }
-
-    
-
-
 
     @Async("friendActivityExecutor")
     public void sendAllPaymentMethodsDeletedByFriend(Integer targetUserId, UserDTO actorUser, UserDTO targetUser,
             int count, List<PaymentMethod> deletedPaymentMethods) {
         sendAllPaymentMethodsDeletedByFriendInternal(targetUserId, actorUser, targetUser, count, deletedPaymentMethods);
     }
-
-    
-
 
     private void sendAllPaymentMethodsDeletedByFriendInternal(Integer targetUserId, UserDTO actorUser,
             UserDTO targetUser,
@@ -235,7 +190,6 @@ public class FriendActivityService {
 
             String actorName = getActorDisplayName(actorUser);
 
-            
             Map<String, Object> payload = new HashMap<>();
             payload.put("deletedCount", count);
             if (deletedPaymentMethods != null && !deletedPaymentMethods.isEmpty()) {
@@ -278,9 +232,6 @@ public class FriendActivityService {
         return user.getUsername() != null ? user.getUsername() : "A friend";
     }
 
-    
-
-
     private FriendActivityEvent.UserInfo buildUserInfo(UserDTO user) {
         if (user == null)
             return null;
@@ -298,9 +249,6 @@ public class FriendActivityService {
                 .phoneNumber(user.getMobile())
                 .build();
     }
-
-    
-
 
     private Map<String, Object> buildPaymentMethodPayload(PaymentMethod paymentMethod) {
         if (paymentMethod == null)

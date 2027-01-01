@@ -3,9 +3,6 @@ import { AlertTriangle } from "lucide-react";
 import { AppButton } from "@/shared/components/form/AppButton";
 import { cn } from "@/lib/utils";
 
-/**
- * @param {{title?: string, message?: string, onRetry?: () => void, retryLabel?: string, className?: string}} props
- */
 export function ErrorState({
   title = "Something went wrong",
   message = "We were not able to load this section.",

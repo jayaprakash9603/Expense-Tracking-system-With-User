@@ -9,7 +9,7 @@ const initialState = {
 
 const userSettingsReducer = (state = initialState, action) => {
   switch (action.type) {
-    // Fetch User Settings
+
     case actionTypes.FETCH_USER_SETTINGS_REQUEST:
       return {
         ...state,
@@ -34,7 +34,6 @@ const userSettingsReducer = (state = initialState, action) => {
         exists: false,
       };
 
-    // Update User Settings
     case actionTypes.UPDATE_USER_SETTINGS_REQUEST:
       return {
         ...state,
@@ -57,7 +56,6 @@ const userSettingsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Create Default Settings
     case actionTypes.CREATE_DEFAULT_SETTINGS_REQUEST:
       return {
         ...state,
@@ -81,7 +79,6 @@ const userSettingsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Reset Settings
     case actionTypes.RESET_USER_SETTINGS_REQUEST:
       return {
         ...state,
@@ -104,7 +101,6 @@ const userSettingsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Check Settings Exist
     case actionTypes.CHECK_SETTINGS_EXIST_REQUEST:
       return {
         ...state,
@@ -127,7 +123,6 @@ const userSettingsReducer = (state = initialState, action) => {
         error: action.payload,
       };
 
-    // Clear Settings (on logout)
     case actionTypes.CLEAR_USER_SETTINGS:
       return initialState;
 

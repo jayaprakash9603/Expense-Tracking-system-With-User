@@ -12,9 +12,4 @@
     <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
     <rule ref="category/java/security.xml/HardCodedCryptoKey"/>
 
-    <!-- Deferred rules (enable later):
-         MagicNumberRule - ~130 violations
-         NcssCount (class length) - use Checkstyle FileLength instead
-         CognitiveComplexity - ~33 methods
-    -->
 </ruleset>

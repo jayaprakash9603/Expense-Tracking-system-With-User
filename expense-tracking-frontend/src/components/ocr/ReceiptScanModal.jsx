@@ -34,37 +34,21 @@ import {
   updateScanField,
 } from "../../Redux/Bill/bill.action";
 
-/**
- * ReceiptScanModal - OCR Receipt Scanning Component
- *
- * Allows users to upload multiple receipt images for automatic expense data extraction.
- * Features:
- * - Multiple file upload (for multi-page receipts like Star Bazaar)
- * - Drag and drop image upload
- * - Image preview gallery
- * - OCR processing with loading state
- * - Confidence indicators for extracted fields
- * - Manual field override capability
- * - Auto-fill expense form with merged data
- */
 const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const fileInputRef = useRef(null);
 
-  // Local state - now supports multiple files
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [previewUrls, setPreviewUrls] = useState([]);
   const [dragActive, setDragActive] = useState(false);
   const [editedData, setEditedData] = useState(null);
 
-  // Redux state
   const { scanning, scanResult, scanError } = useSelector(
     (state) => state.bill?.ocr || {},
   );
 
-  // Allowed image formats
   const allowedFormats = [
     "image/jpeg",
     "image/png",
@@ -72,7 +56,7 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     "image/bmp",
     "image/tiff",
   ];
-  const maxFileSize = 10 * 1024 * 1024; // 10MB per file
+  const maxFileSize = 10 * 1024 * 1024;
   const maxFiles = 10;
 
   const getPluralizedLabel = useCallback(
@@ -81,7 +65,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     [t],
   );
 
-  // Handle file selection (supports multiple files)
   const handleFileSelect = useCallback(
     (files) => {
       if (!files || files.length === 0) return;
@@ -91,7 +74,7 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
       const errors = [];
 
       Array.from(files).forEach((file) => {
-        // Check total file limit
+
         if (selectedFiles.length + newFiles.length >= maxFiles) {
           errors.push(
             t("billCommon.receiptScanner.errors.fileLimit", {
@@ -101,7 +84,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
           return;
         }
 
-        // Validate file type
         if (!allowedFormats.includes(file.type)) {
           errors.push(
             t("billCommon.receiptScanner.errors.invalidFormat", {
@@ -111,7 +93,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
           return;
         }
 
-        // Validate file size
         if (file.size > maxFileSize) {
           errors.push(
             t("billCommon.receiptScanner.errors.fileSize", {
@@ -139,12 +120,11 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     [dispatch, selectedFiles.length, t],
   );
 
-  // Remove a single file
   const handleRemoveFile = useCallback(
     (index) => {
       setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
       setPreviewUrls((prev) => {
-        // Revoke the URL to free memory
+
         URL.revokeObjectURL(prev[index]);
         return prev.filter((_, i) => i !== index);
       });
@@ -154,7 +134,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     [dispatch],
   );
 
-  // Clear all files
   const handleClearAll = useCallback(() => {
     previewUrls.forEach((url) => URL.revokeObjectURL(url));
     setSelectedFiles([]);
@@ -163,7 +142,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     dispatch(clearScanResult());
   }, [dispatch, previewUrls]);
 
-  // Handle drag events
   const handleDrag = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -174,7 +152,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     }
   }, []);
 
-  // Handle drop (supports multiple files)
   const handleDrop = useCallback(
     (e) => {
       e.preventDefault();
@@ -188,29 +165,26 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     [handleFileSelect],
   );
 
-  // Handle file input change (supports multiple files)
   const handleInputChange = (e) => {
     if (e.target.files && e.target.files.length > 0) {
       handleFileSelect(e.target.files);
     }
   };
 
-  // Trigger file input click
   const handleUploadClick = () => {
     fileInputRef.current?.click();
   };
 
-  // Process receipt(s) with OCR
   const handleScanReceipt = async () => {
     if (selectedFiles.length === 0) return;
 
     try {
       let result;
       if (selectedFiles.length === 1) {
-        // Single file - use original endpoint
+
         result = await dispatch(scanReceipt(selectedFiles[0]));
       } else {
-        // Multiple files - use merge endpoint
+
         result = await dispatch(scanMultipleReceipts(selectedFiles));
       }
 
@@ -230,7 +204,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     }
   };
 
-  // Handle field edit
   const handleFieldChange = (field, value) => {
     setEditedData((prev) => ({
       ...prev,
@@ -239,13 +212,11 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     dispatch(updateScanField(field, value));
   };
 
-  // Get currency symbol
   const getCurrencySymbol = (currency) => {
     const symbols = { INR: "₹", USD: "$", EUR: "€", GBP: "£", JPY: "¥" };
     return symbols[currency] || currency || "₹";
   };
 
-  // Submit extracted data
   const handleUseData = () => {
     if (editedData && onDataExtracted) {
       const currencySymbol = getCurrencySymbol(editedData.currency);
@@ -273,7 +244,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     }
   };
 
-  // Close modal and cleanup
   const handleClose = () => {
     previewUrls.forEach((url) => URL.revokeObjectURL(url));
     setSelectedFiles([]);
@@ -284,7 +254,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
     onClose();
   };
 
-  // Get confidence badge color
   const getConfidenceBadge = (fieldName) => {
     const confidenceMap = scanResult?.confidenceMap || {};
     const fieldConfidence = confidenceMap[fieldName];
@@ -345,7 +314,7 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
           position: "relative",
         }}
       >
-        {/* Header */}
+
         <Box
           sx={{
             p: 2,
@@ -366,9 +335,8 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
           </IconButton>
         </Box>
 
-        {/* Content */}
         <Box sx={{ p: 3 }}>
-          {/* Upload Area */}
+
           {!scanResult && (
             <Box
               onDragEnter={handleDrag}
@@ -400,7 +368,7 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
 
               {previewUrls.length > 0 ? (
                 <Box onClick={(e) => e.stopPropagation()}>
-                  {/* File count badge */}
+
                   <Box
                     sx={{
                       display: "flex",
@@ -444,7 +412,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                     </Button>
                   </Box>
 
-                  {/* Image Gallery */}
                   <Grid container spacing={1} justifyContent="center">
                     {previewUrls.map((url, index) => (
                       <Grid item key={index} xs={6} sm={4} md={3}>
@@ -564,7 +531,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
             </Box>
           )}
 
-          {/* Scan Button */}
           {selectedFiles.length > 0 && !scanResult && (
             <Box sx={{ textAlign: "center", mb: 3 }}>
               <Button
@@ -600,7 +566,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
             </Box>
           )}
 
-          {/* Error Display */}
           {scanError && (
             <Alert
               severity="error"
@@ -618,10 +583,9 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
             </Alert>
           )}
 
-          {/* Scan Results */}
           {scanResult && editedData && (
             <Box>
-              {/* Confidence Overview */}
+
               <Box
                 sx={{
                   display: "flex",
@@ -649,7 +613,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                 </Box>
               </Box>
 
-              {/* Warnings */}
               {scanResult.warnings && scanResult.warnings.length > 0 && (
                 <Alert
                   severity="warning"
@@ -673,9 +636,8 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
 
               <Divider sx={{ my: 2, borderColor: "var(--color-border-color)" }} />
 
-              {/* Editable Fields */}
               <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                {/* Merchant */}
+
                 <Box>
                   <Box sx={{ display: "flex", alignItems: "center", mb: 0.5 }}>
                     <Typography variant="body2" fontWeight="500">
@@ -701,7 +663,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   />
                 </Box>
 
-                {/* Amount */}
                 <Box>
                   <Box sx={{ display: "flex", alignItems: "center", mb: 0.5 }}>
                     <Typography variant="body2" fontWeight="500">
@@ -735,7 +696,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   />
                 </Box>
 
-                {/* Date */}
                 <Box>
                   <Box sx={{ display: "flex", alignItems: "center", mb: 0.5 }}>
                     <Typography variant="body2" fontWeight="500">
@@ -757,7 +717,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   />
                 </Box>
 
-                {/* Tax (optional) */}
                 {(editedData.tax || scanResult.tax) && (
                   <Box>
                     <Box
@@ -793,7 +752,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   </Box>
                 )}
 
-                {/* Category Suggestion */}
                 {editedData.suggestedCategory && (
                   <Box>
                     <Typography
@@ -813,7 +771,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   </Box>
                 )}
 
-                {/* Payment Method */}
                 {editedData.paymentMethod && (
                   <Box>
                     <Typography
@@ -833,7 +790,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
                   </Box>
                 )}
 
-                {/* Line Items */}
                 {scanResult.expenseItems &&
                   scanResult.expenseItems.length > 0 && (
                     <Box>
@@ -885,7 +841,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
 
               <Divider sx={{ my: 3, borderColor: "var(--color-border-color)" }} />
 
-              {/* Action Buttons */}
               <Box sx={{ display: "flex", gap: 2, justifyContent: "flex-end" }}>
                 <Button
                   variant="outlined"
@@ -918,7 +873,6 @@ const ReceiptScanModal = ({ isOpen, onClose, onDataExtracted }) => {
             </Box>
           )}
 
-          {/* Processing Time */}
           {scanResult && (
             <Typography
               variant="caption"

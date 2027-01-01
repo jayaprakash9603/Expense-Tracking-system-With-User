@@ -1,16 +1,3 @@
-/**
- * =============================================================================
- * StatsCard - Reusable Statistics Card Component
- * =============================================================================
- *
- * A flexible statistics card for displaying metrics.
- * Supports different sizes, colors, and optional icons.
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import {
   Box,
@@ -26,24 +13,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Component
-// =============================================================================
-
-/**
- * StatsCard - Displays a statistic with optional trend indicator
- * @param {Object} props
- * @param {string} props.label - Label for the stat
- * @param {number|string} props.value - The main value to display
- * @param {string} props.color - Accent color (optional)
- * @param {React.ReactNode} props.icon - Icon component (optional)
- * @param {number} props.trend - Trend percentage (positive/negative)
- * @param {string} props.trendLabel - Label for the trend
- * @param {string} props.size - Size variant (small, medium, large)
- * @param {string} props.tooltip - Tooltip text
- * @param {Function} props.onClick - Click handler
- * @param {Object} props.sx - Additional styles
- */
 const StatsCard = ({
   label,
   value,
@@ -58,7 +27,6 @@ const StatsCard = ({
 }) => {
   const { colors } = useTheme();
 
-  // Size configurations
   const sizeConfig = {
     small: {
       py: 1.5,
@@ -101,7 +69,7 @@ const StatsCard = ({
           "&:last-child": { pb: config.py },
         }}
       >
-        {/* Icon (optional) */}
+
         {icon && (
           <Box sx={{ display: "flex", justifyContent: "center", mb: 1 }}>
             <Avatar
@@ -117,7 +85,6 @@ const StatsCard = ({
           </Box>
         )}
 
-        {/* Value */}
         <Typography
           variant={config.valueVariant}
           sx={{
@@ -129,7 +96,6 @@ const StatsCard = ({
           {value}
         </Typography>
 
-        {/* Label */}
         <Typography
           variant={config.labelVariant}
           sx={{
@@ -140,7 +106,6 @@ const StatsCard = ({
           {label}
         </Typography>
 
-        {/* Trend (optional) */}
         {trend !== undefined && (
           <Box
             sx={{
@@ -183,13 +148,6 @@ const StatsCard = ({
   return cardContent;
 };
 
-// =============================================================================
-// Stats Row Component
-// =============================================================================
-
-/**
- * StatsRow - Displays multiple stats in a responsive grid
- */
 export const StatsRow = ({ stats, columns = 4, size = "medium", sx = {} }) => {
   const getGridCols = () => {
     switch (columns) {

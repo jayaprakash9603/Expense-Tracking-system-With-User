@@ -70,7 +70,7 @@ const GroupDetail = ({
   const tabIconSx = { fontSize: "small", color: "var(--color-primary-accent)" };
 
   const dispatch = useDispatch();
-  // State management
+
   const [activeTab, setActiveTab] = useState("overview");
 
   const [groupData, setGroupData] = useState(groupDataProp || null);
@@ -121,47 +121,41 @@ const GroupDetail = ({
     ]
   );
 
-  // Redux chat messages state
   const groupChatMessages = useSelector(
     (state) => state.chats?.groupChat || []
   );
   const [chatMessages, setChatMessages] = useState([]);
 
-  // STOMP client refs
   const stompClientRef = useRef(null);
   const stompSubRef = useRef(null);
 
-  // Fetch chat messages from API when group id changes
   useEffect(() => {
     if (id) {
       dispatch(fetchGroupChat(id));
     }
   }, [dispatch, id]);
 
-  // Update local chatMessages when redux state changes
   useEffect(() => {
     if (Array.isArray(groupChatMessages)) {
       setChatMessages(groupChatMessages);
     }
   }, [groupChatMessages]);
 
-  // Live group chat subscription via STOMP
   useEffect(() => {
-    // Ensure group id is present
+
     if (!id) return;
 
-    // Create client and connect
     const sc = createStompClient();
     stompClientRef.current = sc;
 
     sc.activate(() => {
-      // Subscribe to the group's topic so all members receive new messages instantly
+
       const sub = sc.subscribe(`/topic/group/${id}`, (payload) => {
-        // Defensive: ignore empty payloads
+
         if (!payload) return;
 
         setChatMessages((prev) => {
-          // Avoid duplicates by id if present
+
           const msgId = payload.id ?? payload.messageId ?? payload.chatId;
           if (
             msgId &&
@@ -175,7 +169,6 @@ const GroupDetail = ({
       stompSubRef.current = sub;
     });
 
-    // Cleanup on group change / unmount
     return () => {
       try {
         if (stompSubRef.current) {
@@ -192,7 +185,6 @@ const GroupDetail = ({
     };
   }, [id]);
 
-  // Modal states
   const [showAddMember, setShowAddMember] = useState(false);
   const [showAddExpense, setShowAddExpense] = useState(false);
   const [showBulkAddMembers, setShowBulkAddMembers] = useState(false);
@@ -205,7 +197,6 @@ const GroupDetail = ({
   const [morePopoverOpen, setMorePopoverOpen] = useState(false);
   const moreBtnRef = useRef(null);
 
-  // New modal states for additional features
   const [showSplitCalculator, setShowSplitCalculator] = useState(false);
   const [showRecurringExpenses, setShowRecurringExpenses] = useState(false);
   const [showBudgetTracker, setShowBudgetTracker] = useState(false);
@@ -213,7 +204,6 @@ const GroupDetail = ({
   const [showGroupAnalytics, setShowGroupAnalytics] = useState(false);
   const [showDebtSimplification, setShowDebtSimplification] = useState(false);
 
-  // Form states
   const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState("MEMBER");
   const [bulkEmails, setBulkEmails] = useState("");
@@ -227,10 +217,9 @@ const GroupDetail = ({
     date: new Date().toISOString().split("T")[0],
   });
 
-  // New states for additional features
   const [splitCalculator, setSplitCalculator] = useState({
     totalAmount: "",
-    splitType: "equal", // equal, percentage, custom
+    splitType: "equal",
     participants: [],
     customSplits: {},
   });
@@ -320,15 +309,14 @@ const GroupDetail = ({
     message = "group invite request"
   ) => {
     await dispatch(inviteFriendToGroup(id, friendId, role, message));
-    // Refresh sent invitations after inviting
+
     dispatch(fetchSentInvitations(id));
   };
 
   const availableFriends = inviteFriends || [];
 
-  const userId = 1; // Current user ID
+  const userId = 1;
 
-  // Utility functions
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString();
   };
@@ -347,7 +335,6 @@ const GroupDetail = ({
     return username ? username.substring(0, 2).toUpperCase() : "??";
   };
 
-  // Render avatar: if avatar is missing or is plain text, show default icon only
   const renderAvatar = () => {
     const av = groupData?.avatar;
     const avatarStyle = {
@@ -385,7 +372,6 @@ const GroupDetail = ({
       );
     }
 
-    // If avatar is a React element (image/component), render it
     return (
       <span aria-hidden="true" className="mr-4" style={avatarStyle}>
         {av}
@@ -393,7 +379,6 @@ const GroupDetail = ({
     );
   };
 
-  // Reusable header component for this file: renders back button, avatar, title/description
   const GroupHeader = ({
     groupData,
     navigate,
@@ -487,15 +472,14 @@ const GroupDetail = ({
     }
   };
 
-  // Event handlers
   const handleSendMessage = (replyId, content) => {
     const text = (content ?? chatMessage ?? "").trim();
     if (text) {
       if (replyId) {
-        // Server will publish reply to the topic; rely on STOMP update
+
         dispatch(replyToChat(replyId, text));
       } else {
-        // Server will publish to /topic/group/{id}; rely on STOMP update
+
         dispatch(sendGroupChat(id, text));
       }
 
@@ -524,7 +508,6 @@ const GroupDetail = ({
       });
       setShowAddExpense(false);
 
-      // Add chat message for expense
       const expenseMessage = {
         id: chatMessages.length + 1,
         userId: userId,
@@ -589,7 +572,6 @@ const GroupDetail = ({
     setShowGroupSettings(false);
   };
 
-  // New handlers for additional features
   const handleCalculateSplit = () => {
     const amount = parseFloat(splitCalculator.totalAmount);
     if (!amount || splitCalculator.participants.length === 0) return;
@@ -666,7 +648,6 @@ const GroupDetail = ({
     />
   );
 
-  // Handler for forwarding a message
   const handleForwardMessage = (message) => {
     const newMessage = {
       ...message,
@@ -679,7 +660,6 @@ const GroupDetail = ({
     setChatMessages([...chatMessages, newMessage]);
   };
 
-  // Handler for pinning a message
   const handlePinMessage = (messageId) => {
     setChatMessages(
       chatMessages.map((msg) =>
@@ -688,7 +668,6 @@ const GroupDetail = ({
     );
   };
 
-  // Handler for unpinning a message
   const handleUnpinMessage = (messageId) => {
     setChatMessages(
       chatMessages.map((msg) =>
@@ -697,7 +676,6 @@ const GroupDetail = ({
     );
   };
 
-  // Handler for editing a message
   const handleEditMessage = (messageId, newContent) => {
     dispatch(editChatMessage(messageId, newContent));
     setChatMessages(
@@ -709,7 +687,6 @@ const GroupDetail = ({
     );
   };
 
-  // Handler for deleting a message
   const handleDeleteMessage = (messageId) => {
     dispatch(deleteChatMessage(messageId));
     setChatMessages(chatMessages.filter((msg) => msg.id !== messageId));
@@ -755,14 +732,12 @@ const GroupDetail = ({
 
   const renderActivityTab = () => <ActivityTabContent />;
 
-  // Scroll to bottom when switching to chat tab
   useEffect(() => {
     if (activeTab === "chat" && chatEndRef.current) {
       chatEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [activeTab, chatMessages]);
 
-  // Close the more popover on outside click
   useEffect(() => {
     if (!morePopoverOpen) return;
     function onDocClick(e) {
@@ -779,7 +754,6 @@ const GroupDetail = ({
     return () => document.removeEventListener("mousedown", onDocClick);
   }, [morePopoverOpen]);
 
-  // Example: Calculate settlements and summary for debt simplification modal
   const debtSettlements = [
     { from: "John", to: "Jane", amount: 25.0 },
     { from: "Bob", to: "Alice", amount: 15.5 },
@@ -799,11 +773,11 @@ const GroupDetail = ({
         backgroundColor: "#0b0b0b",
         width: "calc(100vw - 370px)",
         height: "calc(100vh - 100px)",
-        // marginTop: "50px",
+
         marginRight: "20px",
       }}
     >
-      {/* Header */}
+
       <div className="p-6 border-b border-gray-700 flex-shrink-0">
         <GroupHeader
           groupData={groupData}
@@ -836,7 +810,7 @@ const GroupDetail = ({
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* vertical three dots centered */}
+
                 <circle cx="12" cy="5" r="1.5" fill="#cfd8e3" />
                 <circle cx="12" cy="12" r="1.5" fill="#cfd8e3" />
                 <circle cx="12" cy="19" r="1.5" fill="#cfd8e3" />
@@ -845,7 +819,6 @@ const GroupDetail = ({
           </div>
         </GroupHeader>
 
-        {/* MUI Tabs Navigation */}
         <Box
           sx={{
             width: "100%",
@@ -930,7 +903,6 @@ const GroupDetail = ({
         </Box>
       </div>
 
-      {/* More popover (Export / Leave Group) */}
       {morePopoverOpen &&
         moreBtnRef.current &&
         createPortal(
@@ -999,7 +971,6 @@ const GroupDetail = ({
           document.body
         )}
 
-      {/* Content Area */}
       <div
         className="flex-1 overflow-y-auto"
         style={{ padding: "18px 24px 8px 24px" }}
@@ -1024,7 +995,6 @@ const GroupDetail = ({
         </SwitchTransition>
       </div>
 
-      {/* Split Calculator Modal */}
       <SplitCalculatorModal
         show={showSplitCalculator}
         onClose={() => setShowSplitCalculator(false)}
@@ -1034,7 +1004,6 @@ const GroupDetail = ({
         handleCalculateSplit={handleCalculateSplit}
       />
 
-      {/* Budget Tracker Modal */}
       {showBudgetTracker && (
         <BudgetTrackerModal
           show={showBudgetTracker}
@@ -1053,7 +1022,6 @@ const GroupDetail = ({
         }
       `}</style>
 
-      {/* Expense Templates Modal */}
       {showExpenseTemplates && (
         <ExpenseTemplatesModal
           templates={expenseTemplates}
@@ -1062,7 +1030,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Recurring Expenses Modal */}
       {showRecurringExpenses && (
         <RecurringExpensesModal
           expenses={recurringExpenses}
@@ -1070,7 +1037,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Group Analytics Modal */}
       {showGroupAnalytics && (
         <GroupAnalyticsModal
           budgetTracker={budgetTracker}
@@ -1080,7 +1046,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Debt Simplification Modal */}
       {showDebtSimplification && (
         <DebtSimplificationModal
           onClose={() => setShowDebtSimplification(false)}
@@ -1089,7 +1054,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Add Expense Modal */}
       {showAddExpense && (
         <AddExpenseModal
           newExpense={newExpense}
@@ -1099,7 +1063,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Add Member Modal */}
       {showAddMember && (
         <AddMemberModal
           newMemberEmail={newMemberEmail}
@@ -1111,7 +1074,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Bulk Add Members Modal */}
       {showBulkAddMembers && (
         <BulkAddMembersModal
           bulkEmails={bulkEmails}
@@ -1121,7 +1083,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Export Options Modal */}
       {showExportOptions && (
         <ExportOptionsModal
           onExport={handleExportData}
@@ -1129,7 +1090,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Leave Group Confirmation Modal */}
       {showLeaveConfirm && (
         <LeaveConfirmModal
           groupName={groupData?.name || ""}
@@ -1138,7 +1098,6 @@ const GroupDetail = ({
         />
       )}
 
-      {/* Invite Friends Modal */}
       {showInviteModal && (
         <InvitesModal
           invites={pendingSentInvitations}

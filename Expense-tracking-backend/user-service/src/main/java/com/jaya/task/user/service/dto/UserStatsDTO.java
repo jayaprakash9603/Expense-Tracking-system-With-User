@@ -7,9 +7,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.Map;
 
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -22,5 +19,5 @@ public class UserStatsDTO {
     private long newThisMonth;
     private long newThisWeek;
     private double growthPercentage;
-    private Map<String, Long> byRole; 
+    private Map<String, Long> byRole;
 }

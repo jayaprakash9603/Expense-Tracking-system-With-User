@@ -7,16 +7,6 @@ import ChartSkeleton from "../pages/Dashboard/ChartSkeleton";
 import EmptyStateCard from "./EmptyStateCard";
 import { useTheme } from "../hooks/useTheme";
 
-/**
- * MonthlyTrendContainer
- * Manages year state and data fetching via useMonthlyTrendData.
- * Props:
- *  - initialYear?: number (default current year)
- *  - refreshTrigger?: any (refetch when changes)
- *  - height?: number (skeleton/chart height)
- *  - maxYear?: number (upper bound when clicking next year)
- *  - showSkeleton?: boolean (default true - enable/disable skeleton loader)
- */
 const MonthlyTrendContainer = ({
   initialYear,
   refreshTrigger,

@@ -3,10 +3,6 @@ import { Box, Grid, Skeleton, useMediaQuery } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";
 import PageHeader from "../PageHeader";
 
-/**
- * Skeleton loader for CategoryAnalyticsView
- * Matches the two-column layout: Left Sidebar (280px) + Right Content Area
- */
 const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
   const { colors } = useTheme();
   const isCompact = useMediaQuery("(max-width:900px)");
@@ -20,7 +16,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
 
   return (
     <div className="flex flex-col relative" style={containerStyle}>
-      {/* Header Skeleton */}
+
       <PageHeader
         title={
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
@@ -77,7 +73,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
         }
       />
 
-      {/* Main Content - stacks on mobile/tablet */}
       <Box
         sx={{
           flex: 1,
@@ -89,7 +84,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
           width: "100%",
         }}
       >
-        {/* LEFT COLUMN */}
+
         <Box
           sx={{
             width: isCompact ? "100%" : "280px",
@@ -101,7 +96,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             boxSizing: "border-box",
           }}
         >
-          {/* Category Details Card - Hero Style */}
+
           <Box
             sx={{
               ...cardStyle,
@@ -111,7 +106,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
               overflow: "hidden",
             }}
           >
-            {/* Accent stripe */}
+
             <Box
               sx={{
                 position: "absolute",
@@ -122,7 +117,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                 bgcolor: colors.border_color,
               }}
             />
-            {/* Amount */}
+
             <Box
               sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 }}
             >
@@ -139,7 +134,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                 sx={{ bgcolor: colors.border_color }}
               />
             </Box>
-            {/* Progress Bar */}
+
             <Box sx={{ mb: 1.5 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                 <Skeleton
@@ -162,7 +157,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                 sx={{ bgcolor: colors.border_color, mt: 0.5 }}
               />
             </Box>
-            {/* Comments Section */}
+
             <Box
               sx={{
                 backgroundColor: "var(--color-secondary-bg)",
@@ -181,7 +176,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             </Box>
           </Box>
 
-          {/* Payment Distribution Pie Chart */}
           <Box sx={{ ...cardStyle, minHeight: "200px" }}>
             <Box
               sx={{
@@ -198,7 +192,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                 sx={{ bgcolor: colors.border_color }}
               />
             </Box>
-            {/* Legend */}
+
             <Box sx={{ mt: 1 }}>
               {[1, 2, 3].map((item) => (
                 <Box
@@ -233,7 +227,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             </Box>
           </Box>
 
-          {/* Recent Transactions */}
           <Box
             sx={{
               ...cardStyle,
@@ -290,7 +283,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
           </Box>
         </Box>
 
-        {/* RIGHT CONTENT AREA */}
         <Box
           sx={{
             flex: 1,
@@ -302,9 +294,9 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             boxSizing: "border-box",
           }}
         >
-          {/* Occurrence Statistics - 2 Rows of 4 Cards */}
+
           <Grid container spacing={1.5}>
-            {/* Row 1 */}
+
             {[1, 2, 3, 4].map((item) => (
               <Grid item xs={3} key={`row1-${item}`}>
                 <Box
@@ -343,7 +335,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                 </Box>
               </Grid>
             ))}
-            {/* Row 2 */}
+
             {[1, 2, 3, 4].map((item) => (
               <Grid item xs={3} key={`row2-${item}`}>
                 <Box
@@ -384,7 +376,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             ))}
           </Grid>
 
-          {/* Monthly Spending Chart */}
           <Box sx={{ ...cardStyle, flex: 1, minHeight: "200px" }}>
             <Skeleton
               variant="text"
@@ -400,9 +391,8 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
             />
           </Box>
 
-          {/* Bottom Row: Linked Budgets | Insights | Overview & Patterns */}
           <Grid container spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
-            {/* Linked Budgets */}
+
             <Grid item xs={12} md={5}>
               <Box
                 sx={{
@@ -440,7 +430,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                     sx={{ bgcolor: colors.border_color }}
                   />
                 </Box>
-                {/* Budget List Items */}
+
                 <Box
                   sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
                 >
@@ -484,7 +474,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
               </Box>
             </Grid>
 
-            {/* Insights Panel */}
             <Grid item xs={12} md={3.5}>
               <Box
                 sx={{
@@ -510,7 +499,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                     sx={{ bgcolor: colors.border_color }}
                   />
                 </Box>
-                {/* Insight Items */}
+
                 {[1, 2, 3].map((item) => (
                   <Box
                     key={item}
@@ -549,7 +538,6 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
               </Box>
             </Grid>
 
-            {/* Overview & Patterns */}
             <Grid item xs={12} md={3.5}>
               <Box
                 sx={{
@@ -575,7 +563,7 @@ const CategoryAnalyticsSkeleton = ({ onClose, containerStyle }) => {
                     sx={{ bgcolor: colors.border_color }}
                   />
                 </Box>
-                {/* Overview Items */}
+
                 {[1, 2, 3].map((item) => (
                   <Box
                     key={item}

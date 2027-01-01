@@ -20,26 +20,6 @@ import {
   applyAccentToIcon,
 } from "../../utils/ui/iconMapping";
 
-// Generic reusable Pie/Donut chart component with MUI tooltips
-// Props:
-//  title: string - header title
-//  data: array | object - raw data; normalization performed via normalize function if provided
-//  timeframe, onTimeframeChange: controls for timeframe selector
-//  flowType, onFlowTypeChange: controls for loss/gain toggle
-//  height: chart height
-//  donut: boolean - whether to render innerRadius (donut) else standard pie
-//  colors: optional array of fill colors
-//  normalize: function(rawData) => { items: [{ name, value }], total }
-//  loading: boolean - show skeleton externally (caller decides)
-//  controls: boolean - show timeframe + loss/gain controls
-//  className: wrapper classes (chart-container etc.)
-//  legend: boolean - show legend
-//  innerRadius, outerRadius: override radii
-//  renderFooterTotal: bool - show Total footer
-//  footerPrefix: string - prefix for total (e.g. 'Total:')
-//  valuePrefix: currency symbol default (uses user settings)
-//  skeleton: optional React node (caller passes while loading)
-
 const DEFAULT_COLORS = [
   "#14b8a6",
   "#06d6a0",
@@ -63,7 +43,6 @@ const formatNumber2 = (v) =>
     minimumFractionDigits: 2,
   });
 
-// Custom MUI-styled tooltip component
 const MuiPieTooltip = ({
   active,
   payload,
@@ -92,7 +71,7 @@ const MuiPieTooltip = ({
       }}
     >
       <Stack spacing={0.5}>
-        {/* Category name with icon */}
+
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Typography
             variant="subtitle2"
@@ -120,7 +99,6 @@ const MuiPieTooltip = ({
           </Typography>
         </Box>
 
-        {/* Amount */}
         <Typography
           variant="h6"
           sx={{
@@ -134,7 +112,6 @@ const MuiPieTooltip = ({
           {formatNumber2(item.value)}
         </Typography>
 
-        {/* Percentage bar */}
         <Box sx={{ pl: 3, pr: 1 }}>
           <Box
             sx={{
@@ -157,7 +134,6 @@ const MuiPieTooltip = ({
           </Box>
         </Box>
 
-        {/* Percentage text */}
         <Typography
           variant="body2"
           sx={{
@@ -173,14 +149,13 @@ const MuiPieTooltip = ({
   );
 };
 
-// Custom active shape for 3D-like hover effect
 const renderActiveShape = (props, themeColors) => {
   const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, fill } =
     props;
 
   return (
     <g>
-      {/* Shadow layer */}
+
       <Sector
         cx={cx}
         cy={cy + 4}
@@ -190,7 +165,7 @@ const renderActiveShape = (props, themeColors) => {
         endAngle={endAngle}
         fill="rgba(0,0,0,0.2)"
       />
-      {/* Main highlighted segment */}
+
       <Sector
         cx={cx}
         cy={cy}
@@ -217,7 +192,6 @@ const stripLeadingEmoji = (text) => {
   );
 };
 
-/** camelCase / snake_case → Title Case for legend labels */
 const humanizeLabel = (name) => {
   if (typeof name !== "string" || !name.trim()) return name;
   return name
@@ -265,10 +239,8 @@ const ReusablePieChart = ({
   const settings = useUserSettings();
   const currencySymbol = valuePrefix || settings.getCurrency().symbol;
 
-  // Track active segment for highlighting
   const [activeIndex, setActiveIndex] = useState(null);
 
-  // Normalize data
   let normalized = { items: [], total: 0 };
   if (normalize && typeof normalize === "function") {
     try {
@@ -289,8 +261,7 @@ const ReusablePieChart = ({
         total,
       };
     } else if (data && typeof data === "object") {
-      // API returns each category/payment method as a key with its details
-      // and a "summary" key with aggregated totals
+
       const entityKeys = Object.keys(data).filter(
         (k) => k !== "summary" && k !== "metadata",
       );
@@ -313,7 +284,6 @@ const ReusablePieChart = ({
   const pieData = normalized.items;
   const totalAmount = normalized.total;
 
-  // Calculate percentage for each segment
   const pieDataWithPercentage = pieData.map((item) => ({
     ...item,
     percentage: totalAmount > 0 ? (item.value / totalAmount) * 100 : 0,
@@ -322,10 +292,9 @@ const ReusablePieChart = ({
   const showEmpty =
     !loading && (!pieDataWithPercentage.length || totalAmount === 0);
 
-  // Responsive radii - use MUI useMediaQuery for reactive updates
   const isMobile = useMediaQuery("(max-width:600px)");
   const isTablet = useMediaQuery("(max-width:900px)");
-  // Percentage radii so pie fills the card width across breakpoints
+
   const defaultInner = donut
     ? isMobile
       ? "38%"
@@ -342,7 +311,6 @@ const ReusablePieChart = ({
       ? Math.max(height, 340)
       : height;
 
-  // Handle mouse events
   const onPieEnter = (_, index) => setActiveIndex(index);
   const onPieLeave = () => setActiveIndex(null);
 
@@ -355,7 +323,6 @@ const ReusablePieChart = ({
 
   const handleLegendMouseLeave = () => setActiveIndex(null);
 
-  // Custom label renderer
   const renderCustomLabel = ({
     cx,
     cy,
@@ -538,7 +505,7 @@ const ReusablePieChart = ({
                 }}
               >
                 <defs>
-                  {/* Drop shadow filter for 3D effect */}
+
                   <filter
                     id="pieShadow"
                     x="-20%"
@@ -554,7 +521,7 @@ const ReusablePieChart = ({
                       floodOpacity="0.15"
                     />
                   </filter>
-                  {/* Gradient definitions for each segment */}
+
                   {pieDataWithPercentage.map((_, index) => (
                     <linearGradient
                       key={`gradient-${index}`}
@@ -609,7 +576,7 @@ const ReusablePieChart = ({
                     />
                   ))}
                 </Pie>
-                {/* MUI-styled Tooltip */}
+
                 <Tooltip
                   content={(props) => (
                     <MuiPieTooltip
@@ -691,7 +658,7 @@ const ReusablePieChart = ({
           )}
         </Box>
       )}
-      {/* Footer total */}
+
       {renderFooterTotal && !loading && !showEmpty && (
         <div
           className="total-amount total-amount-bottom"

@@ -21,7 +21,6 @@ public class DashboardPreferenceService {
     private final DashboardPreferenceRepository dashboardPreferenceRepository;
     private final UserService userService;
 
-    
     private static final String DEFAULT_LAYOUT_CONFIG = """
             [
               {"id":"metrics","name":"Key Metrics","visible":true,"type":"full"},
@@ -36,10 +35,6 @@ public class DashboardPreferenceService {
             ]
             """.trim();
 
-    
-
-
-
     @Transactional(readOnly = true)
     public DashboardPreferenceDTO getUserDashboardPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -49,7 +44,7 @@ public class DashboardPreferenceService {
         if (existing.isPresent()) {
             return toDTO(existing.get());
         } else {
-            
+
             DashboardPreferenceDTO defaultDto = new DashboardPreferenceDTO();
             defaultDto.setUserId(user.getId());
             defaultDto.setLayoutConfig(DEFAULT_LAYOUT_CONFIG);
@@ -61,9 +56,6 @@ public class DashboardPreferenceService {
             return defaultDto;
         }
     }
-
-    
-
 
     @Transactional
     public DashboardPreferenceDTO saveDashboardPreference(String jwt, String layoutConfig) {
@@ -83,9 +75,6 @@ public class DashboardPreferenceService {
         return toDTO(saved);
     }
 
-    
-
-
     @Transactional
     public void resetDashboardPreference(String jwt) {
         User user = userService.getUserProfile(jwt);
@@ -94,9 +83,6 @@ public class DashboardPreferenceService {
 
         log.info("Dashboard preference reset for user: userId={}", user.getId());
     }
-
-    
-
 
     private DashboardPreferenceDTO toDTO(DashboardPreference entity) {
         DashboardPreferenceDTO dto = new DashboardPreferenceDTO();

@@ -1,27 +1,11 @@
-/**
- * Chart Helper Functions
- * Utility functions for chart components
- */
 import { CHART_THEME as DEFAULT_CHART_THEME } from "../../config/chartConfig";
 
-/**
- * Format number with specified decimal places
- * @param {number} value - Value to format
- * @param {number} decimals - Number of decimal places
- * @returns {string} Formatted number
- */
 export const formatNumber = (value, decimals = 0) =>
   Number(value ?? 0).toLocaleString(undefined, {
     maximumFractionDigits: decimals,
     minimumFractionDigits: decimals,
   });
 
-/**
- * Format date for tooltip display
- * @param {string} rawDate - ISO date string
- * @param {number} dayNumber - Day number fallback
- * @returns {string} Formatted date
- */
 export const formatTooltipDate = (rawDate, dayNumber) => {
   if (!rawDate) return dayNumber ? `Day ${dayNumber}` : "";
   const date = new Date(rawDate);
@@ -30,39 +14,22 @@ export const formatTooltipDate = (rawDate, dayNumber) => {
     : `Day ${dayNumber}`;
 };
 
-/**
- * Get theme colors based on selected type
- * @param {string} type - Chart type (loss/gain)
- * @param {object} themeConfig - Theme configuration object (optional, will import default if not provided)
- * @returns {object} Theme colors
- */
 export const getThemeColors = (type, themeConfig) => {
   const config = themeConfig || DEFAULT_CHART_THEME;
   return config[type] || config.loss;
 };
 
-/**
- * Filter chart data based on type
- * @param {Array} data - Chart data array
- * @param {string} type - Type to filter by
- * @returns {Array} Filtered data
- */
 export const filterDataByType = (data, type) => {
   if (!type) return data;
   return data.filter((item) => {
     if (!item || !type) return true;
     const itemType = item.type;
-    if (!itemType) return true; // show untyped buckets
-    if (itemType === "mixed") return true; // mixed buckets belong in both views
+    if (!itemType) return true;
+    if (itemType === "mixed") return true;
     return itemType === type;
   });
 };
 
-/**
- * Transform data for chart rendering
- * @param {Array} data - Raw data array
- * @returns {Array} Transformed data
- */
 export const transformChartData = (data, { timeframe, locale } = {}) => {
   const isIsoDate = (value) =>
     typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value);

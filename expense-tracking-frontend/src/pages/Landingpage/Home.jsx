@@ -70,7 +70,6 @@ const Home = () => {
     }
   }, [isModeSwitching, currentMode, isAdminRoute]);
 
-  // Fetch friendship & friends list when entering friend view or switching friend
   useEffect(() => {
     if (shouldBlockAccess || isModeSwitching) {
       return;
@@ -81,7 +80,6 @@ const Home = () => {
     }
   }, [dispatch, friendId, isFriendView, shouldBlockAccess, isModeSwitching]);
 
-  // Helper: replace current friendId segment in path
   const handleRouteChange = async (newFriendId) => {
     if (!newFriendId) return;
     const segments = location.pathname.split("/").filter(Boolean);
@@ -90,7 +88,7 @@ const Home = () => {
       segments[idx] = newFriendId;
       navigate("/" + segments.join("/"));
     } else {
-      // Fallback: navigate to expenses for that friend
+
       navigate(`/friends/expenses/${newFriendId}`);
     }
   };
@@ -132,7 +130,7 @@ const Home = () => {
             boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 50px -10px rgba(245, 158, 11, 0.1)",
           }}
         >
-          {/* Header Icon */}
+
           <div className="flex justify-center mb-6">
             <div
               className="p-4 rounded-full animate-pulse"
@@ -155,17 +153,14 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Title */}
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
             {t("settings.deletionWelcomeTitle", "Welcome back — your account is still here")}
           </h1>
 
-          {/* Subtitle / Lead */}
           <p className="text-base sm:text-lg mb-6 max-w-lg mx-auto" style={{ color: "var(--color-secondary-text)" }}>
             {t("settings.deletionWelcomeLead", { date: purgeDate }) || `You requested account deletion. Everything will be permanently removed on ${purgeDate} unless you cancel.`}
           </p>
 
-          {/* Scrolling Banner inside the page */}
           <div
             className="h-12 rounded-xl overflow-hidden mb-8 flex items-center px-4"
             style={{
@@ -179,7 +174,6 @@ const Home = () => {
             />
           </div>
 
-          {/* Detailed Points */}
           <div className="text-left space-y-4 mb-8 p-5 rounded-xl" style={{ backgroundColor: "rgba(255, 255, 255, 0.02)" }}>
             <h3 className="font-semibold text-base mb-2">What you need to know:</h3>
             <ul className="space-y-3 text-sm" style={{ color: "var(--color-secondary-text)" }}>
@@ -207,7 +201,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               disabled={submitting}
@@ -257,16 +250,12 @@ const Home = () => {
     >
       <TourGuide />
 
-      {/* Global Keyboard Shortcuts - Registers navigation and action shortcuts */}
       <GlobalShortcuts />
 
-      {/* Smart Shortcut Recommendations - Shows tips based on user behavior */}
       <RecommendationToast />
 
-      {/* Global Floating Notifications - Visible across all pages */}
       <FloatingNotificationContainer />
 
-      {/* Story Viewer Modal - Visible across all pages when stories feed is enabled */}
       {storiesFeedEnabled && <StoryViewer />}
 
       <div className="w-0 lg:w-[350px] flex-shrink-0">

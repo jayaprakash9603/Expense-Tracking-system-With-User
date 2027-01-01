@@ -31,12 +31,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Versioned facade over the existing expense domain service.
- *
- * The legacy controller remains untouched during migration; this facade owns
- * only contract translation and delegates all business rules to ExpenseService.
- */
 @RestController
 @RequestMapping("/api/v1/expenses")
 public class ExpenseV1Controller extends BaseExpenseController {

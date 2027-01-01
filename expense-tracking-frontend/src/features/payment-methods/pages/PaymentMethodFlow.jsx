@@ -13,7 +13,7 @@ import { useTranslation } from "../../../hooks/useTranslation";
 
 const PaymentMethodFlow = () => {
   const { friendId } = useParams();
-  const [search] = useState(""); // Local search handled inside GenericFlowPage
+  const [search] = useState("");
   const isFriendView = Boolean(friendId && friendId !== "undefined");
   const { t } = useTranslation();
   const {
@@ -37,12 +37,12 @@ const PaymentMethodFlow = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  // Back button appears if navigated from another flow (location.state.fromFlow) or in friend view.
+
   const originFlow = location?.state?.fromFlow;
   const showBackButton = isFriendView || Boolean(originFlow);
   const handlePageBack = () => {
     if (originFlow) {
-      // Navigate back to the originating flow route
+
       navigate(`/${originFlow}`);
       return;
     }
@@ -80,7 +80,7 @@ const PaymentMethodFlow = () => {
       entityConfig={{
         singular: t("flows.entities.paymentMethod.singular"),
         plural: t("flows.entities.paymentMethod.plural"),
-        idKey: "categoryId", // underlying id field name in cards
+        idKey: "categoryId",
         nameKey: "categoryName",
         routeBase: "payment-method",
         moduleKey: "paymentMethods",

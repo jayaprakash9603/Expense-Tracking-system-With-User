@@ -9,9 +9,6 @@ function clampPercentage(value) {
   return Math.min(100, Math.max(0, numeric));
 }
 
-/**
- * Circular progress ring with the percentage in the centre.
- */
 export function PercentageRing({ percentage = 0, className }) {
   const value = clampPercentage(percentage);
   const dashOffset = RING_CIRCUMFERENCE * (1 - value / 100);
@@ -41,9 +38,6 @@ export function PercentageRing({ percentage = 0, className }) {
   );
 }
 
-/**
- * Full-screen progress overlay for bulk save jobs (mirrors the web PercentageLoader).
- */
 export function PercentageLoader({ percentage = 0, message, detail, className }) {
   return (
     <div

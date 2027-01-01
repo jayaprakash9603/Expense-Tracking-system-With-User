@@ -1,8 +1,5 @@
 import { useEffect } from "react";
 
-/**
- * @param {{enabled?: boolean, bindings: Record<string, (event: KeyboardEvent) => void>}} params
- */
 export function useKeyboardShortcuts({ enabled = true, bindings = {} }) {
   useEffect(() => {
     if (!enabled) return undefined;

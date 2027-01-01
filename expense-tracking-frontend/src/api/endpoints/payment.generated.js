@@ -1,8 +1,3 @@
-/**
- * AUTO-GENERATED from Automation endpoint YAMLs for service "payment".
- * Do not edit by hand — run: node scripts/generate-endpoint-catalog.mjs
- */
-
 export const PAYMENT_ENDPOINTS = {
   "payments.by-id": { key: "payments.by-id", service: "payment", method: "GET", path: "/api/payment-methods/{id}", auth: true },
   "payments.by-name": { key: "payments.by-name", service: "payment", method: "GET", path: "/api/payment-methods/name", auth: true },

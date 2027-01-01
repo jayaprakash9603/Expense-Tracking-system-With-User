@@ -26,10 +26,8 @@ import UserSettingsHelper from "../../../utils/settings/UserSettingsHelper";
 import { formatDate } from "../../../utils/formatting/dateFormatter";
 import { FAQ_CATEGORIES } from "../../../features/help-support/pages/HelpCenter";
 
-// Debounce delay in ms - Reduced for better UX
 const DEBOUNCE_DELAY = 150;
 
-// Minimum query length for API search
 const MIN_QUERY_LENGTH = 2;
 
 const keepPreviousWhenLocalEmpty = (previousResults, localResults) => {
@@ -42,10 +40,8 @@ const keepPreviousWhenLocalEmpty = (previousResults, localResults) => {
   return merged;
 };
 
-// Maximum results per section
 const MAX_RESULTS_PER_SECTION = 20;
 
-// API endpoint for unified search
 const SEARCH_API_ENDPOINT = "/api/search";
 
 const getExpenseName = (expense) =>
@@ -78,7 +74,6 @@ const normalizeCollection = (value) => {
   return objectValues.filter((item) => item && typeof item === "object");
 };
 
-// Create a memoization key that includes both query and mode
 const createMemoizedSearchQuickActions = () => {
   const cache = new Map();
   const maxSize = 50;
@@ -92,7 +87,6 @@ const createMemoizedSearchQuickActions = () => {
 
     const result = searchQuickActions(query, mode, featureFlagsState);
 
-    // Manage cache size
     if (cache.size >= maxSize) {
       const firstKey = cache.keys().next().value;
       cache.delete(firstKey);
@@ -103,31 +97,18 @@ const createMemoizedSearchQuickActions = () => {
   };
 };
 
-// Memoized quick action search for performance (handles query + mode)
 const memoizedSearchQuickActions = createMemoizedSearchQuickActions();
 
-/**
- * Custom hook for Universal Search functionality
- * Handles debounced API calls, local quick action search, and keyboard navigation
- *
- * Performance optimizations:
- * - Memoized quick action search
- * - Debounced API calls with reduced delay
- * - Request cancellation for stale queries
- * - Relevance-based result sorting
- */
 export const useUniversalSearch = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // State
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [apiLoading, setApiLoading] = useState(false); // Only for API calls, doesn't block typing
+  const [apiLoading, setApiLoading] = useState(false);
   const [error, setError] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  // Results from different sources
   const [quickActionResults, setQuickActionResults] = useState([]);
   const [apiResults, setApiResults] = useState({
     expenses: [],
@@ -140,13 +121,11 @@ export const useUniversalSearch = () => {
     help: [],
   });
 
-  // Refs for debouncing and request management
   const debounceTimerRef = useRef(null);
   const abortControllerRef = useRef(null);
   const lastQueryRef = useRef("");
   const debouncerRef = useRef(createDebouncer(DEBOUNCE_DELAY));
 
-  // Get existing data from Redux for local search with shallow comparison
   const expenses = useSelector((state) =>
     normalizeCollection(state.expenses?.expenses),
   );
@@ -164,17 +143,14 @@ export const useUniversalSearch = () => {
     normalizeCollection(state.friends?.friends),
   );
 
-  // Get user's currency preference
   const userCurrency = useSelector(
     (state) => state.userSettings?.settings?.currency || "INR",
   );
 
-  // Get user's date format preference
   const dateFormat = useSelector(
     (state) => state.userSettings?.settings?.dateFormat || "DD/MM/YYYY",
   );
 
-  // Get current mode (USER or ADMIN) from auth state
   const currentMode = useSelector(
     (state) => state.auth?.currentMode || SEARCH_MODES.USER,
   );
@@ -184,9 +160,6 @@ export const useUniversalSearch = () => {
     FEATURE_KEYS.SEARCH,
   );
 
-  /**
-   * Format currency amount using user's preferred currency
-   */
   const formatAmount = useCallback(
     (amount) => {
       if (amount === null || amount === undefined) return "";
@@ -195,9 +168,6 @@ export const useUniversalSearch = () => {
     [userCurrency],
   );
 
-  /**
-   * Format date using user's preferred date format
-   */
   const formatDateForSearch = useCallback(
     (date) => {
       if (!date) return "";
@@ -206,21 +176,15 @@ export const useUniversalSearch = () => {
     [dateFormat],
   );
 
-  /**
-   * Open the search modal
-   */
   const openSearch = useCallback(() => {
     setIsOpen(true);
     setQuery("");
     setSelectedIndex(0);
     setError(null);
-    // Show default quick actions immediately using memoized search (filtered by mode)
+
     setQuickActionResults(memoizedSearchQuickActions("", currentMode, featureFlags));
   }, [currentMode, featureFlags]);
 
-  /**
-   * Close the search modal
-   */
   const closeSearch = useCallback(() => {
     setIsOpen(false);
     setQuery("");
@@ -239,17 +203,12 @@ export const useUniversalSearch = () => {
       help: [],
     });
 
-    // Cancel any pending requests
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
     debouncerRef.current.cancel();
   }, []);
 
-  /**
-   * Optimized local search in Redux data
-   * Uses early termination and efficient string matching
-   */
   const performLocalSearch = useCallback(
     (searchQuery) => {
       const emptyResults = {
@@ -273,7 +232,6 @@ export const useUniversalSearch = () => {
 
       const queryLower = searchQuery.toLowerCase();
 
-      // Search expenses - expense data structure: { id, name, amount, categoryName, date, ... }
       const matchedExpenses = (expenses || [])
         .filter((exp) => {
           const name = getExpenseName(exp);
@@ -296,7 +254,7 @@ export const useUniversalSearch = () => {
             exp?.categoryName || exp?.category?.name || "Uncategorized";
           const comments = exp?.comments || exp?.expense?.comments || "";
           const expDate = exp?.date || exp?.expense?.date;
-          // Show comments if available, otherwise show category
+
           const subtitle = comments || categoryName;
           return {
             id: exp.id,
@@ -313,7 +271,6 @@ export const useUniversalSearch = () => {
           };
         });
 
-      // Search budgets
       const matchedBudgets = (budgets || [])
         .filter((budget) => {
           const name = budget?.name || "";
@@ -337,7 +294,6 @@ export const useUniversalSearch = () => {
           route: getRouteForResult(SEARCH_TYPES.BUDGET, budget.id),
         }));
 
-      // Search categories
       const matchedCategories = (categories || [])
         .filter((cat) => {
           const name = cat?.name || "";
@@ -354,7 +310,6 @@ export const useUniversalSearch = () => {
           route: getRouteForResult(SEARCH_TYPES.CATEGORY, cat.id),
         }));
 
-      // Search bills
       const matchedBills = (bills || [])
         .filter((bill) => {
           const name = bill?.name || "";
@@ -369,7 +324,7 @@ export const useUniversalSearch = () => {
           const dueDate = bill?.dueDate;
           const description = bill?.description || "";
           const frequency = bill?.frequency || "One-time";
-          // Show description if available, otherwise show frequency
+
           const subtitle = description || frequency;
           return {
             id: bill.id,
@@ -386,7 +341,6 @@ export const useUniversalSearch = () => {
           };
         });
 
-      // Search payment methods
       const matchedPaymentMethods = (paymentMethods || [])
         .filter((pm) => {
           const name = pm?.name || "";
@@ -407,7 +361,6 @@ export const useUniversalSearch = () => {
           route: getRouteForResult(SEARCH_TYPES.PAYMENT_METHOD, pm.id),
         }));
 
-      // Search friends
       const matchedFriends = (friends || [])
         .filter((friend) => {
           const name =
@@ -433,7 +386,6 @@ export const useUniversalSearch = () => {
           route: getRouteForResult(SEARCH_TYPES.FRIEND, friend.id),
         }));
 
-      // Search Help / FAQs
       const matchedHelp = [];
       FAQ_CATEGORIES.forEach((category) => {
         category.faqs.forEach((faq, index) => {
@@ -478,16 +430,12 @@ export const useUniversalSearch = () => {
     ],
   );
 
-  /**
-   * API search for comprehensive results
-   */
   const performApiSearch = useCallback(
     async (searchQuery) => {
       if (!searchQuery || searchQuery.length < 2 || !searchEnabled) {
         return;
       }
 
-      // Cancel previous request
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
@@ -508,11 +456,10 @@ export const useUniversalSearch = () => {
         });
 
         if (response.data) {
-          // Transform API response to match our format
-          // Use formatAmount to format amounts with user's currency preference
+
           const transformedResults = {
             expenses: (response.data.expenses || []).map((exp) => {
-              // Get fields from metadata or direct field
+
               const amount = exp.metadata?.amount || exp.amount || 0;
               const categoryName =
                 exp.metadata?.categoryName ||
@@ -520,8 +467,7 @@ export const useUniversalSearch = () => {
                 "Uncategorized";
               const comments = exp.metadata?.comments || "";
               const expDate = exp.metadata?.date;
-              // Use subtitle from API (which contains comments or category)
-              // or fallback to comments/category
+
               const subtitle = exp.subtitle || comments || categoryName;
               return {
                 id: exp.id,
@@ -533,7 +479,7 @@ export const useUniversalSearch = () => {
               };
             }),
             budgets: (response.data.budgets || []).map((budget) => {
-              // Get amount from metadata or direct field
+
               const amount = budget.metadata?.amount || budget.amount || 0;
               const categoryName =
                 budget.metadata?.categoryName ||
@@ -558,13 +504,13 @@ export const useUniversalSearch = () => {
               route: getRouteForResult(SEARCH_TYPES.CATEGORY, cat.id),
             })),
             bills: (response.data.bills || []).map((bill) => {
-              // Get fields from metadata or direct field
+
               const amount = bill.metadata?.amount || bill.amount || 0;
               const frequency =
                 bill.metadata?.frequency || bill.frequency || "One-time";
               const description = bill.metadata?.description || "";
               const dueDate = bill.metadata?.dueDate;
-              // Use subtitle from API or fallback to description/frequency
+
               const subtitle = bill.subtitle || description || frequency;
               return {
                 id: bill.id,
@@ -609,8 +555,7 @@ export const useUniversalSearch = () => {
       } catch (err) {
         if (err.name !== "CanceledError" && err.code !== "ERR_CANCELED") {
           console.error("Search API error:", err);
-          // Don't show error to user for search - just use local results
-          // setError('Search temporarily unavailable');
+
         }
       } finally {
         setApiLoading(false);
@@ -619,31 +564,24 @@ export const useUniversalSearch = () => {
     [formatAmount, formatDateForSearch, currentMode, searchEnabled],
   );
 
-  /**
-   * Handle query change with debouncing
-   * Accepts either a string or an event object (from input onChange)
-   */
   const handleQueryChange = useCallback(
     (queryOrEvent) => {
-      // Handle both string and event object
+
       const newQuery =
         typeof queryOrEvent === "string"
           ? queryOrEvent
           : (queryOrEvent?.target?.value ?? "");
 
-      // Skip if query hasn't changed
       if (newQuery === lastQueryRef.current) return;
       lastQueryRef.current = newQuery;
 
       setQuery(newQuery);
       setSelectedIndex(0);
 
-      // Immediate local search for quick actions using memoized function (filtered by mode)
       setQuickActionResults(
         memoizedSearchQuickActions(newQuery, currentMode, featureFlags),
       );
 
-      // Immediate local search for Redux data
       const localResults = performLocalSearch(newQuery);
       setApiResults((previousResults) =>
         newQuery.length >= MIN_QUERY_LENGTH
@@ -651,10 +589,8 @@ export const useUniversalSearch = () => {
           : localResults,
       );
 
-      // Debounced API search for comprehensive results
       if (newQuery && newQuery.length >= MIN_QUERY_LENGTH) {
-        // Don't set loading here - let performApiSearch handle it
-        // This ensures typing is never blocked by loading state
+
         debouncerRef.current.debounce(() => {
           performApiSearch(newQuery);
         });
@@ -666,14 +602,9 @@ export const useUniversalSearch = () => {
     [performLocalSearch, performApiSearch, currentMode, featureFlags],
   );
 
-  /**
-   * Combine and flatten all results for navigation
-   * Results are sorted by relevance within each section
-   */
   const allResults = useMemo(() => {
     const results = [];
 
-    // Add quick actions first (already sorted by priority)
     quickActionResults.forEach((action) => {
       results.push({
         ...action,
@@ -681,8 +612,6 @@ export const useUniversalSearch = () => {
       });
     });
 
-    // Add API/local results by section
-    // Sort each section by relevance when there's a query
     const addSortedResults = (items, section) => {
       const safeItems = Array.isArray(items) ? items : [];
       if (safeItems.length > 0) {
@@ -705,13 +634,8 @@ export const useUniversalSearch = () => {
     return results;
   }, [quickActionResults, apiResults, query]);
 
-  // Defer the results to prevent blocking input - React 18 concurrent feature
   const deferredResults = useDeferredValue(allResults);
 
-  /**
-   * Group results by section for display
-   * Uses deferred results to avoid blocking input during typing
-   */
   const groupedResults = useMemo(() => {
     const groups = {};
 
@@ -723,7 +647,6 @@ export const useUniversalSearch = () => {
       groups[section].push(result);
     });
 
-    // Sort sections according to SECTION_ORDER
     const sortedGroups = {};
     SECTION_ORDER.forEach((section) => {
       if (groups[section] && groups[section].length > 0) {
@@ -734,24 +657,20 @@ export const useUniversalSearch = () => {
     return sortedGroups;
   }, [deferredResults]);
 
-  /**
-   * Navigate to selected result
-   */
   const selectResult = useCallback(
     async (result) => {
       if (!result) return;
 
       const route = result.route;
 
-      // Handle special actions
       if (route === "#action:restartTour") {
         closeSearch();
         try {
-          // Reset tour status in backend
+
           await dispatch(updateProfileAction({ isTourCompleted: false }));
-          // Navigate to dashboard where tour usually starts
+
           navigate("/dashboard");
-          // Optionally reload or ensure state updates trigger the tour
+
         } catch (error) {
           console.error("Failed to restart tour:", error);
         }
@@ -766,9 +685,6 @@ export const useUniversalSearch = () => {
     [navigate, closeSearch, dispatch],
   );
 
-  /**
-   * Handle keyboard navigation
-   */
   const handleKeyDown = useCallback(
     (event) => {
       if (!isOpen) return;
@@ -807,12 +723,9 @@ export const useUniversalSearch = () => {
     [isOpen, allResults, selectedIndex, selectResult, closeSearch],
   );
 
-  /**
-   * Global keyboard shortcut (Cmd/Ctrl + K)
-   */
   useEffect(() => {
     const handleGlobalKeyDown = (event) => {
-      // Cmd/Ctrl + K to open search
+
       if ((event.metaKey || event.ctrlKey) && event.key === "k") {
         if (!searchEnabled) {
           return;
@@ -830,9 +743,6 @@ export const useUniversalSearch = () => {
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, [isOpen, openSearch, closeSearch, searchEnabled]);
 
-  /**
-   * Cleanup on unmount
-   */
   useEffect(() => {
     return () => {
       debouncerRef.current.cancel();
@@ -843,21 +753,19 @@ export const useUniversalSearch = () => {
   }, []);
 
   return {
-    // State
+
     isOpen,
     query,
-    loading: apiLoading, // Only true when API is fetching, doesn't block typing
+    loading: apiLoading,
     error,
     selectedIndex,
 
-    // Results
     allResults,
-    flatResults: allResults, // Alias for compatibility
+    flatResults: allResults,
     groupedResults,
     quickActionResults,
     apiResults,
 
-    // Actions
     openSearch,
     closeSearch,
     handleQueryChange,

@@ -1,24 +1,3 @@
-/**
- * =============================================================================
- * CreateSharePage - Full-Page QR Share Creation
- * =============================================================================
- *
- * A full-page layout for creating QR code shares with:
- * 1. Tabs for selecting data type (Expenses, Categories, Budgets)
- * 2. Stepper-based workflow
- * 3. Full-width responsive design matching Budget.jsx
- *
- * Uses modular components:
- * - useShareData hook for state management
- * - ShareDataSelector for step 1
- * - ShareConfigStep for step 2
- * - ShareReviewStep for step 3
- *
- * @author Expense Tracking System
- * @version 2.0
- * =============================================================================
- */
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -51,50 +30,45 @@ import ShareConfigStep from "../../../components/sharing/ShareConfigStep";
 import ShareReviewStep from "../../../components/sharing/ShareReviewStep";
 import QrDisplayScreen from "../../../components/sharing/QrDisplayScreen";
 
-// =============================================================================
-// Component
-// =============================================================================
-
 const CreateSharePage = () => {
   const { colors, isDark } = useTheme();
   const navigate = useNavigate();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
 
-  // Use custom hook for all share data management
   const {
-    // Step state
+
     activeStep,
-    // Tab / resource type
+
     activeTab,
     resourceType,
-    // Data from hook
+
     availableItems,
     filteredItems,
-    // Selection
+
     selectedItems,
     searchTerm,
-    // Configuration
+
     shareName,
     permission,
     expiryOption,
     customExpiry,
     visibility,
     selectedFriends,
-    // Friends data
+
     friends,
     loadingFriends,
-    // QR
+
     showQrModal,
     createdShare,
     createShareLoading,
-    // Errors
+
     error,
     createShareError,
-    // Navigation
+
     returnRoute,
     returnRouteState,
     navigateToReturnRoute,
-    // Setters
+
     setSearchTerm,
     setShareName,
     setPermission,
@@ -102,7 +76,7 @@ const CreateSharePage = () => {
     setCustomExpiry,
     setVisibility,
     setSelectedFriends,
-    // Handlers
+
     handleTabChange,
     handleToggleItem,
     handleSelectAll,
@@ -110,27 +84,24 @@ const CreateSharePage = () => {
     handleBack,
     handleCreateShare,
     handleQrModalClose,
-    // Pre-selected mode
+
     hasPreSelectedItems,
     preSelectedType,
-    // Pagination
+
     loadMoreExpenses,
     isLoadingMore,
     hasMoreExpenses,
     totalExpenses,
   } = useShareData();
 
-  /**
-   * Check if next button should be disabled
-   */
   const isNextDisabled = () => {
     if (activeStep === 0) {
       return selectedItems.length === 0;
     }
     if (activeStep === 1) {
-      // Check basic requirements
+
       if (!permission || !expiryOption) return true;
-      // Check if SPECIFIC_USERS selected but no friends chosen
+
       if (visibility === "SPECIFIC_USERS" && selectedFriends.length === 0) {
         return true;
       }
@@ -139,9 +110,6 @@ const CreateSharePage = () => {
     return false;
   };
 
-  /**
-   * Render step content based on active step
-   */
   const renderStepContent = () => {
     switch (activeStep) {
       case 0:
@@ -161,7 +129,7 @@ const CreateSharePage = () => {
             isSmallScreen={isSmallScreen}
             hasPreSelectedItems={hasPreSelectedItems}
             preSelectedType={preSelectedType}
-            // Pagination props
+
             onLoadMore={loadMoreExpenses}
             isLoadingMore={isLoadingMore}
             hasMore={hasMoreExpenses}
@@ -214,7 +182,7 @@ const CreateSharePage = () => {
 
   return (
     <>
-      {/* Main Container - matching Budget.jsx layout */}
+
       <Box
         sx={{
           backgroundColor: "var(--color-secondary-bg)",
@@ -232,7 +200,7 @@ const CreateSharePage = () => {
             : "0 12px 36px rgba(15,23,42,0.08)",
         }}
       >
-        {/* Header Row: Back Button | Full-Width Stepper | Badge */}
+
         <Box
           sx={{
             display: "flex",
@@ -243,7 +211,7 @@ const CreateSharePage = () => {
             px: { xs: 0, sm: 0.5 },
           }}
         >
-          {/* Left: Back button */}
+
           <BackButton
             onClick={navigateToReturnRoute}
             sx={{
@@ -258,7 +226,6 @@ const CreateSharePage = () => {
             }}
           />
 
-          {/* Center: Full-Width Stepper - Equally Distributed */}
           <Box
             sx={{
               flex: 1,
@@ -328,7 +295,6 @@ const CreateSharePage = () => {
             </Stepper>
           </Box>
 
-          {/* Right: Selection Count Badge */}
           {selectedItems.length > 0 && (
             <Box
               sx={{
@@ -348,7 +314,6 @@ const CreateSharePage = () => {
           )}
         </Box>
 
-        {/* Step Content - Scrollable Area */}
         <Box
           sx={{
             flex: 1,
@@ -366,7 +331,6 @@ const CreateSharePage = () => {
           {renderStepContent()}
         </Box>
 
-        {/* Footer Navigation */}
         <Box
           sx={{
             display: "flex",
@@ -440,7 +404,6 @@ const CreateSharePage = () => {
         </Box>
       </Box>
 
-      {/* QR Code Display Modal */}
       {showQrModal && createdShare && (
         <QrDisplayScreen
           open={showQrModal}

@@ -20,7 +20,7 @@ import {
   FETCH_CATEGORY_ANALYTICS_FAILURE,
   CLEAR_CATEGORY_ANALYTICS,
 } from "./categoryTypes";
-import { api, API_BASE_URL } from "../../config/api"; // Import the api instance
+import { api, API_BASE_URL } from "../../config/api";
 import { canFetchEntityAnalytics } from "../../utils/feature/analyticsFeatureAccess";
 
 export const fetchCategories = (targetId) => {
@@ -32,7 +32,7 @@ export const fetchCategories = (targetId) => {
           targetId: targetId || "",
         },
       });
-      // Extract data from ApiResponse wrapper
+
       const categories = response.data?.data || response.data || [];
       dispatch({ type: FETCH_CATEGORIES_SUCCESS, payload: categories });
     } catch (error) {
@@ -51,7 +51,7 @@ export const fetchUncategorizedExpenses =
           targetId: targetId || "",
         },
       });
-      // Extract data from ApiResponse wrapper
+
       const expenses = response.data?.data || response.data || [];
       dispatch({
         type: "FETCH_UNCATEGORIZED_EXPENSES_SUCCESS",
@@ -75,7 +75,7 @@ export const createCategory =
           targetId: targetId || "",
         },
       });
-      // Extract data from ApiResponse wrapper
+
       const category = response.data?.data || response.data;
       dispatch({
         type: "CREATE_CATEGORY_SUCCESS",
@@ -107,7 +107,6 @@ export const fetchCategoryById =
         },
       });
 
-      // Extract data from ApiResponse wrapper
       const category = response.data?.data || response.data;
       dispatch({
         type: FETCH_CATEGORY_SUCCESS,
@@ -124,7 +123,6 @@ export const fetchCategoryById =
     }
   };
 
-// Action to update an existing category
 export const updateCategory =
   (categoryId, categoryData, targetId) => async (dispatch, getState) => {
     try {
@@ -140,14 +138,12 @@ export const updateCategory =
         },
       );
 
-      // Extract data from ApiResponse wrapper
       const category = response.data?.data || response.data;
       dispatch({
         type: UPDATE_CATEGORY_SUCCESS,
         payload: category,
       });
 
-      // Also update the category in the categories list
       dispatch({
         type: UPDATE_CATEGORY_IN_LIST,
         payload: category,
@@ -168,7 +164,6 @@ export const updateCategory =
     }
   };
 
-// Action to fetch expenses for a specific category
 export const fetchCategoryExpenses =
   (categoryId, page = 1, size = 1000, targetId) =>
   async (dispatch, getState) => {
@@ -186,7 +181,6 @@ export const fetchCategoryExpenses =
         },
       );
 
-      // Extract data from ApiResponse wrapper
       const expenses = response.data?.data || response.data || [];
       dispatch({
         type: FETCH_CATEGORY_EXPENSES_SUCCESS,
@@ -209,7 +203,7 @@ export const deleteCategory = (categoryId, targetId) => async (dispatch) => {
   try {
     await api.delete(`/api/categories/${categoryId}`, {
       params: {
-        targetId: targetId || "", // Send targetId or default to an empty string
+        targetId: targetId || "",
       },
     });
 
@@ -225,17 +219,6 @@ export const deleteCategory = (categoryId, targetId) => async (dispatch) => {
   }
 };
 
-/**
- * Fetch comprehensive analytics for a specific category.
- * Returns all analytics data including trends, budgets, payments, transactions, and insights.
- *
- * @param {number} categoryId - The category ID to analyze
- * @param {Object} options - Query parameters
- * @param {string} options.startDate - Start date (YYYY-MM-DD)
- * @param {string} options.endDate - End date (YYYY-MM-DD)
- * @param {string} options.trendType - DAILY | WEEKLY | MONTHLY | YEARLY
- * @param {number} options.targetId - Optional target user ID for friend expense viewing
- */
 export const fetchCategoryAnalytics =
   (categoryId, { startDate, endDate, trendType = "MONTHLY", targetId, signal } = {}) =>
   async (dispatch, getState) => {
@@ -264,7 +247,6 @@ export const fetchCategoryAnalytics =
         signal,
       });
 
-      // Extract data from ApiResponse wrapper
       const analytics = data?.data || data;
       dispatch({
         type: FETCH_CATEGORY_ANALYTICS_SUCCESS,
@@ -297,9 +279,6 @@ export const fetchCategoryAnalytics =
     }
   };
 
-/**
- * Clear category analytics from state
- */
 export const clearCategoryAnalytics = () => ({
   type: CLEAR_CATEGORY_ANALYTICS,
 });

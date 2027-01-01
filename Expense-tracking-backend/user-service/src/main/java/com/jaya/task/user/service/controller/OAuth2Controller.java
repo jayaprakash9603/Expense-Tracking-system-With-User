@@ -11,10 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-
-
-
-
 @RestController
 @RequestMapping("/auth/oauth2")
 @Validated
@@ -23,13 +19,6 @@ public class OAuth2Controller {
 
     @Autowired
     private OAuth2Service oAuth2Service;
-
-    
-
-
-
-
-
 
     @PostMapping("/google")
     public ResponseEntity<AuthResponse> authenticateWithGoogle(
@@ -45,9 +34,6 @@ public class OAuth2Controller {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
     }
-
-    
-
 
     @GetMapping("/health")
     public ResponseEntity<String> healthCheck() {

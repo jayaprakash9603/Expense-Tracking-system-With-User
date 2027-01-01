@@ -6,11 +6,6 @@ import { useStandardExpenseColumns } from "../../../features/expenses/hooks/useS
 import GroupedDataTable from "../GroupedDataTable/GroupedDataTable";
 import { FilterPopover } from "../../ui";
 
-/**
- * Reusable table component for displaying lists of expenses.
- * Uses standard columns definition and consistent styling.
- * Now supports internal state for sorting and filtering.
- */
 export const ExpenseListTable = ({
   rows = [],
   loading = false,
@@ -18,8 +13,8 @@ export const ExpenseListTable = ({
   showNet = false,
   showCredit = false,
   enableSelection = false,
-  selectedRows = [], // Array of IDs if controlled
-  onSelectionChange, // Adapter callback
+  selectedRows = [],
+  onSelectionChange,
   columns: propColumns,
   ...props
 }) => {
@@ -27,33 +22,28 @@ export const ExpenseListTable = ({
   const { colors } = useTheme();
   const navigate = useNavigate();
 
-  // --- 1. Columns Resolution ---
   const standardColumns = useStandardExpenseColumns(t, navigate, {
     includeNet: showNet,
     includeCredit: showCredit,
   });
   const effectiveColumns = propColumns || standardColumns;
 
-  // --- 2. Internal State for Filtering & Sorting ---
   const [sort, setSort] = useState({ key: "default", direction: "desc" });
   const [columnFilters, setColumnFilters] = useState({});
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
   const [filterColumn, setFilterColumn] = useState(null);
 
-  // Determine effective state (prop overrides or internal)
   const effectiveColumnFilters = props.columnFilters || columnFilters;
 
-  // --- 3. Filtering Logic ---
   const filteredRows = useMemo(() => {
     return rows.filter((row) => {
-      // Use effective filters
+
       return Object.entries(effectiveColumnFilters).every(([key, filter]) => {
         if (!filter || (!filter.value && filter.value !== 0)) return true;
 
         const colDef = effectiveColumns.find((c) => c.key === key);
         let cellValue;
 
-        // Retrieve value using column definition if available
         if (colDef) {
           if (colDef.value) cellValue = colDef.value(row);
           else cellValue = row[key];
@@ -81,7 +71,6 @@ export const ExpenseListTable = ({
     });
   }, [rows, columnFilters, effectiveColumns]);
 
-  // --- 4. Handlers ---
   const handleFilterClick = (e, column) => {
     setFilterAnchorEl(e.currentTarget);
     setFilterColumn(column);
@@ -111,18 +100,16 @@ export const ExpenseListTable = ({
     }
   };
 
-  // --- 5. Selection Adapter ---
-  // Convert Array of IDs to Map {id: true}
   const selectedRowsMap = useMemo(() => {
     if (!enableSelection) return {};
-    // If selectedRows is an array (controlled mode specific for this adapter)
+
     if (Array.isArray(selectedRows)) {
       return selectedRows.reduce((acc, id) => {
         acc[id] = true;
         return acc;
       }, {});
     }
-    // Fallback if it's already a map
+
     return selectedRows;
   }, [selectedRows, enableSelection]);
 
@@ -139,13 +126,13 @@ export const ExpenseListTable = ({
         onSelectionChange(selectedRows.filter((id) => id !== rowId));
       }
     } else {
-      // Pass through if parent handles map
+
       props.onRowSelect?.(row, isSelected);
     }
   };
 
   const handleSelectAll = (currentRows, isSelected) => {
-    // currentRows is passed by GroupedDataTable
+
     if (!onSelectionChange) return;
 
     if (Array.isArray(selectedRows)) {
@@ -195,14 +182,14 @@ export const ExpenseListTable = ({
       <GroupedDataTable
         rows={filteredRows}
         columns={effectiveColumns}
-        activeTab="all" // Default to showing all
-        // Sorting
+        activeTab="all"
+
         sort={sort}
         onSortChange={setSort}
-        // Filtering
+
         columnFilters={effectiveColumnFilters}
         onFilterClick={handleFilterClick}
-        // Selection
+
         enableSelection={enableSelection}
         selectedRows={selectedRowsMap}
         onRowSelect={handleRowSelect}

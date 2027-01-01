@@ -3,38 +3,6 @@ import PropTypes from "prop-types";
 import { useTheme } from "../../hooks/useTheme";
 import useUserSettings from "../../hooks/useUserSettings";
 
-/**
- * ============================================================================
- * PieChartTooltip - Specialized Tooltip for Pie/Donut Charts
- * ============================================================================
- *
- * A clean, focused tooltip designed for category breakdown and payment method charts.
- * Shows category/method overview with transaction count and total amount - no expense list.
- *
- * FEATURES:
- * - Compact design optimized for pie chart segments
- * - Color-coded header matching segment color
- * - Shows transaction count and total amount
- * - Percentage of total
- * - Optional description/details
- * - Fully responsive
- *
- * USAGE:
- * ------
- * <PieChartTooltip
- *   active={true}
- *   payload={chartPayload}
- *   data={categoryData}  // Full data object from API
- * />
- */
-
-// ============================================================================
-// UTILITY FUNCTIONS
-// ============================================================================
-
-/**
- * Build friendly label from raw key
- */
 const buildFriendlyLabel = (key) => {
   const labelMap = {
     creditNeedToPaid: "Credit (Due)",
@@ -55,9 +23,6 @@ const buildFriendlyLabel = (key) => {
   );
 };
 
-/**
- * Reverse mapping - Get original key from friendly label
- */
 const getOriginalKey = (friendlyLabel, data) => {
   const reverseMap = {
     "Credit (Due)": "creditNeedToPaid",
@@ -69,12 +34,10 @@ const getOriginalKey = (friendlyLabel, data) => {
     "Net Banking": "netBanking",
   };
 
-  // Try reverse map first
   if (reverseMap[friendlyLabel]) {
     return reverseMap[friendlyLabel];
   }
 
-  // Try to find by comparing all keys with their friendly versions
   const allKeys = Object.keys(data || {}).filter((key) => key !== "summary");
   for (const key of allKeys) {
     if (buildFriendlyLabel(key) === friendlyLabel) {
@@ -85,27 +48,18 @@ const getOriginalKey = (friendlyLabel, data) => {
   return null;
 };
 
-/**
- * Format number with locale
- */
 const formatNumber = (value) =>
   Number(value ?? 0).toLocaleString(undefined, {
     maximumFractionDigits: 0,
     minimumFractionDigits: 0,
   });
 
-/**
- * Format percentage - always 2 decimal places
- */
 const formatPercentage = (value, total) => {
   if (!total || total === 0) return "0.00%";
   const percentage = (value / total) * 100;
   return `${percentage.toFixed(2)}%`;
 };
 
-/**
- * Get responsive styles based on screen width
- */
 const getResponsiveStyles = () => {
   if (typeof window === "undefined") return "tablet";
 
@@ -115,13 +69,6 @@ const getResponsiveStyles = () => {
   return "desktop";
 };
 
-// ============================================================================
-// ICON COMPONENTS
-// ============================================================================
-
-/**
- * Transaction Count Icon
- */
 const TransactionIcon = ({ size = 14, color = "#fff" }) => (
   <svg
     width={size}
@@ -146,9 +93,6 @@ const TransactionIcon = ({ size = 14, color = "#fff" }) => (
   </svg>
 );
 
-/**
- * Amount Icon
- */
 const AmountIcon = ({ size = 14, color = "#fff" }) => (
   <svg
     width={size}
@@ -167,9 +111,6 @@ const AmountIcon = ({ size = 14, color = "#fff" }) => (
   </svg>
 );
 
-/**
- * Percentage Icon
- */
 const PercentageIcon = ({ size = 14, color = "#fff" }) => (
   <svg
     width={size}
@@ -184,51 +125,34 @@ const PercentageIcon = ({ size = 14, color = "#fff" }) => (
   </svg>
 );
 
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
-
-/**
- * PieChartTooltip - Main tooltip component for pie/donut charts
- *
- * @param {boolean} active - Whether tooltip is active
- * @param {Array} payload - Chart data payload from Recharts
- * @param {object} data - Full data object from API (with summary and category details)
- */
 const PieChartTooltip = ({ active, payload, data }) => {
   const { colors } = useTheme();
   const settings = useUserSettings();
   const currencySymbol = settings.getCurrency().symbol;
 
-  // Early return if tooltip is not active
   if (!active || !payload || !payload.length) return null;
 
-  // Extract segment data
   const segment = payload[0];
   const categoryName = segment.name;
   const categoryValue = segment.value;
   const categoryColor = segment.payload.fill || "#00dac6";
 
-  // Get category/payment method details from full data
-  // First, try to get the original key from the friendly label
   const originalKey = getOriginalKey(categoryName, data);
 
-  // Try exact match first
   let categoryDetails = data?.[categoryName];
 
-  // Try using original key if friendly label was detected
   if (!categoryDetails && originalKey) {
     categoryDetails = data?.[originalKey];
   }
 
   if (!categoryDetails) {
-    // Try lowercase match (for payment methods like "cash", "credit", etc.)
+
     const lowerCaseName = categoryName.toLowerCase();
     categoryDetails = data?.[lowerCaseName];
   }
 
   if (!categoryDetails) {
-    // Try to find by case-insensitive search in all keys
+
     const matchingKey = Object.keys(data || {}).find(
       (key) =>
         key.toLowerCase() === categoryName.toLowerCase() && key !== "summary"
@@ -237,7 +161,7 @@ const PieChartTooltip = ({ active, payload, data }) => {
   }
 
   if (!categoryDetails) {
-    // Last resort: try to find by comparing friendly labels
+
     const allKeys = Object.keys(data || {}).filter((key) => key !== "summary");
     for (const key of allKeys) {
       if (
@@ -253,16 +177,13 @@ const PieChartTooltip = ({ active, payload, data }) => {
   const totalAmount = categoryDetails?.totalAmount || categoryValue;
   const description = categoryDetails?.description || "";
 
-  // Calculate percentage
   const summaryTotal = data?.summary?.totalAmount || 0;
   const percentage = formatPercentage(totalAmount, summaryTotal);
 
-  // Responsive sizing
   const screenSize = getResponsiveStyles();
   const isMobile = screenSize === "mobile";
   const isTablet = screenSize === "tablet";
 
-  // Dynamic sizing based on screen
   const fontSize = {
     title: isMobile ? 12 : isTablet ? 13 : 14,
     label: isMobile ? 9 : 10,
@@ -289,7 +210,7 @@ const PieChartTooltip = ({ active, payload, data }) => {
         overflow: "hidden",
       }}
     >
-      {/* Header with category color */}
+
       <div
         style={{
           background: `linear-gradient(135deg, ${categoryColor} 0%, ${categoryColor}dd 100%)`,
@@ -298,7 +219,7 @@ const PieChartTooltip = ({ active, payload, data }) => {
           overflow: "hidden",
         }}
       >
-        {/* Decorative elements */}
+
         <div
           style={{
             position: "absolute",
@@ -322,7 +243,6 @@ const PieChartTooltip = ({ active, payload, data }) => {
           }}
         />
 
-        {/* Category Name */}
         <div
           style={{
             fontSize: fontSize.title,
@@ -338,7 +258,6 @@ const PieChartTooltip = ({ active, payload, data }) => {
           {categoryName}
         </div>
 
-        {/* Percentage Badge */}
         <div
           style={{
             display: "inline-flex",
@@ -358,14 +277,13 @@ const PieChartTooltip = ({ active, payload, data }) => {
         </div>
       </div>
 
-      {/* Body with details */}
       <div
         style={{
           padding: padding,
           background: colors.secondary_bg,
         }}
       >
-        {/* Transaction Count */}
+
         <div
           style={{
             display: "flex",
@@ -407,7 +325,6 @@ const PieChartTooltip = ({ active, payload, data }) => {
           </span>
         </div>
 
-        {/* Total Amount */}
         <div
           style={{
             display: "flex",
@@ -449,7 +366,6 @@ const PieChartTooltip = ({ active, payload, data }) => {
           </span>
         </div>
 
-        {/* Description (if available) */}
         {description && (
           <div
             style={{
@@ -487,10 +403,6 @@ const PieChartTooltip = ({ active, payload, data }) => {
     </div>
   );
 };
-
-// ============================================================================
-// PROP TYPES
-// ============================================================================
 
 TransactionIcon.propTypes = {
   size: PropTypes.number,

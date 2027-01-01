@@ -1,7 +1,3 @@
-/**
- * StoryCTA Component
- * Call-to-action buttons at the bottom of story viewer
- */
 import React from "react";
 import { Box, Button, Chip } from "@mui/material";
 import {
@@ -13,7 +9,6 @@ import {
   Add,
 } from "@mui/icons-material";
 
-// Map CTA types to icons
 const ctaIcons = {
   GO_TO_BUDGET: ArrowForward,
   VIEW_BUDGET: Visibility,
@@ -33,7 +28,6 @@ const StoryCTA = ({ ctaButtons, onCtaClick }) => {
     return null;
   }
 
-  // Sort by displayOrder
   const sortedButtons = [...ctaButtons].sort(
     (a, b) => (a.displayOrder || 0) - (b.displayOrder || 0),
   );

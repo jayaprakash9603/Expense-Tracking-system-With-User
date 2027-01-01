@@ -3,11 +3,6 @@ import PropTypes from "prop-types";
 import useDailySpendingData from "../hooks/useDailySpendingData";
 import { DailySpendingChart, DailySpendingSkeleton } from "../pages/Dashboard";
 
-/**
- * DailySpendingContainer
- * Bridges the new data hook and existing chart component.
- * Provides local timeframe/type state unless controlled via props.
- */
 const DailySpendingContainer = ({
   timeframe: controlledTimeframe,
   type: controlledType,
@@ -16,7 +11,7 @@ const DailySpendingContainer = ({
   height,
   skeletonHeight = 240,
   refreshTrigger,
-  showSkeleton = true, // Enable/disable skeleton loader
+  showSkeleton = true,
   fillMissingDays = false,
 }) => {
   const { data, loading, timeframe, type, setTimeframe, setType, refetch } =
@@ -38,7 +33,6 @@ const DailySpendingContainer = ({
     });
   }, [data, fillMissingDays]);
 
-  // Sync controlled prop changes (if parent manages state) into hook state
   useEffect(() => {
     if (controlledTimeframe && controlledTimeframe !== timeframe) {
       setTimeframe(controlledTimeframe);
@@ -92,7 +86,7 @@ DailySpendingContainer.propTypes = {
   height: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   skeletonHeight: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   refreshTrigger: PropTypes.any,
-  showSkeleton: PropTypes.bool, // Optional: Enable/disable skeleton loader
+  showSkeleton: PropTypes.bool,
   fillMissingDays: PropTypes.bool,
 };
 

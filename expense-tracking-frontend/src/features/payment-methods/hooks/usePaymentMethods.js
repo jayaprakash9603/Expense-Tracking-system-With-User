@@ -3,15 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAllPaymentMethods } from "../../../Redux/Payment Method/paymentMethod.action";
 import { processPaymentMethods } from "../../../utils/domain/paymentMethodUtils";
 
-/**
- * Custom hook for payment method management
- * Handles fetching, processing, and filtering payment methods
- *
- * @param {string} friendId - Optional friend ID for fetching friend-specific payment methods
- * @param {string} transactionType - "loss" (expense) or "gain" (income)
- * @param {boolean} autofetch - Whether to automatically fetch payment methods (default: true)
- * @returns {Object} Payment methods data and actions
- */
 const usePaymentMethods = (
   friendId = "",
   transactionType = "loss",
@@ -19,19 +10,16 @@ const usePaymentMethods = (
 ) => {
   const dispatch = useDispatch();
 
-  // Local state for payment methods
   const [localPaymentMethods, setLocalPaymentMethods] = useState([]);
   const [localLoading, setLocalLoading] = useState(false);
   const [localError, setLocalError] = useState(null);
 
-  // Redux state (optional, if you want to use Redux store)
   const {
     paymentMethods: reduxPaymentMethods = [],
     loading: reduxLoading = false,
     error: reduxError = null,
   } = useSelector((state) => state.paymentMethods || {});
 
-  // Fetch payment methods
   const fetchPaymentMethods = async () => {
     try {
       setLocalLoading(true);
@@ -46,7 +34,6 @@ const usePaymentMethods = (
         ? paymentMethodsData
         : [];
 
-      // Deduplicate API results by name before storing
       const deduplicatedData = Array.from(
         new Map(validData.map((pm) => [pm.name?.toLowerCase(), pm])).values()
       );
@@ -61,23 +48,20 @@ const usePaymentMethods = (
     }
   };
 
-  // Auto-fetch on mount if enabled
   useEffect(() => {
     if (autofetch) {
       fetchPaymentMethods();
     }
   }, [friendId, autofetch]);
 
-  // Process payment methods based on transaction type
   const processedPaymentMethods = useMemo(() => {
     return processPaymentMethods(
       localPaymentMethods,
       transactionType,
-      true // useDefaults
+      true
     );
   }, [localPaymentMethods, transactionType]);
 
-  // Determine loading and error states
   const loading = localLoading || reduxLoading;
   const error = localError || reduxError;
 

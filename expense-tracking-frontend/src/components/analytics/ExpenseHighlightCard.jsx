@@ -7,15 +7,6 @@ import ScheduleIcon from "@mui/icons-material/Schedule";
 import { useTheme } from "../../hooks/useTheme";
 import dayjs from "dayjs";
 
-/**
- * Expense Highlight Card for displaying highest/lowest/recent expenses.
- * Compact card designed for quick expense insights.
- *
- * @param {string} type - 'highest' | 'lowest' | 'recent' | 'oldest'
- * @param {Object} expense - Expense data { amount, date, description, merchant, paymentMethod }
- * @param {string} currencySymbol - Currency symbol
- * @param {string} dateFormat - Date format string
- */
 const ExpenseHighlightCard = ({
   type = "highest",
   expense,
@@ -101,7 +92,7 @@ const ExpenseHighlightCard = ({
       placement="top"
     >
       <div style={cardStyle}>
-        {/* Header */}
+
         <div
           style={{
             display: "flex",
@@ -129,7 +120,6 @@ const ExpenseHighlightCard = ({
           </div>
         </div>
 
-        {/* Amount */}
         <Typography
           sx={{
             color: config.color,
@@ -142,7 +132,6 @@ const ExpenseHighlightCard = ({
           {formatCurrency(expense.amount)}
         </Typography>
 
-        {/* Description */}
         <Typography
           sx={{
             color: "var(--color-primary-text)",
@@ -158,7 +147,6 @@ const ExpenseHighlightCard = ({
           {expense.description || expense.merchant || "N/A"}
         </Typography>
 
-        {/* Date */}
         <div
           style={{
             display: "flex",

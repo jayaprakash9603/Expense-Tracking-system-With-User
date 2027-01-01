@@ -365,9 +365,6 @@ public class SharedResourceService {
                 .build();
     }
 
-    /**
-     * Deactivate expired shares. Called by FriendshipScheduledJobs.
-     */
     @Transactional
     public void deactivateExpiredSharesInternal() {
         log.info("Running job to deactivate expired shares");

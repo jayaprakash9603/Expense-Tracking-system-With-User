@@ -1,9 +1,6 @@
 import { getContrastText } from "../../utils/theme/colorUtils";
 import { SEMANTIC_COLORS } from "../../config/colorPalettes";
 
-/**
- * Maps MUI theme → legacy `useTheme().colors` keys for gradual migration.
- */
 export const legacyColorsFromTheme = (theme) => {
   const palette = theme.palette;
   const custom = palette.custom || {};

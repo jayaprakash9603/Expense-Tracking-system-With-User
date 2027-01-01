@@ -29,24 +29,6 @@ import {
   WifiOff as WifiOffIcon,
 } from "@mui/icons-material";
 
-/**
- * NotificationsPanel Component
- * Displays real-time user notifications via WebSocket
- * Features:
- * - Real-time notification display via WebSocket
- * - Mark as read/unread
- * - Delete individual notifications
- * - Clear all notifications
- * - Filter by notification type
- * - Time-based grouping (Today, Yesterday, Earlier)
- * - Icon based on notification type
- * - Connection status indicator
- * - Responsive design
- *
- * @param {boolean} isOpen - Controls panel visibility
- * @param {function} onClose - Callback to close the panel
- * @param {function} onNotificationRead - Callback with unread count when notifications are read
- */
 const MAX_PANEL_NOTIFICATIONS = 100;
 const PANEL_PROCESSING_BATCH_SIZE = 20;
 const PANEL_PROCESSING_DELAY_MS = 12;
@@ -55,11 +37,9 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
   const { colors, mode } = useTheme();
   const isDark = mode === "dark";
 
-  // Get user ID from Redux store
   const user = useSelector((state) => state.auth?.user);
   const userId = user?.id || user?.userId;
 
-  // Use notifications hook
   const {
     notifications: rawNotifications,
     isConnected,
@@ -74,13 +54,11 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
     autoConnect: true,
     onNewNotification: (notification) => {
       console.log("New notification received:", notification);
-      // Play notification sound (optional)
-      // const audio = new Audio("/notification-sound.mp3");
-      // audio.play().catch(console.error);
+
     },
   });
 
-  const [filter, setFilter] = useState("all"); // all, unread, read
+  const [filter, setFilter] = useState("all");
   const [displayedNotifications, setDisplayedNotifications] = useState([]);
   const pendingPanelQueue = useRef([]);
   const panelProcessingTimerRef = useRef(null);
@@ -191,19 +169,16 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
     [clearPanelProcessingTimer]
   );
 
-  // Request notification permission on mount
   useEffect(() => {
     requestNotificationPermission();
   }, [requestNotificationPermission]);
 
-  // Notify parent component of unread count changes
   useEffect(() => {
     if (onNotificationRead) {
       onNotificationRead(unreadCount);
     }
   }, [unreadCount, onNotificationRead]);
 
-  // Get icon component based on notification type
   const getNotificationIcon = (iconType, category) => {
     const iconProps = {
       sx: { fontSize: "1.3rem" },
@@ -245,7 +220,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
     }
   };
 
-  // Format timestamp
   const formatTimestamp = (timestamp) => {
     const date =
       typeof timestamp === "string" ? new Date(timestamp) : timestamp;
@@ -263,7 +237,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
     return date.toLocaleDateString();
   };
 
-  // Group notifications by time
   const groupNotifications = (notifs) => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -298,7 +271,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
     return groups;
   };
 
-  // Filter notifications
   const getFilteredNotifications = () => {
     if (filter === "unread") {
       return displayedNotifications.filter((n) => !n.read);
@@ -315,14 +287,13 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
 
   return (
     <>
-      {/* Backdrop */}
+
       <div
         className="fixed inset-0 z-40"
         onClick={onClose}
         style={{ backgroundColor: "transparent" }}
       />
 
-      {/* Notifications Panel */}
       <div
         className="fixed right-4 top-16 z-50 w-full max-w-md rounded-lg shadow-2xl overflow-hidden"
         style={{
@@ -331,7 +302,7 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
           maxHeight: "calc(100vh - 100px)",
         }}
       >
-        {/* Header */}
+
         <div
           className="sticky top-0 z-10 px-4 py-3 border-b"
           style={{
@@ -361,7 +332,7 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
                   {unreadCount}
                 </span>
               )}
-              {/* Connection Status Indicator */}
+
               <div
                 className="flex items-center gap-1"
                 title={isConnected ? "Connected" : "Disconnected"}
@@ -382,7 +353,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
             </button>
           </div>
 
-          {/* Filter Tabs */}
           <div className="flex gap-2">
             {["all", "unread", "read"].map((filterType) => (
               <button
@@ -409,7 +379,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
           </div>
         </div>
 
-        {/* Action Buttons */}
         {displayedNotifications.length > 0 && (
           <div
             className="px-4 py-2 border-b flex gap-2"
@@ -445,7 +414,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
           </div>
         )}
 
-        {/* Notifications List */}
         <div
           className="overflow-y-auto"
           style={{ maxHeight: "calc(100vh - 250px)" }}
@@ -477,7 +445,7 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
                 ([group, notifs]) =>
                   notifs.length > 0 && (
                     <div key={group}>
-                      {/* Group Header */}
+
                       <div
                         className="sticky top-0 px-4 py-2 text-xs font-semibold"
                         style={{
@@ -488,7 +456,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
                         {group}
                       </div>
 
-                      {/* Notifications */}
                       {notifs.map((notification) => (
                         <div
                           key={notification.id}
@@ -504,7 +471,7 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
                           }
                         >
                           <div className="flex gap-3">
-                            {/* Icon */}
+
                             <div className="flex-shrink-0 mt-1">
                               {getNotificationIcon(
                                 notification.icon,
@@ -512,7 +479,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
                               )}
                             </div>
 
-                            {/* Content */}
                             <div className="flex-1 min-w-0">
                               <div className="flex items-start justify-between gap-2">
                                 <h4
@@ -573,7 +539,6 @@ const NotificationsPanel = ({ isOpen, onClose, onNotificationRead }) => {
           )}
         </div>
 
-        {/* Footer */}
         {displayedNotifications.length > 0 && (
           <div
             className="px-4 py-3 border-t text-center"

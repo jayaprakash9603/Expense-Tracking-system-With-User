@@ -12,26 +12,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppDialog - Base wrapper for MUI Dialog component
- *
- * Provides consistent theming and standardized layout across the application.
- *
- * @example
- * <AppDialog
- *   open={isOpen}
- *   onClose={handleClose}
- *   title="Edit Expense"
- *   actions={
- *     <>
- *       <SecondaryButton onClick={handleClose}>Cancel</SecondaryButton>
- *       <PrimaryButton onClick={handleSave}>Save</PrimaryButton>
- *     </>
- *   }
- * >
- *   <form>...</form>
- * </AppDialog>
- */
 const AppDialog = React.forwardRef(
   (
     {
@@ -158,35 +138,35 @@ const AppDialog = React.forwardRef(
 AppDialog.displayName = "AppDialog";
 
 AppDialog.propTypes = {
-  /** Whether the dialog is open */
+
   open: PropTypes.bool.isRequired,
-  /** Close handler */
+
   onClose: PropTypes.func,
-  /** Dialog title */
+
   title: PropTypes.node,
-  /** Dialog content */
+
   children: PropTypes.node,
-  /** Action buttons (footer) */
+
   actions: PropTypes.node,
-  /** Max width of dialog */
+
   maxWidth: PropTypes.oneOf(["xs", "sm", "md", "lg", "xl", false]),
-  /** Whether dialog takes full width of maxWidth */
+
   fullWidth: PropTypes.bool,
-  /** Show close button in title */
+
   showCloseButton: PropTypes.bool,
-  /** Show dividers between sections */
+
   dividers: PropTypes.bool,
-  /** Disable closing on backdrop click */
+
   disableBackdropClick: PropTypes.bool,
-  /** Disable closing on escape key */
+
   disableEscapeKeyDown: PropTypes.bool,
-  /** Additional styles for dialog paper */
+
   sx: PropTypes.object,
-  /** Additional styles for title */
+
   titleSx: PropTypes.object,
-  /** Additional styles for content */
+
   contentSx: PropTypes.object,
-  /** Additional styles for actions */
+
   actionsSx: PropTypes.object,
 };
 

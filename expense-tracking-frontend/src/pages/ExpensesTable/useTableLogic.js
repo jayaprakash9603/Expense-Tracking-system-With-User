@@ -1,4 +1,3 @@
-// useTableLogic.js (JS file)
 import { useTable, usePagination, useSortBy, useFilters } from "react-table";
 import DefaultColumnFilter from "./DefaultColumnFilter";
 
@@ -32,7 +31,7 @@ const useTableLogic = ({ columns, data }) => {
   );
 
   const clearAllFilters = () => {
-    setAllFilters([]); // Clears all the filters
+    setAllFilters([]);
   };
 
   return {

@@ -57,13 +57,11 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
           offset: 0,
         });
 
-        // Map API response directly to sections if it matches the new format
         let sections = response?.sections || [];
-        
-        // Handle direct entity arrays from API response
+
         if (!sections.length && response) {
           const newSections = [];
-          
+
           if (response.expenses?.length) {
             newSections.push({ key: "expenses", label: "Expenses", items: response.expenses });
           }
@@ -85,7 +83,7 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
           if (response.users?.length) {
             newSections.push({ key: "users", label: "Users", items: response.users });
           }
-          
+
           sections = newSections;
         }
 

@@ -10,10 +10,9 @@
     <description>Aggregator project for Expense Tracking System - supports both microservices and monolithic deployment</description>
 
     <modules>
-        <!-- Shared Library - must be built first -->
+
         <module>common-library</module>
 
-        <!-- Domain Services (default build; add -P microservices or -P monolithic for deployment wrappers) -->
         <module>user-service</module>
         <module>Expense-Service</module>
         <module>Budget-Service</module>
@@ -58,9 +57,9 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-    
+
     <profiles>
-        <!-- Profile for building microservices mode (excludes monolithic) -->
+
         <profile>
             <id>microservices</id>
             <modules>
@@ -84,8 +83,7 @@
                 <module>Gateway</module>
             </modules>
         </profile>
-        
-        <!-- Profile for building monolithic mode only -->
+
         <profile>
             <id>monolithic</id>
             <modules>

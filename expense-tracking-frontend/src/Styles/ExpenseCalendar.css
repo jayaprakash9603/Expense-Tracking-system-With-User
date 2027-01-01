@@ -1,53 +1,48 @@
-/* Styles for the calendar container */
 .calendar-container {
-  display: flex; /* Aligns calendar and expenses side by side */
+  display: flex;
 
   padding: 20px;
 }
 
-/* Styles for the calendar section */
 .calendar-section {
-  flex: 1; /* Takes up space proportionally */
-  max-width: 300px; /* Fixed width for the calendar */
-  margin-right: 20px; /* Space between calendar and expenses */
+  flex: 1;
+  max-width: 300px;
+  margin-right: 20px;
 }
 
-/* Styles for the calendar */
 .calendar {
-  border-radius: 8px; /* Rounded corners */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-  overflow: hidden; /* Ensure rounded corners */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
-/* Styles for the expenses section */
 .expenses-section {
   flex: 2;
-  background-color: aqua; /* Takes up more space compared to the calendar */
+  background-color: aqua;
   max-width: 600px;
-  margin-left: 200px; /* Fixed width for the expenses list */
+  margin-left: 200px;
 }
 
-/* Styles for the expenses list */
 .expenses-list {
-  background: #fff; /* White background */
-  border: 1px solid #ddd; /* Light gray border */
-  border-radius: 8px; /* Rounded corners */
-  padding: 20px; /* Padding around the list */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-  max-height: 600px; /* Limit height */
-  overflow-y: auto; /* Scroll if content overflows */
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-height: 600px;
+  overflow-y: auto;
 }
 
 .expenses-list h2 {
-  margin-bottom: 15px; /* Space below the heading */
+  margin-bottom: 15px;
 }
 
 .expenses-list ul {
-  list-style-type: none; /* Remove default list styling */
-  padding: 0; /* Remove padding */
+  list-style-type: none;
+  padding: 0;
 }
 
 .expenses-list li {
-  border-bottom: 1px solid #ccc; /* Light gray border between items */
-  padding: 10px 0; /* Padding around each item */
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
 }

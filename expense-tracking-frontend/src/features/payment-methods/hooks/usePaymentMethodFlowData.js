@@ -100,11 +100,6 @@ const persistViewState = (key, state) => {
   }
 };
 
-/**
- * usePaymentMethodFlowData
- * Aligns with useCategoryFlowData/cashflow for cached view-state persistence.
- * Returns orchestrator state, derived summaries, and refresh helper.
- */
 export default function usePaymentMethodFlowData({
   friendId,
   isFriendView,
@@ -236,7 +231,6 @@ export default function usePaymentMethodFlowData({
     return paymentMethodExpenses || {};
   }, [paymentMethodExpenses, isMismatchedOwner]);
 
-  // Compute totals aggregated across all payment method expenses
   const totals = useMemo(() => {
     let inflow = 0;
     let outflow = 0;
@@ -260,7 +254,6 @@ export default function usePaymentMethodFlowData({
     return { inflow, outflow, total: inflow + outflow };
   }, [effectivePaymentMethodExpenses]);
 
-  // Derive pieData & payment method cards
   const { pieData, paymentMethodCards } = useMemo(() => {
     if (
       !effectivePaymentMethodExpenses ||
@@ -276,7 +269,7 @@ export default function usePaymentMethodFlowData({
         value: effectivePaymentMethodExpenses[k].totalAmount,
       }));
     const cards = methods.map((m) => ({
-      categoryName: m.name, // maintain existing naming to reduce downstream changes
+      categoryName: m.name,
       categoryId: m.id,
       totalAmount: m.totalAmount,
       expenseCount: m.expenseCount || 0,
@@ -295,7 +288,6 @@ export default function usePaymentMethodFlowData({
     };
   }, [effectivePaymentMethodExpenses]);
 
-  // Build stacked chart data using shared util
   const { barSegments, stackedChartData, xAxisKey } = useMemo(
     () =>
       buildStackedChartData({

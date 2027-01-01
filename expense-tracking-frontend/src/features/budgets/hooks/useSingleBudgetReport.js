@@ -2,10 +2,6 @@ import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getDetailedBudgetReport } from "../../../Redux/Budget/budget.action";
 
-/**
- * Custom hook to fetch single budget report data using Redux
- * Fetches detailed budget report with grouped expenses
- */
 const useSingleBudgetReport = (
   budgetId,
   timeFrame = "All",
@@ -28,12 +24,10 @@ const useSingleBudgetReport = (
         const rangeType = timeFrame.toLowerCase();
         const offset = 0;
 
-        // Calculate fromDate and toDate based on timeFrame
         let fromDate = null;
         let toDate = null;
         const now = new Date();
 
-        // Helper to format date in LOCAL time (avoids UTC shift causing previous day like 31st of last month)
         const formatLocalDate = (d) => {
           const y = d.getFullYear();
           const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -42,7 +36,7 @@ const useSingleBudgetReport = (
         };
 
         if (timeFrame !== "all") {
-          toDate = formatLocalDate(now); // Local date (YYYY-MM-DD) to avoid UTC off-by-one
+          toDate = formatLocalDate(now);
 
           switch (timeFrame.toLowerCase()) {
             case "day":
@@ -51,7 +45,7 @@ const useSingleBudgetReport = (
               break;
             case "week":
               const startOfWeek = new Date(now);
-              startOfWeek.setDate(now.getDate() - now.getDay()); // Sunday
+              startOfWeek.setDate(now.getDate() - now.getDay());
               fromDate = formatLocalDate(startOfWeek);
               break;
             case "month":
@@ -76,12 +70,12 @@ const useSingleBudgetReport = (
               fromDate = formatLocalDate(startOfYear);
               break;
             case "budget":
-              // For budget period, we'll use rangeType as we need budget start/end dates from backend
+
               fromDate = null;
               toDate = null;
               break;
             default:
-              // Unknown timeframe, use rangeType
+
               fromDate = null;
               toDate = null;
           }
@@ -92,7 +86,6 @@ const useSingleBudgetReport = (
           toDate = customRange.toDate.slice(0, 10);
         }
 
-        // Dispatch Redux action with explicit dates if calculated
         const data = await dispatch(
           getDetailedBudgetReport(
             budgetId,
@@ -105,16 +98,14 @@ const useSingleBudgetReport = (
           )
         );
 
-        // Transform the data for frontend consumption
         const transformedData = {
           summary: data.summary || {},
           categoryBreakdown: [],
           paymentMethodBreakdown: [],
           expenseGroups: [],
-          rawData: data, // keep raw response for components that expect the original shape
+          rawData: data,
         };
 
-        // Prefer summary.categoryTotals (new shape) -> map into {name, amount, count, percentage}
         if (
           data.summary?.categoryTotals &&
           Array.isArray(data.summary.categoryTotals)
@@ -140,7 +131,7 @@ const useSingleBudgetReport = (
             }
           );
         } else if (data.summary?.expenseNameTotals) {
-          // backward / fallback: use expenseNameTotals
+
           const expenseTotal = data.summary.expenseNameTotals.reduce(
             (sum, item) => sum + (item.totalAmount ?? 0),
             0
@@ -161,7 +152,6 @@ const useSingleBudgetReport = (
             });
         }
 
-        // Transform payment method totals to payment breakdown with percentage
         if (data.summary?.paymentMethodTotals) {
           const totals = data.summary.paymentMethodTotals;
           const isArrayShape = Array.isArray(totals);
@@ -232,8 +222,6 @@ const useSingleBudgetReport = (
           );
         }
 
-        // Transform expense groups for overview cards (needs totalAmount, transactions, expenses)
-        // Format compatible with SharedOverviewCards expenses mode
         if (data) {
           const expenseGroups = [];
           Object.keys(data).forEach((key) => {
@@ -241,10 +229,10 @@ const useSingleBudgetReport = (
               const group = data[key];
               expenseGroups.push({
                 groupName: key,
-                method: key, // for overview card naming
+                method: key,
                 expenseCount: group.expenseCount,
                 totalAmount: group.totalAmount,
-                transactions: group.expenseCount, // count for overview cards
+                transactions: group.expenseCount,
                 expenses: group.expenses || [],
               });
             }

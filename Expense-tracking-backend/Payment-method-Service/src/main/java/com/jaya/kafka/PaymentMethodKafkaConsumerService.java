@@ -43,7 +43,6 @@ public class PaymentMethodKafkaConsumerService {
         try {
             PaymentMethodEvent event;
 
-            // In monolithic mode, the shared container factory may wrap (or double-wrap) the value in ConsumerRecord
             Object actualPayload = payload;
             while (actualPayload instanceof ConsumerRecord) {
                 actualPayload = ((ConsumerRecord<?, ?>) actualPayload).value();
@@ -87,7 +86,6 @@ public class PaymentMethodKafkaConsumerService {
         }
     }
 
-
     private void handleCreatePaymentMethod(PaymentMethodEvent event) {
         PaymentMethod paymentMethod = paymentMethodService.getAllPaymentMethods(event.getUserId())
                 .stream()
@@ -123,8 +121,8 @@ public class PaymentMethodKafkaConsumerService {
     }
 
     private void handleUpdatePaymentMethod(PaymentMethodEvent event) {
-        
-        handleCreatePaymentMethod(event); 
+
+        handleCreatePaymentMethod(event);
     }
 
     private void handleDeletePaymentMethod(PaymentMethodEvent event) {

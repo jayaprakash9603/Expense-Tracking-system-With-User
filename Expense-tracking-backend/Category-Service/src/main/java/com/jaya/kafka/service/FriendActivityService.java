@@ -21,19 +21,16 @@ public class FriendActivityService {
 
     private final FriendActivityProducer friendActivityProducer;
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryCreatedByFriend(Category category, Integer targetUserId, UserDTO actorUser) {
         sendCategoryCreatedByFriendInternal(category, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryCreatedByFriend(Category category, Integer targetUserId, UserDTO actorUser, UserDTO targetUser) {
         sendCategoryCreatedByFriendInternal(category, targetUserId, actorUser, targetUser);
     }
 
-    
     private void sendCategoryCreatedByFriendInternal(Category category, Integer targetUserId, UserDTO actorUser,
             UserDTO targetUser) {
         try {
@@ -71,20 +68,17 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesCreatedByFriend(List<Category> categories, Integer targetUserId, UserDTO actorUser) {
         sendBulkCategoriesCreatedByFriendInternal(categories, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesCreatedByFriend(List<Category> categories, Integer targetUserId, UserDTO actorUser,
             UserDTO targetUser) {
         sendBulkCategoriesCreatedByFriendInternal(categories, targetUserId, actorUser, targetUser);
     }
 
-    
     private void sendBulkCategoriesCreatedByFriendInternal(List<Category> categories, Integer targetUserId,
             UserDTO actorUser,
             UserDTO targetUser) {
@@ -122,20 +116,17 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryUpdatedByFriend(Category category, Integer targetUserId, UserDTO actorUser) {
         sendCategoryUpdatedByFriendInternal(category, null, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryUpdatedByFriend(Category category, Category previousCategory, Integer targetUserId,
             UserDTO actorUser, UserDTO targetUser) {
         sendCategoryUpdatedByFriendInternal(category, previousCategory, targetUserId, actorUser, targetUser);
     }
 
-    
     private void sendCategoryUpdatedByFriendInternal(Category category, Category previousCategory, Integer targetUserId,
             UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -170,20 +161,17 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesUpdatedByFriend(List<Category> categories, Integer targetUserId, UserDTO actorUser) {
         sendBulkCategoriesUpdatedByFriendInternal(categories, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesUpdatedByFriend(List<Category> categories, Integer targetUserId, UserDTO actorUser,
             UserDTO targetUser) {
         sendBulkCategoriesUpdatedByFriendInternal(categories, targetUserId, actorUser, targetUser);
     }
 
-    
     private void sendBulkCategoriesUpdatedByFriendInternal(List<Category> categories, Integer targetUserId,
             UserDTO actorUser,
             UserDTO targetUser) {
@@ -221,14 +209,12 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryDeletedByFriend(Integer categoryId, String categoryName,
             Integer targetUserId, UserDTO actorUser) {
         sendCategoryDeletedByFriendInternal(categoryId, categoryName, null, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendCategoryDeletedByFriend(Integer categoryId, String categoryName, Category deletedCategory,
             Integer targetUserId, UserDTO actorUser, UserDTO targetUser) {
@@ -236,7 +222,6 @@ public class FriendActivityService {
                 targetUser);
     }
 
-    
     private void sendCategoryDeletedByFriendInternal(Integer categoryId, String categoryName, Category deletedCategory,
             Integer targetUserId, UserDTO actorUser, UserDTO targetUser) {
         try {
@@ -271,20 +256,17 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesDeletedByFriend(int count, Integer targetUserId, UserDTO actorUser) {
         sendBulkCategoriesDeletedByFriendInternal(count, null, targetUserId, actorUser, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendBulkCategoriesDeletedByFriend(int count, List<Category> deletedCategories, Integer targetUserId,
             UserDTO actorUser, UserDTO targetUser) {
         sendBulkCategoriesDeletedByFriendInternal(count, deletedCategories, targetUserId, actorUser, targetUser);
     }
 
-    
     private void sendBulkCategoriesDeletedByFriendInternal(int count, List<Category> deletedCategories,
             Integer targetUserId,
             UserDTO actorUser, UserDTO targetUser) {
@@ -324,20 +306,17 @@ public class FriendActivityService {
         }
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendAllCategoriesDeletedByFriend(Integer targetUserId, UserDTO actorUser, int count) {
         sendAllCategoriesDeletedByFriendInternal(targetUserId, actorUser, null, count, null);
     }
 
-    
     @Async("friendActivityExecutor")
     public void sendAllCategoriesDeletedByFriend(Integer targetUserId, UserDTO actorUser, UserDTO targetUser, int count,
             List<Category> deletedCategories) {
         sendAllCategoriesDeletedByFriendInternal(targetUserId, actorUser, targetUser, count, deletedCategories);
     }
 
-    
     private void sendAllCategoriesDeletedByFriendInternal(Integer targetUserId, UserDTO actorUser, UserDTO targetUser,
             int count, List<Category> deletedCategories) {
         try {
@@ -386,7 +365,6 @@ public class FriendActivityService {
         return UserDTO.getUsername() != null ? UserDTO.getUsername() : "A friend";
     }
 
-    
     private FriendActivityEvent.UserInfo buildUserInfo(UserDTO UserDTO) {
         if (UserDTO == null)
             return null;
@@ -405,7 +383,6 @@ public class FriendActivityService {
                 .build();
     }
 
-    
     private Map<String, Object> buildCategoryPayload(Category category) {
         if (category == null)
             return null;

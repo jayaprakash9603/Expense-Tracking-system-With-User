@@ -14,29 +14,6 @@ import { isFeatureEnabledInState } from "../config/featureCatalog";
 import { AppSelect } from "./ui";
 import "./ReportHeader.css";
 
-/**
- * ReportHeader - Generic header for analytics report pages (payment methods, categories, etc.)
- *
- * Props:
- * - title: Main heading text (string)
- * - subtitle: Secondary explanatory text (string)
- * - timeframe: Current timeframe value
- * - flowType: Current flow type value (inflow/outflow/all)
- * - onBack: Callback to navigate back
- * - onFilter: Callback to open filters UI
- * - onExport: Callback to trigger export
- * - onTimeframeChange: (newValue: string) => void
- * - onFlowTypeChange: (newValue: string) => void
- * - timeframeOptions: Optional override of timeframe options [{ value, label }]
- * - flowTypeOptions: Optional override of flow type options [{ value, label }]
- * - className: Extra class name to differentiate contexts
- * - enableDateRangeBadge: enable/disable built-in date range badge (default: true)
- * - dateRangeProps: props forwarded to DateRangeBadge (fromDate, toDate, onApply, onReset, etc.)
- * - isCustomRangeActive: indicates whether a custom date range is active
- * - extraSelects: optional array of additional select controls rendered alongside timeframe/flow selects
- * - rightActions: optional React node rendered at the end of the controls row (e.g., action menus)
- * - showExportButton: toggle export button visibility (default: true)
- */
 const CUSTOM_TIMEFRAME_PLACEHOLDER = "__custom_timeframe__";
 
 const ReportHeader = ({

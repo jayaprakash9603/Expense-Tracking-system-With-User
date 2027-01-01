@@ -2,7 +2,6 @@ import React from "react";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import ReusablePieChart from "./ReusablePieChart";
 
-// Wrapper specialized for Payment Methods (non-donut pie)
 const PaymentMethodChart = ({
   data,
   rawData,

@@ -13,10 +13,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Local implementation for Expense Service client in monolithic mode.
- * Calls the local ExpenseService bean directly instead of making HTTP calls.
- */
 @Component
 @Profile("monolithic")
 @Slf4j

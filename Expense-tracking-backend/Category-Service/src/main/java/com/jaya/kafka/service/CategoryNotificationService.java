@@ -22,7 +22,6 @@ public class CategoryNotificationService {
     private final CategoryNotificationProducer categoryNotificationProducer;
     private final ObjectMapper objectMapper;
 
-    
     public void sendCategoryCreatedNotification(Category category) {
         try {
             CategoryNotificationEvent event = buildCategoryEvent(
@@ -38,7 +37,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendCategoryUpdatedNotification(Category category) {
         try {
             CategoryNotificationEvent event = buildCategoryEvent(
@@ -54,7 +52,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendCategoryDeletedNotification(Integer categoryId, Integer userId, String categoryName) {
         try {
             CategoryNotificationEvent event = CategoryNotificationEvent.builder()
@@ -74,7 +71,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendBulkCategoriesCreatedNotification(List<Category> categories, Integer userId) {
         if (categories == null || categories.isEmpty()) {
             return;
@@ -90,7 +86,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendBulkCategoriesUpdatedNotification(List<Category> categories, Integer userId) {
         if (categories == null || categories.isEmpty()) {
             return;
@@ -106,7 +101,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendBulkCategoriesDeletedNotification(List<Integer> categoryIds, Integer userId,
             List<String> categoryNames) {
         if (categoryIds == null || categoryIds.isEmpty()) {
@@ -124,7 +118,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     public void sendAllCategoriesDeletedNotification(Integer userId, int count) {
         try {
             CategoryNotificationEvent event = CategoryNotificationEvent.builder()
@@ -142,7 +135,6 @@ public class CategoryNotificationService {
         }
     }
 
-    
     private CategoryNotificationEvent buildCategoryEvent(Category category, String action) {
         CategoryNotificationEvent.CategoryNotificationEventBuilder builder = CategoryNotificationEvent.builder()
                 .categoryId(category.getId())

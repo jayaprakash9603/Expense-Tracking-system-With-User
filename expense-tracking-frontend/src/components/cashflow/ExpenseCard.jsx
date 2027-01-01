@@ -25,11 +25,6 @@ const sanitizeAttributeValue = (value) =>
     .replace(/\s+/g, "-")
     .replace(/[^a-z0-9-_]/g, "");
 
-/**
- * Memoized individual expense card component for performance.
- * Renders only when its specific props change.
- * Scroll handling is done in the parent component's handleCardClickWrapper.
- */
 const ExpenseCard = React.memo(
   function ExpenseCard({
     row,
@@ -69,6 +64,8 @@ const ExpenseCard = React.memo(
       flowTab === "all" ? row.type || row.expense?.type || "outflow" : flowTab;
     const isGain = !(type === "outflow" || type === "loss");
     const amountColor = isGain ? "#06d6a0" : "#ff4d4f";
+
+    const selectedColor = isGain ? "#047857" : "#b91c1c";
 
     const icon = isGain ? (
       <span style={{ color: "#06d6a0", display: "flex", alignItems: "center" }}>
@@ -125,7 +122,6 @@ const ExpenseCard = React.memo(
       row.expense?.category ||
       t("cashflow.labels.uncategorized");
 
-    // Get the actual icon key from the expense data, fallback to category name for mapping
     const categoryIconKey =
       row.categoryIcon ||
       row.category?.icon ||
@@ -140,7 +136,6 @@ const ExpenseCard = React.memo(
       t("cashflow.labels.unknownPayment");
     const paymentMethodName = formatPaymentMethodName(rawPaymentMethod);
 
-    // Get the actual payment method icon key from the expense data, fallback to name for mapping
     const paymentMethodIconKey =
       row.paymentMethodIcon ||
       row.paymentMethod?.icon ||
@@ -155,7 +150,6 @@ const ExpenseCard = React.memo(
 
     const isBill = row.bill === true;
 
-    // Simplified click handler - scroll handling moved to parent wrapper
     const handleClick = useCallback(
       (event) => {
         handleCardClick(sourceIndex, row, event);
@@ -163,7 +157,6 @@ const ExpenseCard = React.memo(
       [handleCardClick, sourceIndex, row],
     );
 
-    // Navigate to view expense page
     const handleNameClick = useCallback(
       (event) => {
         event.preventDefault();
@@ -179,7 +172,6 @@ const ExpenseCard = React.memo(
       [row, friendId, isFriendView, navigate],
     );
 
-    // Generate full URL for tooltip
     const getViewExpenseUrl = useCallback(() => {
       const expenseId = row.id || row.expenseId;
       const routePath = isFriendView
@@ -188,7 +180,6 @@ const ExpenseCard = React.memo(
       return `${window.location.origin}${routePath}`;
     }, [row, friendId, isFriendView]);
 
-    // Navigate to category analytics page (skip when analytics sub-feature is dormant)
     const handleCategoryClick = useCallback(
       (event) => {
         event.preventDefault();
@@ -208,7 +199,6 @@ const ExpenseCard = React.memo(
       [row, friendId, isFriendView, navigate, categoryAnalyticsEnabled],
     );
 
-    // Generate full URL for category tooltip
     const getCategoryUrl = useCallback(() => {
       const categoryId =
         row.categoryId || row.category?.id || row.expense?.categoryId;
@@ -219,7 +209,6 @@ const ExpenseCard = React.memo(
       return `${window.location.origin}${routePath}`;
     }, [row, friendId, isFriendView]);
 
-    // Navigate to payment method analytics (skip when analytics sub-feature is dormant)
     const handlePaymentMethodClick = useCallback(
       (event) => {
         event.preventDefault();
@@ -246,7 +235,6 @@ const ExpenseCard = React.memo(
       [row, friendId, isFriendView, navigate, rawPaymentMethod, t, paymentAnalyticsEnabled],
     );
 
-    // Generate full URL for payment method tooltip
     const getPaymentMethodUrl = useCallback(() => {
       const paymentMethodId =
         row.paymentMethodId ||
@@ -296,21 +284,23 @@ const ExpenseCard = React.memo(
           cursor: "pointer",
           background: isSelected
             ? isGain
-              ? "rgba(6, 214, 160, 0.13)"
-              : "rgba(255, 77, 79, 0.13)"
+              ? "rgba(4, 120, 87, 0.16)"
+              : "rgba(185, 28, 28, 0.16)"
             : colors.primary_bg,
-          transition:
-            "background 0.2s ease, border 0.2s ease, box-shadow 0.2s ease",
+          transition: "background 0.2s ease, border-color 0.2s ease",
           margin: "6px",
-          border: isSelected
-            ? `2px solid ${isGain ? "#06d6a0" : "#ff4d4f"}`
-            : `1px solid ${colors.border_color || "transparent"}`,
+
+          border: `1px solid ${
+            isSelected
+              ? selectedColor
+              : colors.border_color || "transparent"
+          }`,
           userSelect: "none",
           outline: "none",
-          willChange: "background, border, box-shadow",
+          willChange: "background, border-color",
           contain: "layout style paint",
-          boxShadow: isSelected ? "0 4px 12px rgba(0,0,0,0.1)" : "none",
-          "--selection-outline-color": isGain ? "#06d6a0" : "#ff4d4f",
+          boxShadow: isSelected ? `inset 0 0 0 1px ${selectedColor}` : "none",
+          "--selection-outline-color": selectedColor,
         }}
         onClick={handleClick}
         onMouseDown={handleSelectableSurfaceMouseDown}
@@ -322,7 +312,7 @@ const ExpenseCard = React.memo(
         tabIndex={-1}
       >
         <div className="flex flex-col gap-1" style={{ height: "100%" }}>
-          {/* Header: Expense Name (wrapped) - Clickable link */}
+
           <div
             className="flex items-center min-w-0 border-b pb-1"
             style={{
@@ -359,7 +349,6 @@ const ExpenseCard = React.memo(
             </span>
           </div>
 
-          {/* Amount with Bill Badge */}
           <div
             className="text-xl font-bold flex items-center justify-between gap-1.5"
             style={{ margin: "2px 0" }}
@@ -409,7 +398,6 @@ const ExpenseCard = React.memo(
             )}
           </div>
 
-          {/* Details: Category & Payment Method */}
           <div
             className="flex items-center gap-2 text-xs"
             style={{ color: "var(--color-secondary-text)", margin: "2px 0" }}
@@ -496,7 +484,6 @@ const ExpenseCard = React.memo(
             </div>
           </div>
 
-          {/* Comments */}
           <div
             className="text-xs break-words card-comments-clamp mt-auto pt-1 border-t"
             style={{
@@ -582,8 +569,7 @@ const ExpenseCard = React.memo(
     );
   },
   (prevProps, nextProps) => {
-    // Custom comparison for better performance
-    // Only re-render when these specific props change
+
     return (
       prevProps.row === nextProps.row &&
       prevProps.isSelected === nextProps.isSelected &&

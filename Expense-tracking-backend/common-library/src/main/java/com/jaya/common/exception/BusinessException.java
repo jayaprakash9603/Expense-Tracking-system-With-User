@@ -2,10 +2,6 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class BusinessException extends BaseException {
 
     private static final long serialVersionUID = 1L;
@@ -26,7 +22,6 @@ public class BusinessException extends BaseException {
         super(errorCode, details, cause);
     }
 
-    
     public static BusinessException budgetExceeded(Long budgetId, Double currentAmount, Double budgetLimit) {
         return new BusinessException(ErrorCode.BUDGET_EXCEEDED,
                 String.format("Budget %d exceeded: current %.2f, limit %.2f", budgetId, currentAmount, budgetLimit));
@@ -46,10 +41,6 @@ public class BusinessException extends BaseException {
                 "Rate limit exceeded for: " + resource);
     }
 
-    
-    
-    
-
     public static BusinessException notificationSendFailed(String reason) {
         return new BusinessException(ErrorCode.NOTIFICATION_SEND_FAILED, reason);
     }
@@ -68,10 +59,6 @@ public class BusinessException extends BaseException {
                 "Failed to delete notification with ID: " + notificationId);
     }
 
-    
-    
-    
-
     public static BusinessException categoryInUse(Long categoryId) {
         return new BusinessException(ErrorCode.CATEGORY_IN_USE,
                 "Category with ID " + categoryId + " is in use and cannot be deleted");
@@ -81,10 +68,6 @@ public class BusinessException extends BaseException {
         return new BusinessException(ErrorCode.CATEGORY_ALREADY_EXISTS,
                 "Category with name '" + categoryName + "' already exists");
     }
-
-    
-    
-    
 
     public static BusinessException paymentMethodInUse(Long paymentMethodId) {
         return new BusinessException(ErrorCode.PAYMENT_METHOD_IN_USE,
@@ -96,10 +79,6 @@ public class BusinessException extends BaseException {
                 "Payment method with name '" + name + "' already exists");
     }
 
-    
-    
-    
-
     public static BusinessException billAlreadyPaid(Long billId) {
         return new BusinessException(ErrorCode.BILL_ALREADY_PAID,
                 "Bill with ID " + billId + " is already paid");
@@ -109,10 +88,6 @@ public class BusinessException extends BaseException {
         return new BusinessException(ErrorCode.BILL_PAYMENT_FAILED,
                 "Payment failed for bill " + billId + ": " + reason);
     }
-
-    
-    
-    
 
     public static BusinessException userAlreadyExists(String email) {
         return new BusinessException(ErrorCode.USER_ALREADY_EXISTS,
@@ -128,10 +103,6 @@ public class BusinessException extends BaseException {
         return new BusinessException(ErrorCode.USER_USERNAME_TAKEN,
                 "Username '" + username + "' is already taken");
     }
-
-    
-    
-    
 
     public static BusinessException friendRequestAlreadySent(Long userId, Long friendId) {
         return new BusinessException(ErrorCode.FRIEND_REQUEST_ALREADY_SENT,

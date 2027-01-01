@@ -23,12 +23,11 @@ public class ExpenseCategory {
     private String name;
     private String description;
 
-    private String type; 
+    private String type;
     private boolean isGlobal = false;
 
     private String icon = "";
     private String color = "";
-
 
     @Column(name = "category_user_id")
     private Integer userId = 0;
@@ -37,7 +36,7 @@ public class ExpenseCategory {
     @CollectionTable(name = "category_expense_ids", joinColumns = @JoinColumn(name = "category_id"))
     @MapKeyColumn(name = "expense_key")
     @Lob
-    @Column(name = "expense_value", columnDefinition = "LONGBLOB") 
+    @Column(name = "expense_value", columnDefinition = "LONGBLOB")
     private Map<Integer, Set<Integer>> expenseIds = new HashMap<>();
 
     @ElementCollection
@@ -52,7 +51,6 @@ public class ExpenseCategory {
     )
     @Column(name = "edit_user_id", columnDefinition = "LONGBLOB")
     private Set<Integer> editUserIds = new HashSet<>();
-
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

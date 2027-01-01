@@ -13,7 +13,7 @@ const ExpensesTabContent = ({
   formatDate,
 }) => (
   <div style={{ position: "relative", minHeight: "80vh" }}>
-    {/* Expenses List */}
+
     <div style={{ background: "#1b1b1b" }} className="p-6 rounded-xl">
       <h3 className="text-xl font-semibold text-white mb-4">Expenses</h3>
       <div className="space-y-3">
@@ -46,7 +46,7 @@ const ExpensesTabContent = ({
         ))}
       </div>
     </div>
-    {/* SpeedDial for actions */}
+
     {groupData.currentUserPermissions.canAddExpenses && (
       <SpeedDial
         ariaLabel="Expense Actions"

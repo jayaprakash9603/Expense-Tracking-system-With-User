@@ -10,15 +10,6 @@ const isCanceledError = (error) =>
   error?.message === "canceled" ||
   error?.name === "CanceledError";
 
-/**
- * Live (and snow) HTTP adapter backed by axios.
- *
- * @param {{
- *   baseURL: string,
- *   tokenPort: import('../../auth/tokenPort').TokenPort,
- *   resolvePath?: (req: object) => { url: string, method: string, skipAuth?: boolean },
- * }} options
- */
 export const createAxiosHttpAdapter = ({
   baseURL,
   tokenPort,
@@ -66,8 +57,6 @@ export const createAxiosHttpAdapter = ({
   );
   instance.interceptors.response.use((response) => response, handleResponseError);
 
-  // Attach once to the global axios default instance for any remaining
-  // legacy callers. Guard prevents stacking on rebuildContainer().
   if (!axios.__hexagonalInterceptorsAttached) {
     axios.interceptors.request.use(handleRequest, (error) =>
       Promise.reject(error),
@@ -115,7 +104,6 @@ export const createAxiosHttpAdapter = ({
       responseType: req.responseType,
     });
 
-    // Standard envelope unwrapping if the backend returns { success: true, data: ... }
     const responseData =
       response.data && typeof response.data === 'object' && 'success' in response.data && 'data' in response.data
         ? response.data.data

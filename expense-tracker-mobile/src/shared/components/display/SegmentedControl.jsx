@@ -1,13 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Generic, fully controlled segmented switch.
- *
- * - `value` + `onChange` drive the selection; the component never keeps its own state.
- * - `options`: [{ value, label, icon?, activeClassName? }]
- *   `activeClassName` lets each option set its own selected colour (e.g. Loss = red).
- * - Uses radio semantics (role="radiogroup" / role="radio") with arrow-key navigation.
- */
 export function SegmentedControl({
   value,
   onChange,

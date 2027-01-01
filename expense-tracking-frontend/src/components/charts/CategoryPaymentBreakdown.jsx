@@ -13,9 +13,6 @@ import {
 import { useTheme } from "../../hooks/useTheme";
 import NoDataPlaceholder from "../NoDataPlaceholder";
 
-// Category-wise Payment Breakdown Chart
-// Data shape: [{ category: 'Food', MethodA: amount, MethodB: amount, ... }]
-// methodsColors: [{ method, color }]
 const COLORS_FALLBACK = [
   "#14b8a6",
   "#06d6a0",

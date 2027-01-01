@@ -45,8 +45,6 @@ class UnifiedActivityEventConsumerTest {
         testUnifiedEvent = AuditTestDataFactory.buildUnifiedActivityEvent();
     }
 
-    // ─── consumeUnifiedEvent (single) ───────────────────────────────
-
     @Nested
     @DisplayName("consumeUnifiedEvent - single")
     class SingleEventTests {
@@ -149,8 +147,6 @@ class UnifiedActivityEventConsumerTest {
             assertThat(captor.getValue().getCorrelationId()).isEqualTo(testUnifiedEvent.getEventId());
         }
     }
-
-    // ─── consumeUnifiedEventsBatch ──────────────────────────────────
 
     @Nested
     @DisplayName("consumeUnifiedEventsBatch")

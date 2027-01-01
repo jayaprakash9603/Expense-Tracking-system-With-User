@@ -62,9 +62,6 @@ public class ChatController {
         };
     }
 
-    /**
-     * @deprecated Use {@code GET /api/chats?scope=user} instead.
-     */
     @Deprecated
     @GetMapping("/user")
     public List<ChatResponse> getChatsForUser(@RequestHeader("Authorization") String jwt) {
@@ -72,9 +69,6 @@ public class ChatController {
         return chatService.getChatsForUser(user.getId());
     }
 
-    /**
-     * @deprecated Use {@code GET /api/chats?scope=group&groupId={groupId}} instead.
-     */
     @Deprecated
     @GetMapping("/group/{groupId}")
     public List<ChatResponse> getChatsForGroup(@PathVariable Integer groupId,
@@ -130,23 +124,21 @@ public class ChatController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
             }
 
-            // Handle batch marking by messageIds - single batch update instead of N queries
             Object messageIdsObj = request.get("messageIds");
             if (messageIdsObj instanceof List<?> messageIds) {
                 List<Integer> chatIdList = messageIds.stream()
                         .filter(id -> id != null)
                         .map(id -> Integer.parseInt(id.toString()))
                         .toList();
-                
+
                 if (chatIdList.isEmpty()) {
                     return ResponseEntity.ok(Map.of("markedCount", 0));
                 }
-                
+
                 int markedCount = chatService.markChatsAsReadBatch(chatIdList, user.getId());
                 return ResponseEntity.ok(Map.of("markedCount", markedCount));
             }
 
-            // Handle marking by conversationId - uses batch update
             Object conversationIdObj = request.get("conversationId");
             String conversationType = request.getOrDefault("conversationType", "user").toString();
             if (conversationIdObj == null) {
@@ -155,12 +147,12 @@ public class ChatController {
 
             Integer conversationId = Integer.parseInt(conversationIdObj.toString());
             int markedCount;
-            
+
             if ("group".equalsIgnoreCase(conversationType)) {
-                // For groups, mark all unread messages from other users
+
                 markedCount = chatService.markGroupChatsAsReadBatch(conversationId, user.getId());
             } else {
-                // For direct messages, mark all unread from the other user
+
                 markedCount = chatService.markConversationAsRead(conversationId, user.getId());
             }
 
@@ -201,9 +193,6 @@ public class ChatController {
         return ResponseEntity.ok(chatService.getUnreadChatsForUser(user.getId()));
     }
 
-    /**
-     * @deprecated Use {@code GET /api/chats/unread?scope=user} instead.
-     */
     @Deprecated
     @GetMapping("/user/unread")
     public List<ChatResponse> getUnreadChatsForUser(@RequestHeader("Authorization") String jwt) {
@@ -211,9 +200,6 @@ public class ChatController {
         return chatService.getUnreadChatsForUser(user.getId());
     }
 
-    /**
-     * @deprecated Use {@code GET /api/chats/unread?scope=group&groupId={groupId}} instead.
-     */
     @Deprecated
     @GetMapping("/group/{groupId}/unread")
     public List<ChatResponse> getUnreadChatsForGroup(@PathVariable Integer groupId,
@@ -455,9 +441,6 @@ public class ChatController {
         }
     }
 
-    /**
-     * @deprecated Use {@code GET /api/chats/unread?countOnly=true} instead.
-     */
     @Deprecated
     @GetMapping("/unread/count")
     public ResponseEntity<?> getUnreadMessageCount(@RequestHeader("Authorization") String jwt) {

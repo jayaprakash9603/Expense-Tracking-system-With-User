@@ -38,8 +38,6 @@ class AnalyticsEntityServiceTest {
         lenient().when(featureFlagProperties.isSubFeatureEnabled(anyString())).thenReturn(true);
     }
 
-    // ─── normalizeRequest Tests ──────────────────────────────────────
-
     @Nested
     @DisplayName("normalizeRequest")
     class NormalizeRequestTests {
@@ -133,8 +131,6 @@ class AnalyticsEntityServiceTest {
         }
     }
 
-    // ─── getAnalytics routing Tests ─────────────────────────────────
-
     @Nested
     @DisplayName("getAnalytics - routing")
     class GetAnalyticsRoutingTests {
@@ -202,8 +198,6 @@ class AnalyticsEntityServiceTest {
                     eq(TestDataFactory.TEST_TARGET_ID));
         }
     }
-
-    // ─── getAnalytics validation Tests ──────────────────────────────
 
     @Nested
     @DisplayName("getAnalytics - validation")

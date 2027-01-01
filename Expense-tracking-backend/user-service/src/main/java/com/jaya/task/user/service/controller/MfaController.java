@@ -23,29 +23,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @RestController
 @RequestMapping("/auth/mfa")
 public class MfaController {
@@ -65,17 +42,6 @@ public class MfaController {
 
     @Autowired
     private CustomUserServiceImplementation customUserService;
-
-    
-    
-    
-
-    
-
-
-
-
-
 
     @GetMapping("/status")
     public ResponseEntity<?> getMfaStatus(@RequestHeader("Authorization") String jwt) {
@@ -111,18 +77,6 @@ public class MfaController {
         }
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
     @PostMapping("/setup")
     public ResponseEntity<?> setupMfa(@RequestHeader("Authorization") String jwt) {
         try {
@@ -133,7 +87,6 @@ public class MfaController {
             User user = userOptional.get();
             String email = user.getEmail();
 
-            
             String secret = totpService.generateSecret();
             String qrCodeDataUri = totpService.generateQrCodeDataUri(email, secret);
             String otpAuthUri = totpService.generateOtpAuthUri(email, secret);
@@ -154,19 +107,6 @@ public class MfaController {
         }
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
-
     @PostMapping("/enable")
     public ResponseEntity<?> enableMfa(
             @RequestHeader("Authorization") String jwt,
@@ -184,7 +124,6 @@ public class MfaController {
                         .body(Map.of(ERROR_KEY, "MFA is already enabled"));
             }
 
-            
             String tempSecret = request.getTempSecret();
             String otp = request.getOtp();
 
@@ -194,13 +133,11 @@ public class MfaController {
                         .body(Map.of(ERROR_KEY, "Invalid verification code. Please try again."));
             }
 
-            
             Map<String, Object> backupCodesResult = totpService.generateBackupCodes();
             @SuppressWarnings("unchecked")
             List<String> plainCodes = (List<String>) backupCodesResult.get("plainCodes");
             String hashedCodes = (String) backupCodesResult.get("hashedCodes");
 
-            
             String encryptedSecret = totpService.encryptSecret(tempSecret);
             LocalDateTime now = LocalDateTime.now();
 
@@ -226,18 +163,6 @@ public class MfaController {
         }
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
     @PostMapping("/verify")
     public ResponseEntity<?> verifyMfa(@RequestBody MfaVerifyRequest request) {
         try {
@@ -245,7 +170,6 @@ public class MfaController {
             String otp = request.getOtp();
             boolean isBackupCode = request.isBackupCode();
 
-            
             if (mfaToken == null || mfaToken.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body(Map.of(ERROR_KEY, "MFA token is required"));
@@ -253,7 +177,7 @@ public class MfaController {
 
             String email;
             try {
-                
+
                 email = JwtProvider.getEmailFromJwt("Bearer " + mfaToken);
             } catch (Exception e) {
                 logger.debug("Invalid JWT token", e);
@@ -272,11 +196,10 @@ public class MfaController {
             int remainingBackupCodes = totpService.countRemainingBackupCodes(user.getMfaBackupCodes());
 
             if (isBackupCode) {
-                
+
                 logger.info("Backup code verification attempt: email={}, codeLength={}, remainingCodes={}",
                         email, otp != null ? otp.length() : 0, remainingBackupCodes);
 
-                
                 String updatedBackupCodes = totpService.verifyAndConsumeBackupCode(
                         user.getMfaBackupCodes(), otp);
 
@@ -290,7 +213,7 @@ public class MfaController {
                     logger.warn("Invalid backup code attempt: email={}, codeProvided={}", email, otp);
                 }
             } else {
-                
+
                 isValid = totpService.verifyCodeWithEncryptedSecret(user.getMfaSecret(), otp);
                 if (isValid) {
                     logger.info("TOTP code verified successfully: email={}", email);
@@ -306,7 +229,6 @@ public class MfaController {
                         .body(Map.of(ERROR_KEY, errorMsg));
             }
 
-            
             UserDetails userDetails = customUserService.loadUserByUsername(email);
             Authentication authentication = new UsernamePasswordAuthenticationToken(
                     userDetails.getUsername(),
@@ -333,18 +255,6 @@ public class MfaController {
         }
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
     @PostMapping("/disable")
     public ResponseEntity<?> disableMfa(
             @RequestHeader("Authorization") String jwt,
@@ -362,15 +272,14 @@ public class MfaController {
                         .body(Map.of(ERROR_KEY, "MFA is not enabled"));
             }
 
-            
             boolean verified = false;
 
             if (request.isUseOtp()) {
-                
+
                 verified = totpService.verifyCodeWithEncryptedSecret(
                         user.getMfaSecret(), request.getOtp());
             } else {
-                
+
                 if (user.getPassword() != null && !user.getPassword().isEmpty()) {
                     verified = passwordEncoder.matches(request.getPassword(), user.getPassword());
                 } else {
@@ -386,7 +295,6 @@ public class MfaController {
                                 (request.isUseOtp() ? "code" : "password") + " and try again."));
             }
 
-            
             user.setMfaEnabled(false);
             user.setMfaSecret(null);
             user.setMfaBackupCodes(null);
@@ -405,19 +313,6 @@ public class MfaController {
         }
     }
 
-    
-    
-    
-
-    
-
-
-
-
-
-
-
-
     @PostMapping("/regenerate-backup-codes")
     public ResponseEntity<?> regenerateBackupCodes(
             @RequestHeader("Authorization") String jwt,
@@ -435,14 +330,12 @@ public class MfaController {
                         .body(Map.of(ERROR_KEY, "MFA is not enabled"));
             }
 
-            
             String otp = request.get("otp");
             if (otp == null || !totpService.verifyCodeWithEncryptedSecret(user.getMfaSecret(), otp)) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                         .body(Map.of(ERROR_KEY, "Invalid verification code"));
             }
 
-            
             Map<String, Object> backupCodesResult = totpService.generateBackupCodes();
             @SuppressWarnings("unchecked")
             List<String> plainCodes = (List<String>) backupCodesResult.get("plainCodes");

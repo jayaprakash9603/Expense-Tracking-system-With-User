@@ -2,16 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import AppChip from "./AppChip";
 
-/**
- * StatusChip - Semantic chip for displaying status
- *
- * Automatically selects appropriate colors based on status.
- *
- * @example
- * <StatusChip status="success" label="Completed" />
- * <StatusChip status="pending" label="In Progress" />
- * <StatusChip status="error" label="Failed" />
- */
 const StatusChip = ({
   status = "default",
   label,
@@ -19,7 +9,7 @@ const StatusChip = ({
   variant = "filled",
   ...props
 }) => {
-  // Map status to color
+
   const statusColorMap = {
     success: "success",
     completed: "success",
@@ -58,7 +48,7 @@ const StatusChip = ({
 };
 
 StatusChip.propTypes = {
-  /** Status type (determines color) */
+
   status: PropTypes.oneOf([
     "success",
     "completed",
@@ -82,11 +72,11 @@ StatusChip.propTypes = {
     "default",
     "inactive",
   ]),
-  /** Chip label text */
+
   label: PropTypes.node.isRequired,
-  /** Chip size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Chip variant */
+
   variant: PropTypes.oneOf(["filled", "outlined"]),
 };
 

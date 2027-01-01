@@ -1,10 +1,3 @@
-# Bump monolith VERSION file and sync monolithic-service/pom.xml
-# Usage:
-#   .\scripts\bump-version.ps1 patch   # 1.1.0 -> 1.1.1
-#   .\scripts\bump-version.ps1 minor   # 1.1.0 -> 1.2.0
-#   .\scripts\bump-version.ps1 major   # 1.1.0 -> 2.0.0
-#   .\scripts\bump-version.ps1 1.2.0   # set explicit version
-
 param(
     [Parameter(Mandatory = $true)]
     [string]$Part

@@ -1,4 +1,3 @@
-
 package com.jaya.service;
 
 import com.jaya.dto.ExpenseDTO;
@@ -21,7 +20,6 @@ public interface ExpenseClient {
     @GetMapping("/api/expenses/internal/get-by-id")
     ExpenseDTO getExpenseById(@RequestParam Integer expenseId, @RequestParam Integer userId);
 
-    
     @GetMapping("/api/expenses/internal/included-in-budgets/{startDate}/{endDate}")
     List<ExpenseDTO> findByUserIdAndDateBetweenAndIncludeInBudgetTrue(
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,

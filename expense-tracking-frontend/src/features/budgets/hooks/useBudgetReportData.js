@@ -9,14 +9,6 @@ import { computeDateRange } from "../../../utils/data/reportParams";
 
 const COLORS = getChartColors();
 
-/**
- * Custom hook to fetch and transform budget report data with filters
- * Similar to usePaymentReportData but for budgets
- *
- * @param {Object} options
- * @param {string} options.friendId - Optional friend ID to fetch budgets for
- * @param {boolean} options.skip - If true, skip API calls (used when all sections hidden)
- */
 const useBudgetReportData = ({ friendId, skip = false }) => {
   const dispatch = useDispatch();
   const [timeframe, setTimeframe] = useState("all_time");
@@ -31,7 +23,7 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
   const { filteredBudgetsReport } = useSelector((state) => state.budgets);
 
   const fetchData = useCallback(async () => {
-    // Skip API calls when all sections are hidden
+
     if (skip) {
       setLoading(false);
       return;
@@ -64,13 +56,12 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
 
   useEffect(() => {
     fetchData();
-    // Cleanup on unmount/navigation to prevent stale duplication
+
     return () => {
       dispatch(clearFilteredBudgetsReport());
     };
   }, [fetchData, dispatch]);
 
-  // Transform budget data for charts
   const transformBudgetData = useCallback(() => {
     if (!filteredBudgetsReport?.budgets) {
       return {
@@ -84,8 +75,6 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
 
     const { budgets, summary, topRecurringExpenses } = filteredBudgetsReport;
 
-    // Defensive deduplication: navigation between pages was producing duplicated budget entries
-    // Ensure uniqueness by budgetId (fallback to name if id missing)
     const seen = new Map();
     const uniqueBudgets = [];
     for (const b of budgets) {
@@ -96,22 +85,21 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
       }
     }
 
-    // Transform budgets for overview cards and accordion
     const budgetsData = uniqueBudgets.map((budget, index) => ({
       budgetId: budget.budgetId,
       budgetName: budget.budgetName,
-      name: budget.budgetName, // For BudgetOverviewGrid compatibility
-      method: budget.budgetName, // For compatibility with shared components
+      name: budget.budgetName,
+      method: budget.budgetName,
       allocatedAmount: budget.allocatedAmount || 0,
       totalLoss: budget.totalLoss || 0,
-      totalSpent: budget.totalLoss || 0, // Alias for BudgetOverviewGrid
+      totalSpent: budget.totalLoss || 0,
       totalGain: budget.totalGain || 0,
       remainingAmount: budget.remainingAmount || 0,
       amount: budget.totalLoss || 0,
       percentage: budget.percentageUsed || 0,
       percentageUsed: budget.percentageUsed || 0,
       transactions: budget.transactions || 0,
-      totalTransactions: budget.transactions || 0, // Alias for BudgetOverviewGrid
+      totalTransactions: budget.transactions || 0,
       cashLoss: budget.cashLoss || 0,
       creditNeedToPaidLoss: budget.creditNeedToPaidLoss || 0,
       creditPaidLoss: budget.creditPaidLoss || 0,
@@ -119,18 +107,17 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
       startDate: budget.startDate,
       endDate: budget.endDate,
       valid: budget.valid,
-      isExpired: budget.valid === false, // For BudgetOverviewGrid
+      isExpired: budget.valid === false,
       expenses: budget.expenses || [],
       paymentMethodBreakdown: budget.paymentMethodBreakdown || {},
       categoryBreakdown: budget.categoryBreakdown || {},
     }));
 
-    // Use overall category breakdown from backend response
     const categoryBreakdown = summary.overallCategoryBreakdown
       ? Object.entries(summary.overallCategoryBreakdown)
           .map(([catName, catData], index) => ({
-            name: catName, // Use 'name' property for SharedDistributionChart
-            category: catName, // Keep for backward compatibility
+            name: catName,
+            category: catName,
             amount: catData.amount || 0,
             transactions: catData.transactions || 0,
             percentage: catData.percentage || 0,
@@ -139,26 +126,25 @@ const useBudgetReportData = ({ friendId, skip = false }) => {
           .sort((a, b) => b.amount - a.amount)
       : [];
 
-    // Use overall payment method breakdown from backend response
     const paymentMethodBreakdown = summary.overallPaymentMethodBreakdown
       ? Object.entries(summary.overallPaymentMethodBreakdown)
           .map(([method, methodData], index) => {
-            // Assign colors based on payment method type
+
             let color;
             if (method === "Cash") {
-              color = "#4ECDC4"; // Cyan
+              color = "#4ECDC4";
             } else if (method === "Credit Need To Paid") {
-              color = "#FF6B6B"; // Red
+              color = "#FF6B6B";
             } else if (method === "Credit Paid") {
-              color = "#FFA94D"; // Orange
+              color = "#FFA94D";
             } else if (method.toLowerCase().includes("upi")) {
-              color = "#9B59B6"; // Purple
+              color = "#9B59B6";
             } else if (method.toLowerCase().includes("card")) {
-              color = "#3498DB"; // Blue
+              color = "#3498DB";
             } else if (method.toLowerCase().includes("bank")) {
-              color = "#1ABC9C"; // Teal
+              color = "#1ABC9C";
             } else {
-              // Use chart colors for unknown payment methods
+
               color = COLORS[index % COLORS.length];
             }
 

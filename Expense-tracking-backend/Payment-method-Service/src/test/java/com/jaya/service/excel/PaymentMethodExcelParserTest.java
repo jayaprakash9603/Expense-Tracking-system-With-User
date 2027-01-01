@@ -52,7 +52,6 @@ class PaymentMethodExcelParserTest {
         assertEquals("", card.getDescription());
         assertEquals(false, card.isGlobal());
 
-        // "Cash" is not a known type, so the row falls back to the default type.
         PaymentMethod cheque = result.paymentMethods().get(2);
         assertEquals("Cheque", cheque.getName());
         assertEquals("expense", cheque.getType());

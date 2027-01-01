@@ -11,15 +11,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Collectors;
 
-
-
-
-
 @Component
 public class AmountCalculator {
-
-    
-
 
     public BigDecimal calculateTotal(List<Expense> expenses) {
         if (expenses == null || expenses.isEmpty()) {
@@ -33,9 +26,6 @@ public class AmountCalculator {
                 .map(BigDecimal::valueOf)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-
-    
-
 
     public BigDecimal calculateTotalByType(List<Expense> expenses, String type) {
         if (expenses == null || expenses.isEmpty()) {
@@ -51,31 +41,19 @@ public class AmountCalculator {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    
-
-
     public BigDecimal calculateTotalGains(List<Expense> expenses) {
         return calculateTotalByType(expenses, ExpenseConstants.TYPE_GAIN);
     }
 
-    
-
-
     public BigDecimal calculateTotalLosses(List<Expense> expenses) {
         return calculateTotalByType(expenses, ExpenseConstants.TYPE_LOSS);
     }
-
-    
-
 
     public BigDecimal calculateNetAmount(List<Expense> expenses) {
         BigDecimal gains = calculateTotalGains(expenses);
         BigDecimal losses = calculateTotalLosses(expenses);
         return gains.subtract(losses);
     }
-
-    
-
 
     public BigDecimal calculateTotalByPaymentMethod(List<Expense> expenses, String paymentMethod) {
         if (expenses == null || expenses.isEmpty()) {
@@ -91,9 +69,6 @@ public class AmountCalculator {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    
-
-
     public BigDecimal calculateTotalCreditDue(List<Expense> expenses) {
         if (expenses == null || expenses.isEmpty()) {
             return BigDecimal.ZERO;
@@ -107,15 +82,9 @@ public class AmountCalculator {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    
-
-
     public BigDecimal calculateTotalCreditPaid(List<Expense> expenses) {
         return calculateTotalByPaymentMethod(expenses, ExpenseConstants.CREDIT_PAID);
     }
-
-    
-
 
     public Map<String, BigDecimal> calculateTotalsByPaymentMethod(List<Expense> expenses) {
         if (expenses == null || expenses.isEmpty()) {
@@ -133,9 +102,6 @@ public class AmountCalculator {
                                 BigDecimal::add)));
     }
 
-    
-
-
     public Map<String, BigDecimal> calculateTotalsByCategory(List<Expense> expenses) {
         if (expenses == null || expenses.isEmpty()) {
             return Map.of();
@@ -152,9 +118,6 @@ public class AmountCalculator {
                                 BigDecimal::add)));
     }
 
-    
-
-
     public BigDecimal calculateAverage(List<Expense> expenses) {
         if (expenses == null || expenses.isEmpty()) {
             return BigDecimal.ZERO;
@@ -170,15 +133,9 @@ public class AmountCalculator {
         return total.divide(BigDecimal.valueOf(count), ExpenseConstants.DECIMAL_SCALE, RoundingMode.HALF_UP);
     }
 
-    
-
-
     public BigDecimal round(BigDecimal amount) {
         return amount.setScale(ExpenseConstants.DECIMAL_SCALE, RoundingMode.HALF_UP);
     }
-
-    
-
 
     public BigDecimal toBigDecimal(Double value) {
         if (value == null) {

@@ -10,11 +10,6 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-
-
-
-
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -39,22 +34,14 @@ public class FriendshipDTO implements Serializable {
 
     private LocalDateTime acceptedAt;
 
-    
     private UserDTO user;
 
     private UserDTO friend;
-
-    
 
     public static final String STATUS_PENDING = "PENDING";
     public static final String STATUS_ACCEPTED = "ACCEPTED";
     public static final String STATUS_REJECTED = "REJECTED";
     public static final String STATUS_BLOCKED = "BLOCKED";
-
-    
-
-    
-
 
     public static FriendshipDTO pendingRequest(Integer userId, Integer friendId) {
         return FriendshipDTO.builder()
@@ -64,9 +51,6 @@ public class FriendshipDTO implements Serializable {
                 .createdAt(LocalDateTime.now())
                 .build();
     }
-
-    
-
 
     public static FriendshipDTO acceptedFriendship(Long id, Integer userId, Integer friendId) {
         return FriendshipDTO.builder()
@@ -78,22 +62,13 @@ public class FriendshipDTO implements Serializable {
                 .build();
     }
 
-    
-
-
     public boolean isPending() {
         return STATUS_PENDING.equals(status);
     }
 
-    
-
-
     public boolean isAccepted() {
         return STATUS_ACCEPTED.equals(status);
     }
-
-    
-
 
     public boolean isBlocked() {
         return STATUS_BLOCKED.equals(status);

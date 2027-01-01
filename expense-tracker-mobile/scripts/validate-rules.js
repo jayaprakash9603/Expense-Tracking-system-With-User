@@ -1,18 +1,5 @@
 #!/usr/bin/env node
 
-/**
- * Smart Validator — Intelligent rule-aware codebase validation engine.
- *
- * Auto-discovers .cursor/rules/*.mdc, docs/architecture/*.md, and
- * scripts/validate-architecture.js to build a dynamic check pipeline.
- *
- * Usage:
- *   node scripts/validate-rules.js                  Full validation
- *   node scripts/validate-rules.js --json           JSON output only
- *   node scripts/validate-rules.js --feature expenses
- *   node scripts/validate-rules.js --category architecture
- */
-
 import fs from "fs";
 import path from "path";
 
@@ -60,8 +47,6 @@ function lineNumber(source, index) {
   return source.substring(0, index).split("\n").length;
 }
 
-// ── Rule Discovery ──────────────────────────────────────────────────
-
 function discoverRules() {
   const rulesDir = path.join(APP_ROOT, ".cursor", "rules");
   if (!fs.existsSync(rulesDir)) return [];
@@ -87,8 +72,6 @@ function discoverArchDocs() {
     .filter((d) => d.content);
 }
 
-// ── Check Engine ────────────────────────────────────────────────────
-
 const violations = [];
 
 function addViolation(severity, category, ruleRef, filePath, line, message, fix) {
@@ -102,8 +85,6 @@ function addViolation(severity, category, ruleRef, filePath, line, message, fix)
     fix,
   });
 }
-
-// ── 1. Feature Folder Contract ──────────────────────────────────────
 
 function checkFeatureFolders() {
   const featuresDir = path.join(SRC, "features");
@@ -138,8 +119,6 @@ function checkFeatureFolders() {
     }
   }
 }
-
-// ── 2. Import Boundary Validation ───────────────────────────────────
 
 function checkImportBoundaries() {
   const LAYER_NAMES = ["app", "features", "domain", "infrastructure", "redux", "layouts", "shared", "components"];
@@ -188,8 +167,6 @@ function checkImportBoundaries() {
   }
 }
 
-// ── 3. Cross-Feature Deep Imports ───────────────────────────────────
-
 function checkCrossFeatureImports() {
   const featuresDir = path.join(SRC, "features");
   if (!fs.existsSync(featuresDir)) return;
@@ -221,8 +198,6 @@ function checkCrossFeatureImports() {
     }
   }
 }
-
-// ── 4. Raw HTML Elements in Features ────────────────────────────────
 
 function checkRawHtmlElements() {
   const featuresDir = path.join(SRC, "features");
@@ -256,8 +231,6 @@ function checkRawHtmlElements() {
   }
 }
 
-// ── 5. Clean Code Checks ────────────────────────────────────────────
-
 function checkCleanCode() {
   const files = walkFiles(SRC);
   const checks = [
@@ -279,8 +252,6 @@ function checkCleanCode() {
   }
 }
 
-// ── 6. Responsive: window.innerWidth in Render ──────────────────────
-
 function checkResponsive() {
   const files = walkFiles(SRC, [".jsx"]);
   for (const filePath of files) {
@@ -296,8 +267,6 @@ function checkResponsive() {
     }
   }
 }
-
-// ── 7. Hard-coded Hex Colors in Features ────────────────────────────
 
 function checkHardcodedColors() {
   const featuresDir = path.join(SRC, "features");
@@ -328,8 +297,6 @@ function checkHardcodedColors() {
   }
 }
 
-// ── 8. Money Formatting: toFixed in UI ──────────────────────────────
-
 function checkMoneyFormatting() {
   const featuresDir = path.join(SRC, "features");
   if (!fs.existsSync(featuresDir)) return;
@@ -349,8 +316,6 @@ function checkMoneyFormatting() {
     }
   }
 }
-
-// ── 9. Hard-coded URLs ──────────────────────────────────────────────
 
 function checkHardcodedUrls() {
   const files = walkFiles(SRC);
@@ -379,8 +344,6 @@ function checkHardcodedUrls() {
   }
 }
 
-// ── 10. Top-level src/ Directory Audit ───────────────────────────────
-
 function checkTopLevelDirs() {
   const knownDirs = new Set([
     "app", "assets", "components", "config", "domain", "features",
@@ -402,8 +365,6 @@ function checkTopLevelDirs() {
     }
   }
 }
-
-// ── 11. Feature Matrix Validation ───────────────────────────────────
 
 function checkFeatureMatrix() {
   const yamlPath = path.join(SRC, "config", "runtime", "feature-matrix.yaml");
@@ -432,8 +393,6 @@ function checkFeatureMatrix() {
     }
   }
 }
-
-// ── 12. i18n Hard-coded Strings (heuristic) ─────────────────────────
 
 function checkI18nLiterals() {
   const featuresDir = path.join(SRC, "features");
@@ -466,8 +425,6 @@ function checkI18nLiterals() {
   }
 }
 
-// ── 13. Deep Relative Imports ───────────────────────────────────────
-
 function checkDeepRelativeImports() {
   const files = walkFiles(SRC);
   for (const filePath of files) {
@@ -484,8 +441,6 @@ function checkDeepRelativeImports() {
     }
   }
 }
-
-// ── 14. Component Size Check ────────────────────────────────────────
 
 function checkComponentSizes() {
   const featuresDir = path.join(SRC, "features");
@@ -518,8 +473,6 @@ function checkComponentSizes() {
     }
   }
 }
-
-// ── Report ──────────────────────────────────────────────────────────
 
 function buildReport() {
   const counts = { critical: 0, major: 0, minor: 0, info: 0 };
@@ -586,8 +539,6 @@ function printReport(report) {
   }
   console.log("\n══════════════════════════════════════════════════════════\n");
 }
-
-// ── Main ────────────────────────────────────────────────────────────
 
 function main() {
   if (!fs.existsSync(SRC)) {

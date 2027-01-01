@@ -18,7 +18,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -26,28 +25,21 @@ import lombok.NoArgsConstructor;
 @Table(name = "expense_chat")
 public class ExpenseChat {
 
-	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
-	
-	
+
 	private String chat_name;
-	
+
 	private String chat_image;
-	
-	
+
 	@jakarta.persistence.ElementCollection
 	private List<Integer> userIds=new ArrayList<>();
-	
-	
+
 	@JsonIgnore
 	@OneToMany(mappedBy="chat")
 	private List<ExpenseMessage>messages=new ArrayList<>();
 	private LocalDateTime timestamp;
-	
-	
+
 }
-
-
 

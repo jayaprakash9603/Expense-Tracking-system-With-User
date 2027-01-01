@@ -2,14 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import AppButton from "./AppButton";
 
-/**
- * DangerButton - Danger/destructive action button
- *
- * Use for destructive actions like "Delete", "Remove", "Revoke"
- *
- * @example
- * <DangerButton onClick={handleDelete}>Delete</DangerButton>
- */
 const DangerButton = React.forwardRef(
   ({ children, variant = "contained", ...props }, ref) => {
     return (
@@ -24,7 +16,7 @@ DangerButton.displayName = "DangerButton";
 
 DangerButton.propTypes = {
   children: PropTypes.node.isRequired,
-  /** Use "outlined" for less emphasized danger actions */
+
   variant: PropTypes.oneOf(["contained", "outlined"]),
   size: PropTypes.oneOf(["small", "medium", "large"]),
   disabled: PropTypes.bool,

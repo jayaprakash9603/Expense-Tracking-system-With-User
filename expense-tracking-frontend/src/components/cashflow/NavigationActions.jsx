@@ -9,7 +9,7 @@ import {
   isPathEnabledInState,
 } from "../../config/featureCatalog";
 import { getAsset } from "../../assests/assetLoader";
-// Hook to manage add-new popover open/close & outside click
+
 export const useAddNewPopover = () => {
   const [open, setOpen] = useState(false);
   const btnRef = useRef(null);
@@ -32,16 +32,6 @@ export const useAddNewPopover = () => {
   return { open, setOpen, btnRef };
 };
 
-// NavigationActions component
-// Props:
-// items: array of { path, icon, label }
-// friendId, isFriendView: used to adjust paths
-// hasWriteAccess: boolean controlling add-new visibility
-// navigate: navigation function
-// addNewOptions: array of { label, route, color }
-// isMobile: responsive flag
-// onAddNewToggle: optional callback when toggling popover
-// addIcon: path to add icon asset
 const NavigationActions = ({
   items = [],
   friendId,
@@ -51,7 +41,7 @@ const NavigationActions = ({
   addNewOptions = [],
   isMobile,
   addIcon,
-  currentFlow, // e.g. 'category-flow', 'payment-method', 'cashflow'
+  currentFlow,
   clearSelection,
   hasSelections = false,
 }) => {
@@ -90,13 +80,13 @@ const NavigationActions = ({
     >
       {visibleItems.map(({ path, icon, label, shortcutKey }, index) => {
         const target = isFriendView ? `${path}/${friendId}` : path;
-        // Use sequential index (1-based) for shortcut key
+
         const shortcutIndex = index + 1;
         return (
           <button
             key={path}
             onClick={() => {
-              // Pass origin flow so destination can render back button returning here
+
               navigate(target, {
                 state: { fromFlow: currentFlow, fromNav: true },
               });
@@ -127,7 +117,7 @@ const NavigationActions = ({
               style={{
                 width: isMobile ? 16 : 18,
                 height: isMobile ? 16 : 18,
-                filter: getIconFilter(true), // Use active icon filter from theme
+                filter: getIconFilter(true),
                 transition: "filter 0.2s ease",
               }}
             />
@@ -166,7 +156,7 @@ const NavigationActions = ({
             style={{
               width: isMobile ? 14 : 16,
               height: isMobile ? 14 : 16,
-              filter: getIconFilter(true), // Use active icon filter from theme
+              filter: getIconFilter(true),
               transition: "filter 0.2s ease",
             }}
           />

@@ -3,15 +3,6 @@ import { Chip as MuiChip } from "@mui/material";
 import PropTypes from "prop-types";
 import { useTheme } from "../../../hooks/useTheme";
 
-/**
- * AppChip - Base wrapper for MUI Chip component
- *
- * Provides consistent theming across the application.
- *
- * @example
- * <AppChip label="Active" variant="filled" />
- * <AppChip label="Category" onDelete={handleDelete} />
- */
 const AppChip = React.forwardRef(
   (
     {
@@ -32,7 +23,6 @@ const AppChip = React.forwardRef(
   ) => {
     const { colors } = useTheme();
 
-    // Size configurations
     const sizeConfig = {
       small: {
         height: "24px",
@@ -50,7 +40,6 @@ const AppChip = React.forwardRef(
 
     const currentSize = sizeConfig[size] || sizeConfig.medium;
 
-    // Color configurations
     const colorStyles = {
       default: {
         filled: {
@@ -170,13 +159,13 @@ const AppChip = React.forwardRef(
 AppChip.displayName = "AppChip";
 
 AppChip.propTypes = {
-  /** Chip label text */
+
   label: PropTypes.node.isRequired,
-  /** Chip variant */
+
   variant: PropTypes.oneOf(["filled", "outlined"]),
-  /** Chip size */
+
   size: PropTypes.oneOf(["small", "medium", "large"]),
-  /** Chip color */
+
   color: PropTypes.oneOf([
     "default",
     "primary",
@@ -185,19 +174,19 @@ AppChip.propTypes = {
     "error",
     "info",
   ]),
-  /** Icon element */
+
   icon: PropTypes.element,
-  /** Delete icon element */
+
   deleteIcon: PropTypes.element,
-  /** Avatar element */
+
   avatar: PropTypes.element,
-  /** Delete handler (shows delete icon when provided) */
+
   onDelete: PropTypes.func,
-  /** Click handler (makes chip clickable) */
+
   onClick: PropTypes.func,
-  /** Disabled state */
+
   disabled: PropTypes.bool,
-  /** Additional MUI sx styles */
+
   sx: PropTypes.object,
 };
 

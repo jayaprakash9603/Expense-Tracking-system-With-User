@@ -24,14 +24,6 @@ public class EmailLogV1Controller {
         this.users = users;
     }
 
-    /**
-     * One endpoint for all supported time windows.
-     *
-     * Examples:
-     * /api/v1/email-logs?window=current-year
-     * /api/v1/email-logs?window=month&year=2027&month=1
-     * /api/v1/email-logs?window=last-hours&amount=24
-     */
     @GetMapping
     public ApiEnvelope<List<EmailLog>> query(
             @RequestHeader("Authorization") String jwt,

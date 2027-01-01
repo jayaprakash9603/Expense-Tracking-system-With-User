@@ -32,17 +32,6 @@ public interface PaymentMethodService {
 
     List<PaymentMethod> getOthersAndUnusedPaymentMethods(Integer userId);
 
-    
-
-
-
-
-
-
-
-
-
-
     List<PaymentMethodSearchDTO> searchPaymentMethods(Integer userId, String query, int limit);
 
 }

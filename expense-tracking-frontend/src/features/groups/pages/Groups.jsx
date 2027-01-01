@@ -66,15 +66,7 @@ const Groups = () => {
     dispatch(fetchAllGroups());
   }, [dispatch]);
 
-  // Updated invitations data structure to match your API format
-  // Invitations now come from Redux
   const invitations = pendingInvitations;
-
-  // Group recommendations data matching your API format
-  // Recommendations now come from Redux
-
-  // Simulate joinedGroups and createdGroups (replace with API data in real app)
-  // ...existing code...
 
   const filteredAllGroups = allGroups.filter(
     (group) =>
@@ -86,7 +78,7 @@ const Groups = () => {
           ?.toLowerCase()
           .includes(searchQuery.toLowerCase()))
   );
-  // Filter functions for search
+
   const filteredUserGroups = userGroups.filter(
     (group) =>
       Array.isArray(group.memberIds) &&
@@ -97,8 +89,6 @@ const Groups = () => {
           ?.toLowerCase()
           .includes(searchQuery.toLowerCase()))
   );
-
-  // ...existing code...
 
   const filteredInvitations = invitations.filter(
     (invitation) =>
@@ -121,7 +111,6 @@ const Groups = () => {
         .includes(searchQuery.toLowerCase())
   );
 
-  // Helper function to format date
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -135,7 +124,6 @@ const Groups = () => {
     }
   };
 
-  // Helper function to format creation date for recommendations
   const formatCreatedDate = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -152,7 +140,6 @@ const Groups = () => {
     }
   };
 
-  // Get placeholder text based on active tab
   const getSearchPlaceholder = () => {
     switch (activeTab) {
       case "my-groups":
@@ -225,7 +212,7 @@ const Groups = () => {
         border: "1px solid var(--color-border-color)",
       }}
     >
-      {/* Custom Scrollbar Styles */}
+
       <style jsx>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 8px;
@@ -247,7 +234,6 @@ const Groups = () => {
         }
       `}</style>
 
-      {/* Header Section - Fixed */}
       <div
         className="p-6 shadow-sm flex-shrink-0"
         style={{
@@ -287,7 +273,6 @@ const Groups = () => {
           )}
         </div>
 
-        {/* Tab Navigation */}
         <div
           className="flex space-x-1 p-1 rounded-xl mb-6"
           style={{
@@ -412,7 +397,6 @@ const Groups = () => {
           </button>
         </div>
 
-        {/* Search Bar */}
         <div className="relative">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <svg
@@ -478,7 +462,6 @@ const Groups = () => {
         </div>
       </div>
 
-      {/* Content Section - Scrollable */}
       <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
         {renderActiveTab()}
       </div>

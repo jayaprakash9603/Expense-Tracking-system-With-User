@@ -13,9 +13,9 @@ const TourGuide = () => {
   const [run, setRun] = useState(false);
 
   useEffect(() => {
-    // Only run if user is loaded and hasn't completed tour
+
     if (user && user.isTourCompleted === false) {
-      // Small delay to ensure everything is rendered
+
       const timer = setTimeout(() => {
         setRun(true);
       }, 1000);
@@ -23,7 +23,7 @@ const TourGuide = () => {
     } else {
       setRun(false);
     }
-  }, [user?.isTourCompleted]); // Dependency on isTourCompleted
+  }, [user?.isTourCompleted]);
 
   const handleJoyrideCallback = (data) => {
     const { status } = data;
@@ -31,14 +31,13 @@ const TourGuide = () => {
 
     if (finishedStatuses.includes(status)) {
       setRun(false);
-      // Update backend
+
       if (user) {
         dispatch(updateProfileAction({ isTourCompleted: true }));
       }
     }
   };
 
-  // Define Navigation Items (Matches Sidebar)
   const navItems = [
     { id: "#nav-item-dashboard", messageKey: "tour.dashboardMessage" },
     { id: "#nav-item-expenses", messageKey: "tour.expensesMessage" },
@@ -52,7 +51,6 @@ const TourGuide = () => {
     { id: "#nav-item-utilities", messageKey: "tour.utilitiesMessage" },
   ];
 
-  // Define Header Items (Matches HeaderBar)
   const headerItems = [
     { id: "#header-search", messageKey: "tour.headerSearchMessage" },
     { id: "#header-masking", messageKey: "tour.headerMaskingMessage" },
@@ -93,7 +91,7 @@ const TourGuide = () => {
       showSkipButton
       showProgress
       scrollToFirstStep
-      disableOverlayClose={true} // Force user to use buttons
+      disableOverlayClose={true}
       spotlightPadding={5}
       locale={{
         back: t("common.back", "Back"),

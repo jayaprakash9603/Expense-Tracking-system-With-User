@@ -4,7 +4,6 @@ import { yearMonths, weekDays } from "../flows/flowDateUtils";
 
 dayjs.extend(isoWeek);
 
-// Deterministic pseudo-random color generator based on string input.
 export function deterministicColor(str) {
   const themeColors = [
     "#5b7fff",
@@ -35,9 +34,6 @@ export function deterministicColor(str) {
   return themeColors[Math.abs(hash) % themeColors.length];
 }
 
-// Build stacked chart data from entity expense map.
-// entityExpenses: object keyed by entity name -> { expenses: [], totalAmount, ... }
-// keyPrefix: e.g. 'cat' or 'pm'
 export function buildStackedChartData({
   entityExpenses,
   activeRange,
@@ -51,7 +47,7 @@ export function buildStackedChartData({
   if (!entityExpenses) {
     return { barSegments: segments, stackedChartData: [], xAxisKey: "slot" };
   }
-  // Collect segment meta
+
   Object.keys(entityExpenses)
     .filter((k) => k !== "summary")
     .forEach((name) => {
@@ -121,7 +117,6 @@ export function buildStackedChartData({
       });
     });
 
-  // Ensure zeros for absent stacks
   data.forEach((row) => {
     segments.forEach((s) => {
       if (row[s.key] === undefined) row[s.key] = 0;
@@ -131,7 +126,6 @@ export function buildStackedChartData({
   return { barSegments: segments, stackedChartData: data, xAxisKey: xKey };
 }
 
-// Filter expenses by bucket (day index / month index) for click actions.
 export function filterExpensesForBucket({
   expensesAll,
   activeRange,

@@ -18,10 +18,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Budget-service-specific helper. Named BudgetServiceHelper to avoid
- * conflict with com.jaya.util.ServiceHelper from other services in monolithic mode.
- */
 @Component("budgetServiceHelper")
 @Slf4j
 public class BudgetServiceHelper {

@@ -24,18 +24,15 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
 
-  # Add lifecycle configuration for graceful shutdown
   lifecycle:
     timeout-per-shutdown-phase: 30s
 
-  # Add task execution configuration
   task:
     execution:
       shutdown:
         await-termination: true
         await-termination-period: 30s
 
-  # Fix Kafka configuration structure
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -63,7 +60,6 @@ app:
   category:
     seed-global-defaults: ${CATEGORY_SEED_GLOBAL_DEFAULTS:true}
 
-# Kafka topics configuration
 kafka:
   topics:
     category-events: ${KAFKA_TOPICS_CATEGORY_EVENTS:category-events}
@@ -79,7 +75,6 @@ eureka:
     serviceUrl:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
 
-# Add logging configuration to reduce noise
 logging:
   level:
     org.springframework.kafka: INFO

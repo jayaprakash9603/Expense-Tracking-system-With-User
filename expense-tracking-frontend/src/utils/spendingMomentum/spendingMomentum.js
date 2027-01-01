@@ -9,10 +9,9 @@ function getIsoDateKey(date) {
   return dayjs(date).format("YYYY-MM-DD");
 }
 
-// Weeks start on Monday.
 export function getWeekStartMonday(date) {
   const d = dayjs(date);
-  // day(): 0=Sun ... 6=Sat; shift so Monday is 0
+
   const diff = (d.day() + 6) % 7;
   return d.subtract(diff, "day").startOf("day");
 }
@@ -237,7 +236,7 @@ export function computeSpendingMomentum({
     }
   }
 
-  const dow = now.day(); // 0..6
+  const dow = now.day();
   const isMonOrTue = dow === 1 || dow === 2;
   const hasFewDataDays = currentWeekSpendDays.size < 3;
   const isEarlyWeek = isMonOrTue || hasFewDataDays;
@@ -381,7 +380,6 @@ export function getSpendingMomentumInsight({
     };
   }
 
-  // Small change outside stable band (e.g., +4% or -4%) -> keep neutral but informative.
   const seed = `${getIsoDateKey(result.now)}-minor-${rounded}`;
   const direction = pct > 0 ? "up" : "down";
   return {

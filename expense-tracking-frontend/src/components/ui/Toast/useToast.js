@@ -1,20 +1,3 @@
-/**
- * useToast - Custom hook for managing toast notifications state
- *
- * Usage:
- *   const { toast, showToast, hideToast, ToastComponent } = useToast();
- *
- *   // Show a toast
- *   showToast('Operation successful!', 'success');
- *
- *   // In render:
- *   return (
- *     <>
- *       <button onClick={() => showToast('Hello!', 'info')}>Click</button>
- *       <ToastComponent />
- *     </>
- *   );
- */
 import { useState, useCallback, useMemo } from "react";
 import AppToast from "./AppToast";
 
@@ -27,7 +10,6 @@ const useToast = (defaultOptions = {}) => {
     ...defaultOptions,
   });
 
-  // Show toast with message and optional severity/options
   const showToast = useCallback((message, severityOrOptions = "info") => {
     const options =
       typeof severityOrOptions === "string"
@@ -44,16 +26,14 @@ const useToast = (defaultOptions = {}) => {
     }));
   }, []);
 
-  // Hide toast
   const hideToast = useCallback((event, reason) => {
-    // Optionally ignore clickaway
+
     if (reason === "clickaway") {
       return;
     }
     setToast((prev) => ({ ...prev, open: false }));
   }, []);
 
-  // Convenience methods for each severity
   const success = useCallback(
     (message, options = {}) =>
       showToast(message, { severity: "success", ...options }),
@@ -78,7 +58,6 @@ const useToast = (defaultOptions = {}) => {
     [showToast],
   );
 
-  // Toast component for rendering
   const ToastComponent = useMemo(
     () =>
       function ToastWrapper(props) {
@@ -98,11 +77,10 @@ const useToast = (defaultOptions = {}) => {
   );
 
   return {
-    // State
+
     toast,
     isOpen: toast.open,
 
-    // Actions
     showToast,
     hideToast,
     success,
@@ -110,7 +88,6 @@ const useToast = (defaultOptions = {}) => {
     warning,
     info,
 
-    // Component
     ToastComponent,
   };
 };

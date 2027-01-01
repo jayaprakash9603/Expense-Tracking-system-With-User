@@ -20,26 +20,6 @@ import {
   Cake as CakeIcon,
 } from "@mui/icons-material";
 
-/**
- * ProfileHeader Component
- * Displays the user's profile header with cover image, avatar, and basic information
- *
- * @param {Object} props
- * @param {Object} props.formData - User profile data
- * @param {Object} props.user - Original user data
- * @param {Object} props.colors - Theme colors
- * @param {boolean} props.isSmallScreen - Responsive flag
- * @param {boolean} props.isEditMode - Edit mode flag
- * @param {boolean} props.imageUploading - Profile image uploading status
- * @param {boolean} props.coverImageUploading - Cover image uploading status
- * @param {boolean} props.isSaving - Saving status
- * @param {Function} props.onEditToggle - Toggle edit mode
- * @param {Function} props.onSave - Save changes
- * @param {Function} props.onCancel - Cancel editing
- * @param {Function} props.onImageUpload - Handle profile image upload
- * @param {Function} props.onCoverImageUpload - Handle cover image upload
- * @param {Function} props.getInitials - Get user initials
- */
 const ProfileHeader = ({
   formData,
   user,
@@ -72,7 +52,7 @@ const ProfileHeader = ({
         minHeight: isSmallScreen ? "auto" : "230px",
       }}
     >
-      {/* Decorative Background Elements */}
+
       {!formData.coverImage && (
         <>
           <Box
@@ -102,7 +82,6 @@ const ProfileHeader = ({
         </>
       )}
 
-      {/* Cover Image Upload Button */}
       {isEditMode && (
         <Tooltip title="Upload Cover Image" arrow>
           <IconButton
@@ -154,7 +133,7 @@ const ProfileHeader = ({
           gap: isSmallScreen ? 2 : 3,
         }}
       >
-        {/* Profile Avatar Section */}
+
         <ProfileAvatar
           formData={formData}
           colors={colors}
@@ -165,7 +144,6 @@ const ProfileHeader = ({
           getInitials={getInitials}
         />
 
-        {/* Profile Info Section */}
         <ProfileInfo
           formData={formData}
           user={user}
@@ -173,7 +151,6 @@ const ProfileHeader = ({
           isSmallScreen={isSmallScreen}
         />
 
-        {/* Action Buttons */}
         <ActionButtons
           isEditMode={isEditMode}
           isSaving={isSaving}
@@ -188,10 +165,6 @@ const ProfileHeader = ({
   );
 };
 
-/**
- * ProfileAvatar Component
- * Displays the user's profile avatar with upload functionality
- */
 const ProfileAvatar = ({
   formData,
   colors,
@@ -257,10 +230,6 @@ const ProfileAvatar = ({
   );
 };
 
-/**
- * ProfileInfo Component
- * Displays user's basic information and stats
- */
 const ProfileInfo = ({ formData, user, colors, isSmallScreen }) => {
   return (
     <Box sx={{ flex: 1, textAlign: isSmallScreen ? "center" : "left" }}>
@@ -294,7 +263,6 @@ const ProfileInfo = ({ formData, user, colors, isSmallScreen }) => {
         {formData.email}
       </Typography>
 
-      {/* Profile Stats */}
       <ProfileStats
         formData={formData}
         user={user}
@@ -320,10 +288,6 @@ const ProfileInfo = ({ formData, user, colors, isSmallScreen }) => {
   );
 };
 
-/**
- * ProfileStats Component
- * Displays user's profile statistics chips
- */
 const ProfileStats = ({ formData, user, colors, isSmallScreen }) => {
   const stats = [
     { icon: WorkIcon, value: formData.occupation, show: !!formData.occupation },
@@ -392,10 +356,6 @@ const ProfileStats = ({ formData, user, colors, isSmallScreen }) => {
   );
 };
 
-/**
- * ActionButtons Component
- * Edit, Save, and Cancel buttons
- */
 const ActionButtons = ({
   isEditMode,
   isSaving,

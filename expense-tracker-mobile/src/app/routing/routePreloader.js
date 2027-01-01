@@ -1,8 +1,3 @@
-/**
- * Route preloader - preloads lazy chunks on hover/pointer to eliminate
- * perceived delay when navigating between pages.
- */
-
 const ROUTE_IMPORT_MAP = {
   "/dashboard": () => import("@/features/dashboard/pages/DashboardPage"),
   "/settings": () => import("@/features/settings/pages/SettingsPage"),

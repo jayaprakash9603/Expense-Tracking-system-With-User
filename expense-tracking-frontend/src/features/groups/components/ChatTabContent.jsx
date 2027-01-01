@@ -37,7 +37,7 @@ const ChatTabContent = ({
   currentUser,
   groupMembers = [],
 }) => {
-  // Get logged-in user from Redux auth state
+
   const auth = useSelector((state) => state.auth);
   const userId = auth?.user?.id;
   const [selectedMessages, setSelectedMessages] = useState(new Set());
@@ -57,49 +57,42 @@ const ChatTabContent = ({
   const [searchText, setSearchText] = useState("");
   const [pinnedMessages, setPinnedMessages] = useState([]);
   const [localMessages, setLocalMessages] = useState([]);
-  // Local input buffer to avoid re-rendering the whole list on each keystroke
+
   const [localInput, setLocalInput] = useState("");
   const debounceTimeout = useRef(null);
-  // Search functionality states
+
   const [searchResults, setSearchResults] = useState([]);
   const [currentSearchIndex, setCurrentSearchIndex] = useState(-1);
   const [highlightedMessageId, setHighlightedMessageId] = useState(null);
 
-  // Track if chat is scrolled above 500px from bottom
   const [isScrolledAboveThreshold, setIsScrolledAboveThreshold] =
     useState(false);
 
-  // Refs
   const contextMenuRef = useRef(null);
   const editInputRef = useRef(null);
   const chatContainerRef = useRef(null);
   const messageRefs = useRef({});
   const inputRef = useRef(null);
 
-  // Normalize content from various backend payload shapes
   const contentOf = (m) =>
     (m && (m.content ?? m.message ?? m.text ?? m.body ?? "")) || "";
 
-  // Handler to check scroll position
   const handleScroll = (e) => {
     const { scrollTop, scrollHeight, clientHeight } = e.target;
     setIsScrolledAboveThreshold(scrollHeight - scrollTop - clientHeight > 1000);
   };
 
-  // When messages change, scroll to bottom if user is at bottom
   useEffect(() => {
     if (!isScrolledAboveThreshold) {
       scrollToBottom();
     }
   }, [chatMessages]);
 
-  // Get pinned messages
   useEffect(() => {
     const pinned = chatMessages.filter((msg) => msg.isPinned);
     setPinnedMessages(pinned);
   }, [chatMessages]);
 
-  // Search functionality
   useEffect(() => {
     if (searchTerm.trim()) {
       const results = chatMessages
@@ -119,7 +112,6 @@ const ChatTabContent = ({
     }
   }, [searchTerm, chatMessages]);
 
-  // Scroll to highlighted message
   useEffect(() => {
     if (highlightedMessageId && messageRefs.current[highlightedMessageId]) {
       const messageElement = messageRefs.current[highlightedMessageId];
@@ -130,7 +122,6 @@ const ChatTabContent = ({
     }
   }, [highlightedMessageId]);
 
-  // Close context menu on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -144,12 +135,11 @@ const ChatTabContent = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Focus edit input when editing starts
   useEffect(() => {
     if (editingMessage && editInputRef.current) {
       editInputRef.current.focus();
     }
-    // Populate local input when entering edit mode
+
     if (editingMessage) {
       const text = editingMessage.content || "";
       setLocalInput(text);
@@ -157,7 +147,6 @@ const ChatTabContent = ({
     }
   }, [editingMessage]);
 
-  // Search navigation functions
   const navigateSearchResults = (direction) => {
     if (searchResults.length === 0) return;
 
@@ -178,7 +167,6 @@ const ChatTabContent = ({
     setHighlightedMessageId(searchResults[newIndex].message.id);
   };
 
-  // Close search
   const closeSearch = () => {
     setShowSearch(false);
     setSearchTerm("");
@@ -187,7 +175,6 @@ const ChatTabContent = ({
     setHighlightedMessageId(null);
   };
 
-  // Emoji picker functions
   const handleEmojiSelect = (emoji) => {
     const input = inputRef.current;
     if (input) {
@@ -198,7 +185,6 @@ const ChatTabContent = ({
       setLocalInput(newValue);
       setChatMessage(newValue);
 
-      // Set cursor position after emoji
       setTimeout(() => {
         input.focus();
         input.setSelectionRange(start + emoji.length, start + emoji.length);
@@ -209,12 +195,10 @@ const ChatTabContent = ({
     }
   };
 
-  // Close emoji picker
   const handleCloseEmojiPicker = () => {
     setShowEmojiPicker(false);
   };
 
-  // Highlight text function
   const highlightText = (text, searchTerm) => {
     if (!searchTerm.trim()) return text;
 
@@ -281,7 +265,7 @@ const ChatTabContent = ({
   };
 
   const handleReply = (message) => {
-    // Cancel any active edit when starting a reply
+
     if (editingMessage) {
       setEditingMessage(null);
       setEditText("");
@@ -303,7 +287,7 @@ const ChatTabContent = ({
   };
 
   const getMessageBgClass = (message) => {
-    // Highlight searched message
+
     if (highlightedMessageId === message.id) {
       return message.senderId === userId
         ? "bg-[rgba(156,163,175,0.3)] text-white border-2 border-yellow-400"
@@ -312,12 +296,12 @@ const ChatTabContent = ({
 
     if (selectedMessages.has(message.id)) {
       return message.senderId === userId
-        ? "bg-[rgba(11,11,11,0.25)] text-white" // Even more transparent for logged-in user
+        ? "bg-[rgba(11,11,11,0.25)] text-white"
         : "bg-[#0b0b0b] text-white";
     }
 
     if (message.senderId === userId)
-      return "bg-[rgba(11,11,11,0.25)] text-white"; // Even more transparent for logged-in user
+      return "bg-[rgba(11,11,11,0.25)] text-white";
     return "bg-[#0b0b0b] text-white";
   };
 
@@ -360,11 +344,11 @@ const ChatTabContent = ({
   const handleInputChange = (e) => {
     const val = e.target.value;
     setLocalInput(val);
-    // Only sync to chatMessage (parent state) when editing, so Save works
+
     setChatMessage(val);
     if (editingMessage) setEditText(val);
   };
-  // Auto-resize textarea
+
   useEffect(() => {
     const textarea = inputRef.current;
     if (textarea) {
@@ -406,10 +390,9 @@ const ChatTabContent = ({
     return colors[index];
   };
 
-  // Determine if a message was actually edited
   const wasEdited = (msg) => {
     if (!msg) return false;
-    // Prefer server-provided editedAt if present
+
     if (msg.editedAt) {
       try {
         const edited = new Date(msg.editedAt);
@@ -419,7 +402,7 @@ const ChatTabContent = ({
         return false;
       }
     }
-    // Fall back to boolean flags only when editedAt is not provided
+
     return msg.isEdited === true || msg.edited === true;
   };
 
@@ -492,7 +475,7 @@ const ChatTabContent = ({
         <>
           <button
             onClick={() => {
-              // Cancel reply mode if we're starting to edit
+
               setReplyingTo(null);
               setEditingMessage(message);
               setEditText(message.content || "");
@@ -566,20 +549,16 @@ const ChatTabContent = ({
     </div>
   );
 
-  // Track shownChars for each message in parent state
   const [shownCharsMap, setShownCharsMap] = useState({});
 
-  // Helper to get shownChars for a message
   const getShownChars = (id, content) => {
     return shownCharsMap[id] || Math.min(2000, (content || "").length);
   };
 
-  // Handler to show more for a message while preserving scroll position
   const handleShowMore = (id, content) => {
     const container = chatContainerRef.current;
     const el = messageRefs.current[id];
 
-    // If we can measure, compute offset before change
     let prevOffset = null;
     let prevScrollTop = null;
     if (container && el && el.getBoundingClientRect) {
@@ -589,15 +568,13 @@ const ChatTabContent = ({
       prevScrollTop = container.scrollTop;
     }
 
-    // Expand shown chars
     setShownCharsMap((prev) => ({
       ...prev,
       [id]: Math.min((prev[id] || 2000) + 2000, (content || "").length),
     }));
 
-    // Restore scroll so the message stays in the same visual position
     if (container && prevOffset !== null) {
-      // Wait for DOM update
+
       requestAnimationFrame(() => {
         const newEl = messageRefs.current[id];
         if (newEl && newEl.getBoundingClientRect) {
@@ -605,14 +582,13 @@ const ChatTabContent = ({
           const newElRect = newEl.getBoundingClientRect();
           const newOffset = newElRect.top - containerRect.top;
           const delta = newOffset - prevOffset;
-          // Adjust scrollTop by delta to keep element stationary
+
           container.scrollTop = (prevScrollTop || 0) + delta;
         }
       });
     }
   };
 
-  // Reset shownChars for new messages
   useEffect(() => {
     setShownCharsMap((prev) => {
       const newMap = { ...prev };
@@ -626,7 +602,6 @@ const ChatTabContent = ({
     });
   }, [chatMessages]);
 
-  // Jump to a message by id and briefly highlight it
   const jumpToMessageById = (targetId) => {
     const el = messageRefs.current[targetId];
     if (el && el.scrollIntoView) {
@@ -642,7 +617,7 @@ const ChatTabContent = ({
     showSenderName,
     previousMessage,
   }) => {
-    // Use Redux auth state userId for right-side display
+
     const isOwn = message.senderId === userId;
     const isEditing = editingMessage?.id === message.id;
     const senderImage = message.image ? message.image : null;
@@ -650,7 +625,6 @@ const ChatTabContent = ({
     const isLong = messageContent.length > 2000;
     const shownChars = getShownChars(message.id, messageContent);
 
-    // Increase bubble width for edited/forwarded messages or very short (single-letter) messages
     const bubbleMinWidth =
       wasEdited(message) ||
       message.isForwarded ||
@@ -681,7 +655,7 @@ const ChatTabContent = ({
             isOwn ? "flex-row-reverse" : "flex-row"
           } items-end max-w-[80%] gap-2`}
         >
-          {/* Avatar */}
+
           {!isOwn && (
             <div className="flex-shrink-0 w-8 h-8">
               {showAvatar ? (
@@ -706,9 +680,8 @@ const ChatTabContent = ({
             </div>
           )}
 
-          {/* Message Container */}
           <div className="flex flex-col">
-            {/* Pin indicator */}
+
             {message.isPinned && (
               <div
                 className={`flex items-center gap-1 text-xs text-yellow-400 mb-1 ${
@@ -720,7 +693,6 @@ const ChatTabContent = ({
               </div>
             )}
 
-            {/* Message Bubble */}
             <div
               className={`relative px-3 py-2 rounded-2xl ${getMessageBgClass(
                 message
@@ -739,8 +711,8 @@ const ChatTabContent = ({
                 const handleSearchIconClick = () => {
                   setShowSearch((prev) => {
                     if (prev) {
-                      setSearchText(""); // Clear search text when closing search box
-                      setSearchTerm(""); // Also clear search term
+                      setSearchText("");
+                      setSearchTerm("");
                     }
                     return !prev;
                   });
@@ -752,7 +724,7 @@ const ChatTabContent = ({
                 e.currentTarget.style.cursor = "pointer";
               }}
             >
-              {/* Sender name inside message bubble */}
+
               {!isOwn && showSenderName && (
                 <p
                   className={`text-xs font-bold mb-1 ${getSenderNameColor(
@@ -763,7 +735,6 @@ const ChatTabContent = ({
                 </p>
               )}
 
-              {/* Reply indicator: show a small preview of the replied-to message and jump to it on click */}
               {message.replyToMessageId &&
                 (() => {
                   const repliedMessage = chatMessages.find(
@@ -784,7 +755,7 @@ const ChatTabContent = ({
                         block: "center",
                       });
                       setHighlightedMessageId(repliedMessage.id);
-                      // remove highlight after a short delay
+
                       setTimeout(() => setHighlightedMessageId(null), 3000);
                     }
                   };
@@ -808,9 +779,6 @@ const ChatTabContent = ({
                   );
                 })()}
 
-              {/* Message content with show more logic */}
-              {/* Always render original content, even while editing */}
-              {/* Jump-to-replied-message chevron */}
               {message.replyToMessageId && (
                 <button
                   onClick={(e) => {
@@ -853,7 +821,6 @@ const ChatTabContent = ({
                 </button>
               )}
 
-              {/* Timestamp & status: show inside bubble, right-aligned and slightly lower */}
               <div
                 style={{
                   position: "absolute",
@@ -872,7 +839,7 @@ const ChatTabContent = ({
                   formatTime(message.timestamp)
                 }
               >
-                {/* Place edited/forwarded labels before the time so timezone doesn't overlap */}
+
                 <div
                   style={{
                     display: "inline-flex",
@@ -913,7 +880,6 @@ const ChatTabContent = ({
                 )}
               </div>
 
-              {/* Message options */}
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -924,7 +890,6 @@ const ChatTabContent = ({
                 <MoreVertical className="w-3 h-3 text-white" />
               </button>
 
-              {/* Reactions */}
               {Object.keys(message.reactions || {}).length > 0 && (
                 <div className="flex gap-1 mt-2">
                   {Object.entries(message.reactions).map(([emoji, users]) => (
@@ -946,7 +911,6 @@ const ChatTabContent = ({
     );
   };
 
-  // Memoize the rendered messages so typing in the input doesn't re-render the full list
   const renderedMessages = useMemo(() => {
     const filtered = chatMessages.filter((message) => {
       const c = contentOf(message);
@@ -999,7 +963,7 @@ const ChatTabContent = ({
       style={{ background: "#1b1b1b", height: "560px" }}
       className="rounded-xl flex flex-col relative"
     >
-      {/* Chat Header */}
+
       <div className="p-3 border-b border-gray-700 flex-shrink-0">
         <div className="flex items-center justify-between">
           <div>
@@ -1013,7 +977,7 @@ const ChatTabContent = ({
           </div>
 
           <div className="flex items-center gap-2 relative">
-            {/* Enhanced Search Bar */}
+
             {showSearch && (
               <div
                 className="absolute right-12 flex items-center bg-gray-700 rounded-lg border border-gray-600 overflow-hidden"
@@ -1028,14 +992,12 @@ const ChatTabContent = ({
                   autoFocus
                 />
 
-                {/* Search Results Counter */}
                 {searchResults.length > 0 && (
                   <div className="flex items-center px-2 border-l border-gray-600">
                     <span className="text-xs text-gray-300 mr-2">
                       {currentSearchIndex + 1}/{searchResults.length}
                     </span>
 
-                    {/* Navigation Arrows - Side by Side */}
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => navigateSearchResults("up")}
@@ -1057,7 +1019,6 @@ const ChatTabContent = ({
                   </div>
                 )}
 
-                {/* Close Search Button */}
                 <button
                   onClick={closeSearch}
                   className="p-2 hover:bg-gray-600 transition-colors"
@@ -1093,7 +1054,6 @@ const ChatTabContent = ({
         </div>
       </div>
 
-      {/* Pinned Messages */}
       {pinnedMessages.length > 0 && (
         <div className="bg-gray-800 border-b border-gray-700 p-2 max-h-20 overflow-y-auto">
           <div className="flex items-center gap-2 text-yellow-400 text-xs mb-1">
@@ -1108,7 +1068,6 @@ const ChatTabContent = ({
         </div>
       )}
 
-      {/* Chat Messages */}
       <div
         ref={chatContainerRef}
         className="flex-1 overflow-y-auto px-4 py-2 relative"
@@ -1118,7 +1077,6 @@ const ChatTabContent = ({
         {renderedMessages}
         <div ref={chatEndRef} />
 
-        {/* Scroll to bottom arrow */}
         {isScrolledAboveThreshold && !replyingTo && !editingMessage && (
           <button
             onClick={() => {
@@ -1144,7 +1102,6 @@ const ChatTabContent = ({
         )}
       </div>
 
-      {/* Reply Preview */}
       {replyingTo && (
         <div className="flex justify-end mb-2">
           <div
@@ -1161,7 +1118,7 @@ const ChatTabContent = ({
               scrollbarColor: "#888 #222",
             }}
           >
-            {/* Header for replying person */}
+
             <div
               style={{
                 background: "#222",
@@ -1213,7 +1170,7 @@ const ChatTabContent = ({
                 </svg>
               </button>
             </div>
-            {/* Content area for reply message */}
+
             <div
               className="px-4 py-2 text-xs text-gray-100"
               style={{
@@ -1228,7 +1185,6 @@ const ChatTabContent = ({
         </div>
       )}
 
-      {/* Chat Input */}
       <div className="p-4 border-t border-gray-700 flex-shrink-0">
         <div className="flex flex-col space-y-2">
           {editingMessage && (
@@ -1303,12 +1259,12 @@ const ChatTabContent = ({
                     if (editingMessage) {
                       handleEditSubmit(editingMessage.id, localInput);
                     } else {
-                      // Sync and send
+
                       setChatMessage(localInput);
                       handleSendMessage(replyingTo?.id, localInput);
                       setReplyingTo(null);
                     }
-                    // Clear input after send or edit
+
                     setLocalInput("");
                   }
                 }}
@@ -1318,7 +1274,7 @@ const ChatTabContent = ({
                 className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border-none outline-none resize-none overflow-y-auto"
                 style={{
                   minHeight: "48px",
-                  maxHeight: "144px", // 6 lines * 24px line height
+                  maxHeight: "144px",
                   lineHeight: "24px",
                   scrollbarWidth: "thin",
                   scrollbarColor: "#14b8a6 #2a2a2a",
@@ -1327,7 +1283,6 @@ const ChatTabContent = ({
                 rows={1}
               />
 
-              {/* Emoji Picker Component */}
               <EmojiPicker
                 isVisible={showEmojiPicker}
                 onEmojiSelect={handleEmojiSelect}
@@ -1386,7 +1341,6 @@ const ChatTabContent = ({
         </div>
       </div>
 
-      {/* Context Menu */}
       {contextMenu && (
         <ContextMenu
           x={contextMenu.x}
@@ -1395,7 +1349,6 @@ const ChatTabContent = ({
         />
       )}
 
-      {/* Selection Mode Actions */}
       {isSelectionMode && selectedMessages.size > 0 && (
         <div className="absolute bottom-20 left-4 right-4 bg-gray-800 border border-gray-600 rounded-lg p-3 flex items-center justify-between">
           <span className="text-white text-sm">

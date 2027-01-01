@@ -2,10 +2,6 @@ package com.jaya.common.exception;
 
 import com.jaya.common.error.ErrorCode;
 
-
-
-
-
 public class ConflictException extends BaseException {
 
     private static final long serialVersionUID = 1L;
@@ -18,7 +14,6 @@ public class ConflictException extends BaseException {
         super(errorCode, details);
     }
 
-    
     public static ConflictException userAlreadyExists(String email) {
         return new ConflictException(ErrorCode.USER_ALREADY_EXISTS,
                 "User already exists with email: " + email);

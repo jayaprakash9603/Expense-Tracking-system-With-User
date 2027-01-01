@@ -1,7 +1,3 @@
-/**
- * Story Redux Reducer
- * Manages story list state, viewing state, and WebSocket updates
- */
 import { STORY_ACTION_TYPES } from "./story.actionTypes";
 
 const initialState = {
@@ -14,7 +10,7 @@ const initialState = {
   isViewerOpen: false,
   currentStoryIndex: 0,
   wsConnected: false,
-  needsRefresh: false, // Flag to trigger story refetch from WebSocket REFRESH_STORIES event
+  needsRefresh: false,
 };
 
 const storyReducer = (state = initialState, action) => {
@@ -35,7 +31,7 @@ const storyReducer = (state = initialState, action) => {
         unseenCount: action.payload.unseenCount || 0,
         hasMore: action.payload.hasMore || false,
         error: null,
-        needsRefresh: false, // Clear the refresh flag after successful fetch
+        needsRefresh: false,
       };
 
     case STORY_ACTION_TYPES.FETCH_STORIES_FAILURE:
@@ -49,7 +45,7 @@ const storyReducer = (state = initialState, action) => {
       const storyToMark = state.stories.find(
         (story) => story.id === action.payload.storyId,
       );
-      // Only decrement unseenCount if the story was previously unseen
+
       const wasUnseen = storyToMark && !storyToMark.seen;
       return {
         ...state,
@@ -95,7 +91,7 @@ const storyReducer = (state = initialState, action) => {
       if (state.stories.some((s) => s.id === action.payload.id)) {
         return state;
       }
-      // Only increment unseenCount if the new story is not already marked as seen
+
       const isNewStoryUnseen = !action.payload.seen;
       return {
         ...state,
@@ -136,10 +132,9 @@ const storyReducer = (state = initialState, action) => {
     case STORY_ACTION_TYPES.REFRESH_STORIES:
       return {
         ...state,
-        needsRefresh: true, // Signal components to refetch stories
+        needsRefresh: true,
       };
 
-    // Viewing state
     case STORY_ACTION_TYPES.SET_CURRENT_STORY_INDEX:
       return {
         ...state,

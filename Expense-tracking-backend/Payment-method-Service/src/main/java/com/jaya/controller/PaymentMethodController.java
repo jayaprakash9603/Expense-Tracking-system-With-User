@@ -155,7 +155,6 @@ public class PaymentMethodController {
                 throw new RuntimeException("Payment method cannot be null");
             }
 
-            
             System.out.println("Saving payment method: " + paymentMethod.getName() +
                     ", userId: " + paymentMethod.getUserId() +
                     ", type: " + paymentMethod.getType());
@@ -205,10 +204,6 @@ public class PaymentMethodController {
         }
     }
 
-    /**
-     * Reads payment methods from an uploaded workbook for preview. Nothing is saved until the client posts them to
-     * {@code /add-multiple/tracked}.
-     */
     @PostMapping(value = "/import/excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> importPaymentMethodsFromExcel(
             @RequestParam("file") MultipartFile file,
@@ -232,9 +227,6 @@ public class PaymentMethodController {
         }
     }
 
-    /**
-     * Starts a tracked bulk save. Returns 202 with a job id; poll {@code /add-multiple/progress/{jobId}} for status.
-     */
     @PostMapping("/add-multiple/tracked")
     public ResponseEntity<?> createMultiplePaymentMethodsTracked(
             @RequestBody List<PaymentMethod> paymentMethods,
@@ -288,7 +280,6 @@ public class PaymentMethodController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
             UserDTO targetUser = getTargetUserWithPermissionCheck(targetId, reqUser, true);
 
-            
             PaymentMethod oldPaymentMethod = paymentMethodService.getById(targetUser.getId(), id);
 
             PaymentMethod updated = paymentMethodService.updatePaymentMethod(targetUser.getId(), id, paymentMethod);
@@ -318,13 +309,12 @@ public class PaymentMethodController {
             if (reqUser == null)
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
             UserDTO targetUser = getTargetUserWithPermissionCheck(targetId, reqUser, true);
-            
+
             PaymentMethod pm = paymentMethodService.getById(targetUser.getId(), id);
             String pmName = pm != null ? pm.getName() : null;
             String pmType = pm != null ? pm.getType() : null;
             paymentMethodService.deletePaymentMethod(targetUser.getId(), id);
 
-            
             if (pmName != null) {
                 try {
                     unifiedActivityService.sendPaymentMethodDeletedEvent(id, pmName, pmType, reqUser, targetUser);
@@ -351,7 +341,7 @@ public class PaymentMethodController {
             if (reqUser == null)
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid or expired token");
             UserDTO targetUser = getTargetUserWithPermissionCheck(targetId, reqUser, true);
-            
+
             int count = paymentMethodService.getAllPaymentMethods(targetUser.getId()).size();
             paymentMethodService.deleteAllUserPaymentMethods(targetUser.getId());
 
@@ -370,7 +360,6 @@ public class PaymentMethodController {
         }
     }
 
-    
     @GetMapping("/unused")
     public ResponseEntity<?> getUnusedPaymentMethods(
             @RequestHeader("Authorization") String jwt,
@@ -391,12 +380,6 @@ public class PaymentMethodController {
                     .body("Error fetching unused payment methods: " + e.getMessage());
         }
     }
-
-    
-
-
-
-
 
     @GetMapping("/search")
     public ResponseEntity<?> searchPaymentMethods(

@@ -15,11 +15,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
-
-
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -33,9 +28,6 @@ public class AdminAnalyticsService {
 
     @Value("${audit.service.url:http://localhost:6004}")
     private String auditServiceUrl;
-
-    
-
 
     public AdminAnalyticsOverviewDTO getAnalyticsOverview(String timeRange) {
         log.info("Fetching admin analytics overview for timeRange: {}", timeRange);
@@ -58,14 +50,13 @@ public class AdminAnalyticsService {
                 ? ((double) (newUsersThisMonth - previousPeriodUsers) / previousPeriodUsers) * 100
                 : (newUsersThisMonth > 0 ? 100 : 0);
 
-        
         ExpenseStatsDTO expenseStats = fetchExpenseStats(timeRange);
 
         return AdminAnalyticsOverviewDTO.builder()
                 .totalUsers(totalUsers)
                 .activeUsers(activeUsers)
                 .inactiveUsers(totalUsers - activeUsers)
-                .suspendedUsers(0) 
+                .suspendedUsers(0)
                 .newUsersThisMonth(newUsersThisMonth)
                 .userGrowthPercentage(Math.round(userGrowth * 10.0) / 10.0)
                 .activeGrowthPercentage(calculateActiveGrowth(startDate))
@@ -82,14 +73,11 @@ public class AdminAnalyticsService {
                 .build();
     }
 
-    
-
-
     public List<TopCategoryDTO> getTopCategories(String timeRange, int limit) {
         log.info("Fetching top categories for timeRange: {} limit: {}", timeRange, limit);
 
         try {
-            
+
             String url = expenseServiceUrl + "/api/admin/analytics/categories?timeRange=" + timeRange + "&limit="
                     + limit;
             TopCategoryDTO[] categories = restTemplate.getForObject(url, TopCategoryDTO[].class);
@@ -101,12 +89,8 @@ public class AdminAnalyticsService {
             log.warn("Failed to fetch categories from expense service: {}", e.getMessage());
         }
 
-        
         return generateSampleCategories(limit);
     }
-
-    
-
 
     public List<RecentActivityDTO> getRecentActivity(int hours) {
         log.info("Fetching recent activity for last {} hours", hours);
@@ -114,7 +98,6 @@ public class AdminAnalyticsService {
         List<RecentActivityDTO> activities = new ArrayList<>();
         LocalDateTime since = LocalDateTime.now().minusHours(hours);
 
-        
         long recentUsersCount = userRepository.countByCreatedAtAfter(since);
 
         activities.add(RecentActivityDTO.builder()
@@ -126,7 +109,6 @@ public class AdminAnalyticsService {
                 .timestamp(LocalDateTime.now())
                 .build());
 
-        
         try {
             String url = auditServiceUrl + "/api/audit-logs/stats?hours=" + hours;
             AuditStatsDTO auditStats = restTemplate.getForObject(url, AuditStatsDTO.class);
@@ -167,21 +149,18 @@ public class AdminAnalyticsService {
             }
         } catch (Exception e) {
             log.warn("Failed to fetch audit stats: {}", e.getMessage());
-            
+
             activities.addAll(generateSampleActivities(hours));
         }
 
         return activities;
     }
 
-    
-
-
     public List<TopUserDTO> getTopUsers(String timeRange, int limit) {
         log.info("Fetching top users for timeRange: {} limit: {}", timeRange, limit);
 
         try {
-            
+
             String url = expenseServiceUrl + "/api/admin/analytics/top-users?timeRange=" + timeRange + "&limit="
                     + limit;
             TopUserDTO[] topUsers = restTemplate.getForObject(url, TopUserDTO[].class);
@@ -193,12 +172,8 @@ public class AdminAnalyticsService {
             log.warn("Failed to fetch top users from expense service: {}", e.getMessage());
         }
 
-        
         return generateTopUsersFromDb(limit);
     }
-
-    
-
 
     public UserStatsDTO getUserStats() {
         log.info("Fetching user statistics");
@@ -207,12 +182,10 @@ public class AdminAnalyticsService {
         LocalDateTime monthStart = LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
         LocalDateTime weekStart = LocalDateTime.now().minusDays(7);
 
-        
         long newThisMonth = userRepository.countByCreatedAtAfter(monthStart);
 
         long newThisWeek = userRepository.countByCreatedAtAfter(weekStart);
 
-        
         LocalDateTime lastMonthStart = monthStart.minusMonths(1);
         long lastMonthUsers = userRepository.countByCreatedAtBetween(lastMonthStart, monthStart);
 
@@ -223,7 +196,6 @@ public class AdminAnalyticsService {
             growth = newThisMonth > 0 ? 100 : 0;
         }
 
-        
         long activeUsers = userRepository.countByUpdatedAtAfter(weekStart);
 
         List<User> allUsers = userRepository.findAllWithRoles();
@@ -241,15 +213,13 @@ public class AdminAnalyticsService {
                 .total(totalUsers)
                 .active(activeUsers)
                 .inactive(totalUsers - activeUsers)
-                .suspended(0) 
+                .suspended(0)
                 .newThisMonth(newThisMonth)
                 .newThisWeek(newThisWeek)
                 .growthPercentage(Math.round(growth * 10.0) / 10.0)
                 .byRole(byRole)
                 .build();
     }
-
-    
 
     private LocalDateTime[] calculateDateRange(String timeRange) {
         LocalDateTime endDate = LocalDateTime.now();
@@ -301,7 +271,6 @@ public class AdminAnalyticsService {
             log.warn("Failed to fetch expense stats: {}", e.getMessage());
         }
 
-        
         return ExpenseStatsDTO.builder()
                 .totalCount(45623)
                 .totalAmount(234567.00)
@@ -379,8 +348,6 @@ public class AdminAnalyticsService {
 
         return topUsers;
     }
-
-    
 
     @lombok.Data
     @lombok.Builder

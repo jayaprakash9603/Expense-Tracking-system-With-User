@@ -57,7 +57,7 @@ const RecentExpenses = () => {
           border: "1px solid rgb(56, 56, 56)",
           padding: "16px",
           boxSizing: "border-box",
-          // overflowX: "auto",
+
         }}
       >
         <div style={{ width: "100%", marginBottom: "12px" }}>

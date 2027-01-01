@@ -15,7 +15,6 @@ import {
   getHomeExpensesAction,
 } from "../../Redux/Expenses/expense.action";
 import ReportsGeneration from "../ReportsGeneration";
-// Removed FileUploadModal import since it's now handled in /upload route
 
 const HomePage = () => {
   const jwt = localStorage.getItem("jwt");
@@ -37,7 +36,6 @@ const HomePage = () => {
     }
   }, [dispatch, jwt, sortOrder]);
 
-  // Redirect if there's an authentication error
   if (authError && !user) {
     navigate("/login");
   }
@@ -45,14 +43,14 @@ const HomePage = () => {
   const handleSortOrderChange = async (e) => {
     const selectedOrder = e.target.value;
     setSortOrder(selectedOrder);
-    setSortLoading(true); // start loading
+    setSortLoading(true);
 
     try {
       await dispatch(
         getHomeExpensesAction(localStorage.getItem("jwt"), selectedOrder)
       );
     } finally {
-      setSortLoading(false); // stop loading
+      setSortLoading(false);
     }
   };
 
@@ -83,7 +81,7 @@ const HomePage = () => {
             marginBottom: "20px",
           }}
         >
-          {/* Left Side: Logout */}
+
           <button
             style={{
               padding: "10px 20px",
@@ -99,7 +97,6 @@ const HomePage = () => {
             Logout
           </button>
 
-          {/* Right Side: Upload and Reports */}
           <div>
             <button
               style={{

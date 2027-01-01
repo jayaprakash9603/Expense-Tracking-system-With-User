@@ -219,7 +219,7 @@ const AllTypesIcon = ({ color = "white", size = 18 }) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    {/* Up arrow (left) */}
+
     <path
       d="M9 18V6M9 6l-3 3M9 6l3 3"
       stroke={color}
@@ -227,7 +227,7 @@ const AllTypesIcon = ({ color = "white", size = 18 }) => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    {/* Down arrow (right) */}
+
     <path
       d="M15 6v12M15 18l-3-3M15 18l3-3"
       stroke={color}

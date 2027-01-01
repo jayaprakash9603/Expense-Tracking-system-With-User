@@ -1,6 +1,3 @@
-/**
- * StatsCard - Reusable statistics card component for share pages
- */
 import React from "react";
 import { Card, CardContent, Typography } from "@mui/material";
 import { useTheme } from "../../hooks/useTheme";

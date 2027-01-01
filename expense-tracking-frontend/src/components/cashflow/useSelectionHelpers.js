@@ -1,8 +1,5 @@
 import { useCallback } from "react";
 
-/**
- * Provides helpers related to selection coloring & hit area logic.
- */
 export default function useSelectionHelpers(flowTab) {
   const getFlowBaseRGBA = useCallback(() => {
     return flowTab === "outflow"

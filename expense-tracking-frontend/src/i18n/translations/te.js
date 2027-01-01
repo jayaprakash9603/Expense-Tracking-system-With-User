@@ -1,8 +1,5 @@
-/**
- * Telugu Translations (తెలుగు)
- */
 export const te = {
-  // Common
+
   common: {
     save: "సేవ్ చేయండి",
     cancel: "రద్దు చేయండి",
@@ -33,7 +30,6 @@ export const te = {
     skip: "Skip",
   },
 
-  // Navigation
   navigation: {
     adminPanelHeading: "అడ్మిన్ ప్యానెల్",
     dashboard: "డ్యాష్‌బోర్డ్",
@@ -61,7 +57,6 @@ export const te = {
     sharedWithMe: "నాతో షేర్ చేయబడినవి",
   },
 
-  // Flows
   flows: {
     entities: {
       category: {
@@ -202,7 +197,6 @@ export const te = {
     },
   },
 
-  // కొత్త ఖర్చు
   newExpense: {
     title: "కొత్త ఖర్చు",
     header: {
@@ -265,7 +259,6 @@ export const te = {
     },
   },
 
-  // ఖర్చు సవరించు
   editExpense: {
     title: "ఖర్చు సవరించు",
     actions: {
@@ -329,7 +322,6 @@ export const te = {
     },
   },
 
-  // కొత్త బడ్జెట్
   newBudget: {
     title: "కొత్త బడ్జెట్",
     actions: {
@@ -378,7 +370,6 @@ export const te = {
     },
   },
 
-  // బడ్జెట్ సవరించండి
   editBudget: {
     title: "బడ్జెట్ సవరించండి",
     actions: {
@@ -428,7 +419,6 @@ export const te = {
     },
   },
 
-  // బిల్లు సంబంధిత అనువాదాలు
   billCommon: {
     fields: {
       name: "బిల్లు పేరు",
@@ -530,7 +520,6 @@ export const te = {
     },
   },
 
-  // బిల్లు సృష్టించండి
   createBill: {
     title: "బిల్లు సృష్టించండి",
     labels: {
@@ -547,7 +536,6 @@ export const te = {
     },
   },
 
-  // బిల్లు సవరించండి (అదనపు)
   editBill: {
     title: "బిల్లు సవరించండి",
     labels: {
@@ -569,7 +557,6 @@ export const te = {
     },
   },
 
-  // Cashflow
   cashflow: {
     searchPlaceholder: "ఖర్చులను శోధించండి...",
     genericSearchPlaceholder: "శోధించండి...",
@@ -754,7 +741,6 @@ export const te = {
     },
   },
 
-  // Dashboard
   dashboard: {
     title: "ఆర్థిక డ్యాష్‌బోర్డ్",
     subtitle: "మీ ఆర్థిక ఆరోగ్యంపై తక్షణ అవగాహన",
@@ -826,12 +812,10 @@ export const te = {
     },
   },
 
-  // Settings
   settings: {
     title: "సెట్టింగ్స్",
     subtitle: "మీ అభిరుచులు మరియు ఖాతా సెట్టింగ్స్‌ను నిర్వహించండి",
 
-    // Main Sections
     appearance: "రూపరేఖలు",
     preferences: "అభిరుచులు",
     privacySecurity: "గోప్యత & భద్రత",
@@ -842,7 +826,6 @@ export const te = {
     helpSupport: "సహాయం & మద్దతు",
     about: "గురించి",
 
-    // Appearance Settings
     theme: "థీమ్ మోడ్",
     themeLight: "కాంతివంతమైన పరిసరాల్లో మెరుగైన వీక్షణ కోసం లైట్ మోడ్",
     themeDark: "కంటి అలసటను తగ్గించడానికి డార్క్ మోడ్",
@@ -860,7 +843,6 @@ export const te = {
     highContrastMode: "హై కాంట్రాస్ట్ మోడ్",
     highContrastModeDescription: "మెరుగైన యాక్సెసిబిలిటీ కోసం స్పష్టమైన వీక్షణ",
 
-    // Preferences
     language: "భాష",
     languageDescription: "మీకు నచ్చిన భాషను ఎంచుకోండి",
     defaultCurrency: "అప్రమేయ కరెన్సీ",
@@ -871,7 +853,6 @@ export const te = {
     timeFormat: "సమయ ఫార్మాట్",
     timeFormatDescription: "12-గంటలు లేదా 24-గంటల సమయ ఫార్మాట్‌ను ఎంచుకోండి",
 
-    // Privacy & Security
     profileVisibility: "ప్రొఫైల్ దర్శనీయత",
     profileVisibilityDescription:
       "మీ ప్రొఫైల్ మరియు ఖర్చు సమాచారాన్ని ఎవరు చూడగలరో నియంత్రించండి",
@@ -894,7 +875,6 @@ export const te = {
     sessionTimeout: "సెషన్ టైమ్‌అవుట్",
     sessionTimeoutDescription: "క్రియాశీలత టైమ్‌అవుట్ వ్యవధి",
 
-    // Data & Storage
     autoBackup: "ఆటో బ్యాకప్",
     autoBackupDescription: "మీ డేటాను ఆటోమేటిక్‌గా క్లౌడ్‌కు బ్యాకప్ చేయండి",
     backupFrequency: "బ్యాకప్ తరచుదనం",
@@ -906,7 +886,6 @@ export const te = {
     clearCache: "క్యాష్‌ను క్లియర్ చేయండి",
     clearCacheDescription: "క్యాష్ డేటాను తొలగించి స్థలాన్ని ఖాళీ చేయండి",
 
-    // Smart Features
     autoCategorize: "ఖర్చులను ఆటో-వర్గీకరించండి",
     autoCategorizeDescription: "AI ఆధారిత ఆటోమేటిక్ ఖర్చు వర్గీకరణ",
     smartBudgeting: "స్మార్ట్ బడ్జెట్ సూచనలు",
@@ -919,7 +898,6 @@ export const te = {
     predictiveAnalyticsDescription:
       "పాటర్న్‌ల ఆధారంగా భవిష్యత్ ఖర్చులను అంచనా వేయండి",
 
-    // Accessibility
     screenReaderSupport: "స్క్రీన్ రీడర్ మద్దతు",
     screenReaderSupportDescription: "స్క్రీన్ రీడర్‌ల కోసం మెరుగైన మద్దతు",
     keyboardShortcuts: "కీబోర్డ్ షార్ట్‌కట్లు",
@@ -938,7 +916,6 @@ export const te = {
     keyboardShortcutsGuideDescription:
       "అందుబాటులో ఉన్న అన్ని కీబోర్డ్ షార్ట్‌కట్‌లను చూడండి",
 
-    // Account Management
     notificationSettings: "నోటిఫికేషన్ సెట్టింగ్స్",
     notificationSettingsDescription:
       "అన్ని నోటిఫికేషన్ అభిరుచులు మరియు ఛానల్స్‌ను నిర్వహించండి",
@@ -953,7 +930,6 @@ export const te = {
     deleteAccountWarning:
       "మీ ఖర్చులు, బడ్జెట్‌లు, స్నేహితులు సహా మీ మొత్తం డేటా శాశ్వతంగా తొలగించబడుతుంది.",
 
-    // Help & Support
     restartTour: "పర్యటనను పునఃప్రారంభించండి",
     restartTourDescription: "అప్లికేషన్ వాక్‌త్రూను మళ్లీ వీక్షించండి",
     helpCenter: "సహాయ కేంద్రం",
@@ -965,12 +941,10 @@ export const te = {
     privacyPolicy: "గోప్యతా విధానం",
     privacyPolicyDescription: "మీ డేటాను ఎలా రక్షిస్తున్నామో తెలుసుకోండి",
 
-    // App Info
     appVersion: "యాప్ సంచిక",
     lastUpdated: "చివరిగా నవీకరించిన తేది",
     buildNumber: "బిల్డ్ నంబర్",
 
-    // Button Labels
     enable: "ప్రారంభించండి",
     manage: "నిర్వహించండి",
     change: "మార్చండి",
@@ -981,46 +955,38 @@ export const te = {
     edit: "సవరించండి",
     delete: "తొలగించండి",
 
-    // Select Options
     small: "చిన్నది",
     medium: "మధ్యస్థ (అప్రమేయం)",
     large: "పెద్దది",
     extraLarge: "అధిక పెద్దది",
 
-    // Profile Visibility Options
     public: "పబ్లిక్ - ఎవరైనా చూడవచ్చు",
     friendsOnly: "స్నేహితులు మాత్రమే - పరిమిత ప్రాప్తి",
     private: "ప్రైవేట్ - మీకు మాత్రమే",
 
-    // Profile Visibility Labels (for chips)
     publicLabel: "పబ్లిక్",
     friendsLabel: "స్నేహితులు",
     privateLabel: "ప్రైవేట్",
 
-    // Time Format Options
     time12h: "12-గంటలు (3:00 PM)",
     time24h: "24-గంటలు (15:00)",
 
-    // Backup Frequency Options
     daily: "దినసరి",
     weekly: "వారానికి",
     monthly: "నెలకు",
     manualOnly: "మాన్యువల్ మాత్రమే",
 
-    // Report Schedule Options
     dailySummary: "దినసరి సారాంశం",
     weeklySummary: "వారపు సారాంశం",
     monthlySummary: "నెలవారీ సారాంశం",
     noScheduledReports: "షెడ్యూల్ చేసిన రిపోర్టులు లేవు",
 
-    // Currency Options
     currencyUSD: "USD - అమెరికన్ డాలర్ ($)",
     currencyEUR: "EUR - యూరో (€)",
     currencyGBP: "GBP - బ్రిటిష్ పౌండ్ (£)",
     currencyINR: "INR - భారత రూపాయి (₹)",
     currencyJPY: "JPY - జపాన్ యెన్ (¥)",
 
-    // Date Format Options
     dateFormatUS: "MM/DD/YYYY (అమెరికా)",
     dateFormatUK: "DD/MM/YYYY (యుకె/ఈయు)",
     dateFormatISO: "YYYY-MM-DD (ISO)",
@@ -1030,12 +996,10 @@ export const te = {
     inr: "INR - భారత రూపాయి (₹)",
     jpy: "JPY - జపాన్ యెన్ (¥)",
 
-    // Date Format Options
     mmddyyyy: "MM/DD/YYYY (అమెరికా)",
     ddmmyyyy: "DD/MM/YYYY (యుకె/ఈయు)",
     yyyymmdd: "YYYY-MM-DD (ISO)",
 
-    // Status Messages
     profileVisibilityPublic:
       "మీ ప్రొఫైల్ ఇప్పుడు పబ్లిక్‌గా ఉంది - ఎవరైనా మీ సమాచారాన్ని చూడవచ్చు",
     profileVisibilityFriends:
@@ -1044,13 +1008,11 @@ export const te = {
       "మీ ప్రొఫైల్ ఇప్పుడు ప్రైవేట్ - మీరే మీ సమాచారాన్ని చూడగలరు",
   },
 
-  // Modals
   modals: {
     logoutTitle: "లాగౌట్ నిర్ధారణ",
     logoutPrompt: "మీరు లాగౌట్ అవ్వాలని ఖచ్చితంగా అనుకుంటున్నారా?",
   },
 
-  // Header
   header: {
     showAmounts: "మొత్తాలను చూపించండి",
     hideAmounts: "మొత్తాలను దాచండి",
@@ -1062,7 +1024,6 @@ export const te = {
     switchToAdminMode: "అడ్మిన్ మోడ్‌కు మార్చండి",
   },
 
-  // Auth
   auth: {
     login: "లాగిన్ చేయండి",
     logout: "లాగౌట్ అవండి",
@@ -1081,7 +1042,6 @@ export const te = {
     viewProfile: "ప్రొఫైల్ చూడండి",
   },
 
-  // Expenses
   expenses: {
     title: "ఖర్చులు",
     addExpense: "ఖర్చును జోడించండి",
@@ -1095,7 +1055,6 @@ export const te = {
     noExpenses: "ఖర్చులు కనబడలేదు",
   },
 
-  // Budget
   budget: {
     title: "బడ్జెట్",
     addBudget: "బడ్జెట్ జోడించండి",
@@ -1110,7 +1069,6 @@ export const te = {
     noBudgets: "బడ్జెట్‌లు కనబడలేదు",
   },
 
-  // Categories
   categories: {
     title: "వర్గాలు",
     addCategory: "వర్గం జోడించండి",
@@ -1121,7 +1079,6 @@ export const te = {
     color: "రంగు",
   },
 
-  // Messages
   messages: {
     saveSuccess: "విజయవంతంగా సేవ్ చేయబడింది",
     updateSuccess: "విజయవంతంగా నవీకరించబడింది",
@@ -1134,7 +1091,6 @@ export const te = {
     languageChanged: "భాష విజయవంతంగా మార్చబడింది",
   },
 
-  // OCR రసీదు స్కానింగ్
   ocr: {
     title: "రసీదు స్కాన్ చేయండి",
     subtitle: "OCR తో ఖర్చు వివరాలను స్వయంచాలకంగా తీయండి",
@@ -1194,7 +1150,6 @@ export const te = {
     },
   },
 
-  // MFA (మల్టీ-ఫాక్టర్ అథెంటికేషన్)
   mfa: {
     verification: {
       title: "రెండు-దశల ప్రమాణీకరణ",
@@ -1301,7 +1256,6 @@ export const te = {
     },
   },
 
-  // Universal Search (సార్వత్రిక శోధన)
   search: {
     placeholder: "ఖర్చులు, బడ్జెట్‌లు, చర్యలను శోధించండి...",
     openSearch: "శోధించండి",
@@ -1314,7 +1268,6 @@ export const te = {
     close: "మూసివేయండి",
     poweredBy: "సార్వత్రిక శోధన",
 
-    // Section Headers
     sections: {
       admin: "అడ్మిన్",
       quickActions: "శీఘ్ర చర్యలు",
@@ -1331,7 +1284,6 @@ export const te = {
       notifications: "నోటిఫికేషన్లు",
     },
 
-    // Admin Mode Actions
     admin: {
       dashboard: "అడ్మిన్ డాష్‌బోర్డ్",
       dashboardDesc: "సిస్టమ్ అవలోకనం మరియు మెట్రిక్స్",
@@ -1349,9 +1301,8 @@ export const te = {
       settingsDesc: "సిస్టమ్-వ్యాప్త సెట్టింగ్స్ కాన్ఫిగర్ చేయండి",
     },
 
-    // Quick Actions
     actions: {
-      // Expense Actions
+
       addExpense: "ఖర్చు జోడించండి",
       addExpenseDesc: "కొత్త ఖర్చు సృష్టించండి",
       viewExpenses: "అన్ని ఖర్చులు చూడండి",
@@ -1359,7 +1310,6 @@ export const te = {
       expenseReports: "ఖర్చు రిపోర్టులు",
       expenseReportsDesc: "ఖర్చు విశ్లేషణ చూడండి",
 
-      // Budget Actions
       createBudget: "బడ్జెట్ సృష్టించండి",
       createBudgetDesc: "కొత్త బడ్జెట్ సెట్ చేయండి",
       viewBudgets: "బడ్జెట్‌లు చూడండి",
@@ -1367,7 +1317,6 @@ export const te = {
       budgetReports: "బడ్జెట్ రిపోర్టులు",
       budgetReportsDesc: "బడ్జెట్ విశ్లేషణ చూడండి",
 
-      // Bill Actions
       createBill: "బిల్లు సృష్టించండి",
       createBillDesc: "కొత్త పునరావృత బిల్లు జోడించండి",
       viewBills: "బిల్లులు చూడండి",
@@ -1377,7 +1326,6 @@ export const te = {
       billReports: "బిల్లు రిపోర్టులు",
       billReportsDesc: "బిల్లు విశ్లేషణ చూడండి",
 
-      // Category Actions
       createCategory: "వర్గం సృష్టించండి",
       createCategoryDesc: "కొత్త ఖర్చు వర్గం జోడించండి",
       viewCategories: "వర్గాలు చూడండి",
@@ -1385,7 +1333,6 @@ export const te = {
       categoryReports: "వర్గం రిపోర్టులు",
       categoryReportsDesc: "వర్గం వారీగా ఖర్చు చూడండి",
 
-      // Payment Method Actions
       addPaymentMethod: "చెల్లింపు విధానం జోడించండి",
       addPaymentMethodDesc: "కొత్త చెల్లింపు విధానం జోడించండి",
       viewPaymentMethods: "చెల్లింపు విధానాలు చూడండి",
@@ -1393,7 +1340,6 @@ export const te = {
       paymentReports: "చెల్లింపు విధానం రిపోర్టులు",
       paymentReportsDesc: "చెల్లింపు విధానం వారీగా ఖర్చు చూడండి",
 
-      // Dashboard & General
       dashboard: "డ్యాష్‌బోర్డ్",
       dashboardDesc: "ప్రధాన డ్యాష్‌బోర్డ్‌కు వెళ్లండి",
       calendarView: "క్యాలెండర్ వీక్షణ",
@@ -1405,19 +1351,16 @@ export const te = {
       insights: "అంతర్దృష్టులు",
       insightsDesc: "ఖర్చు అంతర్దృష్టులు చూడండి",
 
-      // Friends
       viewFriends: "స్నేహితులు",
       viewFriendsDesc: "మీ స్నేహితులను నిర్వహించండి",
       friendActivity: "స్నేహితుల కార్యకలాపం",
       friendActivityDesc: "స్నేహితుల కార్యకలాపాలు చూడండి",
 
-      // Groups
       viewGroups: "సమూహాలు",
       viewGroupsDesc: "ఖర్చు సమూహాలను నిర్వహించండి",
       createGroup: "సమూహం సృష్టించండి",
       createGroupDesc: "కొత్త ఖర్చు సమూహం సృష్టించండి",
 
-      // Settings
       settings: "సెట్టింగ్స్",
       settingsDesc: "యాప్ సెట్టింగ్స్ మరియు ప్రాధాన్యతలు",
       profile: "ప్రొఫైల్",
@@ -1425,18 +1368,15 @@ export const te = {
       notificationSettings: "నోటిఫికేషన్ సెట్టింగ్స్",
       notificationSettingsDesc: "నోటిఫికేషన్ ప్రాధాన్యతలను నిర్వహించండి",
 
-      // Upload
       uploadExpenses: "ఖర్చులు అప్‌లోడ్ చేయండి",
       uploadExpensesDesc: "ఫైల్ నుండి ఖర్చులను బల్క్‌లో అప్‌లోడ్ చేయండి",
       uploadBills: "బిల్లులు అప్‌లోడ్ చేయండి",
       uploadBillsDesc: "ఫైల్ నుండి బిల్లులను బల్క్‌లో అప్‌లోడ్ చేయండి",
 
-      // Chat
       chat: "చాట్",
       chatDesc: "స్నేహితులతో చాట్ తెరవండి",
     },
 
-    // సెట్టింగ్స్ సెర్చ్ ఐటంలు
     settings: {
       keyboardShortcuts: "కీబోర్డ్ షార్ట్‌కట్లు",
       keyboardShortcutsDesc: "కీబోర్డ్ నావిగేషన్ షార్ట్‌కట్లు ప్రారంభించండి",
@@ -1453,7 +1393,6 @@ export const te = {
     },
   },
 
-  // కీబోర్డ్ Alt ఓవర్లే
   keyboard: {
     pressLetter: "ఒక అక్షరం నొక్కండి:",
     escToCancel: "రద్దు చేయడానికి Esc",
@@ -1462,31 +1401,31 @@ export const te = {
     toggleMasking: "మాస్కింగ్",
     search: "వెతకండి",
     help: "సహాయం",
-    // హెడర్ చర్యలు
+
     notifications: "నోటిఫికేషన్లు",
     profile: "ప్రొఫైల్",
-    // నోటిఫికేషన్ ప్యానెల్ చైల్డ్ షార్ట్‌కట్లు
+
     markAllRead: "అన్నీ చదివినట్లు గుర్తించు",
     clearAll: "అన్నీ క్లియర్ చేయి",
     close: "మూసివేయి",
-    // ప్రొఫైల్ డ్రాప్‌డౌన్ చైల్డ్ షార్ట్‌కట్లు
+
     viewProfile: "ప్రొఫైల్ చూడండి",
     settings: "సెట్టింగ్‌లు",
     switchMode: "మోడ్ మార్చు",
     logout: "లాగ్ అవుట్",
-    // మోడల్ షార్ట్‌కట్లు
+
     yes: "అవును",
     no: "కాదు",
     confirm: "నిర్ధారించు",
     cancel: "రద్దు",
-    // ఫ్లో పేజీ షార్ట్‌కట్లు
+
     week: "వారం",
     month: "నెల",
     year: "సంవత్సరం",
     previous: "ముందు",
     next: "తర్వాత",
     flowToggle: "ఫ్లో టాగల్",
-    // ఫ్లో నావిగేషన్ బార్ షార్ట్‌కట్లు (వరుస 1-7)
+
     flowNav1: "నావిగేషన్ 1",
     flowNav2: "నావిగేషన్ 2",
     flowNav3: "నావిగేషన్ 3",
@@ -1676,7 +1615,6 @@ export const te = {
     loginRequired: "స్నేహితులను చూడటానికి లాగిన్ అవ్వండి",
   },
 
-  // Tour
   tour: {
     welcomeTitle: "Welcome to Expensio!",
     welcomeMessage: "Let's take a quick tour to help you get started.",

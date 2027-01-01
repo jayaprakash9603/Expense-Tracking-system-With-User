@@ -41,7 +41,6 @@ const UserManagement = () => {
   const adminCreateEnabled = useFeature(SUB_FEATURE_KEYS.ADMIN_CREATE);
   const adminDeleteEnabled = useFeature(SUB_FEATURE_KEYS.ADMIN_DELETE);
 
-  // Safely access admin state with fallbacks
   const adminState = useSelector((state) => state.admin) || {};
   const users = adminState.users || {
     list: [],
@@ -67,7 +66,6 @@ const UserManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 10;
 
-  // Fetch users when component mounts or filters change
   useEffect(() => {
     dispatch(
       fetchAllUsers({
@@ -80,7 +78,6 @@ const UserManagement = () => {
     );
   }, [dispatch, currentPage, filterStatus, filterRole, searchQuery]);
 
-  // Fetch user stats on mount
   useEffect(() => {
     dispatch(fetchUserStats());
   }, [dispatch]);
@@ -122,12 +119,10 @@ const UserManagement = () => {
     setCurrentPage(1);
   };
 
-  // Use real data from Redux, with fallbacks
   const userList = users.list || [];
   const totalCount = users.totalCount || 0;
   const totalPages = users.totalPages || 1;
 
-  // User stats from API
   const stats = {
     total: userStats?.total || totalCount,
     active: userStats?.active || 0,
@@ -137,7 +132,6 @@ const UserManagement = () => {
 
   const filteredUsers = userList;
 
-  // Prepare data for SharedOverviewCards
   const overviewData = [
     {
       totalUsers: stats.total,
@@ -155,7 +149,7 @@ const UserManagement = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Report Header */}
+
       <ReportHeader
         title="User Management"
         subtitle="Manage user accounts, roles, and permissions"
@@ -170,10 +164,8 @@ const UserManagement = () => {
         stickyBackground="inherit"
       />
 
-      {/* Stats Cards using SharedOverviewCards */}
       <SharedOverviewCards data={overviewData} mode="admin-users" />
 
-      {/* Search and Filter Section */}
       <SectionCard
         title="Search & Filter"
         actions={
@@ -233,7 +225,6 @@ const UserManagement = () => {
         </div>
       </SectionCard>
 
-      {/* Users Table */}
       <SectionCard title={`Users (${totalCount})`} className="mt-6">
         {loading.users && (
           <div className="flex justify-center p-4">
@@ -383,7 +374,6 @@ const UserManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         <div className="flex justify-center p-4">
           <Pagination
             count={totalPages}

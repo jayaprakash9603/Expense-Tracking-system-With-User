@@ -50,7 +50,6 @@ const AuditLogs = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 20;
 
-  // Fetch audit logs on mount and when filters change
   useEffect(() => {
     dispatch(
       fetchAuditLogs({
@@ -64,7 +63,6 @@ const AuditLogs = () => {
     dispatch(fetchAuditStats(filterDate));
   }, [dispatch, currentPage, filterDate]);
 
-  // Handle search with debounce
   useEffect(() => {
     const timer = setTimeout(() => {
       if (searchQuery !== "") {
@@ -121,7 +119,7 @@ const AuditLogs = () => {
   };
 
   const handleExport = async () => {
-    // Export functionality - can be implemented later
+
     console.log("Export audit logs");
   };
 
@@ -147,7 +145,6 @@ const AuditLogs = () => {
     }
   };
 
-  // Prepare data for SharedOverviewCards
   const overviewData = [
     {
       totalLogs: stats?.totalLogs || 0,
@@ -184,7 +181,7 @@ const AuditLogs = () => {
 
   return (
     <AdminPanelContainer>
-      {/* Report Header */}
+
       <ReportHeader
         title="Audit Logs"
         subtitle="Track system activities and user actions"
@@ -205,17 +202,14 @@ const AuditLogs = () => {
         stickyBackground="inherit"
       />
 
-      {/* Error Alert */}
       {error && (
         <Alert severity="error" className="mb-4" onClose={() => {}}>
           {error}
         </Alert>
       )}
 
-      {/* Stats Summary using SharedOverviewCards */}
       <SharedOverviewCards data={overviewData} mode="admin-audit" />
 
-      {/* Filters Section */}
       <SectionCard title="Filters">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <TextField
@@ -255,7 +249,6 @@ const AuditLogs = () => {
         </div>
       </SectionCard>
 
-      {/* Audit Logs Table */}
       <SectionCard title={`Audit Logs (${totalCount || 0})`} className="mt-6">
         {loading ? (
           <div className="flex justify-center items-center py-12">
@@ -347,7 +340,6 @@ const AuditLogs = () => {
               </table>
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center mt-6">
                 <Pagination

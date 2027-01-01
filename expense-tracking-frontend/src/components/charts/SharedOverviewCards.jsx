@@ -36,7 +36,7 @@ const SharedOverviewCards = ({
   const settings = useUserSettings();
   const displayCurrency = currencySymbol || settings.getCurrency().symbol;
   const safe = Array.isArray(data) ? data : [];
-  
+
   const isPayment = mode === "payment";
   const isCategory = mode === "category";
   const isExpenses = mode === "expenses";
@@ -178,41 +178,41 @@ const SharedOverviewCards = ({
 
   return (
     <div style={containerStyle}>
-      <ModernOverviewCard 
-        title="Total Spending" 
-        value={`${displayCurrency}${Number(totalAmount).toLocaleString()}`} 
-        icon={<WalletIcon />} 
-        variant="blue" 
-        percentage={`+${isPayment ? "15.2" : isCategory ? "12.5" : "10.0"}%`} 
-        trend="up" 
-        sparklineData={[10, 15, 12, 18, 25]} 
+      <ModernOverviewCard
+        title="Total Spending"
+        value={`${displayCurrency}${Number(totalAmount).toLocaleString()}`}
+        icon={<WalletIcon />}
+        variant="blue"
+        percentage={`+${isPayment ? "15.2" : isCategory ? "12.5" : "10.0"}%`}
+        trend="up"
+        sparklineData={[10, 15, 12, 18, 25]}
       />
-      <ModernOverviewCard 
-        title={isExpenses ? "Top Expense Name" : isPayment ? "Top Payment Method" : "Top Category"} 
-        value={isExpenses ? topExpenseName : topItem?.[nameKey]} 
-        icon={<EmojiEventsIcon />} 
-        variant="purple" 
-        percentage={`${topPercentage}%`} 
-        trend="up" 
-        sparklineData={[5, 6, 8, 9, 12]} 
+      <ModernOverviewCard
+        title={isExpenses ? "Top Expense Name" : isPayment ? "Top Payment Method" : "Top Category"}
+        value={isExpenses ? topExpenseName : topItem?.[nameKey]}
+        icon={<EmojiEventsIcon />}
+        variant="purple"
+        percentage={`${topPercentage}%`}
+        trend="up"
+        sparklineData={[5, 6, 8, 9, 12]}
       />
-      <ModernOverviewCard 
-        title="Avg Transaction" 
-        value={`${displayCurrency}${Math.round(avgTransactionValue)}`} 
-        icon={<BarChartIcon />} 
-        variant="yellow" 
-        percentage={`-${isPayment ? "3.1" : isCategory ? "5.2" : "4.0"}%`} 
-        trend="down" 
-        sparklineData={[20, 18, 15, 16, 12]} 
+      <ModernOverviewCard
+        title="Avg Transaction"
+        value={`${displayCurrency}${Math.round(avgTransactionValue)}`}
+        icon={<BarChartIcon />}
+        variant="yellow"
+        percentage={`-${isPayment ? "3.1" : isCategory ? "5.2" : "4.0"}%`}
+        trend="down"
+        sparklineData={[20, 18, 15, 16, 12]}
       />
-      <ModernOverviewCard 
-        title="Total Transactions" 
-        value={totalTransactions} 
-        icon={<TagIcon />} 
-        variant="red" 
-        percentage={`+${isPayment ? "12.8" : isCategory ? "8.7" : "9.3"}%`} 
-        trend="up" 
-        sparklineData={[30, 35, 40, 48, 60]} 
+      <ModernOverviewCard
+        title="Total Transactions"
+        value={totalTransactions}
+        icon={<TagIcon />}
+        variant="red"
+        percentage={`+${isPayment ? "12.8" : isCategory ? "8.7" : "9.3"}%`}
+        trend="up"
+        sparklineData={[30, 35, 40, 48, 60]}
       />
     </div>
   );

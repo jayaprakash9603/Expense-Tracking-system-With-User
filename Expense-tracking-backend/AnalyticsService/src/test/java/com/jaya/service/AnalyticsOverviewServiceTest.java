@@ -38,8 +38,6 @@ class AnalyticsOverviewServiceTest {
     private static final String JWT = TestDataFactory.TEST_JWT;
     private static final Integer TARGET_ID = TestDataFactory.TEST_TARGET_ID;
 
-    // ─── Happy Path Tests ───────────────────────────────────────────
-
     @Nested
     @DisplayName("getOverview - happy path")
     class HappyPathTests {
@@ -103,8 +101,6 @@ class AnalyticsOverviewServiceTest {
         }
     }
 
-    // ─── Service Failure Resilience Tests ───────────────────────────
-
     @Nested
     @DisplayName("getOverview - service failure resilience")
     class ServiceFailureTests {
@@ -127,7 +123,7 @@ class AnalyticsOverviewServiceTest {
             assertThat(result).isNotNull();
             assertThat(result.getTotalBudgets()).isZero();
             assertThat(result.getActiveBudgets()).isZero();
-            // Other fields still populated
+
             assertThat(result.getTotalExpenses()).isEqualTo(5000.0);
             assertThat(result.getFriendsCount()).isEqualTo(12);
         }
@@ -150,7 +146,7 @@ class AnalyticsOverviewServiceTest {
             assertThat(result).isNotNull();
             assertThat(result.getFriendsCount()).isZero();
             assertThat(result.getPendingFriendRequests()).isZero();
-            // Budget data still populated
+
             assertThat(result.getTotalBudgets()).isEqualTo(1);
         }
 
@@ -199,8 +195,6 @@ class AnalyticsOverviewServiceTest {
             assertThat(result.getTotalGroups()).isZero();
         }
     }
-
-    // ─── Edge Case Tests ────────────────────────────────────────────
 
     @Nested
     @DisplayName("getOverview - edge cases")
@@ -271,7 +265,6 @@ class AnalyticsOverviewServiceTest {
 
             ApplicationOverviewDTO result = analyticsOverviewService.getOverview(JWT, TARGET_ID);
 
-            // Only the valid Map entry should be converted
             assertThat(result.getTopExpenses()).hasSize(1);
             assertThat(result.getTopExpenses().get(0).getName()).isEqualTo("Test");
         }

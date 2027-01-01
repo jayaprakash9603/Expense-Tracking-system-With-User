@@ -9,32 +9,19 @@ module.exports = {
           {
             name: "axios",
             message:
-              "Import HTTP via @platform or config/api. Direct axios is only allowed under src/platform/http/**.",
-          },
-        ],
-        patterns: [
-          {
-            group: ["@mui/material", "@mui/material/*"],
-            message:
-              "Prefer design-system primitives from components/ui (@ui). Raw MUI is discouraged in new feature code.",
-          },
-        ],
-      },
-    ],
-  },
-  overrides: [
-    {
-      files: ["src/platform/http/**/*.{js,jsx}"],
+              "Import HTTP via @platform or config/api. Direct axios is only allowed under src/platform/http
+
+*.{js,jsx}"],
       rules: {
         "no-restricted-imports": "off",
       },
     },
     {
       files: [
-        "src/features/expenses/**/*.{js,jsx}",
-        "src/features/bills/**/*.{js,jsx}",
-        "src/platform/**/*.{js,jsx}",
-        "src/api/**/*.{js,jsx}",
+        "src/features/expenses*.{js,jsx}",
+        "src/features/bills*.{js,jsx}",
+        "src/platform*.{js,jsx}",
+        "src/api*.{js,jsx}",
       ],
       rules: {
         "no-restricted-imports": [
@@ -52,7 +39,7 @@ module.exports = {
       },
     },
     {
-      files: ["src/features/*/usecases/**/*.{js,jsx}"],
+      files: ["src/features*.{js,jsx}"],
       rules: {
         "no-restricted-imports": [
           "error",
@@ -76,7 +63,7 @@ module.exports = {
       },
     },
     {
-      files: ["src/components/ui/**/*.{js,jsx}"],
+      files: ["src/components/ui*.{js,jsx}"],
       rules: {
         "no-restricted-imports": "off",
       },

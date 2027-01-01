@@ -6,10 +6,6 @@ import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { useMoneyFormatter } from "@/shared/hooks/settings/useMoneyFormatter";
 import { isGainType } from "@/features/expenses/utils/detail/expenseDetailView";
 
-/**
- * Expense list card: tap selects it (reveals edit/delete), name opens the detail page.
- * Mirrors the web ExpenseCard behaviour.
- */
 export function ExpenseCard({ expense, selected = false, onSelect, onOpen, onEdit, onDelete, className }) {
   const { t } = useLanguage();
   const { format } = useMoneyFormatter();

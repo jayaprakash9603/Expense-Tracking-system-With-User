@@ -1,18 +1,3 @@
-/**
- * Shared daily spending aggregation helpers.
- *
- * Produces data compatible with `pages/Dashboard/DailySpendingChart.jsx`.
- *
- * Input expectation:
- * - `buckets`: array of "bucket" objects where each bucket has:
- *    - `name` (label shown in breakdown)
- *    - `expenses`: array of { date, details: { type, amount/netAmount }, ... }
- *
- * Output:
- * - Array of { isoDate, type: 'loss'|'gain', spending, budgetTotals: [{ name, total }] }
- *   (We reuse `budgetTotals` field name because the chart tooltip already supports it.)
- */
-
 const toIsoDay = (value) => {
   if (!value) return null;
   const str = String(value);
@@ -98,8 +83,6 @@ export const buildDailySpendingByBucket = (buckets) => {
       const entry = dayTypeMap.get(key);
       entry.spending += amount;
 
-      // Preserve the full expense object for drilldown and tooltip usage.
-      // Attach the bucket label without mutating the original object.
       if (expense && typeof expense === "object") {
         entry.expenses.push({ ...expense, bucket: bucketKey });
       } else {

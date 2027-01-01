@@ -1,23 +1,9 @@
-/**
- * Transport profiles for the HTTP / realtime adapters.
- * Selected via REACT_APP_TRANSPORT or window.__APP_CONFIG__.transport.
- */
-
 export const TRANSPORT = Object.freeze({
   LIVE: "live",
   SNOW: "snow",
   MOCK: "mock",
 });
 
-/**
- * @typedef {Object} TransportProfile
- * @property {string} id
- * @property {string} label
- * @property {'http'|'simulator'|'in-memory'} kind
- * @property {string|null} defaultBaseUrlEnv
- */
-
-/** @type {Record<string, TransportProfile>} */
 export const TRANSPORT_PROFILES = Object.freeze({
   [TRANSPORT.LIVE]: {
     id: TRANSPORT.LIVE,

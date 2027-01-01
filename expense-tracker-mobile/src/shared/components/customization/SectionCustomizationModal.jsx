@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   LayoutGrid,
   Eye,
@@ -261,11 +262,9 @@ function SectionItem({ section, isSelected, onSelect, onToggle, onMoveUp, onMove
       )}
       onClick={onSelect}
     >
-      <input
-        type="checkbox"
+      <Checkbox
         checked={isSelected}
-        onChange={onSelect}
-        className="h-4 w-4 rounded border-border accent-primary shrink-0"
+        onCheckedChange={() => onSelect()}
         onClick={(e) => e.stopPropagation()}
       />
 

@@ -53,7 +53,7 @@ const KPICard = ({ title, value, subtitle, change, trend, icon, color }) => {
           {subtitle}
         </Typography>
       </CardContent>
-      {/* Slower animated background gradient */}
+
       <div
         className="absolute bottom-0 left-0 right-0 h-1"
         style={{

@@ -21,10 +21,6 @@ public interface DeletionSagaRepository extends JpaRepository<DeletionSaga, Long
             " com.jaya.task.user.service.modal.deletion.DeletionSaga.State.FAILED)")
     Optional<DeletionSaga> findActiveByUserId(@Param("userId") Integer userId);
 
-    /**
-     * Claims sagas whose grace period has elapsed. The pessimistic lock keeps a
-     * single scheduler instance from double-processing when running multiple pods.
-     */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT s FROM DeletionSaga s WHERE s.state = " +
             "com.jaya.task.user.service.modal.deletion.DeletionSaga.State.REQUESTED " +

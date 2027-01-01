@@ -8,16 +8,6 @@ import { useTheme } from "../../../hooks/useTheme";
 import { DENSITY, SEMANTIC } from "@shared/theme/tokens";
 import AppTextField from "../TextField/AppTextField";
 
-/**
- * AppDatePicker — theme-aware date input (MUI X DatePicker with TextField fallback).
- *
- * @example
- * <AppDatePicker
- *   label="Due date"
- *   value={date}
- *   onChange={(v) => setDate(v)}
- * />
- */
 const AppDatePicker = React.forwardRef(
   (
     {

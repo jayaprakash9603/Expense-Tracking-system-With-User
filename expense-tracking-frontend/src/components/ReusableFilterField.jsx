@@ -7,34 +7,6 @@ import dayjs from "dayjs";
 import PropTypes from "prop-types";
 import { useTheme } from "../hooks/useTheme";
 
-/**
- * ReusableFilterField - A unified component for filter fields (TextField, Select, Date)
- *
- * Features:
- * - Consistent theme-aware styling across all input types
- * - Support for TextField, Select, and Date inputs
- * - Grid layout support for paired fields
- * - Icon adornments with consistent accent color
- * - Minimal height: 56px for all field types (matches ReusableAutocomplete)
- * - Production-ready with proper prop validation
- *
- * @param {string} type - Field type: "text", "number", "date", "select"
- * @param {string} label - Field label
- * @param {any} value - Field value
- * @param {function} onChange - Change handler
- * @param {string} placeholder - Placeholder text (for TextField)
- * @param {Array} options - Select options [{value, label}] (for Select)
- * @param {React.Element} startAdornment - Icon or element at start
- * @param {React.Element} endAdornment - Icon or element at end
- * @param {object} inputProps - Additional native input props (min, max, step, etc.)
- * @param {object} InputProps - Additional MUI InputProps
- * @param {boolean} fullWidth - Full width (default: true)
- * @param {string} size - Size: "small", "medium" (default: "medium")
- * @param {boolean} required - Required field
- * @param {boolean} disabled - Disabled state
- * @param {object} sx - Additional MUI sx styles
- * @param {object} gridProps - Grid item props for responsive layout {xs, sm, md}
- */
 const ReusableFilterField = ({
   type = "text",
   label = "",
@@ -56,7 +28,6 @@ const ReusableFilterField = ({
 }) => {
   const { colors, mode } = useTheme();
 
-  // Theme-aware styling functions
   const getBaseFieldStyles = () => ({
     "& .MuiOutlinedInput-root": {
       minHeight: 56,
@@ -93,7 +64,6 @@ const ReusableFilterField = ({
     ...sx,
   });
 
-  // Merge custom InputProps with startAdornment
   const mergedInputProps = {
     ...InputProps,
     ...(startAdornment && {
@@ -106,7 +76,6 @@ const ReusableFilterField = ({
     }),
   };
 
-  // Render TextField for text, number, email types
   const renderTextField = () => (
     <TextField
       size={size}
@@ -125,7 +94,6 @@ const ReusableFilterField = ({
     />
   );
 
-  // Render MUI DatePicker for date type
   const renderDatePicker = () => (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DatePicker
@@ -190,7 +158,6 @@ const ReusableFilterField = ({
     </LocalizationProvider>
   );
 
-  // Render Select for dropdown
   const renderSelect = () => (
     <AppSelect
       label={label}
@@ -216,7 +183,6 @@ const ReusableFilterField = ({
     />
   );
 
-  // Choose renderer based on type
   const renderField = () => {
     if (type === "select") {
       return renderSelect();
@@ -227,7 +193,6 @@ const ReusableFilterField = ({
     return renderTextField();
   };
 
-  // Wrap in Grid if gridProps provided
   if (gridProps) {
     return (
       <Grid item {...gridProps}>

@@ -6,18 +6,12 @@ import { useTheme } from "../../hooks/useTheme";
 import { useFeature } from "../../hooks/useFeature";
 import { SUB_FEATURE_KEYS } from "../../config/featureCatalog";
 
-/**
- * Button to share selected expenses via QR code.
- * Appears when expenses are selected in multi-select mode.
- * Navigates to the CreateSharePage with pre-selected items.
- * Passes return route info to navigate back to the same state.
- */
 const ShareSelectedButton = ({
   count = 0,
   selectedItems = [],
   resourceType = "EXPENSE",
   disabled = false,
-  // Optional: pass current flow state for return navigation
+
   returnRouteState = null,
 }) => {
   const { colors } = useTheme();
@@ -27,12 +21,12 @@ const ShareSelectedButton = ({
 
   const handleOpenSharePage = () => {
     if (count > 0) {
-      // Navigate to create share page with pre-selected items and return route info
+
       navigate("/my-shares/create", {
         state: {
           preSelectedType: resourceType,
           preSelectedItems: selectedItems,
-          // Pass return route info for back navigation
+
           returnRoute: location.pathname,
           returnRouteState: returnRouteState,
         },

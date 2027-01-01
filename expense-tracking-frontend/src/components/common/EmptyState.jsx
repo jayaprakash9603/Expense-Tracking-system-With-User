@@ -1,16 +1,3 @@
-/**
- * =============================================================================
- * EmptyState - Reusable Empty State Component
- * =============================================================================
- *
- * A flexible empty state component for when no data is available.
- * Supports different variants and customizable content.
- *
- * @author Expense Tracking System
- * @version 1.0
- * =============================================================================
- */
-
 import React from "react";
 import { Box, Typography, Button } from "@mui/material";
 import {
@@ -22,10 +9,6 @@ import {
 } from "@mui/icons-material";
 import { useTheme } from "../../hooks/useTheme";
 
-// =============================================================================
-// Preset Icons
-// =============================================================================
-
 const PRESET_ICONS = {
   inbox: InboxIcon,
   search: SearchIcon,
@@ -34,22 +17,6 @@ const PRESET_ICONS = {
   folder: FolderIcon,
 };
 
-// =============================================================================
-// Component
-// =============================================================================
-
-/**
- * EmptyState - Displays when no data is available
- * @param {Object} props
- * @param {React.ReactNode} props.icon - Custom icon component or preset name
- * @param {string} props.title - Main title text
- * @param {string} props.description - Description text
- * @param {React.ReactNode} props.action - Action button or component
- * @param {string} props.actionText - Text for default action button
- * @param {Function} props.onAction - Handler for default action button
- * @param {string} props.variant - Preset variant (search, shares, friends, etc.)
- * @param {Object} props.sx - Additional styles
- */
 const EmptyState = ({
   icon,
   title,
@@ -62,7 +29,6 @@ const EmptyState = ({
 }) => {
   const { colors } = useTheme();
 
-  // Get icon component
   const getIcon = () => {
     if (!icon && !variant) return InboxIcon;
     if (typeof icon === "string" && PRESET_ICONS[icon]) {
@@ -71,7 +37,6 @@ const EmptyState = ({
     if (React.isValidElement(icon)) return () => icon;
     if (icon) return icon;
 
-    // Default icons based on variant
     switch (variant) {
       case "search":
         return SearchIcon;
@@ -84,7 +49,6 @@ const EmptyState = ({
     }
   };
 
-  // Get default content based on variant
   const getDefaultContent = () => {
     switch (variant) {
       case "search":

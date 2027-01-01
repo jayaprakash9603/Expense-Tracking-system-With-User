@@ -1,9 +1,3 @@
-/**
- * Non-color design tokens — spacing, radius, typography, elevation, z-index, motion.
- * Color tokens remain in config/themeTokens.js + config/colorPalettes.js and are
- * reconciled here via SEMANTIC_COLORS (single error/success source of truth).
- */
-
 export const SPACING = Object.freeze({
   0: "0px",
   0.5: "2px",
@@ -82,7 +76,6 @@ export const MOTION = Object.freeze({
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
 });
 
-/** Canonical semantic colors — prefer these over ad-hoc hex. */
 export const SEMANTIC = Object.freeze({
   success: "#22c55e",
   successLight: "#4ade80",

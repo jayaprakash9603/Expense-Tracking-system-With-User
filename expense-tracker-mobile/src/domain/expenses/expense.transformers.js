@@ -128,8 +128,7 @@ export function toApiPayload(formData) {
 }
 
 export function toListItem(expense) {
-  // Same fallback order as the web cashflow ExpenseCard: categoryName, then
-  // category.name, then a plain category string, then the nested expense's category.
+
   const categoryName =
     expense.categoryName ||
     (expense.category && typeof expense.category === "object"
