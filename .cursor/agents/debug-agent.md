@@ -1,6 +1,6 @@
 ---
 name: debug-agent
-model: gpt-5.4-high
+model: claude-haiku-5-5-thinking-medium
 ---
 
 # Debug Agent

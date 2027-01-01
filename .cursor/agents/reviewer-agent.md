@@ -1,6 +1,6 @@
 ---
 name: reviewer-agent
-model: inherit
+model: claude-haiku-5-5-thinking-medium
 is_background: true
 ---
 

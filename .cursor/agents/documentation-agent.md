@@ -1,6 +1,6 @@
 ---
 name: documentation-agent
-model: gpt-5.3-codex-fast
+model: claude-haiku-5-5-thinking-medium
 ---
 
 # Documentation Agent

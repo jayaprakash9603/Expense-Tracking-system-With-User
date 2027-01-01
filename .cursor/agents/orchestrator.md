@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-model: kimi-k2.5
+model: claude-haiku-5-5-thinking-medium
 ---
 
 # Orchestrator Agent

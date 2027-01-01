@@ -1,6 +1,6 @@
 ---
 name: refactor-agent
-model: gemini-3.1-pro
+model: claude-haiku-5-5-thinking-medium
 ---
 
 # Refactor Agent

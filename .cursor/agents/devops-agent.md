@@ -1,6 +1,6 @@
 ---
 name: devops-agent
-model: gpt-5.3-codex
+model: claude-haiku-5-5-thinking-medium
 ---
 
 # DevOps Agent

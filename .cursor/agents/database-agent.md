@@ -1,6 +1,6 @@
 ---
 name: database-agent
-model: gemini-3.1-pro
+model: gpt-5.6-luna-medium
 ---
 
 # Database Agent
