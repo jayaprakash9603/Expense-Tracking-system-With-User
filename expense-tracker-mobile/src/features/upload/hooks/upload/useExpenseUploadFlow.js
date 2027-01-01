@@ -19,6 +19,7 @@ import {
   prepareExpenseEntries,
 } from "@/features/upload/utils/expenseRows";
 import { expenseApi } from "@/infrastructure/api/expenseApi";
+import { jobApi } from "@/infrastructure/api/jobApi";
 import { fetchExpensesAction } from "@/redux/expenses/expenses.actions";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
@@ -35,9 +36,9 @@ export function useExpenseUploadFlow({ targetId = "" }) {
   const parseFile = useCallback(
     (file, onProgress) =>
       runTrackedParse({
-        startJob: () => expenseApi.uploadTracked(buildExcelFormData(file), targetId),
-        pollProgress: (jobId) => expenseApi.pollUploadProgress(jobId),
-        fetchResult: (jobId) => expenseApi.fetchUploadResult(jobId),
+        startJob: () => expenseApi.uploadV1(buildExcelFormData(file), targetId),
+        pollProgress: (jobId) => jobApi.get(jobId),
+        fetchResult: (jobId) => jobApi.results(jobId),
         onProgress,
       }),
     [targetId],
@@ -94,8 +95,8 @@ export function useExpenseUploadFlow({ targetId = "" }) {
     }
     const payload = buildExpensePayload(entries);
     const result = await run({
-      startJob: () => expenseApi.createMultipleTracked(payload, targetId),
-      pollProgress: (jobId) => expenseApi.pollSaveProgress(jobId),
+      startJob: () => expenseApi.createMultipleV1(payload, targetId),
+      pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {
       dispatch(fetchExpensesAction());

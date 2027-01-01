@@ -11,7 +11,7 @@ import { MFA_BACKUP_CODE_LENGTH, OTP_LENGTH } from "../../constants/authFlow";
 import { resolveAuthMessage } from "../../utils/resolveAuthMessage";
 import { resolvePostLoginPath } from "../../utils/loginFlowNavigation";
 import { AuthFormHeader } from "../common/AuthFormHeader";
-import { OtpCodeInput } from "../common/OtpCodeInput";
+import { TotpCodeInput } from "../common/TotpCodeInput";
 import { authAlertClassName, authInputClassName, authPrimaryButtonClassName } from "./authFormClasses";
 
 const normalizeBackupCode = (rawValue) => rawValue.replace(/-/g, "").toUpperCase();
@@ -106,7 +106,7 @@ export function MfaVerificationForm({ mfaToken, email }) {
         </form>
       ) : (
         <div className="space-y-5">
-          <OtpCodeInput
+          <TotpCodeInput
             value={authenticatorCode}
             onChange={setAuthenticatorCode}
             onComplete={(completeCode) => verifyWithCode(completeCode, false)}

@@ -2,6 +2,7 @@ package com.jaya.common.error;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -89,6 +90,12 @@ public class ApiError implements Serializable {
 
 
     private Map<String, Object> metadata;
+
+    /** v1 alias; errorCode remains for legacy consumers. */
+    @JsonProperty("code")
+    public String getCode() {
+        return errorCode;
+    }
 
     
     

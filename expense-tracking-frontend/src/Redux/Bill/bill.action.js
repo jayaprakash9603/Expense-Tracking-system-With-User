@@ -305,16 +305,33 @@ export const resetBillsState = () => ({
   type: RESET_BILLS_STATE,
 });
 
+import { submitJob, pollJobProgress } from "../../platform/jobs/jobIntegration";
+
 // Bulk: start a tracked save for bills and return jobId
 export const startTrackedSaveBills = (bills, targetId) => async () => {
-  const { data } = await api.post(`/api/bills/add-multiple/tracked`, bills, {
-    params: { targetId: targetId || "" },
-  });
-  return data?.jobId;
+  try {
+    const job = await submitJob("BULK_BILL_UPLOAD", { bills, targetId }, { idempotencyKey: `upload-${Date.now()}` });
+    return job?.jobId;
+  } catch (error) {
+    console.warn("Job API failed, falling back to legacy tracked upload", error);
+    const { data } = await api.post(`/api/bills/add-multiple/tracked`, bills, {
+      params: { targetId: targetId || "" },
+    });
+    return data?.jobId;
+  }
 };
 
 // Bulk: poll progress for a bills jobId
 export const pollBillsSaveProgress = async (jobId) => {
+  try {
+    const jobStatus = await pollJobProgress(jobId);
+    if (jobStatus && jobStatus.status) {
+      return jobStatus;
+    }
+  } catch (error) {
+    // Fallback to legacy
+  }
+
   const { data } = await api.get(`/api/bills/add-multiple/progress/${jobId}`);
   return data; // { jobId, total, processed, percent, status, message }
 };

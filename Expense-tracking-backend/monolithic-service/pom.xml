@@ -167,6 +167,19 @@
             <artifactId>expense-common-library</artifactId>
             <version>1.0.2</version>
         </dependency>
+
+        <!-- Durable job domain is included in monolith mode as a library. -->
+        <dependency>
+            <groupId>com.jaya</groupId>
+            <artifactId>Job-Service</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
         
         <!-- Domain Service Modules (built as libraries for monolithic mode) -->
         <!-- User Service -->

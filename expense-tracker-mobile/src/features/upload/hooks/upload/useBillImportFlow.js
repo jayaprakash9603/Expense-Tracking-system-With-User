@@ -19,6 +19,7 @@ import {
   getExcelFileError,
 } from "@/features/upload/utils/excelFile";
 import { billApi } from "@/infrastructure/api/billApi";
+import { jobApi } from "@/infrastructure/api/jobApi";
 import { fetchBillsAction } from "@/redux/bills/bills.actions";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
@@ -103,7 +104,7 @@ export function useBillImportFlow({ targetId = "" }) {
     resetProgress();
     setFeedback({ status: "loading", message: t("upload.status.uploadingBills") });
 
-    const { data, error } = await billApi.importExcel(buildExcelFormData(file), targetId);
+    const { data, error } = await billApi.importExcelV1(buildExcelFormData(file), targetId);
     setUploading(false);
 
     if (error) {
@@ -132,8 +133,8 @@ export function useBillImportFlow({ targetId = "" }) {
       return { success: false, message: t("upload.errors.nothingToSave") };
     }
     const result = await run({
-      startJob: () => billApi.createMultipleTracked(bills, targetId),
-      pollProgress: (jobId) => billApi.pollSaveProgress(jobId),
+      startJob: () => billApi.createMultipleV1(bills, targetId),
+      pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {
       // Clear the preview so a second tap cannot re-import the same bills.

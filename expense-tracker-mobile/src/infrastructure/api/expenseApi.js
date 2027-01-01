@@ -2,6 +2,8 @@ import { api } from "@/config/api";
 import { optionalTargetParams } from "@/infrastructure/api/apiUtils";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
 
+import { v1Api } from "@/infrastructure/api/v1Client";
+
 export const expenseApi = {
   getAll: (params) => safeApiCall(() => api.get("/api/expenses/fetch-expenses", { params })),
   getPaginated: (params) => safeApiCall(() => api.get("/api/expenses/fetch-expenses-paginated", { params })),
@@ -12,11 +14,9 @@ export const expenseApi = {
       }),
     ),
   create: (data, targetId = "") =>
-    safeApiCall(() =>
-      api.post("/api/expenses/add-expense", data, {
-        params: targetId ? { targetId } : undefined,
-      }),
-    ),
+    v1Api.post("/api/v1/expenses", { items: [data], processingMode: "AUTO" }, {
+      params: targetId ? { targetId } : undefined,
+    }),
   update: (id, data, targetId = "") =>
     safeApiCall(() =>
       api.put(`/api/expenses/edit-expense/${id}`, data, {
@@ -61,6 +61,10 @@ export const expenseApi = {
         params: optionalTargetParams(targetId),
       }),
     ),
+  createMultipleV1: (data, targetId = "") =>
+    v1Api.post("/api/v1/expenses", data, {
+      params: optionalTargetParams(targetId),
+    }),
   uploadTracked: (formData, targetId = "") =>
     safeApiCall(() =>
       api.post("/api/expenses/upload/tracked", formData, {
@@ -68,6 +72,11 @@ export const expenseApi = {
         params: optionalTargetParams(targetId),
       }),
     ),
+  uploadV1: (formData, targetId = "") =>
+    v1Api.post("/api/v1/expenses/imports", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+      params: optionalTargetParams(targetId),
+    }),
   pollUploadProgress: (jobId) => safeApiCall(() => api.get(`/api/expenses/upload/tracked/progress/${jobId}`)),
   fetchUploadResult: (jobId) => safeApiCall(() => api.get(`/api/expenses/upload/tracked/result/${jobId}`)),
   pollSaveProgress: (jobId) => safeApiCall(() => api.get(`/api/expenses/add-multiple/progress/${jobId}`)),

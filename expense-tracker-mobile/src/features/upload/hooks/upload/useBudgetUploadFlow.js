@@ -15,6 +15,7 @@ import {
 } from "@/features/upload/utils/budgetRows";
 import { buildExcelFormData } from "@/features/upload/utils/excelFile";
 import { budgetApi } from "@/infrastructure/api/budgetApi";
+import { jobApi } from "@/infrastructure/api/jobApi";
 import { fetchBudgetsAction } from "@/redux/budgets/budgets.actions";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
@@ -28,7 +29,7 @@ export function useBudgetUploadFlow({ targetId = "" }) {
 
   const parseFile = useCallback(
     async (file) => {
-      const { data, error } = await budgetApi.importExcel(buildExcelFormData(file), targetId);
+      const { data, error } = await budgetApi.importExcelV1(buildExcelFormData(file), targetId);
       if (error) return { data: null, error };
       setSkippedRows(Number(data?.skippedRows) || 0);
       return { data: data?.budgets ?? [], error: null };
@@ -76,8 +77,8 @@ export function useBudgetUploadFlow({ targetId = "" }) {
     }
 
     const result = await run({
-      startJob: () => budgetApi.createMultipleTracked(buildBudgetPayload(rows), targetId),
-      pollProgress: (jobId) => budgetApi.pollSaveProgress(jobId),
+      startJob: () => budgetApi.createMultipleV1(buildBudgetPayload(rows), targetId),
+      pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {
       dispatch(fetchBudgetsAction());

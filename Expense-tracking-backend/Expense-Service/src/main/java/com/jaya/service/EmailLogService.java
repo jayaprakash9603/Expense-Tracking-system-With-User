@@ -107,5 +107,43 @@ public class EmailLogService {
     public List<EmailLog> getLogsFromLast5Minutes(UserDTO UserDTO) {
         return getLogsFromLastNMinutes(5,UserDTO);
     }
+
+    public List<EmailLog> query(String window, Integer year, Integer month, Integer day,
+                                Integer amount, UserDTO user) {
+        String normalized = window == null ? "all" : window.trim().toLowerCase();
+        return switch (normalized) {
+            case "all" -> getAllEmailLogs(user);
+            case "current-month" -> getLogsForCurrentMonth(user);
+            case "last-month" -> getLogsForLastMonth(user);
+            case "current-year" -> getLogsForCurrentYear(user);
+            case "last-year" -> getLogsForLastYear(user);
+            case "current-week" -> getLogsForCurrentWeek(user);
+            case "last-week" -> getLogsForLastWeek(user);
+            case "today" -> getLogsForToday(user);
+            case "last-5-minutes" -> getLogsFromLast5Minutes(user);
+            case "last-minutes" -> getLogsFromLastNMinutes(requiredAmount(normalized, amount), user);
+            case "last-hours" -> getLogsFromLastNHours(requiredAmount(normalized, amount), user);
+            case "last-days" -> getLogsFromLastNDays(requiredAmount(normalized, amount), user);
+            case "last-seconds" -> getLogsFromLastNSeconds(requiredAmount(normalized, amount), user);
+            case "year" -> getLogsForSpecificYear(required(year, "year"), user);
+            case "month" -> getLogsForSpecificMonth(required(year, "year"),
+                    required(month, "month"), user);
+            case "day" -> getLogsForSpecificDay(required(year, "year"),
+                    required(month, "month"), required(day, "day"), user);
+            default -> throw new IllegalArgumentException("Unsupported email-log window: " + window);
+        };
+    }
+
+    private int requiredAmount(String window, Integer amount) {
+        if (amount == null || amount < 1) {
+            throw new IllegalArgumentException("amount is required for window " + window);
+        }
+        return amount;
+    }
+
+    private int required(Integer value, String name) {
+        if (value == null) throw new IllegalArgumentException(name + " is required");
+        return value;
+    }
 }
 

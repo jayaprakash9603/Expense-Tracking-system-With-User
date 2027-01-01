@@ -15,6 +15,7 @@ import {
   removePaymentRow,
 } from "@/features/upload/utils/paymentRows";
 import { paymentMethodApi } from "@/infrastructure/api/paymentMethodApi";
+import { jobApi } from "@/infrastructure/api/jobApi";
 import { fetchPaymentMethodsAction } from "@/redux/paymentMethods/paymentMethods.actions";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 
@@ -28,7 +29,7 @@ export function usePaymentUploadFlow({ targetId = "" }) {
 
   const parseFile = useCallback(
     async (file) => {
-      const { data, error } = await paymentMethodApi.importExcel(buildExcelFormData(file), targetId);
+      const { data, error } = await paymentMethodApi.importExcelV1(buildExcelFormData(file), targetId);
       if (error) return { data: null, error };
       setSkippedRows(Number(data?.skippedRows) || 0);
       return { data: data?.paymentMethods ?? [], error: null };
@@ -76,8 +77,8 @@ export function usePaymentUploadFlow({ targetId = "" }) {
     }
 
     const result = await run({
-      startJob: () => paymentMethodApi.createMultipleTracked(buildPaymentPayload(rows), targetId),
-      pollProgress: (jobId) => paymentMethodApi.pollSaveProgress(jobId),
+      startJob: () => paymentMethodApi.createMultipleV1(buildPaymentPayload(rows), targetId),
+      pollProgress: (jobId) => jobApi.get(jobId),
     });
     if (result.success) {
       dispatch(fetchPaymentMethodsAction(targetId));

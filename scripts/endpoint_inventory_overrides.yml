@@ -1,0 +1,13 @@
+# Human-reviewed endpoint annotations consumed by the discovery workflow.
+# Source scanning must never infer that a route is unused from frontend absence.
+endpoints: []
+
+rules:
+  - name: "verify indirect consumers"
+    appliesTo:
+      - "Feign clients"
+      - "scheduled jobs"
+      - "Kafka consumers/producers"
+      - "Automation and Postman catalogs"
+      - "external integration contracts"
+    action: "keep unresolved until evidence is reviewed"

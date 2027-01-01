@@ -5,7 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { ExpenseCard } from "@/features/expenses/components/list/ExpenseCard";
-import { formatPaymentMethodLabel } from "@/domain/expenses/expense.transformers";
+import { formatPaymentMethodLabel } from "@/shared/utils/payment/formatPaymentMethodLabel";
 import { FlowExpenseCardsSkeleton } from "./skeletons";
 import { FlowExpenseNameSearch } from "@/shared/components/form/FlowExpenseNameSearch";
 import { getFuzzyMatchIndices } from "@/shared/utils/fuzzy/expenseFuzzyUtils";
@@ -721,7 +721,10 @@ export function FlowExpenseCards({
               <div className="flex-1 h-0.5 bg-gradient-to-l from-transparent to-primary/40" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 items-start">
+            {/* Column count follows the available width: every card is at least 220px
+                wide and they share the row equally, so cards keep a consistent size
+                on every screen (1 on phones, more on larger screens). */}
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 items-start">
               {group.expenses.map((expense) => {
                 const cardId = expense.id ?? expense.expenseId;
                 return (

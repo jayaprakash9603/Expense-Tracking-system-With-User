@@ -43,6 +43,13 @@ spring:
         order_inserts: true
         order_updates: true
 
+  # The domain-service JARs each carry their own Flyway namespace. In a
+  # monolith those migrations are merged onto one classpath and contain
+  # colliding versions (for example, multiple V2 files). The monolith uses
+  # Hibernate's schema update against its consolidated database instead.
+  flyway:
+    enabled: false
+
   # Kafka configuration (optional in monolithic mode)
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}

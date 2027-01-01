@@ -1,0 +1,16 @@
+com\jaya\job\repository\JobArtifactRepositoryLegacy.class
+com\jaya\job\repository\JobErrorRepositoryLegacy.class
+com\jaya\job\model\JobResult.class
+com\jaya\job\repository\JobRepository.class
+com\jaya\job\service\JobRecoveryScheduler.class
+com\jaya\job\repository\JobResultRepository.class
+com\jaya\job\model\Job.class
+com\jaya\job\model\JobStatus.class
+com\jaya\job\repository\JobOutboxRepository.class
+com\jaya\job\model\JobOutbox.class
+com\jaya\job\model\JobArtifact.class
+com\jaya\job\model\JobError.class
+com\jaya\job\repository\JobArtifactRepository.class
+com\jaya\job\repository\JobResultRepositoryLegacy.class
+com\jaya\job\service\JobOutboxPublisher.class
+com\jaya\job\repository\JobErrorRepository.class

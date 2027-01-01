@@ -23,7 +23,7 @@ import java.util.Map;
 import static java.util.Objects.requireNonNull;
 
 @Service("expenseEmailService")
-public class EmailService {
+public class EmailService implements com.jaya.common.email.EmailService {
 
     @Autowired
     private JavaMailSender mailSender;
@@ -36,14 +36,42 @@ public class EmailService {
     private static final String BASE_TEMPLATE_PATH = "templates/email/base-template.html";
     private static final int MAX_LOG_TEXT_LENGTH = 2000;
 
+    @Override
+    public void send(com.jaya.common.email.EmailRequest request) {
+        if (request == null || request.getRecipients() == null) {
+            throw new IllegalArgumentException("Email recipients are required");
+        }
+        Map<String, ByteArrayResource> attachments = new HashMap<>();
+        if (request.getAttachments() != null) {
+            request.getAttachments().forEach(a -> attachments.put(a.getFileName(),
+                    new ByteArrayResource(a.getContent() == null ? new byte[0] : a.getContent())));
+        }
+        for (String recipient : request.getRecipients()) {
+            try {
+                if (attachments.isEmpty()) {
+                    sendEmail(recipient, request.getSubject(), request.getBody());
+                } else {
+                    sendEmailWithAttachments(recipient, request.getSubject(), request.getBody(), attachments);
+                }
+            } catch (MessagingException ex) {
+                throw new IllegalStateException("Email delivery failed", ex);
+            }
+        }
+    }
+
     private String truncateForLog(String content) {
-        if (content == null) {
-            return null;
-        }
-        if (content.length() <= MAX_LOG_TEXT_LENGTH) {
-            return content;
-        }
-        return content.substring(0, MAX_LOG_TEXT_LENGTH);
+        return content == null ? null : "[REDACTED]";
+    }
+
+    public void sendEmail(String to, String subject, String text) throws MessagingException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, false, StandardCharsets.UTF_8.name());
+        helper.setFrom("jjayaprakash2002@gmail.com");
+        helper.setTo(to);
+        helper.setSubject(subject);
+        helper.setText(text == null ? "" : text, text != null && text.trim().startsWith("<"));
+        mailSender.send(message);
+        logger.debug("Email sent successfully to {}", to);
     }
 
     public void sendEmailWithAttachment(String to, String subject, String text, ByteArrayResource attachment, String attachmentFilename) throws MessagingException {

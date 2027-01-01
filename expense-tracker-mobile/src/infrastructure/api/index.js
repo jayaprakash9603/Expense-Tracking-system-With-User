@@ -17,3 +17,5 @@ export { activityApi } from "./activityApi";
 export { storyApi } from "./storyApi";
 export { analyticsApi } from "./analyticsApi";
 export { searchApi } from "./searchApi";
+export { jobApi } from "./jobApi";
+export { emailApi } from "./emailApi";

@@ -44,6 +44,7 @@ public final class CommonConstants {
         public static final String X_TRACE_ID = "X-Trace-Id";
         public static final String X_SERVICE_NAME = "X-Service-Name";
         public static final String X_SERVICE_TOKEN = "X-Service-Token";
+        public static final String IDEMPOTENCY_KEY = "Idempotency-Key";
         public static final String CONTENT_TYPE = "Content-Type";
         public static final String APPLICATION_JSON = "application/json";
 
@@ -71,6 +72,7 @@ public final class CommonConstants {
     
 
     public static final class Pagination {
+        /** Legacy callers use zero-based pages; v1 adapters normalize their public page value. */
         public static final int DEFAULT_PAGE = 0;
         public static final int DEFAULT_SIZE = 20;
         public static final int MAX_SIZE = 100;

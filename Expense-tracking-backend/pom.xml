@@ -28,6 +28,7 @@
         <module>Search-Service</module>
         <module>Story-Service</module>
         <module>Event-Service</module>
+        <module>Job-Service</module>
     </modules>
 
     <properties>
@@ -78,6 +79,7 @@
                 <module>Search-Service</module>
                 <module>Story-Service</module>
                 <module>Event-Service</module>
+                <module>Job-Service</module>
                 <module>eureka-server</module>
                 <module>Gateway</module>
             </modules>
@@ -102,6 +104,7 @@
                 <module>Search-Service</module>
                 <module>Story-Service</module>
                 <module>Event-Service</module>
+                <module>Job-Service</module>
                 <module>monolithic-service</module>
             </modules>
         </profile>

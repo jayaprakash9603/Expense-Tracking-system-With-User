@@ -12,6 +12,7 @@
  * @property {AbortSignal} [signal]
  * @property {boolean} [skipAuth]
  * @property {string} [responseType]
+ * @property {string} [idempotencyKey]
  * @property {any} [data]           Alias for body (axios compat)
  * @property {Record<string, any>} [params] Alias for query (axios compat)
  *

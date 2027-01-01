@@ -571,20 +571,40 @@ export const saveExpenses = (expenses, targetId) => {
   };
 };
 
+import { submitJob, pollJobProgress } from "../../platform/jobs/jobIntegration";
+
 // Start a tracked bulk save and return jobId
 export const startTrackedSaveExpenses = (expenses, targetId) => async () => {
-  const { data } = await api.post(
-    `/api/expenses/add-multiple/tracked`,
-    expenses,
-    {
-      params: { targetId: targetId || "" },
-    },
-  );
-  return data?.jobId;
+  try {
+    // Attempt to use the new Job API
+    const job = await submitJob("BULK_EXPENSE_UPLOAD", { expenses, targetId }, { idempotencyKey: `upload-${Date.now()}` });
+    return job?.jobId;
+  } catch (error) {
+    // Fallback to legacy endpoint if Job API not yet fully rolled out
+    console.warn("Job API failed, falling back to legacy tracked upload", error);
+    const { data } = await api.post(
+      `/api/expenses/add-multiple/tracked`,
+      expenses,
+      {
+        params: { targetId: targetId || "" },
+      },
+    );
+    return data?.jobId;
+  }
 };
 
 // Poll progress for a jobId; returns the ProgressStatus
 export const pollSaveProgress = async (jobId) => {
+  try {
+    // Attempt standard job status
+    const jobStatus = await pollJobProgress(jobId);
+    if (jobStatus && jobStatus.status) {
+      return jobStatus;
+    }
+  } catch (error) {
+    // Ignore and fallback
+  }
+
   const { data } = await api.get(
     `/api/expenses/add-multiple/progress/${jobId}`,
   );

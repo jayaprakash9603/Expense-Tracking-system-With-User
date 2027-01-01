@@ -2,6 +2,8 @@ import { api } from "@/config/api";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
 import { optionalTargetParams } from "@/infrastructure/api/apiUtils";
 
+import { v1Api } from "@/infrastructure/api/v1Client";
+
 export const budgetApi = {
   getAll: (params) => safeApiCall(() => api.get("/api/budgets", { params })),
   getById: (id, targetId = "") =>
@@ -11,11 +13,9 @@ export const budgetApi = {
       }),
     ),
   create: (data, targetId = "") =>
-    safeApiCall(() =>
-      api.post("/api/budgets", data, {
+    v1Api.post("/api/v1/budgets", { items: [data], processingMode: "AUTO" }, {
         params: optionalTargetParams(targetId),
       }),
-    ),
   update: (id, data, targetId = "") =>
     safeApiCall(() =>
       api.put(`/api/budgets/${id}`, data, {
@@ -54,12 +54,21 @@ export const budgetApi = {
         params: optionalTargetParams(targetId),
       }),
     ),
+  importExcelV1: (formData, targetId = "") =>
+    v1Api.post("/api/v1/budgets/imports", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+      params: optionalTargetParams(targetId),
+    }),
   createMultipleTracked: (data, targetId = "") =>
     safeApiCall(() =>
       api.post("/api/budgets/add-multiple/tracked", data, {
         params: optionalTargetParams(targetId),
       }),
     ),
+  createMultipleV1: (data, targetId = "") =>
+    v1Api.post("/api/v1/budgets", data, {
+      params: optionalTargetParams(targetId),
+    }),
   pollSaveProgress: (jobId) => safeApiCall(() => api.get(`/api/budgets/add-multiple/progress/${jobId}`)),
   getFilteredReport: (params) =>
     safeApiCall(() => api.get("/api/budgets/all-with-expenses/detailed/filtered", { params })),

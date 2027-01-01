@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service("userEmailService")
-public class EmailService {
+public class EmailService implements com.jaya.common.email.EmailService {
 
     @Autowired
     private JavaMailSender mailSender;
@@ -27,6 +27,33 @@ public class EmailService {
     private EmailLogRepository emailLogRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
+
+    @Override
+    public void send(com.jaya.common.email.EmailRequest request) {
+        if (request == null || request.getRecipients() == null) {
+            throw new IllegalArgumentException("Email recipients are required");
+        }
+        for (String recipient : request.getRecipients()) {
+            try {
+                MimeMessage message = mailSender.createMimeMessage();
+                MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+                helper.setTo(recipient);
+                helper.setSubject(request.getSubject());
+                helper.setText(request.getBody() == null ? "" : request.getBody(),
+                        request.getBody() != null && request.getBody().trim().startsWith("<"));
+                if (request.getAttachments() != null) {
+                    for (com.jaya.common.email.EmailAttachment attachment : request.getAttachments()) {
+                        helper.addAttachment(attachment.getFileName(),
+                                new ByteArrayResource(attachment.getContent() == null
+                                        ? new byte[0] : attachment.getContent()));
+                    }
+                }
+                mailSender.send(message);
+            } catch (MessagingException ex) {
+                throw new IllegalStateException("Email delivery failed", ex);
+            }
+        }
+    }
 
     public void sendEmailWithAttachment(String to, String subject, String text, ByteArrayResource attachment,
             String attachmentFilename) throws MessagingException {

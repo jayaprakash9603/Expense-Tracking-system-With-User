@@ -4,7 +4,7 @@ import { AppButton } from "@/shared/components/form/AppButton";
 import { Alert, AlertDescription, Button, Input } from "@/shared/components/app-shadcn";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { OTP_LENGTH } from "@/features/auth/constants/authFlow";
-import { OtpCodeInput } from "@/features/auth/components/common/OtpCodeInput";
+import { TotpCodeInput } from "@/features/auth/components/common/TotpCodeInput";
 import { MfaNotice } from "./MfaNotice";
 
 const METHOD = Object.freeze({ AUTHENTICATOR: "authenticator", PASSWORD: "password" });
@@ -71,7 +71,7 @@ export function MfaDisableDialog({ open, onOpenChange, isWorking, serverError, o
         {useAuthenticator ? (
           <div className="space-y-2">
             <p className="text-center text-sm text-muted-foreground">{t("mfaSetup.authenticatorCode")}</p>
-            <OtpCodeInput value={otp} onChange={setOtp} disabled={isWorking} />
+            <TotpCodeInput value={otp} onChange={setOtp} disabled={isWorking} />
           </div>
         ) : (
           <div className="space-y-2">

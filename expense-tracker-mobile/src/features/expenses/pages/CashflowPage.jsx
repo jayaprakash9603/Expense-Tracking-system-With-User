@@ -1,5 +1,8 @@
-import React, { useMemo, useCallback } from "react";
+import React, { useMemo, useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { deleteExpenseAction } from "@/redux/expenses/expenses.actions";
+import { ExpenseDeleteDialog } from "../components/dialogs/ExpenseDeleteDialog";
 import {
   FlowPageLayout,
   FlowExpenseCards,
@@ -17,14 +20,33 @@ import { FLOW_BAR_CHART_MARGIN, FLOW_PAGE_CHART_HEIGHT } from "@/config/chart/ch
 
 export function CashflowPage() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { t } = useLanguage();
   const [viewMode, setViewMode] = useFlowViewMode("cashflow");
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const isChartView = viewMode === "chart";
   const {
     activeRange, setActiveRange, rangeLabel, flowTab, setFlowTab,
     goNext, goPrev, resetOffset, rangeOptions, loading,
-    chartData, cardData, totals, chartConfig,
+    chartData, cardData, totals, chartConfig, refresh,
   } = useCashflowData();
+
+  const handleEdit = useCallback(
+    (expense) => {
+      if (expense?.id != null) navigate(`/expenses/edit/${expense.id}`);
+    },
+    [navigate],
+  );
+
+  const handleConfirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    await dispatch(deleteExpenseAction(deleteTarget.id));
+    setDeleting(false);
+    setDeleteTarget(null);
+    refresh?.();
+  }, [deleteTarget, dispatch, refresh]);
 
   const barDataKeys = useMemo(() => {
     if (flowTab === "inflow") return ["income"];
@@ -61,6 +83,7 @@ export function CashflowPage() {
   );
 
   return (
+    <>
     <FlowPageLayout
       activeRange={activeRange}
       setActiveRange={setActiveRange}
@@ -104,11 +127,22 @@ export function CashflowPage() {
           loading={loading}
           flowTab={flowTab}
           onCardClick={(expense) => navigate(`/expenses/${expense.id}`)}
+          onEdit={handleEdit}
+          onDelete={setDeleteTarget}
           className="h-full"
           showSearch
         />
       }
     />
+
+      <ExpenseDeleteDialog
+        open={!!deleteTarget}
+        expense={deleteTarget}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        loading={deleting}
+      />
+    </>
   );
 }
 

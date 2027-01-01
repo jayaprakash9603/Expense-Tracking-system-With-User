@@ -22,6 +22,10 @@ spring:
       enabled: false
     gateway:
       routes:
+        - id: JOB-SERVICE
+          uri: ${JOB_SERVICE_URL:http://localhost:6011}
+          predicates:
+            - Path=/api/v1/jobs/**
         # Admin Audit Logs & Reports - More specific routes must come before general /api/admin/**
         - id: ADMIN-AUDIT-SERVICE
           uri: ${AUDIT_SERVICE_URL:http://localhost:6004}
@@ -51,7 +55,7 @@ spring:
         - id: BUDGET-SERVICE
           uri: ${BUDGET_SERVICE_URL:http://localhost:6005}
           predicates:
-            - Path= /api/budgets/**
+            - Path= /api/budgets/**, /api/v1/budgets/**
         - id: CHAT-SERVICE
           uri: ${CHAT_SERVICE_URL:http://localhost:7001}
           predicates:
@@ -63,15 +67,15 @@ spring:
         - id: PAYMENT-SERVICE
           uri: ${PAYMENT_SERVICE_URL:http://localhost:6006}
           predicates:
-            - Path= /api/payment-methods/**
+            - Path= /api/payment-methods/**, /api/v1/payment-methods/**
         - id: CATEGORY-SERVICE
           uri: ${CATEGORY_SERVICE_URL:http://localhost:6008}
           predicates:
-            - Path= /api/categories/**
+            - Path= /api/categories/**, /api/v1/categories/**
         - id: BILL-SERVICE
           uri: ${BILL_SERVICE_URL:http://localhost:6007}
           predicates:
-            - Path= /api/bills/**
+            - Path= /api/bills/**, /api/v1/bills/**
         - id: AUDIT-SERVICE
           uri: ${AUDIT_SERVICE_URL:http://localhost:6004}
           predicates:
@@ -79,7 +83,7 @@ spring:
         - id: EXPENSE-TRACKING-SYSTEM
           uri: ${EXPENSE_TRACKING_SERVICE_URL:http://localhost:6000}
           predicates:
-            - Path=/api/expenses/**, /api/settings/**, /daily-summary/**, /api/investment/**, /api/bulk/**
+            - Path=/api/expenses/**, /api/v1/expenses/**, /api/v1/emails/**, /api/v1/email-logs/**, /api/settings/**, /daily-summary/**, /api/investment/**, /api/bulk/**
         - id: NOTIFICATION-SERVICE
           uri: ${NOTIFICATION_SERVICE_URL:http://localhost:6003}
           predicates:

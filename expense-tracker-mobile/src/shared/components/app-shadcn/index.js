@@ -78,6 +78,7 @@ export { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 export { Checkbox } from "@/components/ui/checkbox";
 export { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 export { Switch } from "@/components/ui/switch";
+export { OTPField, OTPFieldInput, OTPFieldSeparator } from "@/components/ui/otp-field";
 export {
   Select,
   SelectGroup,

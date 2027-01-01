@@ -77,7 +77,9 @@ export const createHttpErrorHandler = ({ tokenPort, isCanceled } = {}) => {
 
     if (error?.response) {
       const { status } = error.response;
+      // Standard envelope normalization: try nested error.message, then message, then fallback
       const responseMessage =
+        error.response.data?.error?.message ||
         error.response.data?.message ||
         error.response.data?.error ||
         "An unexpected error occurred.";

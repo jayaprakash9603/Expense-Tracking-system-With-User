@@ -100,6 +100,10 @@ export const createAxiosHttpAdapter = ({
       });
     }
 
+    if (req.idempotencyKey) {
+      req.headers = { ...req.headers, "Idempotency-Key": req.idempotencyKey };
+    }
+
     const response = await instance.request({
       url,
       method,
@@ -111,10 +115,17 @@ export const createAxiosHttpAdapter = ({
       responseType: req.responseType,
     });
 
+    // Standard envelope unwrapping if the backend returns { success: true, data: ... }
+    const responseData =
+      response.data && typeof response.data === 'object' && 'success' in response.data && 'data' in response.data
+        ? response.data.data
+        : response.data;
+
     return {
-      data: response.data,
+      data: responseData,
       status: response.status,
       headers: response.headers,
+      raw: response.data,
     };
   };
 

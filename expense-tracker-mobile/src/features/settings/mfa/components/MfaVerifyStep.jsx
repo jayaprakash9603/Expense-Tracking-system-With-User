@@ -4,7 +4,7 @@ import { AppButton } from "@/shared/components/form/AppButton";
 import { Alert, AlertDescription, Button } from "@/shared/components/app-shadcn";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { OTP_LENGTH } from "@/features/auth/constants/authFlow";
-import { OtpCodeInput } from "@/features/auth/components/common/OtpCodeInput";
+import { TotpCodeInput } from "@/features/auth/components/common/TotpCodeInput";
 
 export function MfaVerifyStep({ isWorking, serverError, onBack, onVerify }) {
   const { t } = useLanguage();
@@ -28,7 +28,7 @@ export function MfaVerifyStep({ isWorking, serverError, onBack, onVerify }) {
         </Alert>
       ) : null}
 
-      <OtpCodeInput value={code} onChange={setCode} onComplete={onVerify} disabled={isWorking} autoFocus />
+      <TotpCodeInput value={code} onChange={setCode} onComplete={onVerify} disabled={isWorking} autoFocus />
 
       <p className="text-xs text-muted-foreground">{t("mfaSetup.codeRefreshNote")}</p>
 
