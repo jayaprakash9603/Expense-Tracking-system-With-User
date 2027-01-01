@@ -310,6 +310,8 @@ analytics:
   service:
     url: http://localhost:${server.port}
 search:
+  timeout-ms: 10000
+  aggregate-timeout-ms: 15000
   service:
     url: http://localhost:${server.port}
 story:
@@ -347,6 +349,9 @@ GROUP_SERVICE_URL: http://localhost:${server.port}
 ANALYTICS_USER_SERVICE_URL: http://localhost:${server.port}
 
 TASK_SERVICE_URL: http://localhost:${server.port}
+
+job-service:
+  url: http://localhost:${server.port}
 
 common-library:
   internal-service-auth:

@@ -1,5 +1,6 @@
 package com.jaya.repository;
 
+import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.domain.Page;
@@ -125,8 +126,8 @@ public interface ExpenseRepository extends JpaRepository<Expense, Integer> {
                         "LOWER(d.comments) LIKE LOWER(:query) OR " +
                         "LOWER(d.paymentMethod) LIKE LOWER(:query)) " +
                         "ORDER BY e.date DESC")
-        List<ExpenseSearchDTO> searchExpensesFuzzyWithLimit(@Param("userId") Integer userId,
-                        @Param("query") String query);
+        Slice<ExpenseSearchDTO> searchExpensesFuzzyPage(@Param("userId") Integer userId,
+                        @Param("query") String query, Pageable pageable);
 
         @Query("SELECT SUM(ed.netAmount) FROM ExpenseDetails ed WHERE LOWER(ed.expenseName) = LOWER(:expenseName)")
         Double getTotalExpenseByName(@Param("expenseName") String expenseName);

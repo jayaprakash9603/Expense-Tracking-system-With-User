@@ -520,11 +520,12 @@ public class ExpenseController extends BaseExpenseController {
     public ResponseEntity<List<ExpenseSearchDTO>> searchExpensesFuzzy(
             @RequestParam String query,
             @RequestParam(defaultValue = "20") int limit,
+            @RequestParam(defaultValue = "0") int offset,
             @RequestHeader(ExpenseConstants.AUTH_HEADER) String jwt,
             @RequestParam(required = false) Integer targetId) throws Exception {
 
         UserDTO targetUser = getTargetUserWithPermission(jwt, targetId, false);
-        List<ExpenseSearchDTO> expenses = expenseService.searchExpensesFuzzy(targetUser.getId(), query, limit);
+        List<ExpenseSearchDTO> expenses = expenseService.searchExpensesFuzzy(targetUser.getId(), query, limit, offset);
         return ResponseEntity.ok(expenses);
     }
 

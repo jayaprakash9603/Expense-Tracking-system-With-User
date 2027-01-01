@@ -36,6 +36,7 @@ public class SearchResultDTO {
         BILL,
         PAYMENT_METHOD,
         FRIEND,
+        GROUP,
         USER,
         ACTION,
         REPORT,

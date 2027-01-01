@@ -1421,15 +1421,18 @@ public class ExpenseQueryServiceImpl implements ExpenseQueryService {
     }
 
     @Override
-    public List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit) {
+    public List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit, int offset) {
         if (query == null || query.trim().isEmpty()) {
             return java.util.Collections.emptyList();
         }
 
+        int pageSize = Math.max(1, limit);
+        int pageNumber = Math.max(0, offset) / pageSize;
         String subsequencePattern = convertToSubsequencePattern(query.trim());
-        List<ExpenseSearchDTO> results = expenseRepository.searchExpensesFuzzyWithLimit(userId, subsequencePattern);
 
-        return results.stream().limit(limit).collect(Collectors.toList());
+        return expenseRepository
+                .searchExpensesFuzzyPage(userId, subsequencePattern, PageRequest.of(pageNumber, pageSize))
+                .getContent();
     }
 
     private String convertToSubsequencePattern(String query) {

@@ -660,8 +660,8 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit) {
-        return expenseQueryService.searchExpensesFuzzy(userId, query, limit);
+    public List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit, int offset) {
+        return expenseQueryService.searchExpensesFuzzy(userId, query, limit, offset);
     }
 }
 

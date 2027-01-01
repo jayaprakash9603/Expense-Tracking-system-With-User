@@ -78,13 +78,15 @@ public class UniversalSearchService {
                 .bills(Collections.emptyList())
                 .paymentMethods(Collections.emptyList())
                 .friends(Collections.emptyList())
+                .groups(Collections.emptyList())
                 .users(Collections.emptyList());
 
         List<CompletableFuture<Void>> futures = new ArrayList<>();
+        int fetchLimit = offset + limit;
 
         if ("ADMIN".equalsIgnoreCase(mode)) {
-            futures.add(searchUsers(query, limit, offset, authToken)
-                    .thenAccept(results -> responseBuilder.users(results)));
+            futures.add(searchUsers(query, fetchLimit, 0, authToken)
+                    .thenAccept(results -> responseBuilder.users(paginate(results, offset, limit))));
         } else {
             Set<String> sectionsToSearch = parseSections(request.getSections());
 
@@ -94,28 +96,33 @@ public class UniversalSearchService {
             }
 
             if (sectionsToSearch.contains("budgets") || sectionsToSearch.isEmpty()) {
-                futures.add(searchBudgets(query, limit, offset, authToken, request.getTargetId())
-                        .thenAccept(results -> responseBuilder.budgets(results)));
+                futures.add(searchBudgets(query, fetchLimit, 0, authToken, request.getTargetId())
+                        .thenAccept(results -> responseBuilder.budgets(paginate(results, offset, limit))));
             }
 
             if (sectionsToSearch.contains("categories") || sectionsToSearch.isEmpty()) {
-                futures.add(searchCategories(query, limit, offset, authToken, request.getTargetId())
-                        .thenAccept(results -> responseBuilder.categories(results)));
+                futures.add(searchCategories(query, fetchLimit, 0, authToken, request.getTargetId())
+                        .thenAccept(results -> responseBuilder.categories(paginate(results, offset, limit))));
             }
 
             if (sectionsToSearch.contains("bills") || sectionsToSearch.isEmpty()) {
-                futures.add(searchBills(query, limit, offset, authToken, request.getTargetId())
-                        .thenAccept(results -> responseBuilder.bills(results)));
+                futures.add(searchBills(query, fetchLimit, 0, authToken, request.getTargetId())
+                        .thenAccept(results -> responseBuilder.bills(paginate(results, offset, limit))));
             }
 
             if (sectionsToSearch.contains("payment_methods") || sectionsToSearch.isEmpty()) {
-                futures.add(searchPaymentMethods(query, limit, offset, authToken, request.getTargetId())
-                        .thenAccept(results -> responseBuilder.paymentMethods(results)));
+                futures.add(searchPaymentMethods(query, fetchLimit, 0, authToken, request.getTargetId())
+                        .thenAccept(results -> responseBuilder.paymentMethods(paginate(results, offset, limit))));
             }
 
             if (sectionsToSearch.contains("friends") || sectionsToSearch.isEmpty()) {
-                futures.add(searchFriends(query, limit, offset, authToken)
-                        .thenAccept(results -> responseBuilder.friends(results)));
+                futures.add(searchFriends(query, fetchLimit, 0, authToken)
+                        .thenAccept(results -> responseBuilder.friends(paginate(results, offset, limit))));
+            }
+
+            if (sectionsToSearch.contains("groups") || sectionsToSearch.isEmpty()) {
+                futures.add(searchGroups(query, fetchLimit, authToken)
+                        .thenAccept(results -> responseBuilder.groups(paginate(results, offset, limit))));
             }
         }
 
@@ -139,6 +146,13 @@ public class UniversalSearchService {
                 response.getExecutionTimeMs(), response.getTotalResults());
 
         return response;
+    }
+
+    private <T> List<T> paginate(List<T> items, int offset, int limit) {
+        return items.stream()
+                .skip(offset)
+                .limit(limit)
+                .collect(Collectors.toList());
     }
 
     private long resolveAggregateTimeoutMs() {
@@ -340,6 +354,58 @@ public class UniversalSearchService {
                     return Mono.just(Collections.emptyList());
                 })
                 .toFuture();
+    }
+
+    private CompletableFuture<List<SearchResultDTO>> searchGroups(
+            String query, int limit, String authToken) {
+
+        return webClient.get()
+                .uri(friendshipServiceUrl + "/api/groups/search", uriBuilder -> uriBuilder
+                        .queryParam("query", query)
+                        .queryParam("page", 0)
+                        .queryParam("size", limit)
+                        .build())
+                .header(HttpHeaders.AUTHORIZATION, authToken)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {
+                })
+                .timeout(Duration.ofMillis(searchTimeoutMs))
+                .map(groups -> mapGroupResults(groups, limit))
+                .onErrorResume(e -> {
+                    log.error("Error searching groups: {}", e.getMessage());
+                    return Mono.just(Collections.emptyList());
+                })
+                .toFuture();
+    }
+
+    private List<SearchResultDTO> mapGroupResults(List<Map<String, Object>> groups, int limit) {
+        return groups.stream()
+                .limit(limit)
+                .map(group -> {
+                    Integer totalMembers = group.get("totalMembers") instanceof Number
+                            ? ((Number) group.get("totalMembers")).intValue()
+                            : 0;
+                    String description = (String) group.get("description");
+
+                    Map<String, Object> metadata = new HashMap<>();
+                    metadata.put("description", description);
+                    metadata.put("totalMembers", totalMembers);
+                    metadata.put("currentUserRole", group.get("currentUserRole"));
+                    metadata.put("totalExpenses", group.get("totalExpenses"));
+
+                    String subtitle = description != null && !description.isEmpty()
+                            ? description
+                            : totalMembers + (totalMembers == 1 ? " member" : " members");
+
+                    return SearchResultDTO.builder()
+                            .id(String.valueOf(group.get("id")))
+                            .type(SearchResultType.GROUP)
+                            .title((String) group.getOrDefault("name", "Group"))
+                            .subtitle(subtitle)
+                            .metadata(metadata)
+                            .build();
+                })
+                .collect(Collectors.toList());
     }
 
     private CompletableFuture<List<SearchResultDTO>> searchUsers(

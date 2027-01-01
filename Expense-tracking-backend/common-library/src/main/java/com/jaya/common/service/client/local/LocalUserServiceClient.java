@@ -27,21 +27,22 @@ public class LocalUserServiceClient implements IUserServiceClient {
 
     private Object getUserService() {
         if (userService == null) {
-            try {
-
-                userService = applicationContext.getBean("userServiceImpl");
-            } catch (Exception e) {
-                log.warn("Could not find userServiceImpl, trying UserService class", e);
-                try {
-                    userService = applicationContext.getBean(
-                        Class.forName("com.jaya.task.user.service.service.UserService"));
-                } catch (ClassNotFoundException ex) {
-                    log.error("UserService class not found", ex);
-                    throw new RuntimeException("UserService not available in monolithic mode", ex);
-                }
-            }
+            userService = resolveUserService();
         }
         return userService;
+    }
+
+    private Object resolveUserService() {
+        if (applicationContext.containsBean("userServiceImpl")) {
+            return applicationContext.getBean("userServiceImpl");
+        }
+        try {
+            return applicationContext.getBean(
+                    Class.forName("com.jaya.task.user.service.service.UserService"));
+        } catch (ClassNotFoundException ex) {
+            log.error("UserService class not found", ex);
+            throw new RuntimeException("UserService not available in monolithic mode", ex);
+        }
     }
 
     private Object getUserRepository() {

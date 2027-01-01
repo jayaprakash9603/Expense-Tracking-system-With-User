@@ -86,6 +86,6 @@ public interface ExpenseQueryService {
 
     String getMostFrequentValue(List<Expense> expenses, String fieldName);
 
-    List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit);
+    List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit, int offset);
 }
 

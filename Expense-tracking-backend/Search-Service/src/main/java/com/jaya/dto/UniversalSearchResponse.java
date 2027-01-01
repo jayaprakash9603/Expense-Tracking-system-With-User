@@ -37,6 +37,9 @@ public class UniversalSearchResponse {
     private List<SearchResultDTO> friends = new ArrayList<>();
 
     @Builder.Default
+    private List<SearchResultDTO> groups = new ArrayList<>();
+
+    @Builder.Default
     private List<SearchResultDTO> users = new ArrayList<>();
 
     private long executionTimeMs;
@@ -48,6 +51,7 @@ public class UniversalSearchResponse {
                 (bills != null ? bills.size() : 0) +
                 (paymentMethods != null ? paymentMethods.size() : 0) +
                 (friends != null ? friends.size() : 0) +
+                (groups != null ? groups.size() : 0) +
                 (users != null ? users.size() : 0);
     }
 }

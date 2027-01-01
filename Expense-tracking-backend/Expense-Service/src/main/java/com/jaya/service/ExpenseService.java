@@ -288,6 +288,6 @@ public interface ExpenseService {
         List<Map<String, Object>> getDailySpendingByDateRange(Integer userId, LocalDate fromDate, LocalDate toDate,
                         String type);
 
-        List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit);
+        List<ExpenseSearchDTO> searchExpensesFuzzy(Integer userId, String query, int limit, int offset);
 }
 
