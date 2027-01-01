@@ -6,8 +6,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-// @RestController is required so Spring MVC registers /api/config/features as a handler.
-// Without it the bean exists but GET /api/config/features returns "No static resource".
 @RestController
 @RequestMapping("/api/config")
 public class FeatureConfigController {

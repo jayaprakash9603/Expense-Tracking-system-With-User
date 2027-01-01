@@ -21,7 +21,6 @@ public class FeatureDormancyAutoConfiguration {
         log.info("Feature dormancy auto-configuration enabled");
     }
 
-    // Skipped when a component-scanned FeatureConfigController already exists (e.g. monolith scanning com.jaya)
     @Bean
     @ConditionalOnMissingBean(FeatureConfigController.class)
     public FeatureConfigController featureConfigController(FeatureFlagProperties properties) {
