@@ -98,8 +98,9 @@ export const registerUserAction = (loginData) => async (dispatch) => {
 
   if (error) {
     const errKey = error.message || "auth.errors.registrationFailed";
+    const fieldErrors = error.raw?.response?.data?.fieldErrors ?? [];
     dispatch({ type: LOGIN_FAILURE, payload: errKey });
-    return { success: false, error: errKey };
+    return { success: false, error: errKey, fieldErrors };
   }
 
   dispatch({ type: LOGIN_SUCCESS, payload: null });

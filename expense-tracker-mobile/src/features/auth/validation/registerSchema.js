@@ -3,7 +3,7 @@ import * as Yup from "yup";
 export const STRICT_EMAIL_REGEX =
   /^(?!.*\.{2})[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@(?!(?:[0-9]{1,3}\.){3}[0-9]{1,3}$)(?!-)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,9}$/;
 
-const SAFE_NAME_REGEX = /^[A-Za-z][A-Za-z'\- ]*$/;
+const NAME_LETTERS_ONLY_REGEX = /^[A-Za-z]+$/;
 
 const PASSWORD_SYMBOL_REGEX = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/;
 
@@ -19,13 +19,15 @@ export const registerSchema = Yup.object({
   firstName: Yup.string()
     .transform((v) => (v == null ? v : String(v).trim()))
     .required("auth.validation.firstNameRequired")
-    .test("safe-first-name", "auth.validation.nameInvalid", (v) => !v || SAFE_NAME_REGEX.test(v))
-    .max(20, "auth.validation.firstNameTooLong"),
+    .min(2, "auth.validation.firstNameMinLength")
+    .max(20, "auth.validation.firstNameTooLong")
+    .test("letters-only-first-name", "auth.validation.nameInvalid", (v) => !v || NAME_LETTERS_ONLY_REGEX.test(v)),
   lastName: Yup.string()
     .transform((v) => (v == null ? v : String(v).trim()))
     .required("auth.validation.lastNameRequired")
-    .test("safe-last-name", "auth.validation.nameInvalid", (v) => !v || SAFE_NAME_REGEX.test(v))
-    .max(20, "auth.validation.lastNameTooLong"),
+    .min(2, "auth.validation.lastNameMinLength")
+    .max(20, "auth.validation.lastNameTooLong")
+    .test("letters-only-last-name", "auth.validation.nameInvalid", (v) => !v || NAME_LETTERS_ONLY_REGEX.test(v)),
   email: Yup.string()
     .transform((v) => (v == null ? v : String(v).trim()))
     .required("auth.validation.emailRequired")

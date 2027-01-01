@@ -7,6 +7,10 @@ import { registerSchema, registerInitialValues } from "../../validation/register
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { toast } from "@/shared/components/overlay/AppToast";
 import { useRegisterEmailAvailability } from "../../hooks/useRegisterEmailAvailability";
+import {
+  applyRegisterFieldErrors,
+  formatRegisterFieldErrors,
+} from "../../utils/registerServerErrors";
 import { RegisterFormFields } from "./RegisterFormFields";
 
 const sanitizeName = (s) => s?.replace(/[<>]/g, "").trim();
@@ -19,7 +23,8 @@ export function RegisterForm() {
   const { emailAvailabilityMessage, clearEmailAvailability, verifyEmailAvailable } =
     useRegisterEmailAvailability(t);
 
-  const handleSubmit = async (values, { setSubmitting }) => {
+  const handleSubmit = async (values, helpers) => {
+    const { setSubmitting } = helpers;
     setServerError("");
     const emailOk = await verifyEmailAvailable(values.email);
     if (!emailOk) {
@@ -40,6 +45,9 @@ export function RegisterForm() {
         redirectUrl ? t("auth.register.successWithRedirect") : t("auth.register.success"),
       );
       navigate("/login");
+    } else if (result.fieldErrors?.length) {
+      applyRegisterFieldErrors(result.fieldErrors, helpers);
+      setServerError(formatRegisterFieldErrors(result.fieldErrors, t));
     } else {
       setServerError(result.error);
     }

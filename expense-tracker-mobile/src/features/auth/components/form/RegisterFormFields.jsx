@@ -44,7 +44,7 @@ export function RegisterFormFields({
       {bannerError ? (
         <Alert variant="destructive" className={authAlertClassName}>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription className="m-0">{bannerError}</AlertDescription>
+          <AlertDescription className="m-0 whitespace-pre-line">{bannerError}</AlertDescription>
         </Alert>
       ) : null}
 

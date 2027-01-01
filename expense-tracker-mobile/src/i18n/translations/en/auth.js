@@ -118,7 +118,7 @@ export default {
       lastNameRequired: "Last name is required",
       lastNameMinLength: "Last name must be at least 2 characters",
       lastNameTooLong: "Last name is too long",
-      nameInvalid: "Invalid characters in name",
+      nameInvalid: "Name should contain only letters (A-Z)",
       passwordNeedNumber: "Password must contain a number",
       passwordNeedLetter: "Password must contain a letter",
       passwordNeedSymbol: "Password must contain a symbol",
