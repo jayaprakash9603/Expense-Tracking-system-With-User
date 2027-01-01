@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { flattenActionTree, SEARCH_MODES } from "../data/actions";
 import { GROUP_ORDER, buildFlattenedGroups } from "../utils/ranking";
@@ -32,11 +32,14 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
   const [remoteLoading, setRemoteLoading] = useState(false);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
+  const searchVersionRef = useRef(0);
+  const loadingMoreRef = useRef(false);
   const [recentIds, setRecentIds] = useState(() => getRecentActionIds());
   const [frequencyMap, setFrequencyMap] = useState(() => getActionFrequencyMap());
   const [commandStack, setCommandStack] = useState([{ id: "root", title: "All Commands" }]);
 
   useEffect(() => {
+    searchVersionRef.current += 1;
     const normalizedQuery = query.trim();
     if (normalizedQuery.length < MIN_REMOTE_QUERY_LENGTH) {
       setRemoteActions([]);
@@ -107,10 +110,12 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
 
   const loadMore = useCallback(async () => {
     const normalizedQuery = query.trim();
-    if (normalizedQuery.length < MIN_REMOTE_QUERY_LENGTH || remoteLoading || !hasMore) {
+    if (normalizedQuery.length < MIN_REMOTE_QUERY_LENGTH || loadingMoreRef.current || !hasMore) {
       return;
     }
 
+    const version = searchVersionRef.current;
+    loadingMoreRef.current = true;
     setRemoteLoading(true);
     try {
       const nextPage = page + 1;
@@ -120,6 +125,8 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
         limit: REMOTE_SEARCH_LIMIT,
         offset: nextPage * REMOTE_SEARCH_LIMIT,
       });
+
+      if (version !== searchVersionRef.current) return;
 
       let sections = response?.sections || [];
       if (!sections.length && response) {
@@ -145,9 +152,10 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
     } catch (error) {
       console.error("Search remote error:", error);
     } finally {
-      setRemoteLoading(false);
+      loadingMoreRef.current = false;
+      if (version === searchVersionRef.current) setRemoteLoading(false);
     }
-  }, [query, currentMode, searchRemote, currencySymbol, remoteLoading, hasMore, page]);
+  }, [query, currentMode, searchRemote, currencySymbol, hasMore, page]);
 
   const rootActions = useMemo(() => {
     if (!query.trim()) return baseActions;
@@ -186,6 +194,7 @@ export function useCommandPalette({ currentRoute, onNavigate, baseActions = [], 
   }, [defaultGrouped, query, searchedGrouped]);
 
   const closePalette = useCallback(() => {
+    searchVersionRef.current += 1;
     setIsOpen(false);
     setQuery("");
     setRemoteActions([]);

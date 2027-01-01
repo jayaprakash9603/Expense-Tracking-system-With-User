@@ -62,6 +62,10 @@ export function mapBackendSectionsToActions(sections, currencySymbol = "$") {
         amount: metadata?.amount != null ? (metadata.amount < 0 ? `-${currencySymbol}${Math.abs(metadata.amount).toFixed(2)}` : `${currencySymbol}${metadata.amount.toFixed(2)}`) : null,
         date: metadata?.date,
         isGain: metadata?.type?.toLowerCase() === "gain",
+        categoryName: metadata?.categoryName,
+        categoryIcon: metadata?.categoryIcon,
+        categoryColor: metadata?.categoryColor,
+        paymentMethod: metadata?.paymentMethod,
       };
     });
   });

@@ -32,10 +32,11 @@ export function UniversalSearchHost() {
   }, [currentMode]);
 
   const searchRemote = useCallback(
-    async ({ query, limit, mode }) =>
+    async ({ query, limit, offset, mode }) =>
       universalSearchService.search({
         query,
         limit,
+        offset,
         mode,
       }),
     [],

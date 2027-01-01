@@ -1,7 +1,10 @@
 import React from "react";
 import { formatDate } from "@/shared/utils/format/dateUtils";
 import { AppIcon } from "@/shared/components/display/AppIcon";
+import { MappedEntityIcon } from "@/shared/components/icons";
+import { formatPaymentMethodName, normalizePaymentMethod } from "@/domain/shared/paymentMethod.utils";
 import { resolveSearchIcon, resolveSearchTypeIcon } from "../data/searchIcons";
+import { DEFAULT_META_ACCENT, resolvePaymentMethodAccent } from "../data/paymentMethodAccents";
 
 function highlightText(text, query) {
   if (!query?.trim() || !text) return text;
@@ -71,13 +74,53 @@ function highlightText(text, query) {
   return <span>{parts}</span>;
 }
 
+function MetaChip({ accent, icon, children }) {
+  return (
+    <span
+      className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
+      style={{ borderColor: `${accent}55`, backgroundColor: `${accent}1a`, color: accent }}
+    >
+      {icon}
+      <span className="truncate">{children}</span>
+    </span>
+  );
+}
+
+function ExpenseMetaChips({ action }) {
+  const paymentValue = normalizePaymentMethod(action.paymentMethod);
+  const categoryAccent = action.categoryColor || DEFAULT_META_ACCENT;
+  const paymentAccent = resolvePaymentMethodAccent(paymentValue);
+
+  return (
+    <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1.5">
+      {action.categoryName ? (
+        <MetaChip
+          accent={categoryAccent}
+          icon={<MappedEntityIcon variant="category" value={action.categoryIcon} renderMode="bare" />}
+        >
+          {action.categoryName}
+        </MetaChip>
+      ) : null}
+      {paymentValue ? (
+        <MetaChip
+          accent={paymentAccent}
+          icon={<MappedEntityIcon variant="paymentMethod" value={paymentValue} renderMode="bare" />}
+        >
+          {formatPaymentMethodName(paymentValue)}
+        </MetaChip>
+      ) : null}
+    </div>
+  );
+}
+
 export function ResultItem({ action, isActive, onClick, onMouseEnter, query, itemRef }) {
   const hasChildren = Array.isArray(action.children) && action.children.length > 0;
   const ActionIcon = action.icon
     ? resolveSearchIcon(action.icon)
     : resolveSearchTypeIcon(action.type);
 
-  const isExpenseLike = action.type === "EXPENSE" || action.type === "BILL";
+  const isExpense = action.type === "EXPENSE";
+  const isExpenseLike = isExpense || action.type === "BILL";
   const amount = action.amount;
   const date = action.date ? formatDate(action.date) : null;
   const isGain = action.isGain;
@@ -99,9 +142,13 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
         <p className="truncate text-sm font-medium text-foreground">
           {highlightText(action.name, query)}
         </p>
-        <p className="truncate text-xs text-muted-foreground mt-0.5">
-          {action.subtitle ? highlightText(action.subtitle, query) : `${action.section} · ${action.category}`}
-        </p>
+        {isExpense ? (
+          <ExpenseMetaChips action={action} />
+        ) : (
+          <p className="truncate text-xs text-muted-foreground mt-0.5">
+            {action.subtitle ? highlightText(action.subtitle, query) : `${action.section} · ${action.category}`}
+          </p>
+        )}
       </div>
 
       {isExpenseLike && (amount || date) && (
@@ -119,7 +166,7 @@ export function ResultItem({ action, isActive, onClick, onMouseEnter, query, ite
         </div>
       )}
 
-      {action.type && action.type !== "ACTION" && (
+      {action.type && action.type !== "ACTION" && action.type !== "EXPENSE" && (
         <span className="rounded-md bg-primary/10 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-primary shrink-0 ml-2">
           {action.type.replace("_", " ")}
         </span>

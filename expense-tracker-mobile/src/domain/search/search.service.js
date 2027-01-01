@@ -67,10 +67,11 @@ function normalizeSectionItems(items, fallbackType) {
 }
 
 export const universalSearchService = {
-  async search({ query, limit = 20, mode = "USER", sections } = {}) {
+  async search({ query, limit = 20, offset = 0, mode = "USER", sections } = {}) {
     const { data, error } = await searchApi.search({
       query,
       limit,
+      offset,
       mode,
       sections,
     });
