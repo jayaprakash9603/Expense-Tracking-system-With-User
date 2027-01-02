@@ -54,13 +54,15 @@ const DEFAULT_VARIANT = {
   accentClassName: "bg-border",
 };
 
+const TOAST_VIEWPORT_Z_INDEX = "z-[10000]";
+
 const VIEWPORT_POSITION_CLASSES = {
-  "top-left": "top-4 left-4 items-start sm:top-6 sm:left-6 flex-col-reverse",
-  "top-center": "top-4 left-1/2 -translate-x-1/2 items-center sm:top-6 flex-col-reverse",
-  "top-right": "top-4 right-4 items-end sm:top-6 sm:right-6 flex-col-reverse",
-  "bottom-left": "bottom-24 left-4 items-start md:bottom-6 md:left-6 flex-col",
-  "bottom-center": "bottom-24 left-1/2 -translate-x-1/2 items-center md:bottom-6 flex-col",
-  "bottom-right": "bottom-24 right-4 items-end md:bottom-6 md:right-6 flex-col",
+  "top-left": "top-[calc(1rem+env(safe-area-inset-top))] left-4 items-start sm:top-6 sm:left-6 flex-col-reverse",
+  "top-center": "top-[calc(1rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 items-center sm:top-6 flex-col-reverse",
+  "top-right": "top-[calc(1rem+env(safe-area-inset-top))] right-4 items-end sm:top-6 sm:right-6 flex-col-reverse",
+  "bottom-left": "bottom-[calc(6.5rem+env(safe-area-inset-bottom))] left-4 items-start md:bottom-6 md:left-6 flex-col",
+  "bottom-center": "bottom-[calc(6.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 items-center md:bottom-6 flex-col",
+  "bottom-right": "bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-4 items-end md:bottom-6 md:right-6 flex-col",
 };
 
 export function getToastVariant(type) {
@@ -71,7 +73,8 @@ export function ToastViewport({ position = "bottom-right", className, ...props }
   return (
     <ToastPrimitive.Viewport
       className={cn(
-        "pointer-events-none fixed z-[100] flex w-[min(24rem,calc(100vw-2rem))] max-w-full gap-2 outline-none",
+        "pointer-events-none fixed flex w-[min(24rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] gap-2 outline-none",
+        TOAST_VIEWPORT_Z_INDEX,
         VIEWPORT_POSITION_CLASSES[position] ?? VIEWPORT_POSITION_CLASSES["bottom-right"],
         className,
       )}
