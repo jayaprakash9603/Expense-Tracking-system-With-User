@@ -7,7 +7,7 @@ import { AppButton } from "@/shared/components/form/AppButton";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { api } from "@/config/api";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 
 export function ChangePasswordDialog({ open, onOpenChange }) {
   const { t } = useLanguage();

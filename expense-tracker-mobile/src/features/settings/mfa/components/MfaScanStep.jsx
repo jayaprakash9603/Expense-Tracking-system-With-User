@@ -14,7 +14,7 @@ export function MfaScanStep({ setupData, accountEmail, onContinue }) {
   const copySecret = async () => {
     await copyText(setupData.secret);
     setIsSecretCopied(true);
-    toast.success(t("mfaSetup.copiedToClipboard"));
+    toast.copy(t("mfaSetup.copiedToClipboard"));
     setTimeout(() => setIsSecretCopied(false), 2000);
   };
 

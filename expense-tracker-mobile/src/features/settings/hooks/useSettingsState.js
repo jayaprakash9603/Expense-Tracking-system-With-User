@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { updateUserSettings } from "@/redux/userSettings/userSettings.actions";
 import { UPDATE_USER_SETTINGS_SUCCESS } from "@/redux/userSettings/userSettings.actionTypes";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 
 const SETTINGS_STORAGE_KEY = "expensio_user_settings";
 

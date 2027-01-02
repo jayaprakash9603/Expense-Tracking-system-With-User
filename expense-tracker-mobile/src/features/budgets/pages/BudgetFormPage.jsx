@@ -10,7 +10,7 @@ import { BudgetFormPageSkeleton } from "../components/form/BudgetFormPageSkeleto
 import { BudgetFormFields } from "../components/form/BudgetFormFields";
 import { ExpenseSelectionTable } from "../components/form/ExpenseSelectionTable";
 import { LinkedEntityTablePanel } from "@/shared/components/form/LinkedEntityTablePanel";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 import { cn } from "@/lib/utils";
 
 export function BudgetFormPageView({ mode: modeProp } = {}) {

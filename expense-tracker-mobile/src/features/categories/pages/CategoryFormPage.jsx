@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import {
   EntityCommonFormSection,

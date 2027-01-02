@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import {
   ExpenseFormShell,

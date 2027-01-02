@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 
 import { UploadActionBar } from "@/features/upload/components/common/UploadActionBar";
 import { UploadEmptyState } from "@/features/upload/components/common/UploadEmptyState";

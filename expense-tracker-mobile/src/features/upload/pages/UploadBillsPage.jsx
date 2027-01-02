@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 
 import { BillImportControls } from "@/features/upload/components/bills/BillImportControls";
 import { BillImportPreview } from "@/features/upload/components/bills/BillImportPreview";

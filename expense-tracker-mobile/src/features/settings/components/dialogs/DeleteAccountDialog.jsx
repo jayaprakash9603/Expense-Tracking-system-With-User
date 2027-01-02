@@ -5,7 +5,7 @@ import { Label } from "@/shared/components/app-shadcn";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { api } from "@/config/api";
 import { safeApiCall } from "@/shared/utils/network/safeApiCall";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 
 const CONFIRMATION_TEXT = "DELETE";
 const DELETION_ENDPOINT = "/api/user/me/deletion-request";

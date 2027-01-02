@@ -1,6 +1,6 @@
 import React, { useMemo, useCallback } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { toast } from "sonner";
+import { toast } from "@/shared/components/overlay/AppToast";
 import { useLanguage } from "@/shared/hooks/i18n/useLanguage";
 import { createFuzzyFilterOptions } from "@/shared/utils/fuzzy/expenseFuzzyUtils";
 import {

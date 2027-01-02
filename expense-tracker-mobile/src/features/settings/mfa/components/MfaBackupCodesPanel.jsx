@@ -14,7 +14,7 @@ export function MfaBackupCodesPanel({ codes, accountEmail, onDone, doneLabel }) 
   const copyCodes = async () => {
     await copyText(codes.join("\n"));
     setIsCopied(true);
-    toast.success(t("mfaSetup.copiedToClipboard"));
+    toast.copy(t("mfaSetup.copiedToClipboard"));
     setTimeout(() => setIsCopied(false), 2000);
   };
 
